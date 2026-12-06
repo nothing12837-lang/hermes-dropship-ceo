@@ -90,7 +90,7 @@ export default async function GsmPage() {
             href="/shop"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D0D0F] hover:bg-neutral-800 text-white text-xs font-black uppercase tracking-wider no-underline transition-all"
           >
-            <span>Explore All 8 Custom Drops</span>
+            <span>Explore All Custom Drops</span>
             <span>→</span>
           </Link>
         </div>

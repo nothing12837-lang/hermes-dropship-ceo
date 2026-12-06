@@ -7,10 +7,14 @@
 
 ## 1. Cashflow Rule When Starting With ₹0 Balance
 * **Lead with 100% Prepaid UPI First (`PREPAID50` / `FIRST50`):** Qikink deducts printing + shipping from your Qikink wallet before dispatch. Prepaid UPI settles into your bank via Razorpay within ~2–3 business days (coverable before Qikink settlement/top-up), whereas Partial COD (₹100 advance) means Qikink holds dispatch until you front the remaining ₹500–₹1,100 cost out of pocket until courier COD payout clears.
-* **Best December Profit Focus (Push Winter Hoodies First):**
-  1. `Unstoppable Tiger Edition` (`32493938`) — 380 GSM Brushed Fleece | **₹1,349** (~₹333 base / ~₹286 prepaid margin)
-  2. `Cyber Designer Edition` (`32493470`) — 320 GSM French Terry Fleece | **₹1,329** (~₹323 base / ~₹277 prepaid margin)
-  3. `Skull & Dragon Edition` (`32493953`) — 320 GSM Acid Wash Fleece | **₹1,499** (~₹368 base / ~₹318 prepaid margin)
+* **Best December Profit Focus (Push Your High-Margin Winter Drops First):**
+  1. `Chrome Lotus Edition` (`32585267`) — 400 GSM TriLayer Heavyweight Fleece | **₹1,449** (Qikink cost ₹861 = **~₹588 margin before gateway!**)
+  2. `Cyber Ronin Edition` (`32585246`) — 400 GSM TriLayer Heavyweight Fleece | **₹1,399** (Qikink cost ₹861 = **~₹538 margin before gateway!**)
+  3. `Apex Motorsport 260 GSM Terry` (`32585290`) — 260 GSM French Terry Oversized Tee | **₹759** (Qikink cost ₹392.70 = **~₹366 margin before gateway!**)
+  4. `Monolith Wings Edition` (`32585363`) — 240 GSM Oversized Classic Tee | **₹699** (Qikink cost ₹357 = **~₹342 margin before gateway!**)
+  5. `Unstoppable Tiger Edition` (`32493938`) — 380 GSM Brushed Fleece | **₹1,349** (~₹333 base / ~₹286 prepaid margin)
+  6. `Cyber Designer Edition` (`32493470`) — 320 GSM French Terry Fleece | **₹1,329** (~₹323 base / ~₹277 prepaid margin)
+  7. `Skull & Dragon Edition` (`32493953`) — 320 GSM Acid Wash Fleece | **₹1,499** (~₹368 base / ~₹318 prepaid margin)
 * **Live Verified Promo Codes (All Active in Production):**
   * `PREPAID50`: Flat ₹50 OFF on Prepaid UPI orders ₹599+
   * `FIRST50`: Flat ₹50 OFF on orders ₹669+

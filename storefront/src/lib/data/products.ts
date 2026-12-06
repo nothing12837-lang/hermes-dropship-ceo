@@ -118,10 +118,10 @@ export function computeDiscount(rawPrice: number, rawCompare?: number, priceInr?
 }
 
 export const SHOP_CATEGORIES = [
-  { id: 'mens-printed', label: 'Graphic Drops', count: 8, hint: '240–380 GSM Heavyweight Streetwear' },
-  { id: 'printed', label: 'All Graphic Prints', count: 8, hint: 'High-Density Direct-to-Film Prints' },
-  { id: 'hoodies', label: 'Heavyweight Hoodies', count: 3, hint: '320–380 GSM Heavy Fleece' },
-  { id: 'tees', label: 'Oversized Tees', count: 5, hint: '240 GSM Structured Cotton' },
+  { id: 'mens-printed', label: 'Graphic Drops', count: 12, hint: '240–400 GSM Architectural Streetwear' },
+  { id: 'printed', label: 'All Graphic Prints', count: 12, hint: 'High-Density Direct-to-Film Prints' },
+  { id: 'hoodies', label: 'Heavyweight Hoodies', count: 5, hint: '320–400 GSM Heavy Fleece' },
+  { id: 'tees', label: 'Oversized Tees', count: 7, hint: '240–260 GSM Structured Cotton' },
 ];
 
 export function isKidsProduct(p: { id?: string; title?: string; category?: string; gender?: string; sizes?: string[] } | null | undefined): boolean {
@@ -160,7 +160,7 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
 
   // 4. Raw Unprinted Factory Blanks & Non-Printed Products (Must have verified custom printing)
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493953|32493938|32493470|32476431|32476620|32476280|32476332|32476629/.test(str)) {
+    if (!/32493953|32493938|32493470|32585246|32585267|32585290|32585363|32476431|32476620|32476280|32476332|32476629/.test(str)) {
       return true;
     }
   }
@@ -382,6 +382,9 @@ export function getGarmentSpecBadge(p?: { title?: string; id?: string; tag?: str
   }
 
   // Exact Qikink Outerwear & Hoodies
+  if (/32585246|32585267|uoshd|cyber\s*ronin|chrome\s*lotus/i.test(str)) {
+    return '400 GSM HEAVYWEIGHT FLEECE';
+  }
   if (/32493953|uh62|acid.*hoodie/i.test(str)) {
     return '320 GSM ACID WASH FLEECE';
   }
@@ -402,7 +405,7 @@ export function getGarmentSpecBadge(p?: { title?: string; id?: string; tag?: str
   if (/32476280|uj35|jersey/i.test(str)) {
     return '240 GSM AEROKNIT MESH';
   }
-  if (/32476620|ut27/i.test(str)) {
+  if (/32585290|32476620|ut27|apex\s*motorsport/i.test(str)) {
     return '260 GSM French Terry';
   }
   if (/32476436|ut58|tie\s*dye/i.test(str)) {
@@ -411,7 +414,7 @@ export function getGarmentSpecBadge(p?: { title?: string; id?: string; tag?: str
   if (/32476438|uc61|acid.*tee/i.test(str)) {
     return '240 GSM ACID WASH COTTON';
   }
-  if (/32476332|uc22|tokyo\s*street/i.test(str)) {
+  if (/32585363|32476332|uc22|tokyo\s*street|monolith\s*wings/i.test(str)) {
     return '240 GSM STRUCTURED COTTON';
   }
   if (/32476629|uc28|oversized-shirt|flame\s*embroidered/i.test(str)) {
@@ -440,6 +443,9 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
   const badge = getGarmentSpecBadge(p);
   const str = `${p?.title || ''} ${p?.id || ''} ${p?.blank_sku || ''}`.toLowerCase();
 
+  if (/32585246|32585267|uoshd|cyber\s*ronin|chrome\s*lotus/i.test(str)) {
+    return { gsm: 400, composition: '400 GSM Heavyweight TriLayer Cotton-Rich Thermal Fleece', badge, category: 'Outerwear' };
+  }
   if (/32493938|uh32|unstoppable.*tiger/i.test(str)) {
     return { gsm: 380, composition: '380 GSM Heavy Brushed Cotton-Poly Thermal Fleece', badge, category: 'Outerwear' };
   }
@@ -458,7 +464,7 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
   if (/sweatshirt|crewneck|jogger/i.test(str)) {
     return { gsm: 320, composition: '320 GSM Super Combed French Terry Cotton Fleece', badge, category: 'Streetwear' };
   }
-  if (/32476620|ut27/i.test(str)) {
+  if (/32585290|32476620|ut27|apex\s*motorsport/i.test(str)) {
     return { gsm: 260, composition: '260 GSM 100% Cotton French Terry Loop-Back Fabric', badge, category: 'Oversized' };
   }
   if (/32476436|ut58|tie\s*dye/i.test(str)) {
@@ -473,7 +479,7 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
   if (/32476438|uc61/i.test(str)) {
     return { gsm: 240, composition: '240 GSM 100% Super Combed Acid Wash Cotton', badge, category: 'Oversized' };
   }
-  if (/32476332|uc22|tokyo\s*street/i.test(str)) {
+  if (/32585363|32476332|uc22|tokyo\s*street|monolith\s*wings/i.test(str)) {
     return { gsm: 240, composition: '240 GSM 100% Super Combed Bio-Washed Structured Cotton', badge, category: 'Oversized' };
   }
   if (/32476431|us22|ua22/i.test(str)) {

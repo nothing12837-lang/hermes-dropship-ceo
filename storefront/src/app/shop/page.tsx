@@ -11,7 +11,7 @@ import { resolveProductImage } from '@/lib/data/fallback-images';
 import { type ProductRow } from '@/lib/supabase';
 
 const TABS = [
-  { id: 'all', label: 'All Catalog', count: 8, hint: 'Archival Streetwear Drops' },
+  { id: 'all', label: 'All Catalog', count: localProducts.length, hint: 'Archival Streetwear Drops' },
   ...SHOP_CATEGORIES,
 ];
 
@@ -41,10 +41,10 @@ export function matchesCategory(cat: string, p: any): boolean {
   if (cat.startsWith('gsm-')) {
     const targetGsm = Number(cat.replace('gsm-', ''));
     const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''}`.toLowerCase();
-    if (targetGsm === 380 || targetGsm === 400) return /32493938|uh32/i.test(str);
+    if (targetGsm === 380 || targetGsm === 400) return /32493938|32585246|32585267|uoshd|cyber\s*ronin|chrome\s*lotus|uh32/i.test(str);
     if (targetGsm === 320 || targetGsm === 300) return /32493953|uh62|32493470|uh83/i.test(str);
-    if (targetGsm === 260) return /32476620|ut27/i.test(str);
-    if (targetGsm === 240) return /32476332|uc22|32476431|us22|ua22|32476629|uc28|32476280|uj35/i.test(str);
+    if (targetGsm === 260) return /32476620|32585290|ut27|apex\s*motorsport/i.test(str);
+    if (targetGsm === 240) return /32476332|32585363|uc22|monolith\s*wings|32476431|us22|ua22|32476629|uc28|32476280|uj35/i.test(str);
     return false;
   }
   return (p.category ?? 'mens') === cat;

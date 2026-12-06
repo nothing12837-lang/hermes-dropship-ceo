@@ -75,6 +75,7 @@ function getMaterial(p: Product): string {
   const title = (p.title || '').toLowerCase();
   if (title.includes('mug')) return 'High-Density Stoneware Ceramic';
   if (title.includes('desk mat')) return 'Waterproof Micro-Weave Cloth & Rubber Base';
+  if (title.includes('cyber ronin') || title.includes('chrome lotus')) return '90% Super-Combed Cotton / 10% Polyester TriLayer Fleece (400 GSM Heavyweight)';
   if (title.includes('hoodie')) return '100% Super-Combed Bio-Washed Cotton French Terry (380 GSM)';
   if (title.includes('terry')) return '260 GSM French Terry Cotton';
   return '100% Super-Combed Bio-Washed Cotton (240 GSM Structured Cotton)';

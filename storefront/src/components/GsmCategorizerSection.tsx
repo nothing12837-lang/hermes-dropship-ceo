@@ -88,9 +88,9 @@ const GSM_TIERS: GsmTier[] = [
 
 function getProductGsm(p: Product): number {
   const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''} ${p.qikinkSkuPrefix || ''} ${(p as any).blank_sku || ''}`.toLowerCase();
-  if (/32493938|uh32/i.test(str)) return 380;
+  if (/32585246|32585267|uoshd|cyber\s*ronin|chrome\s*lotus|32493938|uh32/i.test(str)) return 380;
   if (/32493953|uh62|32493470|uh83/i.test(str)) return 320;
-  if (/32476620|ut27/i.test(str)) return 260;
+  if (/32585290|32476620|ut27|apex\s*motorsport/i.test(str)) return 260;
   return 240;
 }
 
