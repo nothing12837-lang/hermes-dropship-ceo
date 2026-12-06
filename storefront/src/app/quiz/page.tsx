@@ -9,30 +9,30 @@ import { formatPrice, enforcePriceFloor, products } from '@/lib/data/products';
 
 const steps = [
   {
-    q: 'What is your current aesthetic or style focus?',
+    q: 'What weight and silhouette are you looking for?',
     key: 'space',
     options: [
-      { id: 'streetwear', label: '👕 Oversized Streetwear Fits', desc: '240 GSM heavyweight tees, 380 GSM fleece hoodies, boxy cuts' },
-      { id: 'desk', label: '🖥️ Coding & Gaming Desk Setup', desc: 'Extended 900x400 micro-weave mats, artisan ceramic mugs, desk pads' },
-      { id: 'edc', label: '🎒 Daily Carry Essentials', desc: 'Reinforced canvas totes, commuter accessories, stainless drinkware' },
+      { id: 'hoodies', label: '🧥 Heavyweight Winter Hoodies (320–380 GSM)', desc: 'Acid-wash charcoal, brushed thermal fleece, and boxy pullovers' },
+      { id: 'tees', label: '👕 240–260 GSM Structured Tees', desc: 'Drop-shoulder 240 GSM structured cotton and 260 GSM French terry' },
+      { id: 'jersey', label: '⚡ Oversized Jerseys & Minimal Icons', desc: '240 GSM Aeroknit mesh jersey and everyday architectural drops' },
     ],
   },
   {
     q: 'What is your primary design aesthetic?',
     key: 'priority',
     options: [
-      { id: 'cyber', label: '⚡ Cyberpunk & Tech Noir', desc: 'Neo-Tokyo mecha, Japanese ink ronin, glitch aesthetics' },
-      { id: 'vintage', label: '🔥 Vintage & Acid Flame', desc: 'Heavy metal typography, Y2K dark angel, vintage mineral wash' },
-      { id: 'dev', label: '💻 Dev Mode & Minimalist', desc: 'Git commit dreams, clean monochrome geometry, terminal vibes' },
+      { id: 'cyber', label: '⚡ Cyberpunk & Tech Noir', desc: 'Cyber Bengaluru, Tokyo street graphics, and monochrome geometry' },
+      { id: 'vintage', label: '🔥 Acid Wash & Bold Graphics', desc: 'Skull & Dragon acid wash, Unstoppable Tiger, and textured fleece' },
+      { id: 'minimal', label: '🖤 Clean Architecture & Terry', desc: '260 GSM French Terry minimalist cut and Flame Icon drops' },
     ],
   },
   {
-    q: 'What is your budget for this drop upgrade?',
+    q: 'What is your budget for this drop?',
     key: 'budget',
     options: [
-      { id: 'budget1', label: '🏷️ Under ₹999', desc: 'Single oversized tee, ceramic stoneware, or desk pad' },
-      { id: 'budget2', label: '⚡ ₹999 – ₹1,999', desc: 'The Streetwear Duo bundles & heavyweight hoodies' },
-      { id: 'budget3', label: '💎 ₹1,999+', desc: 'Creator Workstation complete bundle sets & drops' },
+      { id: 'budget1', label: '🏷️ Under ₹800', desc: '240 GSM structured tees, 260 GSM terry tee, or oversized jersey' },
+      { id: 'budget2', label: '⚡ ₹1,200 – ₹1,550', desc: '320–380 GSM heavyweight winter & acid-wash hoodies' },
+      { id: 'budget3', label: '💎 Collector Duo (₹1,500+)', desc: 'Pair any hoodie + structured tee for first-order tier savings' },
     ],
   },
 ];
@@ -48,12 +48,12 @@ export default function QuizPage() {
     if (!done) return [];
     let list = [...products];
     const space = answers.space;
-    if (space === 'streetwear') {
-      list = list.filter((p) => p.category === 'fashion');
-    } else if (space === 'desk') {
-      list = list.filter((p) => p.category === 'electronics' || (p.title && /desk|mug|pad|mat/i.test(p.title)));
-    } else if (space === 'edc') {
-      list = list.filter((p) => p.category === 'general' || (p.title && /tote|bag|bottle|tumbler|coaster/i.test(p.title)));
+    if (space === 'hoodies') {
+      list = list.filter((p) => p.title && /hoodie/i.test(p.title));
+    } else if (space === 'tees') {
+      list = list.filter((p) => p.title && /t-shirt|tee|shirt/i.test(p.title) && !/jersey/i.test(p.title));
+    } else if (space === 'jersey') {
+      list = list.filter((p) => p.title && /jersey|flame|terry/i.test(p.title));
     }
     if (list.length === 0) list = [...products];
     return list.slice(0, 3);

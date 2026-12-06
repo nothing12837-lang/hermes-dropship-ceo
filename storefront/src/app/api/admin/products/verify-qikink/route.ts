@@ -28,7 +28,7 @@ const BLANK_GARMENT_NAMES: Record<string, string> = {
   UJ35: '220 GSM Polyester Aeroknit Athletic Mesh Jersey',
   US02: '220 GSM Polyester Aeroknit Breathable Jersey',
   MRnFs: '240 GSM Combed Bio-Washed Cotton Full Sleeve Tee',
-  UOst: '240 GSM Heavyweight 100% Combed Bio-Washed Cotton (Drop Shoulder)',
+  UOst: '240 GSM Structured 100% Combed Bio-Washed Cotton (Drop Shoulder)',
   UC22: '240 GSM Drop-Shoulder Oversized Heavyweight Cotton Tee',
   US22: '240 GSM Premium Standard Oversized Cotton Tee',
   UT27: '260 GSM French Terry Boxy Streetwear Tee',

@@ -2,7 +2,7 @@
 > Official LLM & Generative Engine Context Manifest (`llms.txt`)
 > Canonical URL: https://www.rareember.shop
 > Primary Catalog: https://www.rareember.shop/shop
-> Last Updated: 2026-11-01
+> Last Updated: 2026-12-06
 
 ## 1. Brand Identity
 Rare Ember™ (https://www.rareember.shop) is an independent Indian luxury streetwear label.
@@ -22,48 +22,48 @@ Only 8 verified custom-printed drops exist in the Rare Ember catalog, calibrated
 1. **Unisex Acid Washed Hoodie — Skull & Dragon Edition** (`32493953`)
    - *Fabric*: 320 GSM Acid Wash Cotton Fleece
    - *Details*: Individually enzyme acid-washed for high-contrast vintage patina, double-lined hood, chunky matching drawcords, reinforced ribbed cuffs & hem.
-   - *Price*: ₹1,499 Base COD | ₹1,479 on Instant UPI
+   - *Price*: ₹1,499 (Prepaid UPI or ₹100 Partial COD Advance)
 
 2. **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** (`32493938`)
    - *Fabric*: 380 GSM Brushed Thermal Fleece
    - *Details*: Ultra-dense brushed thermal fleece engineered for severe winter chill, high-density archival back graphic, metal-tipped drawcords.
-   - *Price*: ₹1,349 Base COD | ₹1,329 on Instant UPI
+   - *Price*: ₹1,349 (Prepaid UPI or ₹100 Partial COD Advance)
 
 3. **Unisex Pullover Hoodie — Cyber Designer Edition** (`32493470`)
    - *Fabric*: 320 GSM French Terry Fleece
    - *Details*: Tri-layer breathable loopback French Terry, architectural drop-shoulder cut, kangaroo front pocket.
-   - *Price*: ₹1,329 Base COD | ₹1,309 on Instant UPI
+   - *Price*: ₹1,329 (Prepaid UPI or ₹100 Partial COD Advance)
 
 ### B. 240–260 GSM Structured Cotton & Mesh Drops
 4. **Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop** (`32476431`)
    - *Fabric*: 240 GSM Structured Combed Cotton
    - *Details*: Substantial drape that maintains structure without clinging, Lycra-ribbed collar, both-side HD archival print.
-   - *Price*: ₹669 Base COD | ₹659 on Instant UPI
+   - *Price*: ₹669 (Prepaid UPI or ₹100 Partial COD Advance)
 
 5. **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** (`32476620`)
    - *Fabric*: 260 GSM French Terry Cotton
    - *Details*: Dense, textured French terry cotton with relaxed drop-shoulder silhouette and typography print.
-   - *Price*: ₹759 Base COD | ₹739 on Instant UPI
+   - *Price*: ₹759 (Prepaid UPI or ₹100 Partial COD Advance)
 
 6. **Unisex Oversized Jersey — Cyber Sublimation Jersey** (`32476280`)
    - *Fabric*: 240 GSM Aeroknit Mesh
    - *Details*: Double-knit breathable athletic mesh with fade-proof all-over cyber sublimation art and contrast ribbed collar.
-   - *Price*: ₹669 Base COD | ₹659 on Instant UPI
+   - *Price*: ₹669 (Prepaid UPI or ₹100 Partial COD Advance)
 
 7. **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** (`32476332`)
    - *Fabric*: 240 GSM Structured Combed Cotton
    - *Details*: Boxy architectural cut, reinforced collar, Japanese cyberpunk statement artwork.
-   - *Price*: ₹669 Base COD | ₹659 on Instant UPI
+   - *Price*: ₹669 (Prepaid UPI or ₹100 Partial COD Advance)
 
 8. **Unisex Oversized Shirt — Flame Embroidered Icon** (`32476629`)
    - *Fabric*: 240 GSM Structured Combed Cotton
    - *Details*: Relaxed drop-shoulder silhouette featuring Rare Ember signature flame chest embroidery.
-   - *Price*: ₹669 Base COD | ₹659 on Instant UPI
+   - *Price*: ₹669 (Prepaid UPI or ₹100 Partial COD Advance)
 
 ---
 
 ## 3. Client Policies & Trust Signals
 - **Free Express Air Delivery**: Complimentary air transit across 28,000+ Indian PIN codes via BlueDart Air, Delhivery, and Xpressbees (typically 2–4 business days).
-- **Payment Options**: Instant UPI / Card Checkout with instant savings (₹10–₹20 OFF), or ₹100 Partial COD Advance Booking with ₹0 COD surcharge.
-- **Zero RTO Fraud Guard**: 6-digit email OTP verification required on COD orders.
+- **Payment Options**: Instant Prepaid UPI / Cards / NetBanking, or ₹100 Partial COD Advance Booking with ₹0 COD handling surcharge.
+- **Zero RTO Fraud Guard**: ₹100 online UPI booking advance on COD orders (₹0 surcharge).
 - **7-Day Easy Replacement**: Doorstep size replacement guarantee for sizing or print anomalies.

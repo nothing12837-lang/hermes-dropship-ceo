@@ -336,7 +336,7 @@ export const BUNDLE_SUB_ITEMS: Record<string, BundleSubItem[]> = {
     },
     {
       id: 'heavyweight-tee',
-      name: '240 GSM Heavyweight Tee',
+      name: '240 GSM Structured Cotton Tee',
       badge: 'Streetwear Drop',
       emoji: '👕',
       plainImage: 'https://qikink-stores.s3.ap-south-1.amazonaws.com/assets/mockups/63/variations/b8d5807e-f669-4087-9dd4-a136e0af3e87.webp',

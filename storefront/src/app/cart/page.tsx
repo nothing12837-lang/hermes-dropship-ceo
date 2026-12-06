@@ -40,7 +40,7 @@ export default function CartPage() {
             Your Cart is Empty
           </h1>
           <p style={{ color: '#665e57', lineHeight: 1.6, marginBottom: '1.8rem' }}>
-            Discover trending domestic Indian factory-direct lifestyle, tech, and festive home decor drops with Cash on Delivery across all 19,000+ PIN codes.
+            Explore 240 GSM structured cotton tees and 320–380 GSM heavyweight winter hoodies with complimentary express air delivery across 29,000+ PIN codes.
           </p>
           <Link
             href="/shop"
@@ -87,7 +87,7 @@ export default function CartPage() {
                     if (CURATED_PRODUCT_GALLERIES[found.id]?.[colorIdx]) return CURATED_PRODUCT_GALLERIES[found.id][colorIdx];
                   }
                 }
-                return (item as any).image_url || 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=200';
+                return (item as any).image_url || '/flame-icon.png';
               })();
 
               return (

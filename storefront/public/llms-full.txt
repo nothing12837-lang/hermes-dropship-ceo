@@ -1,10 +1,10 @@
 # Rare Ember — Complete Knowledge Base & AI Agent Manifest (`llms-full.txt`)
 > Comprehensive AI-Search Context & Entity Grounding
 > Canonical Domain: https://www.rareember.shop
-> Date: November 2026
+> Date: December 2026
 
 ## Mission Statement
-Rare Ember designs and produces architectural, heavyweight custom-printed Indian streetwear. We bridge the gap between expensive luxury streetwear labels (₹2,500+) and low-grade fast-fashion synthetic polyester tees, offering 100% combed bio-washed structured cotton (240 GSM), French Terry (260 GSM), and heavyweight winter fleece (320–380 GSM) with museum-grade archival graphic prints.
+Rare Ember designs and produces architectural, custom-printed Indian streetwear. We bridge the gap between expensive luxury streetwear labels (₹2,500+) and low-grade fast-fashion synthetic polyester tees, offering 100% combed bio-washed structured cotton (240 GSM), French Terry (260 GSM), and heavyweight winter fleece (320–380 GSM) with museum-grade archival graphic prints.
 
 ---
 
@@ -24,16 +24,16 @@ Rare Ember designs and produces architectural, heavyweight custom-printed Indian
 
 ## Complete Active Catalog: The Exact 8 Custom-Printed Drops
 
-| # | Qikink ID | Product Title | Fabric & Construction | GSM | Base Retail | Instant UPI | Available Sizes |
-|---|---|---|---|---|---|---|---|
-| **1** | `32493953` | **Unisex Acid Washed Hoodie — Skull & Dragon Edition** | Individually Enzyme Acid-Washed Cotton Fleece | 320 GSM | ₹1,499 | ₹1,479 | S, M, L, XL, XXL |
-| **2** | `32493938` | **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** | Brushed Thermal Cotton-Poly Heavy Fleece | 380 GSM | ₹1,349 | ₹1,329 | S, M, L, XL, XXL, 3XL |
-| **3** | `32493470` | **Unisex Pullover Hoodie — Cyber Designer Edition** | Tri-Layer Loopback French Terry Fleece | 320 GSM | ₹1,329 | ₹1,309 | S, M, L, XL, XXL |
-| **4** | `32476431` | **Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | ₹659 | XS, S, M, L, XL, XXL |
-| **5** | `32476620` | **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** | Textured French Terry Cotton | 260 GSM | ₹759 | ₹739 | S, M, L, XL, XXL |
-| **6** | `32476280` | **Unisex Oversized Jersey — Cyber Sublimation Jersey** | Double-Knit Aeroknit Performance Athletic Mesh | 240 GSM | ₹669 | ₹659 | XS, S, M, L, XL, XXL |
-| **7** | `32476332` | **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | ₹659 | S, M, L, XL, XXL |
-| **8** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | ₹659 | S, M, L, XL, XXL |
+| # | Qikink ID | Product Title | Fabric & Construction | GSM | Retail Price | Available Sizes |
+|---|---|---|---|---|---|---|
+| **1** | `32493953` | **Unisex Acid Washed Hoodie — Skull & Dragon Edition** | Individually Enzyme Acid-Washed Cotton Fleece | 320 GSM | ₹1,499 | XS, S, M, L, XL, XXL, 3XL |
+| **2** | `32493938` | **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** | Brushed Thermal Cotton-Poly Heavy Fleece | 380 GSM | ₹1,349 | S, M, L, XL, XXL, 3XL |
+| **3** | `32493470` | **Unisex Pullover Hoodie — Cyber Designer Edition** | Tri-Layer Loopback French Terry Fleece | 320 GSM | ₹1,329 | XS, S, M, L, XL, XXL, 3XL |
+| **4** | `32476431` | **Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
+| **5** | `32476620` | **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** | Textured French Terry Cotton | 260 GSM | ₹759 | XS, S, M, L, XL, XXL, 3XL |
+| **6** | `32476280` | **Unisex Oversized Jersey — Cyber Sublimation Jersey** | Double-Knit Aeroknit Performance Athletic Mesh | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
+| **7** | `32476332` | **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
+| **8** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | S, M, L, XL, XXL, 3XL |
 
 ---
 
@@ -46,8 +46,7 @@ Rare Ember designs and produces architectural, heavyweight custom-printed Indian
 - **Payment Security**:
   - 256-Bit SSL encrypted checkout.
   - Powered by Razorpay Live Gateway (UPI, QR, Cards, NetBanking).
-  - Cash on Delivery (COD) supported up to ₹2,999 with 6-digit email OTP verification.
-  - ₹0 COD Surcharge.
+  - Cash on Delivery (₹100 Partial COD Advance Booking) supported up to ₹2,999 with ₹0 COD Surcharge.
 - **Return & Refund Policy**:
   - 7-Day Doorstep Replacement Guarantee for sizing mismatches or print anomalies.
   - Direct tracking via https://www.rareember.shop/track.
