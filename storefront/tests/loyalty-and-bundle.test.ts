@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateVoucherCode, isEligible240Tee, calculateTeeBundleSavings, calculateTierAutoDiscount } from '@/lib/loyalty';
+import { generateVoucherCode, isEligible240Tee, calculateTeeBundleSavings, calculateTierAutoDiscount, isPrepaidOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 import { validateCouponCode } from '@/lib/festivals';
 
 describe('Loyalty Voucher, Tier Auto-Discounts & 240 GSM Bundle Engine', () => {
@@ -110,5 +110,20 @@ describe('Loyalty Voucher, Tier Auto-Discounts & 240 GSM Bundle Engine', () => {
     expect(vipVoucherRes.valid).toBe(true);
     expect(vipVoucherRes.discountAmount).toBe(130);
     expect(vipSubtotal - vipAutoSavings - vipVoucherRes.discountAmount).toBe(2568);
+  });
+
+  it('caps combined promotional stacking at 14% while leaving normal combos and CREDIT vouchers intact', () => {
+    // Tiger Hoodie (1349) + first order (69) + PREPAID50 (50) = 119 <= 14% (189) -> untouched
+    expect(applyMarginSafeDiscountCap(1349, 69, 50, 'PREPAID50')).toBe(119);
+    // Single tee (669) + FIRST50 (50) <= 14% (94) -> untouched
+    expect(applyMarginSafeDiscountCap(669, 0, 50, 'FIRST50')).toBe(50);
+    // Double stack: Tiger Hoodie (1349) + tier (69) + REDDIT10 (135) = 204 -> capped at 189
+    expect(applyMarginSafeDiscountCap(1349, 69, 135, 'REDDIT10')).toBe(189);
+    // Prepaid coupon guard matches both PREPAID10/20/30/50 and ARCHIVE100/WELCOME_UPI100
+    expect(isPrepaidOnlyCoupon('PREPAID10')).toBe(true);
+    expect(isPrepaidOnlyCoupon('PREPAID50')).toBe(true);
+    expect(isPrepaidOnlyCoupon('FIRST50')).toBe(false);
+    // Customer-owned store credits are never clipped by promo cap
+    expect(applyMarginSafeDiscountCap(1349, 69, 500, 'CREDIT-500-TAG')).toBe(569);
   });
 });

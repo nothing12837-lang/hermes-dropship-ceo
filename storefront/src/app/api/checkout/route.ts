@@ -6,7 +6,7 @@ import { clientIp, normalizeEmail, sanitizeCheckoutItems, sanitizeMessage } from
 import { products as staticCatalog, getProduct, enforcePriceFloor } from '@/lib/data/products';
 import { validateCouponCode } from '@/lib/festivals';
 import { verifyStoreCreditCode, redeemStoreCredit } from '@/lib/store-credit';
-import { verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount } from '@/lib/loyalty';
+import { verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount, isPrepaidOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 
 function getRazorpay(): Razorpay | null {
   const key_id = process.env.RAZORPAY_KEY_ID;
@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Coupon codes cannot be applied to combo bundles.' }, { status: 400 });
       }
       const rawCode = body.coupon_code.trim().toUpperCase();
-      if (isCod && (rawCode === 'PREPAID50' || rawCode === 'PREPAID30' || rawCode === 'ARCHIVE100' || rawCode === 'WELCOME_UPI100')) {
+      if (isCod && isPrepaidOnlyCoupon(rawCode)) {
         return NextResponse.json({
           error: `The ${rawCode} coupon is exclusively valid for online prepaid orders.`
         }, { status: 400 });
@@ -265,7 +265,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const discountAmount = autoTierSavings + couponSavings;
+    const discountAmount = applyMarginSafeDiscountCap(subtotal, autoTierSavings, couponSavings, verifiedCoupon);
     const finalTotal = Math.max(1, subtotal - discountAmount + codFee);
 
     // Insert helper: tries the full schema.sql shape first, then falls back

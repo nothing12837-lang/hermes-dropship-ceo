@@ -51,6 +51,43 @@ export function calculateTierAutoDiscount(subtotal: number): number {
   return 0;
 }
 
+export const PREPAID_ONLY_COUPONS = new Set([
+  'PREPAID10',
+  'PREPAID20',
+  'PREPAID30',
+  'PREPAID50',
+  'ARCHIVE100',
+  'WELCOME_UPI100',
+]);
+
+export function isPrepaidOnlyCoupon(code?: string | null): boolean {
+  return Boolean(code && PREPAID_ONLY_COUPONS.has(code.trim().toUpperCase()));
+}
+
+/**
+ * Caps combined promotional/loyalty discounts (excluding customer-owned CREDIT- vouchers)
+ * at 14% of subtotal so stacked seasonal + first-order promos stay profitable.
+ */
+export function applyMarginSafeDiscountCap(
+  subtotal: number,
+  autoTierSavings: number,
+  couponSavings: number,
+  couponCode?: string | null
+): number {
+  const safeTier = Math.max(0, autoTierSavings);
+  const safeCoupon = Math.max(0, couponSavings);
+  const rawCombined = safeTier + safeCoupon;
+  if (subtotal <= 0) return 0;
+
+  const upper = (couponCode || '').trim().toUpperCase();
+  if (/^(?:RE-?)?CREDIT-/.test(upper)) {
+    return Math.min(rawCombined, subtotal);
+  }
+
+  const maxAllowed = Math.max(Math.round(subtotal * 0.14), Math.min(subtotal, safeTier));
+  return Math.min(rawCombined, maxAllowed);
+}
+
 /**
  * Issues a post-delivery 60-day gift voucher upon order delivery.
  * - Total >= 2000 => ₹130 Gift Voucher (valid 60 days)

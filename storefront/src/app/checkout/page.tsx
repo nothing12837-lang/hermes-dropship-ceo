@@ -11,7 +11,7 @@ import { CURATED_PRODUCT_GALLERIES } from '@/lib/data/product-gallery';
 import { supabase } from '@/lib/supabase-client';
 import { useGeo } from '@/context/GeoContext';
 import { validateCouponCode } from '@/lib/festivals';
-import { calculateTierAutoDiscount } from '@/lib/loyalty';
+import { calculateTierAutoDiscount, PREPAID_ONLY_COUPONS, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 import { scoreRtoRisk } from '@/lib/rto';
 import { trackBeginCheckout, trackAddShippingInfo } from '@/lib/telemetry/dataLayer';
 
@@ -104,8 +104,6 @@ export default function CheckoutPage() {
   // COD is available via ₹100 Advance Booking (+₹49 handling fee).
   const [paymentMethod, setPaymentMethod] = useState<'online' | 'cod'>('online');
   const [showMobileSummary, setShowMobileSummary] = useState(false);
-
-const PREPAID_ONLY_COUPONS = new Set(['PREPAID10', 'PREPAID20', 'PREPAID30', 'PREPAID50', 'ARCHIVE100', 'WELCOME_UPI100']);
 
   const handleSelectPaymentMethod = (method: 'online' | 'cod') => {
     setPaymentMethod(method);
@@ -407,7 +405,8 @@ const PREPAID_ONLY_COUPONS = new Set(['PREPAID10', 'PREPAID20', 'PREPAID30', 'PR
   // First-Order Privilege (₹69 on ₹1,000+, ₹149 on ₹2,000+) - First-time buyers ONLY per email/phone/account
   // Returning customers receive ₹0 auto-discount and use their issued RE-GIFT- drop voucher
   const autoTierSavings = isIndia && isFirstOrder ? calculateTierAutoDiscount(subtotal) : 0;
-  const totalDiscount = autoTierSavings + discount;
+  const totalDiscount = applyMarginSafeDiscountCap(subtotal, autoTierSavings, discount, appliedCouponCode);
+  const effectiveCouponDiscount = Math.max(0, totalDiscount - autoTierSavings);
   const postDiscountSubtotal = Math.max(0, subtotal - totalDiscount);
   const isAboveCodThreshold = isIndia && postDiscountSubtotal >= 3000;
 
@@ -1626,10 +1625,13 @@ const PREPAID_ONLY_COUPONS = new Set(['PREPAID10', 'PREPAID20', 'PREPAID30', 'PR
                     <span className="font-bold">−{formatCheckoutPrice(autoTierSavings)}</span>
                   </div>
                 )}
-                {discount > 0 && (
+                {effectiveCouponDiscount > 0 && (
                   <div className="flex justify-between text-emerald-400 font-semibold">
-                    <span>{appliedCouponLabel || `Voucher (${appliedCouponCode})`}</span>
-                    <span className="font-bold">−{formatCheckoutPrice(discount)}</span>
+                    <span>
+                      {appliedCouponLabel || `Voucher (${appliedCouponCode})`}
+                      {effectiveCouponDiscount < discount ? ' (Max 14% Promo Cap)' : ''}
+                    </span>
+                    <span className="font-bold">−{formatCheckoutPrice(effectiveCouponDiscount)}</span>
                   </div>
                 )}
                 {!isFirstOrder && discount === 0 && (

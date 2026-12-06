@@ -5,7 +5,7 @@ import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp, isValidOrderId, normalizeEmail, sanitizeCheckoutItems, cleanOrderId, isUuid, isHexPrefix, isNumericTracking, isRazorpayOrderId } from '@/lib/security/validation';
 import { notifyTelegramOrder } from '@/lib/notifications/telegram';
 import { sendOrderConfirmationEmail, sendOrderDeliveredInvoiceEmail } from '@/lib/notifications/email';
-import { issueOrderLoyaltyVoucher, verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount } from '@/lib/loyalty';
+import { issueOrderLoyaltyVoucher, verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount, isPrepaidOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 import { isAdmin } from '@/lib/security/auth';
 import { validateCouponCode } from '@/lib/festivals';
 import { verifyStoreCreditCode, redeemStoreCredit } from '@/lib/store-credit';
@@ -507,7 +507,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Coupon codes cannot be applied to combo bundles.' }, { status: 400 });
       } else {
         const normalizedCode = String(body.coupon_code).trim().toUpperCase();
-        if (isCod && (normalizedCode === 'PREPAID50' || normalizedCode === 'PREPAID30' || normalizedCode === 'ARCHIVE100' || normalizedCode === 'WELCOME_UPI100')) {
+        if (isCod && isPrepaidOnlyCoupon(normalizedCode)) {
           return NextResponse.json({
             error: `The ${normalizedCode} coupon is exclusively valid for online prepaid orders.`
           }, { status: 400 });
@@ -542,7 +542,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const discountAmount = autoTierSavings + couponSavings;
+    const discountAmount = applyMarginSafeDiscountCap(calculatedSubtotal, autoTierSavings, couponSavings, verifiedCoupon);
     const finalTotal = Math.max(1, calculatedSubtotal - discountAmount);
 
     // ₹0 COD Handling Surcharge across all payment rails
