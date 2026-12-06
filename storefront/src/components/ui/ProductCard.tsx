@@ -252,25 +252,26 @@ export default function ProductCard({
             </div>
           )}
 
-          {/* Technical Fabric Pill */}
-          <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-bold px-2 py-0.5 rounded bg-black/80 text-white tracking-wider uppercase backdrop-blur-xs">
-            {fabricTag}
-          </span>
+          {/* Top Overlay Row: Non-overlapping Fabric Pill & Wishlist Button */}
+          <div className="absolute top-2.5 inset-x-2.5 z-10 flex items-start justify-between gap-2 pointer-events-none">
+            <span className="min-w-0 truncate text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded bg-black/80 text-white tracking-wider uppercase backdrop-blur-xs leading-none">
+              {fabricTag}
+            </span>
+
+            <button
+              onClick={handleWishlist}
+              aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
+              className="pointer-events-auto shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/90 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all"
+              style={{ color: wished ? '#E04F33' : '#0D0D0F' }}
+            >
+              <span className="text-sm font-bold">{wished ? '♥' : '♡'}</span>
+            </button>
+          </div>
 
           {/* Desktop Slide-Up Quick View Bar */}
           <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out glass px-3 py-2 flex items-center justify-center text-[10px] font-bold text-neutral-800 tracking-wide pointer-events-none hidden sm:flex">
             <span>{quickViewText}</span>
           </div>
-
-          {/* Wishlist Button */}
-          <button
-            onClick={handleWishlist}
-            aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute top-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/90 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all z-10"
-            style={{ color: wished ? '#E04F33' : '#0D0D0F' }}
-          >
-            <span className="text-sm font-bold">{wished ? '♥' : '♡'}</span>
-          </button>
 
           {/* Out of stock badge */}
           {!isInStock && (

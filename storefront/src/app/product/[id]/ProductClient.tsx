@@ -95,29 +95,28 @@ const KIDS_SIZE_SPECS: Record<string, { chest: string; length: string }> = {
 };
 
 const SIZE_GUIDE_ROWS = [
-  { size: 'XS', chestIn: 36, chestCm: 91, lengthIn: 26, lengthCm: 66, shoulderIn: 17, shoulderCm: 43 },
-  { size: 'S', chestIn: 38, chestCm: 96, lengthIn: 27, lengthCm: 68, shoulderIn: 18, shoulderCm: 46 },
-  { size: 'M', chestIn: 40, chestCm: 101, lengthIn: 28, lengthCm: 71, shoulderIn: 19, shoulderCm: 48 },
-  { size: 'L', chestIn: 42, chestCm: 106, lengthIn: 29, lengthCm: 74, shoulderIn: 20, shoulderCm: 51 },
-  { size: 'XL', chestIn: 44, chestCm: 112, lengthIn: 30, lengthCm: 76, shoulderIn: 21, shoulderCm: 53 },
-  { size: '2XL', chestIn: 46, chestCm: 117, lengthIn: 31, lengthCm: 79, shoulderIn: 22, shoulderCm: 56 },
-  { size: 'XXL', chestIn: 46, chestCm: 117, lengthIn: 31, lengthCm: 79, shoulderIn: 22, shoulderCm: 56 },
-  { size: '3XL', chestIn: 48, chestCm: 122, lengthIn: 32, lengthCm: 81, shoulderIn: 23, shoulderCm: 58 },
-  { size: '4XL', chestIn: 50, chestCm: 127, lengthIn: 33, lengthCm: 84, shoulderIn: 24, shoulderCm: 60 },
-  { size: '5XL', chestIn: 52, chestCm: 132, lengthIn: 34, lengthCm: 86, shoulderIn: 25, shoulderCm: 62 },
+  { size: 'XS', chestIn: 36, chestCm: 91, lengthIn: 26.5, lengthCm: 67, shoulderIn: 18, shoulderCm: 46 },
+  { size: 'S', chestIn: 38, chestCm: 97, lengthIn: 27.5, lengthCm: 70, shoulderIn: 19, shoulderCm: 48 },
+  { size: 'M', chestIn: 40, chestCm: 102, lengthIn: 28.5, lengthCm: 72, shoulderIn: 20, shoulderCm: 51 },
+  { size: 'L', chestIn: 42, chestCm: 107, lengthIn: 29.5, lengthCm: 75, shoulderIn: 21, shoulderCm: 53 },
+  { size: 'XL', chestIn: 44, chestCm: 112, lengthIn: 30.5, lengthCm: 77, shoulderIn: 22, shoulderCm: 56 },
+  { size: 'XXL', chestIn: 46, chestCm: 117, lengthIn: 31.5, lengthCm: 80, shoulderIn: 23, shoulderCm: 58 },
+  { size: '3XL', chestIn: 48, chestCm: 122, lengthIn: 32.5, lengthCm: 83, shoulderIn: 24, shoulderCm: 61 },
+  { size: '4XL', chestIn: 50, chestCm: 127, lengthIn: 33.5, lengthCm: 85, shoulderIn: 25, shoulderCm: 64 },
+  { size: '5XL', chestIn: 52, chestCm: 132, lengthIn: 34.5, lengthCm: 88, shoulderIn: 26, shoulderCm: 66 },
 ];
 
 const SIZE_SPECS: Record<string, { chest: string; length: string }> = {
-  XS: { chest: '36"', length: '26"' },
-  S: { chest: '38"', length: '27"' },
-  M: { chest: '40"', length: '28"' },
-  L: { chest: '42"', length: '29"' },
-  XL: { chest: '44"', length: '30"' },
-  '2XL': { chest: '46"', length: '31"' },
-  XXL: { chest: '46"', length: '31"' },
-  '3XL': { chest: '48"', length: '32"' },
-  '4XL': { chest: '50"', length: '33"' },
-  '5XL': { chest: '52"', length: '34"' },
+  XS: { chest: '36"', length: '26.5"' },
+  S: { chest: '38"', length: '27.5"' },
+  M: { chest: '40"', length: '28.5"' },
+  L: { chest: '42"', length: '29.5"' },
+  XL: { chest: '44"', length: '30.5"' },
+  '2XL': { chest: '46"', length: '31.5"' },
+  XXL: { chest: '46"', length: '31.5"' },
+  '3XL': { chest: '48"', length: '32.5"' },
+  '4XL': { chest: '50"', length: '33.5"' },
+  '5XL': { chest: '52"', length: '34.5"' },
 };
 
 const GARMENT_EXACT_SPECS: Record<string, { chest: string; length: string; shoulder: string; sleeve: string; modelFit: string }> = {
@@ -1315,7 +1314,7 @@ export function ProductClient({ product }: Props) {
       if (isHoodie) return '380 GSM Heavyweight Combed Cotton Fleece with Double-Lined Structured Hood.';
       if (isHoodieOrSweatshirt) return '380 GSM Heavyweight French Terry Fleece with Archival DTF Screen Print.';
       if (isCropTopOrPolySpandex) return '220 GSM 4-Way Stretch Poly-Spandex with Archival All-Over Print.';
-      if (isJerseyOrDryFit) return '180 GSM Quick-Dry Honeycomb Mesh with Embedded Sublimation Print.';
+      if (isJerseyOrDryFit) return '240 GSM Aeroknit Mesh with Embedded Sublimation Print.';
       if (isDeskMat) return '900x400mm Extended Workstation Mat with Precision Micro-Weave Surface.';
       if (isDrinkware) return '330ml Gloss Ceramic Stoneware with High-Definition Sublimation Print.';
       if (isPhoneCase) return 'Dual-Layer Impact Polycarbonate Case with Raised Protective Bezel.';
@@ -1555,7 +1554,7 @@ export function ProductClient({ product }: Props) {
     }
     if (isJerseyOrDryFit) {
       return [
-        '180 GSM Honeycomb Micro-Mesh Quick-Dry Performance Polyester',
+        '240 GSM Aeroknit Micro-Mesh Quick-Dry Performance Polyester',
         'Vibrant Sublimation Graphics (Embedded in Fiber, Never Fades)',
         'Athletic Ribbed Collar & Armhole Construction for Dynamic Motion',
         'High-Ventilation Moisture-Wicking Fiber Matrix',

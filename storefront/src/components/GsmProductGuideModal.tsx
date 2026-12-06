@@ -148,7 +148,7 @@ export default function GsmProductGuideModal({ isOpen, onClose, currentGsm = 240
         {/* QUICK EXPLAINER */}
         <div className="p-3 rounded-xl bg-neutral-50 border border-black/[0.06] text-xs text-neutral-700 leading-relaxed mb-4">
           <p>
-            <strong>Why GSM Matters:</strong> Cheap mall tees use <strong>130–150 GSM</strong> (flimsy, transparent, twists after 2 washes). RareEmber uses <strong>240 to 380 GSM</strong> verified blanks for structured, long-lasting silhouettes that never cling.
+            <strong>Why GSM Matters:</strong> Cheap mall tees use <strong>130–150 GSM</strong> (flimsy, transparent, twists after 2 washes). RareEmber uses <strong>240 to 380 GSM</strong> combed cotton and thermal fleece fabrics for structured, long-lasting silhouettes that never cling.
           </p>
         </div>
 

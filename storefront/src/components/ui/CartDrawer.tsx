@@ -168,6 +168,12 @@ export default function CartDrawer() {
 
   const autoTierSavings = isIndia ? calculateTierAutoDiscount(subtotal) : 0;
   const netCartTotal = Math.max(0, subtotal - autoTierSavings);
+  const cartFabricLabel =
+    detailed.length > 0 && detailed.every((d) => (d.id + ' ' + d.product.title).toLowerCase().includes('hoodie'))
+      ? '320–380 GSM Heavy Fleece'
+      : detailed.some((d) => (d.id + ' ' + d.product.title).toLowerCase().includes('hoodie'))
+      ? '240–380 GSM Luxury Knits'
+      : '240–260 GSM Structured Cotton';
 
   const isAddOn = (p: Product) => {
     const t = p.title.toLowerCase();
@@ -259,7 +265,7 @@ export default function CartDrawer() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.05 }}
-              className="p-6 border-b border-neutral-200 flex justify-between items-center bg-white"
+              className="shrink-0 px-5 py-4 border-b border-neutral-200 flex justify-between items-center bg-white"
             >
               <div className="font-display text-xl text-[#18181B] font-black">
                 Shopping Bag{' '}
@@ -271,7 +277,7 @@ export default function CartDrawer() {
                 onClick={closeCart}
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 whileTap={{ scale: 0.9 }}
-                className="w-10 h-10 rounded-full border border-neutral-200 bg-neutral-100 hover:bg-neutral-200 cursor-pointer text-[#18181B] flex items-center justify-center transition-colors font-bold"
+                className="w-9 h-9 rounded-full border border-neutral-200 bg-neutral-100 hover:bg-neutral-200 cursor-pointer text-[#18181B] flex items-center justify-center transition-colors font-bold"
               >
                 ✕
               </motion.button>
@@ -281,7 +287,7 @@ export default function CartDrawer() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="flex-1 overflow-y-auto p-6"
+              className="flex-1 overflow-y-auto p-5"
             >
               {detailed.length === 0 ? (
                 <motion.div
@@ -484,131 +490,134 @@ export default function CartDrawer() {
                       ))}
                     </motion.div>
                   )}
+
+                  {/* Scrollable Breakdown & Milestones so short viewports never clip items or CTA */}
+                  <div className="mt-5 pt-4 border-t border-neutral-200 space-y-2.5">
+                    <div className="bg-[#F4EFEA] rounded-xl p-3 border border-black/[0.08]">
+                      <p className="text-xs font-bold text-[#12100E]">
+                        7-Day Returns
+                      </p>
+                      <p className="text-[11px] text-neutral-600 font-medium">
+                        Hassle-free 7-day returns and express air delivery.
+                      </p>
+                    </div>
+
+                    <div className="flex justify-between text-sm text-[#12100E] font-semibold">
+                      <span>Subtotal</span>
+                      <span className="font-bold">{formatCartPrice(subtotal)}</span>
+                    </div>
+
+                    {autoTierSavings > 0 && (
+                      <div className="flex justify-between text-xs text-emerald-700 font-bold">
+                        <span>First-Order Privilege ({subtotal >= 2000 ? 'Cart ₹2,000+' : 'Cart ₹1,000+'})</span>
+                        <span>−{formatCartPrice(autoTierSavings)}</span>
+                      </div>
+                    )}
+
+                    <div className="flex justify-between text-xs text-neutral-600 font-medium">
+                      <span>Prepaid Delivery (Express Air)</span>
+                      <span className="text-emerald-700 font-bold">FREE</span>
+                    </div>
+
+                    <div className="flex justify-between text-xs text-neutral-600 font-medium">
+                      <span>Doorstep COD Handling Fee</span>
+                      <span className="text-emerald-700 font-bold">FREE (₹0 Fee)</span>
+                    </div>
+
+                    {/* Dynamic Milestone Progress Bar */}
+                    <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-black/[0.08] space-y-2">
+                      <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-neutral-800">
+                        <span className="flex items-center gap-1.5">
+                          <span className="text-[#FF4D24]">🔥</span>
+                          <span>Reward Milestones</span>
+                        </span>
+                        <span className="text-[10px] font-mono text-emerald-700 font-bold">
+                          {subtotal >= 2000 ? 'VIP TIER (₹149 OFF)' : subtotal >= 1000 ? 'TIER 1 (₹69 OFF)' : 'STARTER'}
+                        </span>
+                      </div>
+
+                      <div className="w-full bg-neutral-200 h-2 rounded-full overflow-hidden">
+                        <div
+                          className="bg-[#FF4D24] h-full transition-all duration-300 rounded-full"
+                          style={{ width: `${Math.min(100, Math.round((subtotal / 2000) * 100))}%` }}
+                        />
+                      </div>
+
+                      <div className="space-y-1.5 text-[11px]">
+                        {subtotal < 1000 ? (
+                          <div className="text-neutral-700 flex justify-between items-center">
+                            <span>• Active: <strong>Free Insured Express Air</strong></span>
+                            <span className="text-[10px] text-amber-700 font-bold">First Order: Add ₹{1000 - subtotal} for ₹69 OFF + ₹70 Voucher</span>
+                          </div>
+                        ) : subtotal < 2000 ? (
+                          <div className="text-emerald-900 bg-emerald-50/80 p-2 rounded-lg border border-emerald-200/60 space-y-1">
+                            <div className="font-bold flex items-center justify-between">
+                              <span>✓ First Order: Instant ₹69 OFF Applied!</span>
+                              <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-black">+ ₹70 Voucher</span>
+                            </div>
+                            <div className="text-[10px] text-neutral-600 font-medium">
+                              Add ₹{2000 - subtotal} more for <strong>Instant ₹149 OFF + ₹130 Voucher</strong>! (Returning? Redeem your drop voucher at checkout)
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="text-emerald-900 bg-emerald-50 p-2 rounded-lg border border-emerald-300 font-bold flex items-center justify-between">
+                            <span>🎉 VIP First Order: Instant ₹149 OFF Applied!</span>
+                            <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-black">+ ₹130 Voucher</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Why Zero Customers Regret Their Fit Reassurance Strip */}
+                    <div className="p-2.5 rounded-xl bg-[#FAF8F5] border border-black/[0.08] text-center">
+                      <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400 mb-1">
+                        Why Zero Customers Regret Their Fit
+                      </p>
+                      <div className="text-[10px] text-neutral-800 flex items-center justify-between gap-1 font-bold">
+                        <span>📏 Exact Chest Size Verified</span>
+                        <span className="text-neutral-300">•</span>
+                        <span>🧶 {cartFabricLabel}</span>
+                        <span className="text-neutral-300">•</span>
+                        <span>🔄 Free 7-Day Size Swap</span>
+                      </div>
+                    </div>
+                  </div>
                 </>
               )}
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-              className="p-6 border-t border-neutral-200 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
-            >
-              <div className="bg-[#F4EFEA] rounded-xl p-3 mb-4 border border-black/[0.08]">
-                <p className="text-xs font-bold text-[#12100E]">
-                  7-Day Returns
-                </p>
-                <p className="text-[11px] text-neutral-600 font-medium">
-                  Hassle-free 7-day returns and express air delivery.
-                </p>
-              </div>
-
-              <div className="flex justify-between text-sm mb-2 text-[#12100E] font-semibold">
-                <span>Subtotal</span>
-                <span className="font-bold">{formatCartPrice(subtotal)}</span>
-              </div>
-
-              {autoTierSavings > 0 && (
-                <div className="flex justify-between text-xs mb-2 text-emerald-700 font-bold">
-                  <span>First-Order Privilege ({subtotal >= 2000 ? 'Cart ₹2,000+' : 'Cart ₹1,000+'})</span>
-                  <span>−{formatCartPrice(autoTierSavings)}</span>
-                </div>
-              )}
-
-              <div className="flex justify-between text-xs mb-2 text-neutral-600 font-medium">
-                <span>Prepaid Delivery (Express Air)</span>
-                <span className="text-emerald-700 font-bold">FREE</span>
-              </div>
-
-              <div className="flex justify-between text-xs mb-3 text-neutral-600 font-medium">
-                <span>Doorstep COD Handling Fee</span>
-                <span className="text-emerald-700 font-bold">FREE (₹0 Fee)</span>
-              </div>
-
-              <div className="flex justify-between font-black text-lg text-[#12100E] pt-3 border-t border-black/10 mb-2">
-                <span>Total</span>
-                <span className="text-[#FF4D24] font-black">{formatCartPrice(netCartTotal)}</span>
-              </div>
-
-              <div className="text-[11px] text-emerald-800 font-bold bg-emerald-50/90 px-2.5 py-1.5 rounded-xl border border-emerald-200/80 mb-3 text-center">
-                ⚡ Complimentary Express Air Delivery Across 29,000+ PIN Codes
-              </div>
-
-              {/* Dynamic Milestone Progress Bar */}
-              <div className="mb-4 p-3 rounded-2xl bg-[#FAF8F5] border border-black/[0.08] space-y-2.5">
-                <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-neutral-800">
-                  <span className="flex items-center gap-1.5">
-                    <span className="text-[#FF4D24]">🔥</span>
-                    <span>Reward Milestones</span>
-                  </span>
-                  <span className="text-[10px] font-mono text-emerald-700 font-bold">
-                    {subtotal >= 2000 ? 'VIP TIER (₹149 OFF)' : subtotal >= 1000 ? 'TIER 1 (₹69 OFF)' : 'STARTER'}
-                  </span>
-                </div>
-
-                {/* Progress Track */}
-                <div className="w-full bg-neutral-200 h-2 rounded-full overflow-hidden">
-                  <div
-                    className="bg-[#FF4D24] h-full transition-all duration-300 rounded-full"
-                    style={{ width: `${Math.min(100, Math.round((subtotal / 2000) * 100))}%` }}
-                  />
-                </div>
-
-                {/* Milestone Details */}
-                <div className="space-y-1.5 text-[11px]">
-                  {subtotal < 1000 ? (
-                    <div className="text-neutral-700 flex justify-between items-center">
-                      <span>• Active: <strong>Free Insured Express Air</strong></span>
-                      <span className="text-[10px] text-amber-700 font-bold">First Order: Add ₹{1000 - subtotal} for ₹69 OFF + ₹70 Voucher</span>
-                    </div>
-                  ) : subtotal < 2000 ? (
-                    <div className="text-emerald-900 bg-emerald-50/80 p-2 rounded-lg border border-emerald-200/60 space-y-1">
-                      <div className="font-bold flex items-center justify-between">
-                        <span>✓ First Order: Instant ₹69 OFF Applied!</span>
-                        <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-black">+ ₹70 Voucher</span>
-                      </div>
-                      <div className="text-[10px] text-neutral-600 font-medium">
-                        Add ₹{2000 - subtotal} more for <strong>Instant ₹149 OFF + ₹130 Voucher</strong>! (Returning? Redeem your drop voucher at checkout)
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="text-emerald-900 bg-emerald-50 p-2 rounded-lg border border-emerald-300 font-bold flex items-center justify-between">
-                      <span>🎉 VIP First Order: Instant ₹149 OFF Applied!</span>
-                      <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-black">+ ₹130 Voucher</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Why Zero Customers Regret Their Fit Reassurance Strip */}
-              <div className="mb-3 p-2.5 rounded-xl bg-[#FAF8F5] border border-black/[0.08] text-center">
-                <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400 mb-1">
-                  Why Zero Customers Regret Their Fit
-                </p>
-                <div className="text-[10px] text-neutral-800 flex items-center justify-between gap-1 font-bold">
-                  <span>📏 Exact Chest Size Verified</span>
-                  <span className="text-neutral-300">•</span>
-                  <span>🧶 240 GSM Structured Cotton</span>
-                  <span className="text-neutral-300">•</span>
-                  <span>🔄 Free 7-Day Size Swap</span>
-                </div>
-              </div>
-
-              <motion.button
-                onClick={handleCheckout}
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                className="block text-center w-full btn-ember py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider cursor-pointer border-none shadow-md active:scale-95 transition-all"
+            {detailed.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+                className="shrink-0 px-5 py-4 border-t border-neutral-200 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
               >
-                {`Proceed to Checkout • ${formatCartPrice(netCartTotal)}`}
-              </motion.button>
+                <div className="flex justify-between font-black text-lg text-[#12100E] mb-2">
+                  <span>Total</span>
+                  <span className="text-[#FF4D24] font-black">{formatCartPrice(netCartTotal)}</span>
+                </div>
 
-              <p className="text-center text-xs mt-3">
-                <Link href="/shop" onClick={closeCart} className="text-neutral-600 hover:text-[#18181B] font-bold no-underline transition-colors">
-                  ← Keep exploring
-                </Link>
-              </p>
-            </motion.div>
+                <div className="text-[11px] text-emerald-800 font-bold bg-emerald-50/90 px-2.5 py-1.5 rounded-xl border border-emerald-200/80 mb-3 text-center">
+                  ⚡ Complimentary Express Air Delivery Across 29,000+ PIN Codes
+                </div>
+
+                <motion.button
+                  onClick={handleCheckout}
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="block text-center w-full btn-ember py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider cursor-pointer border-none shadow-md active:scale-95 transition-all"
+                >
+                  {`Proceed to Checkout • ${formatCartPrice(netCartTotal)}`}
+                </motion.button>
+
+                <p className="text-center text-xs mt-2.5">
+                  <Link href="/shop" onClick={closeCart} className="text-neutral-600 hover:text-[#18181B] font-bold no-underline transition-colors">
+                    ← Keep exploring
+                  </Link>
+                </p>
+              </motion.div>
+            )}
           </motion.aside>
         </>
       )}

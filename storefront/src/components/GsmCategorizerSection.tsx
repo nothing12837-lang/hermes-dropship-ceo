@@ -32,7 +32,7 @@ const GSM_TIERS: GsmTier[] = [
     fabricName: 'The Complete RareEmber™ Textile Spectrum',
     feel: 'From 240 GSM structured cotton & aeroknit mesh to 380 GSM brushed thermal fleece.',
     climate: 'Every Indian season & climate condition.',
-    pros: '100% verified factory blanks sourced directly from domestic makers.',
+    pros: '100% custom-printed streetwear garments sourced directly from domestic makers.',
     cons: 'Browse all pieces to find your exact desired silhouette.',
     anchor: '/gsm',
   },
