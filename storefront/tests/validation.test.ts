@@ -9,6 +9,7 @@ import {
   isUuid,
   isHexPrefix,
   isNumericTracking,
+  isRazorpayOrderId,
 } from '@/lib/security/validation';
 
 describe('normalizeEmail', () => {
@@ -50,8 +51,9 @@ describe('isValidOrderId / isValidSku', () => {
     expect(cleanOrderId('658581_RE7792e4347b')).toBe('7792e4347b');
     expect(cleanOrderId('RE7792e4347b')).toBe('7792e4347b');
     expect(cleanOrderId('re7792e4347b')).toBe('7792e4347b');
+    expect(cleanOrderId('order_TvEcvRXtzNzaOL')).toBe('order_TvEcvRXtzNzaOL');
   });
-  it('isUuid, isHexPrefix, and isNumericTracking accurately classify IDs', () => {
+  it('isUuid, isHexPrefix, isNumericTracking, and isRazorpayOrderId accurately classify IDs', () => {
     expect(isUuid('7792e434-7bf5-4ff4-9296-cf2f4c2af57f')).toBe(true);
     expect(isUuid('7792e434')).toBe(false);
     expect(isHexPrefix('7792e434')).toBe(true);
@@ -62,6 +64,9 @@ describe('isValidOrderId / isValidSku', () => {
     expect(isNumericTracking('46600611743280')).toBe(true);
     expect(isNumericTracking('18023747616')).toBe(true);
     expect(isNumericTracking('7792e434')).toBe(false);
+    expect(isRazorpayOrderId('order_TvEcvRXtzNzaOL')).toBe(true);
+    expect(isRazorpayOrderId('7792e434-7bf5-4ff4-9296-cf2f4c2af57f')).toBe(false);
+    expect(isRazorpayOrderId('order_123;drop')).toBe(false);
   });
 });
 

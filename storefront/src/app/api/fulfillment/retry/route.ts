@@ -41,7 +41,7 @@ async function runBatch() {
   let query = supabase
     .from('orders')
     .select('id')
-    .in('status', ['paid', 'pending_cod', 'processing'])
+    .in('status', ['paid', 'pending_cod', 'partial_paid_cod_pending', 'processing'])
     // IMPORTANT: this .or() is an INCLUSION list (rows matching it are
     // picked up), so a bare `ilike.QUEUE_%` also re-selected the
     // QUEUE_PENDING_SYNC_<ref> rows parked after a factory ACCEPTED an order

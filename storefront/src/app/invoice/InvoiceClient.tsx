@@ -191,7 +191,7 @@ export default function InvoiceClient() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'send_invoice',
+          action: 'email_invoice',
           orderId: order.id,
           email: order.user_email || order.email || inputEmail,
         }),

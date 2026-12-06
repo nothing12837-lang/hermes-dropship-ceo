@@ -9,6 +9,7 @@ const SKU_RE = /^[a-zA-Z0-9_:-]{2,64}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HEX_PREFIX_RE = /^[0-9a-f]{8,35}$/i;
 const NUMERIC_TRACKING_RE = /^\d{8,25}$/;
+const RAZORPAY_ORDER_ID_RE = /^order_[A-Za-z0-9]{6,40}$/;
 
 export function isValidEmail(v: unknown): v is string {
   return typeof v === 'string' && v.length <= 254 && EMAIL_RE.test(v.trim());
@@ -46,6 +47,10 @@ export function isHexPrefix(id: string): boolean {
 
 export function isNumericTracking(id: string): boolean {
   return NUMERIC_TRACKING_RE.test(id.trim());
+}
+
+export function isRazorpayOrderId(id: string): boolean {
+  return RAZORPAY_ORDER_ID_RE.test(id.trim());
 }
 
 export function isValidOrderId(v: unknown): v is string {

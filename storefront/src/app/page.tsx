@@ -10,7 +10,7 @@ export const revalidate = 60; // 60s ISR: Edge cached in Mumbai (bom1)
 
 export const metadata = {
   title: {
-    absolute: 'Rare Ember — 240 GSM Heavyweight Streetwear & Acid Wash Hoodies India',
+    absolute: 'Rare Ember — 240 GSM Structured Cotton Tees & Acid Wash Hoodies India',
   },
   description: '240 GSM combed cotton streetwear, acid wash hoodies, and original graphic drops. Tailored in India, dispatched via express air with Cash on Delivery & 7-day returns.',
   alternates: {
@@ -187,7 +187,7 @@ export default async function Home() {
                 What is a 240 GSM Oversized T-Shirt?
               </h3>
               <p className="speakable-lead text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                A 240 GSM oversized t-shirt is a heavyweight luxury streetwear garment crafted from dense, super-combed cotton fabric. Unlike lightweight 160–180 GSM commercial t-shirts that turn transparent or deform after two washes, 240 GSM fabric delivers an architectural drop-shoulder silhouette, thick non-sagging ribbed collar, and substantial drape that maintains structure all day in Indian weather.
+                A 240 GSM oversized t-shirt is a 240 GSM structured cotton streetwear garment crafted from dense, super-combed cotton fabric. Unlike lightweight 160–180 GSM commercial t-shirts that turn transparent or deform after two washes, 240 GSM fabric delivers an architectural drop-shoulder silhouette, thick non-sagging ribbed collar, and substantial drape that maintains structure all day in Indian weather.
               </p>
             </div>
 

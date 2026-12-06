@@ -63,6 +63,8 @@ export async function notifyTelegramOrder(order: {
   name?: string | null;
   itemsCount?: number;
   city?: string | null;
+  advancePaid?: number;
+  codBalance?: number;
   items?: Array<{ id?: string; title?: string; name?: string; qty?: number; price?: number; size?: string; phoneModel?: string; customText?: string }>;
   address?: any;
 }) {
@@ -70,9 +72,25 @@ export async function notifyTelegramOrder(order: {
   if (!cfg) return;
   const { token, chatId } = cfg;
 
-  const isCod = order.paymentMethod === 'cod';
+  const isPartialCod = order.paymentMethod === 'partial_cod';
+  const isCod = order.paymentMethod === 'cod' || isPartialCod;
+  const addrObj = order.address && typeof order.address === 'object' ? order.address : {};
+  const codBalance = isPartialCod
+    ? Math.max(0, Math.round(Number(order.codBalance ?? addrObj.cod_balance ?? (order.total - 100))))
+    : isCod
+    ? Math.round(Number(order.total))
+    : 0;
+  const advancePaid = isPartialCod
+    ? Math.round(Number(order.advancePaid ?? addrObj.advance_paid ?? 100))
+    : isCod
+    ? 0
+    : Math.round(Number(order.total));
   const icon = isCod ? '📦' : '💳';
-  const payLabel = isCod ? 'Cash on Delivery (COD)' : 'Paid Online (Razorpay Live)';
+  const payLabel = isPartialCod
+    ? `Partial COD (₹${advancePaid} Advance Paid • Collect ₹${codBalance.toLocaleString('en-IN')} at Doorstep)`
+    : isCod
+    ? 'Cash on Delivery (COD)'
+    : 'Paid Online (Razorpay Live)';
 
   // Build items summary with HTML escaping
   const itemsList = order.items && Array.isArray(order.items) && order.items.length > 0 ? order.items : [];
@@ -122,11 +140,14 @@ export async function notifyTelegramOrder(order: {
   if (cleanPhone.length >= 10) {
     const intlPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
     const custName = order.name || (order.address && typeof order.address === 'object' ? order.address.name : '') || 'Customer';
+    const waPaymentNote = isPartialCod
+      ? `₹${advancePaid} Advance Paid • Balance at Doorstep: ₹${codBalance.toLocaleString('en-IN')} (COD)`
+      : `₹${order.total.toLocaleString()} (${isCod ? 'COD' : 'Paid'})`;
     const waText = encodeURIComponent(
       `Namaste ${custName}! 🙏\n\n` +
       `Aapka Rare Ember order #${order.id} receive ho gaya hai!\n\n` +
       `📦 Item: ${firstItemTitle}\n` +
-      `💰 Delivery Amount: ₹${order.total.toLocaleString()} (${isCod ? 'COD' : 'Paid'})\n\n` +
+      `💰 Delivery Amount: ${waPaymentNote}\n\n` +
       `Aapka order Rare Ember production queue me add ho chuka hai. Express dispatch ke saath live tracking link SMS/WhatsApp par milega. Dhanyawad! ✨ - Team Rare Ember`
     );
     const waLink = `https://wa.me/${intlPhone}?text=${waText}`;

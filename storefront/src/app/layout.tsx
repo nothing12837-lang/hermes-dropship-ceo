@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.rareember.shop'),
   title: {
-    default: "Rare Ember — 240 GSM Heavyweight Streetwear & Acid Wash Hoodies India",
+    default: "Rare Ember — 240 GSM Structured Cotton Tees & Acid Wash Hoodies India",
     template: "%s | Rare Ember",
   },
   description: "Independent Indian streetwear engineered from 240 GSM combed cotton and architectural cuts. Directly sourced from verified makers with free express air delivery.",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "Rare Ember store",
     "streetwear India",
     "oversized t-shirts online India",
-    "240 gsm heavyweight tshirt",
+    "240 gsm structured cotton tshirt",
     "acid wash hoodie india",
     "380 gsm french terry hoodie",
     "full sleeve t-shirt 240 gsm",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: 'Rare Ember',
-    title: 'Rare Ember — 240 GSM Heavyweight Streetwear & Acid Wash Hoodies India',
+    title: 'Rare Ember — 240 GSM Structured Cotton Tees & Acid Wash Hoodies India',
     description: '240 GSM combed cotton oversized streetwear, acid wash hoodies, and original graphic drops with free Pan-India delivery.',
     images: [
       {
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rare Ember — Heavyweight Streetwear & Graphic Drops',
+    title: 'Rare Ember — Heavyweight Acid Wash Hoodies & 240 GSM Structured Cotton',
     description: '240 GSM combed cotton oversized streetwear, acid wash hoodies, and original graphic drops with free Pan-India delivery.',
     images: ['/rareember-logo.png'],
     creator: '@rareember',

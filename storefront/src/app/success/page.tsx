@@ -30,18 +30,8 @@ function SuccessInner() {
   useEffect(() => {
     if (initialEmail) {
       setCustomerEmail(initialEmail);
-    } else if (orderId && orderId !== 'ord_pending') {
-      fetch(`/api/orders?orderId=${encodeURIComponent(orderId)}`)
-        .then((res) => res.json())
-        .then((data) => {
-          const ord = data?.orders?.[0] || data?.order;
-          if (ord?.user_email) {
-            setCustomerEmail(ord.user_email);
-          }
-        })
-        .catch(() => {});
     }
-  }, [initialEmail, orderId]);
+  }, [initialEmail]);
   const orderTotal = total ? parseFloat(total) : 548;
   const passId = (orderId.length > 4 ? orderId.slice(-4) : orderId).toUpperCase();
 
@@ -325,8 +315,8 @@ function SuccessInner() {
           </div>
         </div>
 
-        {/* COD-to-Prepaid UPI Conversion Banner (Failure Mode E08) */}
-        {isCod && (
+        {/* COD-to-Prepaid UPI Conversion Banner */}
+        {isCod && !isPartial && (
           <div className="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-500/[0.12] via-orange-500/[0.08] to-emerald-500/[0.1] border-2 border-orange-500/30 text-left shadow-md relative overflow-hidden">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="space-y-1.5">
@@ -334,10 +324,10 @@ function SuccessInner() {
                   <span>⚡</span> Instant VIP Upgrade
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-neutral-950 tracking-tight">
-                  Upgrade to Prepaid UPI &amp; Save ₹49 COD Fee + Unlock Priority Air Dispatch
+                  Upgrade to Prepaid UPI &amp; Unlock Priority Air Dispatch
                 </h3>
                 <p className="text-xs text-neutral-600 leading-relaxed max-w-xl">
-                  Skip the doorstep cash or QR scan hassle. Settle payment now via Google Pay, PhonePe, Paytm, or UPI to instantly waive the ₹49 Courier COD surcharge and prioritize your parcel for the earliest Delhivery cargo flight.
+                  Skip the doorstep cash or QR scan hassle. Settle payment now via Google Pay, PhonePe, Paytm, or UPI to prioritize your parcel for the earliest Delhivery cargo flight.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-bold text-emerald-800">
                   <span className="flex items-center gap-1">✓ 100% RBI &amp; Razorpay Protected</span>
@@ -348,13 +338,13 @@ function SuccessInner() {
               <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto shrink-0">
                 <a
                   href={`https://wa.me/919118211860?text=${encodeURIComponent(
-                    `Namaste Rare Ember! 🙏\n\nI want to convert my COD Order #${session || orderId} (Total: ₹${total || orderTotal}) to Prepaid UPI to save the ₹49 Courier COD fee and unlock priority air dispatch.\n\nPlease share the official UPI QR / payment link.`
+                    `Namaste Rare Ember! 🙏\n\nI want to convert my COD Order #${session || orderId} (Total: ₹${total || orderTotal}) to Prepaid UPI to unlock priority air dispatch.\n\nPlease share the official UPI QR / payment link.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3 rounded-xl bg-[#0D0D0F] hover:bg-neutral-800 text-white text-xs font-black uppercase tracking-wider text-center no-underline shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>📲</span> Pay via WhatsApp UPI (Save ₹49)
+                  <span>📲</span> Pay via WhatsApp UPI
                 </a>
                 <Link
                   href={trackUrl}
@@ -522,7 +512,7 @@ function SuccessInner() {
             <span className="font-mono text-xs font-bold text-neutral-500">Official GST Invoice Preview</span>
             <div className="flex gap-2 items-center">
               <a
-                href={`/invoice?orderId=${orderId}`}
+                href={`/invoice?orderId=${encodeURIComponent(orderId)}${customerEmail ? `&email=${encodeURIComponent(customerEmail)}` : ''}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-bold transition-all inline-flex items-center gap-1"

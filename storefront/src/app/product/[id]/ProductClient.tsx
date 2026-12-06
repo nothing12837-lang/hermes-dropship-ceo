@@ -823,12 +823,18 @@ export function ProductClient({ product }: Props) {
 
   useEffect(() => {
     if (recommendedFit?.size) {
-      setSelectedSize(recommendedFit.size);
+      let resolvedSize = recommendedFit.size;
+      if (resolvedSize === '2XL' && !product.sizes?.includes('2XL') && product.sizes?.includes('XXL')) {
+        resolvedSize = 'XXL';
+      } else if (resolvedSize === 'XXL' && !product.sizes?.includes('XXL') && product.sizes?.includes('2XL')) {
+        resolvedSize = '2XL';
+      }
+      setSelectedSize(resolvedSize);
       if (isComboProduct) {
-        setBundleItemSizes((prev) => ({ ...prev, [selectedComboItemIndex]: recommendedFit.size }));
+        setBundleItemSizes((prev) => ({ ...prev, [selectedComboItemIndex]: resolvedSize }));
       }
     }
-  }, [recommendedFit, isComboProduct, selectedComboItemIndex]);
+  }, [recommendedFit, isComboProduct, selectedComboItemIndex, product.sizes]);
 
   const handleCanvasPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -2564,7 +2570,7 @@ export function ProductClient({ product }: Props) {
                             <div className="mb-2 p-2 rounded-lg bg-amber-500/[0.08] border border-amber-500/25 text-[11px]">
                               <div className="flex items-center justify-between font-bold text-neutral-800 flex-wrap gap-1">
                                 <span className="text-[#FF4D24] font-black uppercase tracking-wider text-[10px]">Exact Chest:</span>
-                                <span className="font-mono text-neutral-900 font-bold text-[11px]">S: 40" | M: 42" | L: 44" | XL: 46" | XXL: 48"</span>
+                                <span className="font-mono text-neutral-900 font-bold text-[11px]">S: 38" | M: 40" | L: 42" | XL: 44" | XXL: 46" | 3XL: 48"</span>
                               </div>
                               <p className="text-[10px] text-neutral-600 mt-0.5 italic leading-tight">
                                 True Oversized Drop-Shoulder Cut — Select your regular size.

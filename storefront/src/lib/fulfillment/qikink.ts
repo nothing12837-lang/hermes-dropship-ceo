@@ -83,14 +83,16 @@ export function resolveQikinkSku(item: {
   qikinkTemplateSku?: string;
   color?: string;
 }): string {
-  // 1. Exact match in Qikink variants map (1,383 verified factory SKUs)
+  // 1. Exact match in Qikink variants map (1,569 verified factory SKUs)
   const rawId = item.id || '';
   const clientProductId = rawId.match(/(\d{8})/)?.[1];
   if (clientProductId) {
     const colorKey = (item.color || 'white').toLowerCase().trim();
-    const sizeKey = (item.size || 'm').toLowerCase().trim();
+    const rawSizeKey = (item.size || 'm').toLowerCase().trim();
+    const sizeKey = rawSizeKey === '2xl' ? 'xxl' : rawSizeKey;
     const mapKey = `${clientProductId}_${colorKey}_${sizeKey}`;
-    const mapped = (qikinkVariantsMap as Record<string, any>)[mapKey];
+    const altMapKey = `${clientProductId}_${colorKey}_${rawSizeKey}`;
+    const mapped = (qikinkVariantsMap as Record<string, any>)[mapKey] || (qikinkVariantsMap as Record<string, any>)[altMapKey];
     if (mapped?.product_sku) {
       return mapped.product_sku;
     }
@@ -734,14 +736,24 @@ export async function fulfillQikinkOrder(
     const rawId = String(it.id || it.product_id || '');
     const clientProductId = rawId.match(/(\d{8})/)?.[1] || (it as any).qikinkClientProductId || (it as any).myProductId;
     const colorKey = (it.color || 'white').toLowerCase().trim();
-    const sizeKey = (it.size || 'm').toLowerCase().trim();
+    const rawSizeKey = (it.size || 'm').toLowerCase().trim();
+    const sizeKey = rawSizeKey === '2xl' ? 'xxl' : rawSizeKey;
     const mapKey = clientProductId ? `${clientProductId}_${colorKey}_${sizeKey}` : '';
-    const mappedVariant = mapKey ? (qikinkVariantsMap as Record<string, any>)[mapKey] : null;
+    const altMapKey = clientProductId ? `${clientProductId}_${colorKey}_${rawSizeKey}` : '';
+    let mappedVariant = mapKey ? ((qikinkVariantsMap as Record<string, any>)[mapKey] || (qikinkVariantsMap as Record<string, any>)[altMapKey]) : null;
+    if (!mappedVariant && clientProductId) {
+      const fallbackKey = Object.keys(qikinkVariantsMap as Record<string, any>).find(
+        (k) => k.startsWith(`${clientProductId}_`) && k.endsWith(`_${sizeKey}`)
+      );
+      if (fallbackKey) {
+        mappedVariant = (qikinkVariantsMap as Record<string, any>)[fallbackKey];
+      }
+    }
 
     const isPreConfiguredMyProduct = Boolean(
       (mappedVariant && (mappedVariant.variant_sku || mappedVariant.product_sku)) ||
       it.qikinkTemplateSku ||
-      (clientProductId && ['64950694', '64953648', '64953544', '64953512', '64953576', '64953600', '64953748', '64953702', '64953664', '64953528', '64953488', '32493953', '32493938', '32493470', '32477737', '32476431', '32476874', '32476851', '32476772', '32476788', '32476800', '32476764', '32476832', '32476744', '32476681', '32476284', '32476280'].includes(clientProductId))
+      (clientProductId && ['64950694', '64953648', '64953544', '64953512', '64953576', '64953600', '64953748', '64953702', '64953664', '64953528', '64953488', '32493953', '32493938', '32493470', '32477737', '32476431', '32476620', '32476332', '32476629', '32476874', '32476851', '32476772', '32476788', '32476800', '32476764', '32476832', '32476744', '32476681', '32476284', '32476280'].includes(clientProductId))
     );
 
     // MODE A: Qikink "My Products" (Pre-configured drops created in dashboard)
@@ -800,14 +812,15 @@ export async function fulfillQikinkOrder(
 
   const shippingAddress = cleanShippingAddress(order.shipping_name, addr, order.user_email || '');
 
-  const collectibleCodAmount = isPartialCod && (order as any).cod_balance != null
-    ? Math.round(Number((order as any).cod_balance))
+  const collectibleCodAmount = isPartialCod
+    ? Math.max(0, Math.round(Number((order as any).cod_balance ?? (order.shipping_address as any)?.cod_balance ?? (Number(order.total_amount || 0) - 100))))
     : Math.round(Number(order.total_amount || 0));
 
   const qikinkPayload = {
     order_number: cleanOrderNum,
     qikink_shipping: '1', // BlueDart / integrated courier fulfillment
-    gateway: isPartialCod ? 'Partial COD (Advance Paid)' : (isCod ? 'COD' : 'Prepaid'),
+    // Qikink API accepts strictly "COD" or "Prepaid". For Partial COD, pass "COD" with remaining doorstep balance as total_order_value.
+    gateway: isCod ? 'COD' : 'Prepaid',
     total_order_value: String(isCod ? collectibleCodAmount : Math.round(Number(order.total_amount || 0))),
     line_items: lineItems,
     shipping_address: shippingAddress,
@@ -973,9 +986,11 @@ export async function fulfillQikinkOrder(
  * Sends automated Telegram update when Qikink API creates an order.
  */
 async function notifyTelegramQikinkSuccess(orderId: string, qikinkOrderId: string, isCod: boolean) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  const enabled = process.env.TELEGRAM_ALERTS_ENABLED === 'true';
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId =
+    process.env.TELEGRAM_CHAT_ID?.trim() ||
+    (process.env.TELEGRAM_ALLOWED_USERS || '').split(',')[0].trim();
+  const enabled = process.env.TELEGRAM_ALERTS_ENABLED !== 'false';
 
   if (!enabled || !token || !chatId) return;
 

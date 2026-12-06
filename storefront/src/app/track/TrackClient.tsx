@@ -44,7 +44,18 @@ interface Order {
 
 function getStatusDetails(status: string, paymentMethod?: string) {
   const s = (status || 'pending').toLowerCase();
-  const isCod = s.includes('cod') || paymentMethod === 'cod';
+  const isCod = s.includes('cod') || paymentMethod === 'cod' || paymentMethod === 'partial_cod';
+
+  if (s === 'partial_paid_cod_pending') {
+    return {
+      label: 'Partial COD Booked (₹100 Paid)',
+      badgeBg: 'bg-amber-500/15 text-amber-900 border-amber-500/30',
+      stepIndex: 0,
+      stageOneTitle: '₹100 Advance Confirmed',
+      stageOneDesc: 'Booking advance received via UPI. Factory queued & doorstep COD balance recorded.',
+      icon: '•',
+    };
+  }
 
   if (s === 'pending_cod') {
     return {

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp, isValidOrderId, normalizeEmail, sanitizeCheckoutItems, cleanOrderId, isUuid, isHexPrefix, isNumericTracking } from '@/lib/security/validation';
+import { clientIp, isValidOrderId, normalizeEmail, sanitizeCheckoutItems, cleanOrderId, isUuid, isHexPrefix, isNumericTracking, isRazorpayOrderId } from '@/lib/security/validation';
 import { notifyTelegramOrder } from '@/lib/notifications/telegram';
 import { sendOrderConfirmationEmail, sendOrderDeliveredInvoiceEmail } from '@/lib/notifications/email';
 import { issueOrderLoyaltyVoucher, verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount } from '@/lib/loyalty';
@@ -83,6 +83,8 @@ export async function GET(req: NextRequest) {
         } else if (isNumericTracking(rawOrderId) || isNumericTracking(orderId)) {
           const num = isNumericTracking(rawOrderId) ? rawOrderId : orderId;
           q = q.or(`tracking_number.eq.${num},cj_order_id.eq.${num}`);
+        } else if (isRazorpayOrderId(rawOrderId)) {
+          q = q.eq('stripe_session_id', rawOrderId);
         } else if (isHexPrefix(orderId)) {
           const p = orderId.slice(0, 8).toLowerCase();
           q = q.gte('id', `${p}-0000-0000-0000-000000000000`).lte('id', `${p}-ffff-ffff-ffff-ffffffffffff`);
@@ -114,7 +116,16 @@ export async function GET(req: NextRequest) {
         if (res.data && res.data.length > 0) {
           data = res.data;
           error = res.error;
-        } else if (isHexPrefix(orderId!)) {
+        } else if (isRazorpayOrderId(rawOrderId)) {
+        const res = await sb
+          .from('orders')
+          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
+          .eq('user_email', normalizedEmail)
+          .eq('stripe_session_id', rawOrderId)
+          .limit(1);
+        data = res.data;
+        error = res.error;
+      } else if (isHexPrefix(orderId!)) {
           const p = orderId!.slice(0, 8).toLowerCase();
           const pRes = await sb
             .from('orders')
@@ -126,6 +137,15 @@ export async function GET(req: NextRequest) {
           data = pRes.data;
           error = pRes.error;
         }
+      } else if (isRazorpayOrderId(rawOrderId)) {
+        const res = await sb
+          .from('orders')
+          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
+          .eq('user_email', normalizedEmail)
+          .eq('stripe_session_id', rawOrderId)
+          .limit(1);
+        data = res.data;
+        error = res.error;
       } else if (isHexPrefix(orderId!)) {
         const p = orderId!.slice(0, 8).toLowerCase();
         const res = await sb
@@ -164,6 +184,9 @@ export async function GET(req: NextRequest) {
           }
         : o.shipping_address;
 
+      const advancePaid = addr.advance_paid != null ? Number(addr.advance_paid) : null;
+      const codBalance = addr.cod_balance != null ? Number(addr.cod_balance) : null;
+
       return {
         id: String(o.id),
         email: isPublic ? String(o.user_email ?? '').replace(/(?<=.{2}).(?=[^@]*?@)/g, '*') : String(o.user_email ?? ''),
@@ -172,6 +195,8 @@ export async function GET(req: NextRequest) {
         subtotal: Number(o.subtotal ?? o.total_amount ?? 0),
         total: Number(o.total_amount ?? 0),
         total_amount: Number(o.total_amount ?? 0),
+        advance_paid: Number.isFinite(advancePaid) ? advancePaid : null,
+        cod_balance: Number.isFinite(codBalance) ? codBalance : null,
         status: String(o.status ?? 'pending'),
         payment_method: String(o.payment_method ?? 'online'),
         shipping_name: (o.shipping_name as string) ?? null,
@@ -228,6 +253,8 @@ export async function POST(req: NextRequest) {
       } else if (isNumericTracking(rawTarget) || isNumericTracking(targetOrderId)) {
         const num = isNumericTracking(rawTarget) ? rawTarget : targetOrderId;
         q = q.or(`tracking_number.eq.${num},cj_order_id.eq.${num}`);
+      } else if (isRazorpayOrderId(rawTarget)) {
+        q = q.eq('stripe_session_id', rawTarget);
       } else if (isHexPrefix(targetOrderId)) {
         const p = targetOrderId.slice(0, 8).toLowerCase();
         q = q.gte('id', `${p}-0000-0000-0000-000000000000`).lte('id', `${p}-ffff-ffff-ffff-ffffffffffff`);

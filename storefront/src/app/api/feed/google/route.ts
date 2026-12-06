@@ -77,7 +77,7 @@ function getMaterial(p: Product): string {
   if (title.includes('desk mat')) return 'Waterproof Micro-Weave Cloth & Rubber Base';
   if (title.includes('hoodie')) return '100% Super-Combed Bio-Washed Cotton French Terry (380 GSM)';
   if (title.includes('terry')) return '260 GSM French Terry Cotton';
-  return '100% Super-Combed Bio-Washed Cotton (240 GSM Heavyweight)';
+  return '100% Super-Combed Bio-Washed Cotton (240 GSM Structured Cotton)';
 }
 
 function getShippingWeight(p: Product): string {

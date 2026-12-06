@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import { fulfillQikinkOrder, isTestOrder } from '@/lib/fulfillment/qikink';
 import { notifyTelegramOrder } from '@/lib/notifications/telegram';
+import { sendOrderConfirmationEmail } from '@/lib/notifications/email';
 import { releaseStoreCredit } from '@/lib/store-credit';
 
 export const runtime = 'nodejs';
@@ -149,12 +150,39 @@ export async function POST(req: NextRequest) {
           id: order.id,
           total: Number(order.total_amount || 0),
           paymentMethod: isPartialCod ? 'partial_cod' : 'online',
+          advancePaid: isPartialCod ? 100 : Number(order.total_amount || 0),
+          codBalance,
           email: order.user_email || (order as { email?: string }).email || 'customer@rareember.shop',
           name: order.shipping_name,
           itemsCount: Array.isArray(order.items) ? order.items.length : 1,
           items: order.items || [],
           address: order.shipping_address,
         }).catch((e) => console.error('Telegram notification error:', e));
+
+        // Send customer order confirmation email immediately after payment capture
+        const customerEmail = order.user_email || (order as { email?: string }).email;
+        if (customerEmail) {
+          const addr = (order.shipping_address as Record<string, any>) || {};
+          sendOrderConfirmationEmail({
+            orderId: order.id,
+            email: customerEmail,
+            name: order.shipping_name,
+            total: Number(order.total_amount || 0),
+            paymentMethod: isPartialCod ? 'partial_cod' : 'prepaid',
+            items: (Array.isArray(order.items) ? order.items : []).map((it: any) => ({
+              title: it.title || it.name,
+              qty: it.qty,
+              price: it.price,
+              size: it.size,
+              color: it.color,
+            })),
+            address: {
+              city: addr.city || '',
+              state: addr.state || '',
+              zip: addr.zip || '',
+            },
+          }).catch((e) => console.error('Order confirmation email error:', e));
+        }
       }
 
       // Best-effort auto-fulfillment. Failures are recorded and retried by

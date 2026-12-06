@@ -105,12 +105,14 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<'online' | 'cod'>('online');
   const [showMobileSummary, setShowMobileSummary] = useState(false);
 
+const PREPAID_ONLY_COUPONS = new Set(['PREPAID10', 'PREPAID20', 'PREPAID30', 'PREPAID50', 'ARCHIVE100', 'WELCOME_UPI100']);
+
   const handleSelectPaymentMethod = (method: 'online' | 'cod') => {
     setPaymentMethod(method);
     setError('');
 
     if (method === 'cod') {
-      if (appliedCouponCode === 'PREPAID20' || appliedCouponCode === 'PREPAID10' || appliedCouponCode === 'PREPAID50' || appliedCouponCode === 'WELCOME_UPI100') {
+      if (PREPAID_ONLY_COUPONS.has(appliedCouponCode)) {
         setCoupon('');
         setAppliedCouponCode('');
         setAppliedCouponLabel('');
@@ -189,7 +191,7 @@ export default function CheckoutPage() {
       if (session?.user) {
         setUserId(session.user.id);
         setUserEmail(session.user.email || null);
-        if (session.user.email && !email) setEmail(session.user.email);
+        if (session.user.email) setEmail((cur) => (cur && cur.trim() !== '' ? cur : session.user.email!));
       } else {
         setUserId(null);
         setUserEmail(null);
@@ -394,7 +396,7 @@ export default function CheckoutPage() {
 
   // Clear prepaid-only coupons if switching to COD
   useEffect(() => {
-    if (paymentMethod === 'cod' && (appliedCouponCode === 'PREPAID10' || appliedCouponCode === 'PREPAID20')) {
+    if (paymentMethod === 'cod' && PREPAID_ONLY_COUPONS.has(appliedCouponCode)) {
       setCoupon('');
       setAppliedCouponCode('');
       setAppliedCouponLabel('');

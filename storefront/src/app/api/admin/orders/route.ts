@@ -95,7 +95,7 @@ export async function PATCH(req: NextRequest) {
     // NOTE: `cod_confirmed` is a BOOLEAN column on `orders`, not a status
     // value. It is set separately below.
     const ALLOWED_STATUSES = new Set([
-      'pending', 'pending_cod', 'paid', 'processing',
+      'pending', 'pending_cod', 'partial_paid_cod_pending', 'paid', 'processing',
       'shipped', 'delivered', 'cancelled', 'refunded', 'returned', 'return_requested',
     ]);
 
