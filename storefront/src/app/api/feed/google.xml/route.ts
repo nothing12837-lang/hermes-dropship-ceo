@@ -23,7 +23,7 @@ function isDisallowed(p: Product): boolean {
 export async function GET() {
   const siteUrl = 'https://www.rareember.shop';
   const activeProducts = (curatedCatalog as Product[])
-    .filter((p) => !isDisallowed(p) && p.active !== false)
+    .filter((p) => p.is_printed === true && Boolean(p.qikinkClientProductId) && !isDisallowed(p) && p.active !== false)
     .map((raw) => enforcePriceFloor(raw));
 
   const itemsXml = activeProducts

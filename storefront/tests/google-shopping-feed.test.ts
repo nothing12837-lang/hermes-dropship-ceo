@@ -46,6 +46,7 @@ describe('Google Shopping & Merchant Center Feed Engine', () => {
       expect(item).toContain('<g:color>');
       expect(item).toContain('<g:size>');
       expect(item).toContain('<g:material>');
+      expect(item).not.toMatch(/240\s*gsm\s*heavyweight/i);
 
       // 6. Custom POD identifier flags (prevents GTIN/barcode rejection in Merchant Center)
       expect(item).toContain('<g:identifier_exists>no</g:identifier_exists>');
@@ -98,6 +99,7 @@ describe('Google Shopping XML Dedicated Route (/api/feed/google.xml)', () => {
   it('strictly excludes all 180 GSM fabrics, classic crews, crops, tanks, and SKU 5474 from the feed', async () => {
     const res = await getXmlFeed();
     const xml = await res.text();
+    expect(xml).not.toMatch(/240\s*gsm\s*heavyweight/i);
     expect(xml).not.toMatch(/180\s*gsm/i);
     expect(xml).not.toMatch(/5474/);
     expect(xml).not.toMatch(/crop\s*tank/i);

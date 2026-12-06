@@ -89,7 +89,9 @@ function getShippingWeight(p: Product): string {
 }
 
 export async function GET() {
-  const catalogItems = (curatedCatalog as Product[]).filter((p) => !isKidsProduct(p) && !isDisallowed180GsmOrThin(p) && p.active !== false);
+  const catalogItems = (curatedCatalog as Product[]).filter(
+    (p) => p.is_printed === true && Boolean(p.qikinkClientProductId) && !isKidsProduct(p) && !isDisallowed180GsmOrThin(p) && p.active !== false
+  );
   const siteUrl = 'https://www.rareember.shop';
 
   const itemsXml = catalogItems
