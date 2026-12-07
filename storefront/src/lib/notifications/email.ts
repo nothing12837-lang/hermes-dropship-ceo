@@ -62,6 +62,15 @@ export interface OrderDeliveredInvoicePayload {
   };
 }
 
+const DEFAULT_RESEND_FROM_EMAIL = 'Rare Ember <support@rareember.shop>';
+
+function getResendConfig(): { apiKey: string; fromEmail: string } | null {
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!apiKey) return null;
+  const fromEmail = (process.env.RESEND_FROM_EMAIL || '').trim() || DEFAULT_RESEND_FROM_EMAIL;
+  return { apiKey, fromEmail };
+}
+
 async function sendEmailWithFallback({
   apiKey,
   fromEmail,
@@ -106,7 +115,7 @@ async function sendEmailWithFallback({
 
     // 2. If domain unverified for support@rareember.shop on Resend, retry with onboarding@resend.dev
     if (!res.ok && fromEmail.includes('support@rareember.shop')) {
-      console.warn('[Email Service] Primary sender not verified on Resend, retrying via onboarding gateway:', data?.message);
+      console.warn('[Email Service] Primary sender (%s) rejected (%d): %s — retrying via onboarding gateway', fromEmail, res.status, data?.message);
       res = await postReq('Rare Ember <onboarding@resend.dev>', toEmail, subjectLine);
       data = await res.json();
       if (res.ok && data.id) {
@@ -138,16 +147,16 @@ async function sendEmailWithFallback({
  * 1. Order Confirmation Email (Sent immediately when order is placed)
  */
 export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const cfg = getResendConfig();
+  if (!cfg) {
     console.log('[Email Service] RESEND_API_KEY not configured. Order confirmation email queued in memory.');
     return { ok: false, error: 'RESEND_API_KEY not configured' };
   }
+  const { apiKey, fromEmail } = cfg;
 
   const isPartialCod = payload.paymentMethod === 'partial_cod';
   const isCod = payload.paymentMethod === 'cod';
   const codBalance = isPartialCod ? Math.max(0, Math.round(Number(payload.total || 0) - 100)) : Number(payload.total || 0);
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
   const shortOrderId = payload.orderId.slice(0, 8);
 
   const itemsHtml = (payload.items || [])
@@ -253,18 +262,18 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
  * Dispatched automatically upon delivery by courier (Delhivery) or manual admin mark.
  */
 export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvoicePayload): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const cfg = getResendConfig();
+  if (!cfg) {
     console.log('[Email Service] RESEND_API_KEY not configured. Delivery invoice queued in memory.');
     return { ok: false, error: 'RESEND_API_KEY not configured' };
   }
+  const { apiKey, fromEmail } = cfg;
 
   const isCod = (payload.paymentMethod || '').toLowerCase().includes('cod');
   const isPartialCod = payload.paymentMethod === 'partial_cod' || (payload.advancePaid != null && payload.advancePaid > 0 && isCod);
   const totalAmount = Number(payload.total) || 0;
   const advancePaid = isPartialCod ? (payload.advancePaid || 100) : (isCod ? 0 : totalAmount);
   const codBalance = isCod ? (payload.codBalance != null ? payload.codBalance : Math.max(0, totalAmount - advancePaid)) : 0;
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
   const shortOrderId = payload.orderId.slice(0, 8);
   const invoiceNumber = `INV-RE-${shortOrderId.toUpperCase()}`;
   const deliveryDate = payload.deliveryDate || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -578,10 +587,9 @@ export interface SupportTicketEmailPayload {
  * 3. Support Ticket Confirmation Email (Sent immediately upon ticket submission)
  */
 export async function sendSupportTicketConfirmationEmail(payload: SupportTicketEmailPayload): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return { ok: false, error: 'RESEND_API_KEY not configured' };
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
+  const cfg = getResendConfig();
+  if (!cfg) return { ok: false, error: 'RESEND_API_KEY not configured' };
+  const { apiKey, fromEmail } = cfg;
   const html = `
     <!DOCTYPE html>
     <html>
@@ -646,13 +654,12 @@ export async function sendCodOtpEmail(payload: {
   otp: string;
   name?: string;
 }): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
-
-  if (!apiKey) {
+  const cfg = getResendConfig();
+  if (!cfg) {
     console.error('[Email] Resend API key missing — cannot send COD OTP to %s', payload.email);
     return { ok: false, error: 'RESEND_API_KEY is not configured' };
   }
+  const { apiKey, fromEmail } = cfg;
 
   const html = `
     <!DOCTYPE html>
@@ -731,13 +738,12 @@ export async function sendReturnClaimConfirmationEmail(payload: {
   storeCreditAmount?: number | null;
   isPendingPickup?: boolean;
 }): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
-
-  if (!apiKey) {
+  const cfg = getResendConfig();
+  if (!cfg) {
     console.log('[Email Mock] Resend API key missing — Return Claim for %s (%s)', payload.email, payload.claimId);
     return { ok: false, error: 'RESEND_API_KEY is missing' };
   }
+  const { apiKey, fromEmail } = cfg;
 
   const isCreditActive = Boolean(payload.isStoreCredit && payload.storeCreditCode);
   const isCreditPending = Boolean(payload.isStoreCredit && !payload.storeCreditCode);
@@ -885,13 +891,12 @@ export interface VoucherReminderPayload {
 export async function sendVoucherReminderEmail(
   payload: VoucherReminderPayload
 ): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const cfg = getResendConfig();
+  if (!cfg) {
     console.log('[Email Service] RESEND_API_KEY not configured. Voucher reminder queued in memory.');
     return { ok: false, error: 'RESEND_API_KEY not configured' };
   }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
+  const { apiKey, fromEmail } = cfg;
   const name = payload.customerName || 'Collector';
   const garment = payload.purchasedItemTitle || 'Rare Ember Garment';
   const amount = payload.amount || 50;

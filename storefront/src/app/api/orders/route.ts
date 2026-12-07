@@ -742,8 +742,8 @@ export async function POST(req: NextRequest) {
       address: newOrder.shipping_address,
     }).catch((e) => console.error('Telegram background alert error:', e));
 
-    // Automated Order Confirmation Email to Customer
-    sendOrderConfirmationEmail({
+    // Automated Order Confirmation Email to Customer (awaited so serverless never drops socket)
+    await sendOrderConfirmationEmail({
       orderId: finalOrderId,
       email,
       name: body.name,

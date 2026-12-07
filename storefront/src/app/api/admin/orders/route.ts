@@ -191,7 +191,7 @@ export async function PATCH(req: NextRequest) {
             ? Number(addr.cod_balance)
             : (isPartialCodOrder ? Math.max(0, Number(fullOrder.total_amount || 0) - 100) : 0);
 
-          void sendOrderDeliveredInvoiceEmail({
+          await sendOrderDeliveredInvoiceEmail({
             voucher: voucherData || undefined,
             orderId: String(fullOrder.id),
             email: String(fullOrder.user_email || ''),
