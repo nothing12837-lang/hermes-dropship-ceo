@@ -1,20 +1,20 @@
-# Rare Ember — ₹0 Budget Sprint Playbook (Dec 6 → Dec 31, 2026)
+# Rare Ember — ₹0 Budget Sprint Playbook (Dec 7 → Dec 31, 2026)
 
-> **Location / Context:** Moga, Punjab (Winter peak season) • **Capital Available:** ₹0 • **25-Day Goal:** Minimum 50 Orders (~2/day)
+> **Location / Context:** Moga, Punjab (Winter peak season) • **Capital Available:** ₹0 until first order • **24-Day Goal:** Minimum 50 Orders (~2/day)
 > **Storefront:** `https://www.rareember.shop` • **Google Merchant ID:** `5885607413` • **Feed URL:** `https://www.rareember.shop/api/feed/google.xml`
 
 ---
 
-## 1. Cashflow Rule When Starting With ₹0 Balance
-* **Lead with 100% Prepaid UPI First (`PREPAID50` / `FIRST50`):** Qikink deducts printing + shipping from your Qikink wallet before dispatch. Prepaid UPI settles into your bank via Razorpay within ~2–3 business days (coverable before Qikink settlement/top-up), whereas Partial COD (₹100 advance) means Qikink holds dispatch until you front the remaining ₹500–₹1,100 cost out of pocket until courier COD payout clears.
-* **Best December Profit Focus (Push Your High-Margin Bright Winter Drops First):**
-  1. `Chrome Lotus Edition` (`32585570` — Royal Blue / Red / Black) — 380 GSM Brushed Fleece | **₹1,449** (Qikink cost ₹598.50–₹640.50 = **~₹850 margin before gateway!**)
-  2. `Cyber Ronin Edition` (`32585561` — Lavender / White / Black) — 400 GSM TriLayer Heavyweight Fleece | **₹1,399** (Qikink cost ₹861–₹903 = **~₹538 margin before gateway!**)
-  3. `Apex Motorsport 260 GSM Terry` (`32585577` — Red / Jade / Baby Blue / Black) — 260 GSM French Terry Oversized Tee | **₹759** (Qikink cost ₹392.70–₹424.20 = **~₹366 margin before gateway!**)
-  4. `Monolith Wings Edition` (`32585584` — Mint / Coral / Golden Yellow / White / Black) — 240 GSM Oversized Classic Tee | **₹699** (Qikink cost ₹357 = **~₹342 margin before gateway!**)
-  5. `Unstoppable Tiger Edition` (`32493938` — Mustard Yellow / Red / White) — 380 GSM Brushed Fleece | **₹1,349** (~₹333 base / ~₹286 prepaid margin)
-  6. `Cyber Designer Edition` (`32493470` — Off White / White) — 320 GSM French Terry Fleece | **₹1,329** (~₹323 base / ~₹277 prepaid margin)
-  7. `Skull & Dragon Edition` (`32493953` — Acid Maroon / Bottle Green) — 320 GSM Acid Wash Fleece | **₹1,499** (~₹368 base / ~₹318 prepaid margin)
+## 1. Cashflow Rule When Starting With ₹1.25 Wallet Balance
+* **Lead with Prepaid UPI First (`FIRST50` / `PREPAID50`):** Qikink deducts printing + shipping from your Qikink wallet before dispatch. Prepaid UPI settles via Razorpay into your bank in ~2–3 business days (or cover your very first order immediately with an instant wallet top-up when paid), whereas Partial COD (`₹100` advance) requires fronting remaining cost until COD remittance settles (~5 working days post-delivery).
+* **Best December Profit Focus (Push Your Highest-Margin Winter Drops First):**
+  1. `Chrome Lotus Edition` (`32585570` — Royal Blue / Red / Black) — 380 GSM Brushed Fleece | **₹1,449** (`₹716 pre-GST` / `₹647 post-5% GST`)
+  2. `Unstoppable Tiger Edition` (`32493938` — Mustard Yellow / Red / White) — 380 GSM Brushed Fleece | **₹1,349** (`₹596 pre-GST` / `₹531 post-5% GST`)
+  3. `Cyber Designer Edition` (`32493470` — Off White / White) — 320 GSM French Terry Fleece | **₹1,329** (`₹559 pre-GST` / `₹496 post-5% GST`)
+  4. `Cyber Ronin Edition` (`32585561` — Lavender / White / Black) — 400 GSM TriLayer Heavyweight Fleece | **₹1,399** (`₹405 pre-GST` / `₹338 post-5% GST`)
+  5. `Skull & Dragon Edition` (`32493953` — Acid Maroon / Bottle Green) — 320 GSM Acid Wash Fleece | **₹1,699** (`₹443 pre-GST` / `₹362 post-5% GST`)
+  6. `Apex Motorsport 260 GSM Terry` (`32585577`) — **₹759** (`₹248 pre-GST`) & `Monolith Wings` (`32585584`) — **₹699** (`₹226 pre-GST`)
+  7. `Tokyo Street` (`32476332`) & `Chrome Bengaluru` (`32476431`) — **₹749** (`₹205–₹220 pre-GST`) & `Not Today 260 GSM` (`32476620`) — **₹849** (`₹251 pre-GST`)
 * **Live Verified Promo Codes (All Active in Production):**
   * `PREPAID50`: Flat ₹50 OFF on Prepaid UPI orders ₹599+
   * `FIRST50`: Flat ₹50 OFF on orders ₹669+

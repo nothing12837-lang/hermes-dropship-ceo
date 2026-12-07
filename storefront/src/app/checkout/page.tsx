@@ -390,6 +390,7 @@ export default function CheckoutPage() {
     return p.price >= 80 ? p.price / 85 : p.price;
   };
   const subtotal = detailed.reduce((a, b) => a + getProductItemPrice(b.product) * b.qty, 0);
+  const hasBundle = detailed.some((d) => String(d.product?.id || d.id).startsWith('bundle-'));
 
   // Clear prepaid-only coupons if switching to COD
   useEffect(() => {
@@ -449,11 +450,15 @@ export default function CheckoutPage() {
     return `₹${inrVal.toLocaleString('en-IN')}`;
   };
 
-  const applyCoupon = async () => {
-    const rawCode = coupon.trim().toUpperCase();
+  const applyCoupon = async (codeOverride?: unknown) => {
+    const candidate = typeof codeOverride === 'string' ? codeOverride : coupon;
+    const rawCode = candidate.trim().toUpperCase();
     if (!rawCode) {
       setError('Please enter a discount code.');
       return;
+    }
+    if (typeof codeOverride === 'string') {
+      setCoupon(rawCode);
     }
 
     // Check RE-GIFT- Loyalty Voucher
@@ -485,22 +490,22 @@ export default function CheckoutPage() {
       }
     }
 
-    const res = validateCouponCode(coupon, subtotal);
-    if (!res.valid) {
-      setError(res.error || 'Invalid coupon code.');
-      setCouponApplied(false);
-      setDiscount(0);
-      setAppliedCouponCode('');
-      setAppliedCouponLabel('');
-      return;
-    }
+      const res = validateCouponCode(rawCode, subtotal);
+      if (!res.valid) {
+        setError(res.error || 'Invalid coupon code.');
+        setCouponApplied(false);
+        setDiscount(0);
+        setAppliedCouponCode('');
+        setAppliedCouponLabel('');
+        return;
+      }
 
-    setDiscount(res.discountAmount);
-    setAppliedCouponCode(rawCode);
-    setAppliedCouponLabel(res.label);
-    setCouponApplied(true);
-    setError('');
-  };
+      setDiscount(res.discountAmount);
+      setAppliedCouponCode(rawCode);
+      setAppliedCouponLabel(res.label);
+      setCouponApplied(true);
+      setError('');
+    };
 
   interface RazorpaySuccessResponse {
     razorpay_order_id?: string;
@@ -1628,21 +1633,56 @@ export default function CheckoutPage() {
               )}
 
               {/* Promo Code Input */}
-              <div className="flex items-center gap-2 mb-4 pb-4 border-b border-white/10">
+              <div className="flex items-center gap-2 mb-2.5">
                 <input
                   type="text"
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value)}
-                  placeholder={!isFirstOrder ? "Paste gift voucher (e.g. RE-GIFT-...)" : "Discount code (e.g. ARCHIVE100)"}
+                  placeholder={!isFirstOrder ? "Paste gift voucher (e.g. RE-GIFT-...)" : "Discount code (e.g. FIRST50)"}
                   className="flex-1 px-3 py-2 text-xs rounded-xl bg-white/[0.06] border border-white/10 text-white outline-none focus:border-[#FF4D24] uppercase placeholder:normal-case placeholder:text-neutral-500"
                 />
                 <button
-                  onClick={applyCoupon}
+                  type="button"
+                  onClick={() => applyCoupon()}
                   className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 text-white hover:bg-white/25 active:scale-95 transition-all border-none cursor-pointer"
                 >
                   Apply
                 </button>
               </div>
+
+              {/* 1-Tap Eligible Privilege Pills */}
+              {isFirstOrder && !hasBundle && subtotal >= 669 && (
+                <div className="flex flex-wrap items-center gap-1.5 mb-4 pb-4 border-b border-white/10">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mr-1">Available:</span>
+                  <button
+                    type="button"
+                    onClick={() => applyCoupon('FIRST50')}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                      appliedCouponCode === 'FIRST50'
+                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                        : 'bg-white/[0.06] border-white/10 text-neutral-200 hover:border-[#FF4D24]/60'
+                    }`}
+                  >
+                    {appliedCouponCode === 'FIRST50' ? '✓ FIRST50' : 'FIRST50 (₹50 OFF)'}
+                  </button>
+                  {subtotal >= 1499 && (
+                    <button
+                      type="button"
+                      onClick={() => applyCoupon('DUO99')}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                        appliedCouponCode === 'DUO99'
+                          ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                          : 'bg-white/[0.06] border-white/10 text-neutral-200 hover:border-[#FF4D24]/60'
+                      }`}
+                    >
+                      {appliedCouponCode === 'DUO99' ? '✓ DUO99' : 'DUO99 (₹99 OFF)'}
+                    </button>
+                  )}
+                </div>
+              )}
+              {!(isFirstOrder && !hasBundle && subtotal >= 669) && (
+                <div className="mb-4 pb-2 border-b border-white/10" />
+              )}
 
               {/* Financial Breakdown */}
               <div className="flex flex-col gap-2 text-xs text-neutral-300 pb-4 border-b border-white/10 mb-4">

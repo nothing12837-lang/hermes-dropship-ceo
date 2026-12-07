@@ -952,6 +952,28 @@ export function ProductClient({ product }: Props) {
     setCustomImageName('');
   };
   const [addedAlert, setAddedAlert] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  const handleShareDrop = async () => {
+    const shareUrl = typeof window !== 'undefined'
+      ? window.location.href
+      : `https://www.rareember.shop/product/${product.slug || product.id}`;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({
+          title: `${displayTitle} — Rare Ember`,
+          text: `Check out ${displayTitle} on Rare Ember`,
+          url: shareUrl,
+        });
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareCopied(true);
+        setTimeout(() => setShareCopied(false), 2500);
+      }
+    } catch {}
+  };
   const baseGalleryImages = resolveProductImages(
     product.id,
     product.image_url,
@@ -3440,6 +3462,27 @@ export function ProductClient({ product }: Props) {
                   >
                     {wished ? '♥' : '♡'}
                   </button>
+                </div>
+
+                {/* Share Drop & WhatsApp Fit Concierge */}
+                <div className="flex items-center gap-2 mt-2">
+                  <button
+                    type="button"
+                    onClick={handleShareDrop}
+                    className="flex-1 py-2 px-3 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 border border-black/[0.08] text-neutral-800 text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <span>{shareCopied ? '✓ Link Copied' : '↗ Share Drop'}</span>
+                  </button>
+                  <a
+                    href={`https://wa.me/919118211860?text=${encodeURIComponent(
+                      `Hi Rare Ember! Quick fit question for ${displayTitle} (Size ${selectedSize || 'M'}, Color ${selectedColor || 'Default'})`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold no-underline transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>💬 Ask Fit on WhatsApp</span>
+                  </a>
                 </div>
 
                 {/* 3-Line Quality Comparison Box */}

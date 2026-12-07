@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { getActiveFestival, INDIAN_FESTIVALS, type ScheduledFestival } from '@/lib/festivals';
 
 export default function FestiveEffects() {
-  const [activeFest, setActiveFest] = useState<ScheduledFestival | null>(() => getActiveFestival() || INDIAN_FESTIVALS[0]);
+  const [activeFest, setActiveFest] = useState<ScheduledFestival | null>(() => getActiveFestival());
   const [copied, setCopied] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [showCanvas, setShowCanvas] = useState(true);
@@ -13,7 +13,7 @@ export default function FestiveEffects() {
   const audioCtxRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    const fest = getActiveFestival() || INDIAN_FESTIVALS[0];
+    const fest = getActiveFestival();
     setActiveFest(fest);
   }, []);
 

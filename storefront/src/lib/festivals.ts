@@ -400,6 +400,6 @@ export function validateCouponCode(
     valid: false,
     discountAmount: 0,
     label: '',
-    error: 'Invalid coupon code. Try "ARCHIVE100" (orders above ₹2,000) or check your 60-day drop voucher.',
+    error: 'Invalid coupon code. Try "FIRST50" (₹50 OFF on ₹669+), "DUO99" (₹99 OFF on ₹1,499+), or check your 60-day drop voucher.',
   };
 }
