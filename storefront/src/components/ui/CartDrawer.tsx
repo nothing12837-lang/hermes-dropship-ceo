@@ -357,18 +357,18 @@ export default function CartDrawer() {
                           {(d.size || d.color || d.phoneModel || d.customText || (d as any).customImageName || (d as any).customImage) && (
                             <div className="flex flex-wrap gap-1 mt-1 text-[11px]">
                               {d.color && (
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-neutral-900 dark:text-neutral-100 border border-black/10 dark:border-white/10 font-bold">
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/5 text-neutral-900 border border-black/10 font-bold">
                                   <span className="w-2 h-2 rounded-full border border-black/20" style={{ backgroundColor: d.color.toLowerCase() === 'white' ? '#FFFFFF' : d.color.toLowerCase() === 'black' ? '#111111' : d.color.toLowerCase().includes('navy') ? '#1E293B' : d.color.toLowerCase().includes('grey') ? '#9CA3AF' : d.color.toLowerCase().includes('red') ? '#DC2626' : d.color.toLowerCase().includes('blue') ? '#2563EB' : d.color.toLowerCase().includes('green') ? '#15803D' : '#888888' }} />
                                   Color: {d.color}
                                 </span>
                               )}
                               {d.size && (
-                                <span className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-neutral-900 dark:text-neutral-100 border border-black/10 dark:border-white/10 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-black/5 text-neutral-900 border border-black/10 font-bold">
                                   Size: {d.size}{SIZE_CHEST_MAP[d.size] ? ` (${SIZE_CHEST_MAP[d.size]})` : ''}
                                 </span>
                               )}
                               {d.phoneModel && (
-                                <span className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-neutral-900 dark:text-neutral-100 border border-black/10 dark:border-white/10 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-black/5 text-neutral-900 border border-black/10 font-bold">
                                   {d.phoneModel}
                                 </span>
                               )}
@@ -378,7 +378,7 @@ export default function CartDrawer() {
                                 </span>
                               )}
                               {((d as any).customImageName || (d as any).customImage) && (
-                                <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-800 border border-emerald-500/20 font-bold">
                                   Artwork: {(d as any).customImageName || 'Attached'} {d.customPlacement ? `(${d.customPlacement})` : ''}
                                 </span>
                               )}
@@ -388,7 +388,7 @@ export default function CartDrawer() {
                                 </span>
                               )}
                               {(d as any).customBackImage && (
-                                <span className="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-800 dark:text-purple-300 border border-purple-500/20 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-800 border border-purple-500/20 font-bold">
                                   Back Artwork: Attached (Oversized Back)
                                 </span>
                               )}
@@ -409,7 +409,7 @@ export default function CartDrawer() {
                             >
                               −
                             </motion.button>
-                            <span className="font-extrabold min-w-[28px] text-center text-neutral-900 dark:text-white">{d.qty}</span>
+                            <span className="font-extrabold min-w-[28px] text-center text-neutral-900">{d.qty}</span>
                             <motion.button
                               whileTap={{ scale: 0.85 }}
                               onClick={() => setQty(d.id, d.qty + 1)}
@@ -420,7 +420,7 @@ export default function CartDrawer() {
                             <motion.button
                               whileTap={{ scale: 0.9 }}
                               onClick={() => remove(d.id)}
-                              className="ml-auto bg-transparent border-none text-neutral-700 dark:text-neutral-300 cursor-pointer text-xs font-bold px-2 py-1 rounded-lg transition-colors hover:text-ember"
+                              className="ml-auto bg-transparent border-none text-neutral-700 cursor-pointer text-xs font-bold px-2 py-1 rounded-lg transition-colors hover:text-ember"
                             >
                               Remove
                             </motion.button>

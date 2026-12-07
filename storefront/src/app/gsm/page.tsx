@@ -6,9 +6,9 @@ import { isKidsProduct } from '@/lib/data/products';
 export const revalidate = 60;
 
 export const metadata = {
-  title: '240–380 GSM Fabric & Fleece Architecture Guide',
+  title: '240–400 GSM Fabric & Fleece Architecture Guide',
   description:
-    'Explore Rare Ember fabric weights: 240 GSM Structured Cotton & Aeroknit Mesh tees, 260 GSM French Terry, 320 GSM Acid Wash Fleece, and 380 GSM Heavyweight Brushed Fleece hoodies.',
+    'Explore Rare Ember fabric weights: 240 GSM Structured Cotton & Aeroknit Mesh tees, 260 GSM French Terry, 320 GSM Acid Wash Fleece, and 380–400 GSM Heavyweight Brushed Fleece hoodies.',
   alternates: {
     canonical: 'https://www.rareember.shop/gsm',
   },
@@ -17,8 +17,8 @@ export const metadata = {
 const TIER_BREAKDOWN = [
   {
     id: 'gsm-380',
-    gsm: '380 GSM',
-    label: 'Heavyweight Brushed Thermal Fleece',
+    gsm: '380–400 GSM',
+    label: 'Heavyweight Brushed Thermal & TriLayer Fleece',
     usage: 'Peak Winter Hoodies & Streetwear Flagships',
     feel: 'Rigid double-lined hood drape, ultra-plush interior warmth, zero slouch.',
   },
@@ -56,13 +56,13 @@ export default async function GsmPage() {
       <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-8 sm:pt-12">
         <div className="max-w-3xl space-y-3 mb-10">
           <div className="text-[11px] font-black uppercase tracking-widest text-[#FF4D24]">
-            Textile Architecture • 240–380 GSM
+            Textile Architecture • 240–400 GSM
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950">
             Every Gram Engineered for Structure.
           </h1>
           <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-            Rare Ember builds exclusively on substantial knit weights—never flimsy everyday jersey. Compare our 240 GSM Structured Cotton, 260 GSM French Terry, and 320–380 GSM Heavyweight Fleece tiers below and shop directly by weight.
+            Rare Ember builds exclusively on substantial knit weights—never flimsy everyday jersey. Compare our 240 GSM Structured Cotton, 260 GSM French Terry, and 320–400 GSM Heavyweight Fleece tiers below and shop directly by weight.
           </p>
         </div>
 

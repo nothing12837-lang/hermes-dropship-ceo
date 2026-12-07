@@ -46,6 +46,7 @@ export function GoogleCustomerReviewsBadge({ variant = 'inline' }: GoogleCustome
             if (window.gapi.ratingbadge && typeof window.gapi.ratingbadge.render === 'function' && containerRef.current) {
               window.gapi.ratingbadge.render(containerRef.current, {
                 merchant_id: GOOGLE_MERCHANT_CENTER_ID,
+                position: 'INLINE',
               });
             }
           });

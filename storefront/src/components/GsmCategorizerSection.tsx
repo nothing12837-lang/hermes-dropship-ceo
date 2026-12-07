@@ -27,10 +27,10 @@ const GSM_TIERS: GsmTier[] = [
   {
     id: 'all',
     label: 'All Fabric Weights',
-    badge: '240–380 GSM ARCHIVE',
+    badge: '240–400 GSM ARCHIVE',
     gsmDisplay: 'All Weights',
     fabricName: 'The Complete RareEmber™ Textile Spectrum',
-    feel: 'From 240 GSM structured cotton & aeroknit mesh to 380 GSM brushed thermal fleece.',
+    feel: 'From 240 GSM structured cotton & aeroknit mesh to 400 GSM TriLayer heavyweight fleece.',
     climate: 'Every Indian season & climate condition.',
     pros: '100% custom-printed streetwear garments sourced directly from domestic makers.',
     cons: 'Browse all pieces to find your exact desired silhouette.',
@@ -38,9 +38,9 @@ const GSM_TIERS: GsmTier[] = [
   },
   {
     id: '380',
-    label: '380 GSM Heavyweight Fleece',
-    badge: '380 GSM BRUSHED FLEECE',
-    gsmDisplay: '380 GSM',
+    label: '380–400 GSM Heavyweight Fleece',
+    badge: '380–400 GSM HEAVYWEIGHT FLEECE',
+    gsmDisplay: '380–400 GSM',
     fabricName: 'Heavyweight Cotton-Poly Brushed Thermal Fleece',
     feel: 'Substantial thickness, ultra-plush thermal interior, rigid structural hood drape.',
     climate: 'Cold winter nights, hill stations, AC workspaces (10°C–20°C).',
@@ -88,9 +88,9 @@ const GSM_TIERS: GsmTier[] = [
 
 function getProductGsm(p: Product): number {
   const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''} ${p.qikinkSkuPrefix || ''} ${(p as any).blank_sku || ''}`.toLowerCase();
-  if (/32585246|32585267|uoshd|cyber\s*ronin|chrome\s*lotus|32493938|uh32/i.test(str)) return 380;
+  if (/32585561|uoshd|cyber\s*ronin|32493938|32585570|uh32|uh24|chrome\s*lotus/i.test(str)) return 380;
   if (/32493953|uh62|32493470|uh83/i.test(str)) return 320;
-  if (/32585290|32476620|ut27|apex\s*motorsport/i.test(str)) return 260;
+  if (/32585577|32476620|ut27|apex\s*motorsport/i.test(str)) return 260;
   return 240;
 }
 
@@ -155,7 +155,7 @@ export default function GsmCategorizerSection({ products }: Props) {
             Categorize By Exact Fabric Weight (GSM)
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 mt-1 font-medium max-w-2xl">
-            Choose your silhouette by verified fabric density. From architectural 240 GSM structured cotton to 380 GSM heavyweight thermal fleece.
+            Choose your silhouette by verified fabric density. From architectural 240 GSM structured cotton to 400 GSM heavyweight TriLayer fleece.
           </p>
         </div>
 

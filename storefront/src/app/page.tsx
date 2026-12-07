@@ -196,7 +196,7 @@ export default async function Home() {
                 What is an Acid Wash French Terry Hoodie?
               </h3>
               <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                An acid wash French terry hoodie is a 380 GSM heavyweight pullover engineered with unbrushed interior loops for breathability and an artisanal enzyme mineral wash that gives each piece unique distressed vintage marble textures with zero transparency.
+                Our heavyweight streetwear hoodies span 320 GSM to 400 GSM French terry, enzyme acid-wash cotton, and thermal brushed fleece—engineered for crisp structural drape, deep double-lined hoods, and zero transparency.
               </p>
             </div>
 
@@ -224,7 +224,7 @@ export default async function Home() {
                     <th className="p-3 sm:p-4">Specification</th>
                     <th className="p-3 sm:p-4">Standard Fast Fashion</th>
                     <th className="p-3 sm:p-4 text-[#E04F33]">Rare Ember 240 GSM Tees</th>
-                    <th className="p-3 sm:p-4 text-[#E04F33]">Rare Ember 380 GSM Hoodies</th>
+                    <th className="p-3 sm:p-4 text-[#E04F33]">Rare Ember 320–400 GSM Hoodies</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/[0.06] text-neutral-700">
@@ -232,7 +232,7 @@ export default async function Home() {
                     <td className="p-3 sm:p-4 font-bold text-zinc-950">Fabric Density</td>
                     <td className="p-3 sm:p-4">160–180 GSM (Lightweight)</td>
                     <td className="p-3 sm:p-4 font-semibold text-zinc-950">240 GSM (Dense Structured Cotton)</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">380 GSM (French Terry Fleece)</td>
+                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">320–400 GSM (Heavyweight &amp; French Terry Fleece)</td>
                   </tr>
                   <tr>
                     <td className="p-3 sm:p-4 font-bold text-zinc-950">Cotton Grade</td>

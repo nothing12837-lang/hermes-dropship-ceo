@@ -41,10 +41,10 @@ export function matchesCategory(cat: string, p: any): boolean {
   if (cat.startsWith('gsm-')) {
     const targetGsm = Number(cat.replace('gsm-', ''));
     const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''}`.toLowerCase();
-    if (targetGsm === 380 || targetGsm === 400) return /32493938|32585246|32585267|uoshd|cyber\s*ronin|chrome\s*lotus|uh32/i.test(str);
+    if (targetGsm === 380 || targetGsm === 400) return /32493938|32585561|32585570|uoshd|cyber\s*ronin|chrome\s*lotus|uh32|uh24/i.test(str);
     if (targetGsm === 320 || targetGsm === 300) return /32493953|uh62|32493470|uh83/i.test(str);
-    if (targetGsm === 260) return /32476620|32585290|ut27|apex\s*motorsport/i.test(str);
-    if (targetGsm === 240) return /32476332|32585363|uc22|monolith\s*wings|32476431|us22|ua22|32476629|uc28|32476280|uj35/i.test(str);
+    if (targetGsm === 260) return /32476620|32585577|ut27|apex\s*motorsport/i.test(str);
+    if (targetGsm === 240) return /32476332|32585584|uc22|monolith\s*wings|32476431|us22|ua22|32476629|uc28|32476280|uj35/i.test(str);
     return false;
   }
   return (p.category ?? 'mens') === cat;
@@ -183,7 +183,7 @@ function ShopInner() {
             All Garments &amp; Graphic Drops
           </h1>
           <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-2 font-medium">
-            Crafted for the rare, never the crowd. 240 to 380 GSM factory-verified architectural silhouettes with museum-grade archival prints and free express air delivery.
+            Crafted for the rare, never the crowd. 240 to 400 GSM factory-verified architectural silhouettes with museum-grade archival prints and free express air delivery.
           </p>
 
           
