@@ -3511,7 +3511,7 @@ export function ProductClient({ product }: Props) {
               <div className="flex flex-col items-center justify-center p-1">
                 <span className="text-base sm:text-lg">💵</span>
                 <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight">COD Available</span>
-                <span className="text-[9px] text-neutral-500 hidden sm:block">Pay at doorstep</span>
+                <span className="text-[9px] text-neutral-500 hidden sm:block">₹100 advance UPI</span>
               </div>
               <div className="flex flex-col items-center justify-center p-1">
                 <span className="text-base sm:text-lg">🔒</span>

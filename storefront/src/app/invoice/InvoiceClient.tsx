@@ -28,6 +28,8 @@ interface InvoiceOrder {
     state?: string;
     zip?: string;
     country?: string;
+    advance_paid?: number;
+    cod_balance?: number;
   };
   phone?: string;
   total_amount?: number;
@@ -213,7 +215,11 @@ export default function InvoiceClient() {
   const shortId = order?.id ? order.id.slice(0, 8).toUpperCase() : 'PREVIEW';
   const invoiceNo = `INV-RE-${shortId}`;
   const totalAmount = Number(order?.total_amount || order?.total || 0);
-  const isCod = (order?.payment_method || '').toLowerCase().includes('cod');
+  const pmLower = (order?.payment_method || '').toLowerCase();
+  const isPartialCod = pmLower === 'partial_cod' || Number(order?.shipping_address?.advance_paid || 0) === 100;
+  const isCod = pmLower.includes('cod') || isPartialCod;
+  const advancePaid = isPartialCod ? Number(order?.shipping_address?.advance_paid || 100) : (isCod ? 0 : totalAmount);
+  const codBalance = isCod ? Number(order?.shipping_address?.cod_balance ?? Math.max(0, totalAmount - advancePaid)) : 0;
 
   // 5% Inclusive Apparel GST breakdown
   const cgst = (totalAmount * 0.0238).toFixed(2);
@@ -565,17 +571,33 @@ export default function InvoiceClient() {
                       <td className="py-2 text-right font-bold text-emerald-600">INCLUDED (₹0 Extra)</td>
                     </tr>
                     <tr className="border-t-2 border-neutral-900">
-                      <td className="py-3 text-base font-black text-neutral-950">Total Payable / Paid:</td>
+                      <td className="py-3 text-base font-black text-neutral-950">Total Invoice Value:</td>
                       <td className="py-3 text-right text-xl font-black text-[#E04F33] font-mono">
                         ₹{totalAmount.toLocaleString('en-IN')}
                       </td>
                     </tr>
+                    {isPartialCod && (
+                      <>
+                        <tr>
+                          <td className="py-1.5 text-emerald-700 font-bold">Less: Online Advance Paid (UPI):</td>
+                          <td className="py-1.5 text-right font-mono font-bold text-emerald-700">
+                            −₹{advancePaid.toLocaleString('en-IN')}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-1.5 text-amber-900 font-black">Collectible at Doorstep (COD):</td>
+                          <td className="py-1.5 text-right font-mono font-black text-amber-900">
+                            ₹{codBalance.toLocaleString('en-IN')}
+                          </td>
+                        </tr>
+                      </>
+                    )}
                   </tbody>
                 </table>
 
                 <div className="mt-3 p-3 rounded-xl bg-neutral-100 text-[11px] text-neutral-700 flex items-center justify-between">
-                  <span><strong>Payment Method:</strong> {isCod ? 'Cash on Delivery (COD)' : 'Prepaid Online Payment (Razorpay)'}</span>
-                  <span className="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">PAID / VERIFIED</span>
+                  <span><strong>Payment Method:</strong> {isPartialCod ? `Partial COD (₹${advancePaid} Paid + ₹${codBalance} COD)` : isCod ? 'Cash on Delivery (COD)' : 'Prepaid Online Payment (Razorpay)'}</span>
+                  <span className="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">{isPartialCod ? '₹100 ADVANCE PAID' : 'PAID / VERIFIED'}</span>
                 </div>
               </div>
             </div>

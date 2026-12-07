@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
       .from('orders')
       .select('id', { count: 'exact', head: true })
       .or(conditions.join(','))
-      .in('status', ['paid', 'delivered', 'shipped', 'processing', 'completed']);
+      .in('status', ['paid', 'partial_paid_cod_pending', 'pending_cod', 'delivered', 'shipped', 'processing', 'completed']);
 
     if (error) {
       console.warn('[Customer Status API] Query warning:', error.message);

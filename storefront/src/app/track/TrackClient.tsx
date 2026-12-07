@@ -27,6 +27,8 @@ interface Order {
   subtotal: number;
   shipping: number;
   total: number;
+  advance_paid?: number | null;
+  cod_balance?: number | null;
   status: string;
   payment_method?: string;
   shipping_name?: string | null;
@@ -36,6 +38,8 @@ interface Order {
     zip?: string | null;
     country?: string | null;
     line1?: string | null;
+    advance_paid?: number | null;
+    cod_balance?: number | null;
   } | null;
   tracking_number: string | null;
   tracking_url: string | null;
@@ -975,7 +979,7 @@ export function TrackClient() {
                   <div className="space-y-1.5 max-w-sm">
                     <p className="font-bold text-neutral-900">Tax Classification:</p>
                     <p className="text-[11px] text-neutral-500 leading-relaxed">
-                      Integrated GST (5% inclusive on garments up to ₹1,000, 18% on courier charges). All taxes are inclusive in total collectible value.
+                      Composite supply under HSN 6109 (5% inclusive GST: 2.5% CGST + 2.5% SGST). All taxes &amp; domestic courier shipping are inclusive in total collectible value.
                     </p>
                     <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-[11px] text-neutral-600">
                       <span>Tax Breakdown: CGST (2.5%): ₹{(selectedInvoiceOrder.total * 0.0238).toFixed(2)} | SGST (2.5%): ₹{(selectedInvoiceOrder.total * 0.0238).toFixed(2)}</span>
@@ -1001,11 +1005,27 @@ export function TrackClient() {
                       <span>TOTAL PAYABLE:</span>
                       <span className="text-[#FF4D24]">₹{selectedInvoiceOrder.total}</span>
                     </div>
-                    {selectedInvoiceOrder.payment_method?.toLowerCase().includes('cod') && (
-                      <p className="text-[11px] font-bold text-amber-800 text-right bg-amber-50 p-1.5 rounded border border-amber-200">
-                        Collectible at Doorstep: ₹{selectedInvoiceOrder.total}
-                      </p>
-                    )}
+                    {(() => {
+                      const pm = (selectedInvoiceOrder.payment_method || '').toLowerCase();
+                      const isPartial = pm === 'partial_cod' || selectedInvoiceOrder.advance_paid === 100 || selectedInvoiceOrder.shipping_address?.advance_paid === 100;
+                      const isCodAny = pm.includes('cod') || isPartial;
+                      if (!isCodAny) return null;
+                      const adv = selectedInvoiceOrder.advance_paid ?? selectedInvoiceOrder.shipping_address?.advance_paid ?? (isPartial ? 100 : 0);
+                      const bal = selectedInvoiceOrder.cod_balance ?? selectedInvoiceOrder.shipping_address?.cod_balance ?? Math.max(0, selectedInvoiceOrder.total - adv);
+                      return (
+                        <div className="space-y-1">
+                          {isPartial && (
+                            <div className="flex justify-between text-[11px] font-bold text-emerald-700">
+                              <span>Less: Online Advance Paid:</span>
+                              <span>−₹{adv}</span>
+                            </div>
+                          )}
+                          <p className="text-[11px] font-bold text-amber-800 text-right bg-amber-50 p-1.5 rounded border border-amber-200">
+                            Collectible at Doorstep: ₹{bal}
+                          </p>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
 

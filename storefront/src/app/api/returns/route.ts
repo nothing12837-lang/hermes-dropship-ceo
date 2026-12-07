@@ -234,6 +234,7 @@ export async function POST(req: NextRequest) {
           : notes,
         status: claimStatus,
         voucher_code: isStoreCredit ? storeCreditCode : null,
+        credit_amount: storeCreditAmount,
         is_redeemed: false,
         order_total_inr: orderTotal,
         payment_method: String(order.payment_method || 'cod'),
@@ -258,6 +259,7 @@ export async function POST(req: NextRequest) {
           : notes,
         status: claimStatus,
         voucher_code: isStoreCredit ? storeCreditCode : null,
+        credit_amount: storeCreditAmount,
         is_redeemed: false,
         order_total_inr: orderTotal,
         payment_method: String(order.payment_method || 'cod'),
@@ -296,7 +298,7 @@ export async function POST(req: NextRequest) {
         .update({
           status: 'return_requested',
           fulfillment_error: isStoreCredit
-            ? `STORE_CREDIT_RESERVED: [${storeCreditCode}] Value: ₹${storeCreditAmount} (+10% Bonus) | Status: pending_pickup | Claim: ${claimId} | Reason: ${reason}`
+            ? `STORE_CREDIT_RESERVED: [${storeCreditCode}] Value: ₹${storeCreditAmount} (100% Order Value) | Status: pending_pickup | Claim: ${claimId} | Reason: ${reason}`
             : `RETURN_CLAIM: [${claimId}] Reason: ${reason} | Pref: ${preference} | Contact: ${contact}${notes ? ` | Notes: ${notes}` : ''}`,
           updated_at: new Date().toISOString(),
         })

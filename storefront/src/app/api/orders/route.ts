@@ -283,6 +283,12 @@ export async function POST(req: NextRequest) {
         console.warn('[Orders API] Loyalty voucher query/issue error:', vErr);
       }
 
+      const isPartialCodOrder = String(order.payment_method || '').toLowerCase() === 'partial_cod' || Number(addr.advance_paid || 0) === 100;
+      const computedAdvance = addr.advance_paid != null ? Number(addr.advance_paid) : (isPartialCodOrder ? 100 : 0);
+      const computedBalance = addr.cod_balance != null
+        ? Number(addr.cod_balance)
+        : (isPartialCodOrder ? Math.max(0, Number(order.total_amount || 0) - 100) : 0);
+
       const sendRes = await sendOrderDeliveredInvoiceEmail({
         voucher: voucherData || undefined,
         orderId: String(order.id),
@@ -292,8 +298,8 @@ export async function POST(req: NextRequest) {
         total: Number(order.total_amount || 0),
         subtotal: Number(order.subtotal || order.total_amount || 0),
         paymentMethod: String(order.payment_method || 'cod'),
-        advancePaid: Number((order as any).advance_paid || (order.payment_method === 'partial_cod' ? 100 : 0)),
-        codBalance: Number((order as any).cod_balance || 0),
+        advancePaid: Number((order as any).advance_paid ?? computedAdvance),
+        codBalance: Number((order as any).cod_balance ?? computedBalance),
         trackingNumber: order.tracking_number,
         deliveryDate: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
         items: Array.isArray(order.items) ? order.items : [],
@@ -535,7 +541,7 @@ export async function POST(req: NextRequest) {
             .from('orders')
             .select('id', { count: 'exact', head: true })
             .or(conditions.join(','))
-            .in('status', ['paid', 'delivered', 'shipped', 'processing', 'completed']);
+            .in('status', ['paid', 'partial_paid_cod_pending', 'pending_cod', 'delivered', 'shipped', 'processing', 'completed']);
 
           if (count && count > 0) {
             isFirstOrder = false;

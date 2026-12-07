@@ -31,6 +31,7 @@ interface RazorpayEvent {
   payload?: {
     payment?: {
       entity?: {
+        id?: string;
         order_id?: string;
         status?: string;
         amount?: number;
@@ -72,11 +73,18 @@ export async function POST(req: NextRequest) {
 
   try {
     if (event.event === 'payment.captured') {
-      const lookup = await supabase
+      let lookup = await supabase
         .from('orders')
         .select('id, status, user_email, total_amount, shipping_name, shipping_address, items, cj_order_id, payment_method')
         .eq('stripe_session_id', orderId)
         .maybeSingle();
+      if (!lookup.data && !lookup.error) {
+        lookup = await supabase
+          .from('orders')
+          .select('id, status, user_email, total_amount, shipping_name, shipping_address, items, cj_order_id, payment_method')
+          .eq('razorpay_order_id', orderId)
+          .maybeSingle();
+      }
       if (lookup.error && /column .* does not exist/i.test(lookup.error.message)) {
         // Migration 0002 hasn't run: no payment-ref column to match on.
         // Acknowledge so Razorpay stops retrying; run the migration to
@@ -123,15 +131,29 @@ export async function POST(req: NextRequest) {
 
         const newStatus = isPartialCod ? 'partial_paid_cod_pending' : 'paid';
         const codBalance = isPartialCod ? Math.max(0, Math.round(Number(order.total_amount || 0) - 100)) : 0;
+        const advancePaid = isPartialCod ? 100 : Number(order.total_amount || 0);
+        const paymentId = event.payload?.payment?.entity?.id || null;
+        const existingAddress =
+          order.shipping_address && typeof order.shipping_address === 'object'
+            ? order.shipping_address
+            : {};
+
+        const updatePayload: Record<string, unknown> = {
+          status: newStatus,
+          shipping_address: {
+            ...existingAddress,
+            payment_status: isPartialCod ? 'partial_paid' : 'paid_full',
+            advance_paid: advancePaid,
+            cod_balance: codBalance,
+          },
+        };
+        if (paymentId) {
+          updatePayload.razorpay_payment_id = paymentId;
+        }
 
         const claim = await supabase
           .from('orders')
-          .update({
-            status: newStatus,
-            payment_status: isPartialCod ? 'partial_paid' : 'paid_full',
-            advance_paid: isPartialCod ? 100 : Number(order.total_amount || 0),
-            cod_balance: codBalance,
-          })
+          .update(updatePayload)
           .eq('id', order.id)
           .eq('status', 'pending')
           .select('id')

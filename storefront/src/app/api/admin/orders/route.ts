@@ -185,6 +185,12 @@ export async function PATCH(req: NextRequest) {
             console.warn('[Admin Orders] Loyalty voucher issuance error:', vErr);
           }
 
+          const isPartialCodOrder = String(fullOrder.payment_method || '').toLowerCase() === 'partial_cod' || Number(addr.advance_paid || 0) === 100;
+          const computedAdvance = addr.advance_paid != null ? Number(addr.advance_paid) : (isPartialCodOrder ? 100 : 0);
+          const computedBalance = addr.cod_balance != null
+            ? Number(addr.cod_balance)
+            : (isPartialCodOrder ? Math.max(0, Number(fullOrder.total_amount || 0) - 100) : 0);
+
           void sendOrderDeliveredInvoiceEmail({
             voucher: voucherData || undefined,
             orderId: String(fullOrder.id),
@@ -194,8 +200,8 @@ export async function PATCH(req: NextRequest) {
             total: Number(fullOrder.total_amount || 0),
             subtotal: Number(fullOrder.subtotal || fullOrder.total_amount || 0),
             paymentMethod: String(fullOrder.payment_method || 'cod'),
-            advancePaid: Number((fullOrder as any).advance_paid || (fullOrder.payment_method === 'partial_cod' ? 100 : 0)),
-            codBalance: Number((fullOrder as any).cod_balance || 0),
+            advancePaid: Number((fullOrder as any).advance_paid ?? computedAdvance),
+            codBalance: Number((fullOrder as any).cod_balance ?? computedBalance),
             trackingNumber: fullOrder.tracking_number,
             deliveryDate: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
             items: Array.isArray(fullOrder.items) ? fullOrder.items : [],
@@ -268,6 +274,12 @@ export async function POST(req: NextRequest) {
       console.warn('[Admin Orders] Loyalty voucher query/issue error:', vErr);
     }
 
+    const isPartialCodOrder = String(fullOrder.payment_method || '').toLowerCase() === 'partial_cod' || Number(addr.advance_paid || 0) === 100;
+    const computedAdvance = addr.advance_paid != null ? Number(addr.advance_paid) : (isPartialCodOrder ? 100 : 0);
+    const computedBalance = addr.cod_balance != null
+      ? Number(addr.cod_balance)
+      : (isPartialCodOrder ? Math.max(0, Number(fullOrder.total_amount || 0) - 100) : 0);
+
     const emailResult = await sendOrderDeliveredInvoiceEmail({
       voucher: voucherData || undefined,
       orderId: String(fullOrder.id),
@@ -277,8 +289,8 @@ export async function POST(req: NextRequest) {
       total: Number(fullOrder.total_amount || 0),
       subtotal: Number(fullOrder.subtotal || fullOrder.total_amount || 0),
       paymentMethod: String(fullOrder.payment_method || 'cod'),
-      advancePaid: Number((fullOrder as any).advance_paid || (fullOrder.payment_method === 'partial_cod' ? 100 : 0)),
-      codBalance: Number((fullOrder as any).cod_balance || 0),
+      advancePaid: Number((fullOrder as any).advance_paid ?? computedAdvance),
+      codBalance: Number((fullOrder as any).cod_balance ?? computedBalance),
       trackingNumber: fullOrder.tracking_number,
       deliveryDate: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
       items: Array.isArray(fullOrder.items) ? fullOrder.items : [],

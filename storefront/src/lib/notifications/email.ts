@@ -144,7 +144,9 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
     return { ok: false, error: 'RESEND_API_KEY not configured' };
   }
 
+  const isPartialCod = payload.paymentMethod === 'partial_cod';
   const isCod = payload.paymentMethod === 'cod';
+  const codBalance = isPartialCod ? Math.max(0, Math.round(Number(payload.total || 0) - 100)) : Number(payload.total || 0);
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'Rare Ember <support@rareember.shop>';
   const shortOrderId = payload.orderId.slice(0, 8);
 
@@ -194,7 +196,13 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
             <div style="font-size: 12px; color: #737373; margin-top: 4px;">
               Courier Partner: <strong>Delhivery Air Express</strong> (Insured)
             </div>
-            ${isCod ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px;">💵 Cash on Delivery: Please keep ₹${payload.total} ready in Cash or UPI QR upon delivery.</div>` : ''}
+            ${
+              isPartialCod
+                ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px;">⚡ Partial COD Booked: ₹100 Advance Paid Online (UPI) • Keep remaining <strong>₹${codBalance}</strong> ready in Cash or UPI QR upon delivery.</div>`
+                : isCod
+                ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px;">💵 Cash on Delivery: Please keep ₹${payload.total} ready in Cash or UPI QR upon delivery.</div>`
+                : ''
+            }
           </div>
 
           <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px;">
