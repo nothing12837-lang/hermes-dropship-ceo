@@ -129,7 +129,7 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        const newStatus = isPartialCod ? 'partial_paid_cod_pending' : 'paid';
+        const newStatus = 'paid';
         const codBalance = isPartialCod ? Math.max(0, Math.round(Number(order.total_amount || 0) - 100)) : 0;
         const advancePaid = isPartialCod ? 100 : Number(order.total_amount || 0);
         const paymentId = event.payload?.payment?.entity?.id || null;

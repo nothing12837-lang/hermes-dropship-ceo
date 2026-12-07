@@ -957,7 +957,7 @@ export async function fulfillQikinkOrder(
   } else {
     // Graceful queue: Save status for admin review / auto-retry so order is never lost
     const queueId = `QUEUE_${cleanOrderNum}`;
-    const queueStatus = (isCod && !isPartialCod) ? 'pending_cod' : (isPartialCod ? 'partial_paid_cod_pending' : 'paid');
+    const queueStatus = (isCod && !isPartialCod) ? 'pending_cod' : 'paid';
 
     await supabase.rpc('update_order_fulfillment', {
       p_order_id: String(order.id),

@@ -656,7 +656,7 @@ export async function POST(req: NextRequest) {
 
     const advancePaid = isPartialCod ? 100 : (isCod ? 0 : chargedTotal);
     const codBalance = isPartialCod ? Math.max(0, chargedTotal - 100) : (isCod ? chargedTotal : 0);
-    const orderStatus = isPartialCod ? 'partial_paid_cod_pending' : (isCod ? 'pending_cod' : 'pending');
+    const orderStatus = (isCod && !isPartialCod) ? 'pending_cod' : 'pending';
 
     const newOrder = {
       id: orderId,

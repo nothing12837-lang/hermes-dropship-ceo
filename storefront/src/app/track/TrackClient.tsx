@@ -50,7 +50,7 @@ function getStatusDetails(status: string, paymentMethod?: string) {
   const s = (status || 'pending').toLowerCase();
   const isCod = s.includes('cod') || paymentMethod === 'cod' || paymentMethod === 'partial_cod';
 
-  if (s === 'partial_paid_cod_pending') {
+  if (s === 'partial_paid_cod_pending' || (s === 'paid' && paymentMethod === 'partial_cod')) {
     return {
       label: 'Partial COD Booked (₹100 Paid)',
       badgeBg: 'bg-amber-500/15 text-amber-900 border-amber-500/30',
