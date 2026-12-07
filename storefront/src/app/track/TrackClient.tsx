@@ -383,7 +383,14 @@ export function TrackClient() {
         )}
 
         {/* Results Section */}
-        {looked && (
+        {loading ? (
+          <div className="rounded-2xl bg-white border border-black/[0.08] p-10 text-center shadow-sm flex flex-col items-center gap-3">
+            <div className="w-7 h-7 rounded-full border-2 border-neutral-200 border-t-[#FF4D24] animate-spin" />
+            <p className="text-xs font-bold text-neutral-600 uppercase tracking-wider font-mono">
+              Syncing live fulfillment &amp; courier status…
+            </p>
+          </div>
+        ) : looked && (
           <div>
             {errorMessage ? (
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold mb-6 flex items-center gap-2">
