@@ -218,10 +218,10 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1649) price = 1649;
     if (compare < 2699) compare = 2699;
   }
-  // 3. 320 GSM Acid Wash Fleece Hoodie (Skull & Dragon): min ₹1,499 (M.R.P. ₹2,499)
+  // 3. 320 GSM Acid Wash Fleece Hoodie (Skull & Dragon 32493953): min ₹1,699 (M.R.P. ₹2,699)
   else if (pid.includes('32493953') || (pid.includes('hoodie') && (pid.includes('acid') || title.includes('acid')))) {
-    if (price === 1789 || price < 1499) price = 1499;
-    if (compare < 2499) compare = 2499;
+    if (price === 1789 || price < 1699) price = 1699;
+    if (compare < 2699) compare = 2699;
   }
   // 4. Heavy Fleece Hoodies: Cyber Designer (₹1,329) & Heavyweight Tiger (₹1,349)
   else if (pid.includes('32493470') || title.includes('pullover')) {
@@ -241,16 +241,21 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1299) price = 1299;
     if (compare < 2299) compare = 2299;
   }
-  // 6. 260 GSM French Terry Cotton Oversized Tee (Not Today): min ₹759 (M.R.P. ₹1,399)
+  // 6a. High-print-cost 260 GSM French Terry Oversized Tee (Not Today 32476620): min ₹849 (M.R.P. ₹1,499)
+  else if (pid.includes('32476620') || title.includes('not today')) {
+    if (price < 849) price = 849;
+    if (compare < 1499) compare = 1499;
+  }
+  // 6b. 260 GSM French Terry Cotton Oversized Tee (Apex Motorsport & other terry): min ₹759 (M.R.P. ₹1,399)
   else if (
-    pid.includes('64953544') || pid.includes('32476620') || title.includes('terry') || pid.includes('ut27') ||
+    pid.includes('64953544') || title.includes('terry') || pid.includes('ut27') ||
     pid.includes('32476438') || pid.includes('blank-acid-tee') || title.includes('acid') ||
     pid.includes('32476436') || pid.includes('ut58') || title.includes('tie dye') || title.includes('tie-dye')
   ) {
     if (price < 759) price = 759;
     if (compare < 1399) compare = 1399;
   }
-  // 6b. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹799 (M.R.P. ₹1,499)
+  // 6c. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹799 (M.R.P. ₹1,499)
   // Higher Qikink multi-stitch embroidery cost (₹472.50-514.50) + ₹100 shipping requires ₹799+ floor.
   else if (
     pid.includes('32476629') || title.includes('flame embroidered') || pid.includes('uc28')
@@ -258,13 +263,19 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 799) price = 799;
     if (compare < 1499) compare = 1499;
   }
-  // 7. 240 GSM Structured Cotton Drop-Shoulder Tees & Performance Mesh Jersey: min ₹669 (M.R.P. ₹1,299)
+  // 7a. Heavy-print 240 GSM Oversized Tees (Chrome Bengaluru 32476431 & Tokyo Street 32476332): min ₹749 (M.R.P. ₹1,399)
+  else if (
+    pid.includes('32476431') || title.includes('chrome bengaluru') ||
+    pid.includes('32476332') || title.includes('tokyo street')
+  ) {
+    if (price < 749) price = 749;
+    if (compare < 1399) compare = 1399;
+  }
+  // 7b. Remaining 240 GSM Structured Cotton Drop-Shoulder Tees & Performance Mesh Jersey: min ₹669 (M.R.P. ₹1,299)
   else if (
     pid.includes('64950694') || pid.includes('32476280') || pid.includes('uj35') ||
     title.includes('cyber sublimation') || title.includes('matrix') ||
     title.includes('oversized') || title.includes('mesh jersey') ||
-    pid.includes('32476431') || title.includes('chrome bengaluru') ||
-    pid.includes('32476332') || title.includes('tokyo street') ||
     pid.includes('blank-oversized-tee') ||
     pid.includes('us22') || pid.includes('ua22')
   ) {

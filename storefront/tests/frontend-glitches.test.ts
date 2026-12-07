@@ -63,14 +63,14 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(jersey.price).toBe(669);
     expect(jersey.compareAtPrice).toBe(1299);
 
-    // 240 GSM Unisex Oversized Standard T-Shirt (Both Sides): ₹669 (M.R.P. ₹1,299)
+    // 240 GSM Unisex Oversized Standard T-Shirt (Chrome Bengaluru 32476431): ₹749 (M.R.P. ₹1,399)
     const tee = enforcePriceFloor({
       id: 'qikink-32476431-unisex-oversized-standard-t-shirt',
       title: 'Rare Ember Unisex Oversized Standard T-Shirt',
       price: 499,
     } as any);
-    expect(tee.price).toBe(669);
-    expect(tee.compareAtPrice).toBe(1299);
+    expect(tee.price).toBe(749);
+    expect(tee.compareAtPrice).toBe(1399);
 
     // Gaming Pad / Desk Mat: ₹699 (M.R.P. ₹1,299)
     const pad = enforcePriceFloor({
@@ -147,14 +147,14 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(fullSleeve.price).toBe(799);
     expect(fullSleeve.compareAtPrice).toBe(1499);
 
-    // 240 GSM Oversized Acid Wash / Terry (Both Sides): min ₹759 (M.R.P. ₹1,399)
+    // 260 GSM Oversized Terry Tee (Not Today 32476620): min ₹849 (M.R.P. ₹1,499)
     const acidWash = enforcePriceFloor({
       id: 'qikink-32476620-acid-wash-tee',
       title: "Vintage Acid-Wash Oversized Heavyweight Tee",
       price: 699,
     } as any);
-    expect(acidWash.price).toBe(759);
-    expect(acidWash.compareAtPrice).toBe(1399);
+    expect(acidWash.price).toBe(849);
+    expect(acidWash.compareAtPrice).toBe(1499);
 
     // 320 GSM Crewneck Sweatshirt & Heavyweight Joggers (Both Sides): min ₹1,299 (M.R.P. ₹2,299)
     const sweatshirt = enforcePriceFloor({
@@ -448,7 +448,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     const acidHoodie = getProduct('32493953');
     expect(acidHoodie).toBeDefined();
     expect(acidHoodie?.title).toContain('Acid Washed Hoodie');
-    expect(acidHoodie?.price_inr).toBe(1499);
+    expect(acidHoodie?.price_inr).toBe(1699);
 
     const tigerHoodie = getProduct('32493938');
     expect(tigerHoodie).toBeDefined();

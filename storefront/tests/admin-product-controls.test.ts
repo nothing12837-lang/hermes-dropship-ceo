@@ -75,7 +75,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
       if (skull) {
         expect(skull.baseCost).toBeGreaterThanOrEqual(1110);
         expect(skull.landedCost).toBeGreaterThanOrEqual(1210);
-        expect(skull.netProfitPreGst).toBeLessThan(350);
+        expect(skull.netProfitPreGst).toBeGreaterThanOrEqual(400);
       }
       if (tiger) expect(tiger.baseCost).toBeGreaterThanOrEqual(620);
       if (designer) expect(designer.baseCost).toBeGreaterThanOrEqual(635);
