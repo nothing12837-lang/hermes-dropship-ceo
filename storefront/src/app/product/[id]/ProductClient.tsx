@@ -2638,7 +2638,7 @@ export function ProductClient({ product }: Props) {
                                     <span>Shoulder: <strong>{spec?.shoulder || '21"'}</strong></span>
                                   </div>
                                   <span className="text-[10px] text-neutral-500">
-                                    🧍 Model (5'10", 72kg) wears Size L
+                                    🧍 {spec?.modelFit || "Fit Ref: 5'10\", 72kg wears Size L"}
                                   </span>
                                 </div>
                               );

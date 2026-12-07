@@ -145,6 +145,14 @@ export default function ProductCard({
   const [imgFailed, setImgFailed] = useState(false);
   const resolvedSrc = resolveProductImage(id, imageUrl);
   const showImage = Boolean(resolvedSrc) && !imgFailed;
+  const hoverSrc = (() => {
+    if (!Array.isArray(images) || images.length === 0) return null;
+    const back = images.find((u) => u && u !== resolvedSrc && /Back_/i.test(u));
+    if (back) return back;
+    return images.find((u) => u && u !== resolvedSrc) || null;
+  })();
+  const hasBackHover = Boolean(hoverSrc && /Back_/i.test(hoverSrc));
+  const [hoverImgFailed, setHoverImgFailed] = useState(false);
   const isInStock = inStock !== false && (stock == null || stock > 0);
 
   const cleanSlug = (slug || id)
@@ -167,6 +175,7 @@ export default function ProductCard({
     if (!isApparelCard && (/\b(mat|pad|desk\s*mat|mouse\s*pad)\b|desk-mat/i.test(itemSearch))) return 'Quick View • 900×400mm Extended Surface';
     if (!isApparelCard && (/\b(mug|cup|drinkware)\b/i.test(itemSearch))) return 'Quick View • 330ml / 11 Oz Ceramic';
     if (!isApparelCard && (/\b(case|phone|iphone|samsung)\b/i.test(itemSearch))) return 'Quick View • Precision Drop Protection';
+    if (hasBackHover) return `Hovering Back Print • ${sizes?.length ? formatSizeRange(sizes) : 'Sizes XS–3XL'}`;
     if (sizes && sizes.length > 0) {
       return `Quick View • ${formatSizeRange(sizes)}`;
     }
@@ -234,17 +243,35 @@ export default function ProductCard({
               className="w-full h-full"
             />
           ) : showImage ? (
-            <Image
-              src={resolvedSrc as string}
-              alt={cleanTitle}
-              fill
-              priority={isLcpCandidate}
-              loading={isLcpCandidate ? undefined : 'lazy'}
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              quality={80}
-              className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
-              onError={() => setImgFailed(true)}
-            />
+            <>
+              <Image
+                src={resolvedSrc as string}
+                alt={cleanTitle}
+                fill
+                priority={isLcpCandidate}
+                loading={isLcpCandidate ? undefined : 'lazy'}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                quality={80}
+                className={`object-cover object-center transition-all duration-500 ease-out ${
+                  hoverSrc && !hoverImgFailed
+                    ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
+                    : 'group-hover:scale-[1.04]'
+                }`}
+                onError={() => setImgFailed(true)}
+              />
+              {hoverSrc && !hoverImgFailed && (
+                <Image
+                  src={hoverSrc}
+                  alt={`${cleanTitle} alternate view`}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  quality={80}
+                  className="object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500 ease-out"
+                  onError={() => setHoverImgFailed(true)}
+                />
+              )}
+            </>
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#F7F4EF] text-neutral-400">
               <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">Rare Ember</span>
