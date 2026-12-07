@@ -154,10 +154,10 @@ ${additionalImages ? additionalImages + '\n' : ''}      <g:brand>RareEmber</g:br
         <g:country>IN</g:country>
         <g:service>Express Air</g:service>
         <g:price>0.00 INR</g:price>
-        <g:min_handling_time>0</g:min_handling_time>
-        <g:max_handling_time>1</g:max_handling_time>
-        <g:min_transit_time>2</g:min_transit_time>
-        <g:max_transit_time>4</g:max_transit_time>
+        <g:min_handling_time>2</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>3</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:return_policy_label>7_day_returns</g:return_policy_label>
     </item>`;
