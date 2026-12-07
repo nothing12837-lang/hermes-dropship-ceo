@@ -100,8 +100,7 @@ export default function CheckoutPage() {
   const [pincodeInfo, setPincodeInfo] = useState<{ city: string; state: string; valid: boolean; error?: string } | null>(null);
   const pincodeTimerRef = useRef<NodeJS.Timeout | null>(null);
   const [hasSavedAddress, setHasSavedAddress] = useState(false);
-  // Default to 100% Prepaid UPI to protect cash flow and give ₹50 instant discount.
-  // COD is available via ₹100 Advance Booking (+₹49 handling fee).
+  // Default to 100% Prepaid UPI. Partial COD is available via ₹100 Advance Booking (₹0 handling fee).
   const [paymentMethod, setPaymentMethod] = useState<'online' | 'cod'>('online');
   const [showMobileSummary, setShowMobileSummary] = useState(false);
 
@@ -972,8 +971,8 @@ export default function CheckoutPage() {
                   ))}
                 </div>
                 <div className="pt-2 border-t border-white/10 flex justify-between text-xs text-neutral-300">
-                  <span>Prepaid Express Delivery:</span>
-                  <span className="text-emerald-400 font-bold">FREE ⚡</span>
+                  <span>Pan-India Courier Dispatch:</span>
+                  <span className="text-emerald-400 font-bold">INCLUDED (₹0 Extra)</span>
                 </div>
               </div>
             )}
@@ -1206,7 +1205,7 @@ export default function CheckoutPage() {
                     ) : pincodeInfo?.valid && pincodeInfo.city ? (
                       <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-500/30 text-emerald-900 text-xs flex items-center gap-1.5 font-bold">
                         <span>🟢</span>
-                        <span className="text-[11px]">Express Air to {pincodeInfo.city}, {pincodeInfo.state}</span>
+                        <span className="text-[11px]">Tracked Air to {pincodeInfo.city}, {pincodeInfo.state}</span>
                       </div>
                     ) : pincodeInfo && !pincodeInfo.valid ? (
                       <div className="p-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">

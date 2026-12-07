@@ -41,7 +41,7 @@ Only the following 8 products—created and verified with client artwork in Qiki
 | **5** | `32476620` | **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** | 260 GSM French Terry Cotton | ₹759 | ₹739 | ₹570.00 | **20.5%** | **24.9%** |
 | **6** | `32476280` | **Unisex Oversized Jersey — Cyber Sublimation Jersey** | 240 GSM Aeroknit Mesh | ₹669 | ₹659 | ₹507.00 | **20.7%** | **24.2%** |
 | **7** | `32476332` | **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** | 240 GSM Structured Cotton | ₹669 | ₹659 | ₹507.00 | **20.7%** | **24.2%** |
-| **8** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 240 GSM Structured Cotton | ₹669 | ₹659 | ₹507.00 | **20.7%** | **24.2%** |
+| **8** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 240 GSM Structured Cotton | ₹799 | ₹799 | ₹572.50–₹614.50 (incl. ₹100 shipping) | **16.0%–21.3% Net** | **20.1%–25.4% Pre-GST** |
 
 ### ⚙️ SYSTEM & COMPLIANCE SPECIFICATIONS
 - **Tax Invoice Supply Classification:** Courier COD Handling Fees are composite supply bundled with the principal garment under HSN `6109` (5% GST: 2.5% CGST + 2.5% SGST), not standalone 18% HSN `9968`.
@@ -49,4 +49,4 @@ Only the following 8 products—created and verified with client artwork in Qiki
 - **Product Gate Rule:** In code, all catalog exports must enforce `.filter((p) => p.is_printed === true && Boolean(p.qikinkClientProductId))`.
 - **Database Status:** Supabase `public.products` must keep non-printed rows set to `active = false`.
 - **Qikink Addition & Sync Invariant:** When instructed to add products from Qikink, ALWAYS KEEP all live drops currently available on the website, and ONLY add newly created custom-printed drops with client artwork created in Qikink client account `658581`. NEVER re-add old, discarded blanks or thin 180 GSM items.
-- **Clean Luxury Pricing Policy:** Never show tacky gimmicks like "₹10 OFF on UPI", "₹20 OFF on UPI", or "+₹49 Courier COD Fee". Display clean, authoritative luxury prices (₹669, ₹759, ₹1,329, ₹1,349, ₹1,499) with ₹0 COD handling fee.
+- **Clean Luxury Pricing Policy:** Never show tacky gimmicks like "₹10 OFF on UPI", "₹20 OFF on UPI", or "+₹49 Courier COD Fee". Display clean, authoritative luxury prices (₹669, ₹699, ₹759, ₹799, ₹1,329, ₹1,349, ₹1,499) with ₹100 domestic shipping included and ₹0 COD handling fee.

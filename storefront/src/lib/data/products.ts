@@ -250,6 +250,14 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 759) price = 759;
     if (compare < 1399) compare = 1399;
   }
+  // 6b. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹799 (M.R.P. ₹1,499)
+  // Higher Qikink multi-stitch embroidery cost (₹472.50-514.50) + ₹100 shipping requires ₹799+ floor.
+  else if (
+    pid.includes('32476629') || title.includes('flame embroidered') || pid.includes('uc28')
+  ) {
+    if (price < 799) price = 799;
+    if (compare < 1499) compare = 1499;
+  }
   // 7. 240 GSM Structured Cotton Drop-Shoulder Tees & Performance Mesh Jersey: min ₹669 (M.R.P. ₹1,299)
   else if (
     pid.includes('64950694') || pid.includes('32476280') || pid.includes('uj35') ||
@@ -257,7 +265,7 @@ export function enforcePriceFloor(p: Product): Product {
     title.includes('oversized') || title.includes('mesh jersey') ||
     pid.includes('32476431') || title.includes('chrome bengaluru') ||
     pid.includes('32476332') || title.includes('tokyo street') ||
-    pid.includes('32476629') || pid.includes('blank-oversized-tee') ||
+    pid.includes('blank-oversized-tee') ||
     pid.includes('us22') || pid.includes('ua22')
   ) {
     if (price < 669) price = 669;

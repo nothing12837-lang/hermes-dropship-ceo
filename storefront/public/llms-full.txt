@@ -35,7 +35,7 @@ Rare Ember designs and produces architectural, custom-printed Indian streetwear.
 | **7** | `32476620` | **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** | Textured French Terry Cotton | 260 GSM | ₹759 | XS, S, M, L, XL, XXL, 3XL |
 | **8** | `32476280` | **Unisex Oversized Jersey — Cyber Sublimation Jersey** | Double-Knit Aeroknit Performance Athletic Mesh | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
 | **9** | `32476332` | **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
-| **10** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | S, M, L, XL, XXL, 3XL |
+| **10** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 100% Super-Combed Structured Cotton | 240 GSM | ₹799 | S, M, L, XL, XXL, 3XL |
 | **11** | `32585577` | **Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry** | TriLayer French Terry Loop-Back Cotton-Rich Knit | 260 GSM | ₹759 | XS, S, M, L, XL, XXL, 3XL |
 | **12** | `32585584` | **Unisex Oversized Classic T-Shirt — Monolith Wings Edition** | 100% Super-Combed Bio-Washed Structured Cotton | 240 GSM | ₹699 | XS, S, M, L, XL, XXL |
 
