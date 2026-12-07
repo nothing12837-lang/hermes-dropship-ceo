@@ -184,6 +184,36 @@ export const EVERGREEN_COUPONS: Record<
     minOrder: 1499,
     desc: 'Flat ₹99 OFF on Streetwear Duo Bundles (₹1,499+)',
   },
+  CREATOR1: {
+    type: 'flat',
+    value: 50,
+    minOrder: 1329,
+    desc: 'Flat ₹50 OFF Creator Drop Privilege on Hoodies (₹1,329+)',
+  },
+  CREATOR2: {
+    type: 'flat',
+    value: 50,
+    minOrder: 1329,
+    desc: 'Flat ₹50 OFF Creator Drop Privilege on Hoodies (₹1,329+)',
+  },
+  CREATOR3: {
+    type: 'flat',
+    value: 50,
+    minOrder: 1329,
+    desc: 'Flat ₹50 OFF Creator Drop Privilege on Hoodies (₹1,329+)',
+  },
+  CREATOR4: {
+    type: 'flat',
+    value: 50,
+    minOrder: 1329,
+    desc: 'Flat ₹50 OFF Creator Drop Privilege on Hoodies (₹1,329+)',
+  },
+  CREATOR5: {
+    type: 'flat',
+    value: 50,
+    minOrder: 1329,
+    desc: 'Flat ₹50 OFF Creator Drop Privilege on Hoodies (₹1,329+)',
+  },
   BUILDER99: {
     type: 'flat',
     value: 99,

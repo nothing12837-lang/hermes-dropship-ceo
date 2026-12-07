@@ -436,6 +436,12 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     // BUNDLE150 requires 1899
     expect(validateCouponCode('BUNDLE150', 1199).valid).toBe(false);
     expect(validateCouponCode('BUNDLE150', 1899).valid).toBe(true);
+
+    // Creator tracking codes (CREATOR1-5) protect margins by requiring ₹1,329+ hoodie orders
+    expect(validateCouponCode('CREATOR1', 749).valid).toBe(false);
+    const cr = validateCouponCode('CREATOR1', 1329);
+    expect(cr.valid).toBe(true);
+    expect(cr.discountAmount).toBe(50);
   });
 
   it('safely excludes test passes and legacy custom drops blanks from direct lookup', () => {
