@@ -57,10 +57,10 @@ function SuccessInner() {
   const telemetryStages = (() => {
     const now = new Date();
     const d1 = new Date(now);
-    const d2 = new Date(now); d2.setHours(d2.getHours() + 10);
-    const d3 = new Date(now); d3.setDate(d3.getDate() + 1);
-    const d4 = new Date(now); d4.setDate(d4.getDate() + 2);
-    const d5 = new Date(now); d5.setDate(d5.getDate() + 4);
+    const d2 = new Date(now); d2.setDate(d2.getDate() + 1);
+    const d3 = new Date(now); d3.setDate(d3.getDate() + 2);
+    const d4 = new Date(now); d4.setDate(d4.getDate() + 3);
+    const d5 = new Date(now); d5.setDate(d5.getDate() + 7);
 
     const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     return [
@@ -68,7 +68,7 @@ function SuccessInner() {
         stageNum: 1,
         title: 'Order & Size Specs Locked',
         timing: 'Active Now (Just Now)',
-        desc: 'Your exact chest & garment measurements are locked in our production queue.',
+        desc: 'Your exact chest & garment measurements are queued for made-to-order crafting.',
         isActive: true,
         isDone: false,
         icon: '🔒',
@@ -76,43 +76,43 @@ function SuccessInner() {
       },
       {
         stageNum: 2,
-        title: '300 DPI Archival Print & Heat Curing',
-        timing: `Next • Within 6–12 Hours (${fmt(d2)})`,
-        desc: 'Precision DTF/Sublimation curing at 165°C for 50+ wash durability.',
+        title: 'Custom DTF / Sublimation Print & Curing',
+        timing: `Days 1–2 (${fmt(d2)})`,
+        desc: 'Precision archival print curing at 165°C for long-lasting wash durability.',
         isActive: false,
         isDone: false,
         icon: '🎨',
-        badge: 'Within 6–12 Hours',
+        badge: 'Days 1–2',
       },
       {
         stageNum: 3,
-        title: '240–380 GSM Fabric & Stitch Inspection',
-        timing: `Tomorrow (${fmt(d3)})`,
-        desc: '12-point manual quality check for zero loose threads or shade defects.',
+        title: 'Fabric & Stitch Quality Inspection',
+        timing: `Days 2–3 (${fmt(d3)})`,
+        desc: 'Manual quality inspection for print crispness and clean stitching before packing.',
         isActive: false,
         isDone: false,
         icon: '🧵',
-        badge: 'Tomorrow',
+        badge: 'Days 2–3',
       },
       {
         stageNum: 4,
-        title: 'BlueDart / Delhivery Airway Bill Generated',
-        timing: `Day 2 (${fmt(d4)})`,
-        desc: 'Insured express air dispatch with live SMS/WhatsApp AWB link.',
+        title: 'Courier Dispatch & Airway Bill Issued',
+        timing: `Days 2–3 (${fmt(d4)})`,
+        desc: 'Tracked BlueDart / Delhivery dispatch with live SMS/Email AWB tracking.',
         isActive: false,
         isDone: false,
         icon: '✈️',
-        badge: 'Day 2',
+        badge: 'Days 2–3 Dispatch',
       },
       {
         stageNum: 5,
         title: 'Doorstep Delivery',
-        timing: `Est. Delivery: +3 to 5 Days (${fmt(d5)})`,
-        desc: 'Backed by our 7-Day Easy Returns Guarantee.',
+        timing: `Est. 5–8 Business Days (${fmt(d5)})`,
+        desc: 'Backed by our 7-Day Defect & Misprint Protection (360° unboxing video covered).',
         isActive: false,
         isDone: false,
         icon: '📦',
-        badge: '+3 to 5 Days',
+        badge: 'Est. 5–8 Business Days',
       },
     ];
   })();
@@ -545,7 +545,7 @@ function SuccessInner() {
                 Original Tax Invoice / Bill of Supply
               </p>
               <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
-                Rare Ember Private Limited • Streetwear Division<br />
+                Rare Ember • Indian Streetwear Atelier<br />
                 Bangalore Hub, Karnataka — 562107<br />
                 Support: support@rareember.shop | +91 91182 11860
               </p>
@@ -663,7 +663,7 @@ function SuccessInner() {
       <GoogleCustomerReviewsOptIn
         orderId={orderId}
         email={customerEmail}
-        estimatedDeliveryDate={calculateEstimatedDeliveryDate(4)}
+        estimatedDeliveryDate={calculateEstimatedDeliveryDate(9)}
       />
     </main>
   );

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: "Rare Ember — 240 GSM Structured Cotton Tees & Acid Wash Hoodies India",
     template: "%s | Rare Ember",
   },
-  description: "Independent Indian streetwear engineered from 240 GSM combed cotton and architectural cuts. Directly sourced from verified makers with free express air delivery.",
+  description: "Independent Indian streetwear engineered from 240–260 GSM structured cotton and 320–400 GSM heavyweight fleece. Custom-printed to order with Pan-India tracked air delivery included.",
   keywords: [
     "Rare Ember",
     "Rare Ember store",
@@ -279,15 +279,15 @@ export default function RootLayout({
                   name: 'Does Rare Ember offer Cash on Delivery (COD) in India?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Yes, Cash on Delivery is available across 19,000+ PIN codes in India. Book with a ₹100 online booking advance via UPI, and pay the remaining balance at your doorstep upon delivery.',
+                    text: 'Yes, Cash on Delivery is available across 28,000+ PIN codes in India. Book with a ₹100 online booking advance via UPI, and pay the remaining balance at your doorstep upon delivery (₹0 COD surcharge).',
                   },
                 },
                 {
                   '@type': 'Question',
-                  name: 'How fast is express delivery across India?',
+                  name: 'How fast is delivery across India?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Orders are dispatched directly via BlueDart and Delhivery Air express hubs, reaching metro destinations within 2 to 4 business days.',
+                    text: 'Every piece is custom-printed to order in 2–3 business days and dispatched via BlueDart and Delhivery Air, reaching customers within 5 to 8 business days total across India.',
                   },
                 },
                 {
@@ -295,7 +295,7 @@ export default function RootLayout({
                   name: "What is Rare Ember's return and exchange policy?",
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'We offer a hassle-free 7-day doorstep replacement and return window for any sizing, transit, or defect issues through our automated returns desk.',
+                    text: 'We provide a 100% free replacement or full refund within 7 days of delivery for verified print/stitching defects, transit damage, or wrong items sent. Because pieces are printed to order, please check the Chest & Length size chart before ordering.',
                   },
                 },
                 {

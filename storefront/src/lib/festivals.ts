@@ -25,7 +25,7 @@ export const INDIAN_FESTIVALS: ScheduledFestival[] = [
     id: 'diwali_navratri',
     name: 'Navratri & Diwali (Deepawali)',
     greeting: '🪔 Happy Navratri & Happy Diwali Grand Festive Sale! ✨',
-    subheading: 'Celebrate the festive season of lights! 2–4 days express delivery across 19,000+ PIN codes with COD.',
+    subheading: 'Celebrate the festive season of lights! Tracked Pan-India delivery included across 28,000+ PIN codes.',
     couponCode: 'DIWALI100',
     discountDescription: 'Flat ₹100 OFF on orders above ₹1,299',
     discountType: 'flat',

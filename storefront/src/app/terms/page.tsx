@@ -46,9 +46,9 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">4. Shipping &amp; Delivery Policy</h2>
             <p>
-              • <b>Pan-India Delivery:</b> 2 to 4 business days via trusted logistics partners (BlueDart Air, Delhivery Express, India Post). Free shipping on all prepaid orders.<br />
-              • <b>Order Handling / Dispatch:</b> Orders are dispatched within 24 to 48 hours from our Bangalore fulfillment hub.<br />
-              • Real-time tracking links are provided via email and SMS immediately upon carrier scan.<br />
+              • <b>Pan-India Delivery:</b> Est. 5 to 8 business days total via BlueDart Air and Delhivery Express (includes 2–3 business days made-to-order atelier printing + 3–5 business days air transit). Domestic shipping (₹100 logistics cost) is included in pricing.<br />
+              • <b>Custom Crafting &amp; Dispatch:</b> Every graphic piece is custom-printed to order at our domestic print hubs (Tirupur / Bengaluru) within 2–3 business days.<br />
+              • Real-time tracking links are dispatched via email immediately upon carrier AWB generation.<br />
               • Review our complete <Link href="/shipping" className="text-[#E04F33] font-bold underline">Official Shipping Policy</Link> for detailed transit matrices across India.
             </p>
           </section>
@@ -56,7 +56,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">5. Returns, Replacements &amp; Refunds</h2>
             <p>
-              We provide a transparent <b>7-Day Easy Returns Policy</b>. If an item arrives damaged, defective, or with a sizing mismatch, submit a request on our <Link href="/returns" className="text-[#E04F33] font-bold underline">Returns Portal</Link> or email support@rareember.shop within 7 days of delivery with your Order ID for an immediate 1-to-1 doorstep exchange or full refund to your original payment method.
+              We provide a transparent <b>7-Day Defect &amp; Misprint Protection Policy</b>. Because each garment is custom-printed on demand, if an item arrives with a verified manufacturing defect, print flaw, transit damage, or wrong item/size sent by us, submit a request on our <Link href="/returns" className="text-[#E04F33] font-bold underline">Returns Portal</Link> or email support@rareember.shop within 7 days of delivery with a 360° unboxing video for a 100% free replacement reprint or full refund to your original payment method. Buyer-remorse / unwanted returns on custom-printed pieces are not eligible for free returns; size assistance swaps are handled at subsidized reprint cost.
             </p>
           </section>
 

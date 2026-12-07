@@ -495,10 +495,10 @@ export default function CartDrawer() {
                   <div className="mt-5 pt-4 border-t border-neutral-200 space-y-2.5">
                     <div className="bg-[#F4EFEA] rounded-xl p-3 border border-black/[0.08]">
                       <p className="text-xs font-bold text-[#12100E]">
-                        7-Day Returns
+                        7-Day Defect &amp; Misprint Protection
                       </p>
                       <p className="text-[11px] text-neutral-600 font-medium">
-                        Hassle-free 7-day returns and express air delivery.
+                        Free reprint or full refund for verified defects. Made-to-order in 5–8 business days total.
                       </p>
                     </div>
 
@@ -515,13 +515,13 @@ export default function CartDrawer() {
                     )}
 
                     <div className="flex justify-between text-xs text-neutral-600 font-medium">
-                      <span>Prepaid Delivery (Express Air)</span>
-                      <span className="text-emerald-700 font-bold">FREE</span>
+                      <span>Pan-India Courier Dispatch</span>
+                      <span className="text-emerald-700 font-bold">INCLUDED (₹0 Extra)</span>
                     </div>
 
                     <div className="flex justify-between text-xs text-neutral-600 font-medium">
                       <span>Doorstep COD Handling Fee</span>
-                      <span className="text-emerald-700 font-bold">FREE (₹0 Fee)</span>
+                      <span className="text-emerald-700 font-bold">WAIVED (₹0 Fee)</span>
                     </div>
 
                     {/* Dynamic Milestone Progress Bar */}
@@ -546,7 +546,7 @@ export default function CartDrawer() {
                       <div className="space-y-1.5 text-[11px]">
                         {subtotal < 1000 ? (
                           <div className="text-neutral-700 flex justify-between items-center">
-                            <span>• Active: <strong>Free Insured Express Air</strong></span>
+                            <span>• Included: <strong>Tracked Air Delivery (₹0 Extra)</strong></span>
                             <span className="text-[10px] text-amber-700 font-bold">First Order: Add ₹{1000 - subtotal} for ₹69 OFF + ₹70 Voucher</span>
                           </div>
                         ) : subtotal < 2000 ? (
@@ -574,11 +574,11 @@ export default function CartDrawer() {
                         Why Zero Customers Regret Their Fit
                       </p>
                       <div className="text-[10px] text-neutral-800 flex items-center justify-between gap-1 font-bold">
-                        <span>📏 Exact Chest Size Verified</span>
+                        <span>📏 Exact Chest Size Guide</span>
                         <span className="text-neutral-300">•</span>
                         <span>🧶 {cartFabricLabel}</span>
                         <span className="text-neutral-300">•</span>
-                        <span>🔄 Free 7-Day Size Swap</span>
+                        <span>🛡️ 7-Day Defect Shield</span>
                       </div>
                     </div>
                   </div>
@@ -599,7 +599,7 @@ export default function CartDrawer() {
                 </div>
 
                 <div className="text-[11px] text-emerald-800 font-bold bg-emerald-50/90 px-2.5 py-1.5 rounded-xl border border-emerald-200/80 mb-3 text-center">
-                  ⚡ Complimentary Express Air Delivery Across 29,000+ PIN Codes
+                  Courier Dispatch Included Across 28,000+ PIN Codes (Est. 5–8 Business Days)
                 </div>
 
                 <motion.button

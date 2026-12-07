@@ -8,8 +8,8 @@ export function ReturnsClient() {
   const searchParams = useSearchParams();
   const [orderId, setOrderId] = useState('');
   const [contact, setContact] = useState('');
-  const [reason, setReason] = useState('Size Mismatch (Need Different Size)');
-  const [preference, setPreference] = useState('Free Doorstep Replacement (Recommended)');
+  const [reason, setReason] = useState('Damaged / Defective Print or Stitching');
+  const [preference, setPreference] = useState('Free Defect Reprint (Print / Damage / Wrong Item)');
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [claimResult, setClaimResult] = useState<{
@@ -94,7 +94,7 @@ export function ReturnsClient() {
           7-Day Easy Returns Policy
         </h1>
         <p className="text-sm text-neutral-600 mt-3 leading-relaxed">
-          Wrong size? Defective print? Damaged in courier? We make it right immediately with <b>7-Day Easy Returns</b> or full refund.
+          Defective print, transit damage, or wrong item sent? Submit an unboxing video/photo within <b>7 days of delivery</b> for a 100% free reprint or full refund.
         </p>
       </div>
 
@@ -114,9 +114,9 @@ export function ReturnsClient() {
           <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-900 flex items-center justify-center text-xl font-black mb-4">
             02
           </div>
-          <h3 className="text-base font-bold text-neutral-950 mb-2">Doorstep 1-to-1 Exchange</h3>
+          <h3 className="text-base font-bold text-neutral-950 mb-2">Free Defect Replacement</h3>
           <p className="text-xs text-neutral-600 leading-relaxed">
-            For size exchanges, simply hand over the original unworn piece with tags intact to the courier partner upon delivery.
+            For verified print defects, stitching flaws, or wrong items delivered, share a 360° unboxing video within 7 days of delivery for a free reprint or refund.
           </p>
         </div>
 
@@ -152,7 +152,7 @@ export function ReturnsClient() {
             <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 text-center space-y-6 shadow-xl">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-900 border border-amber-500/30 text-xs font-black uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                🔒 110% Store Credit Reserved — Pending Courier Pickup Scan
+                🔒 100% Store Credit Reserved — Pending Verification
               </div>
 
               <div className="space-y-2">
@@ -165,7 +165,7 @@ export function ReturnsClient() {
               </div>
 
               <p className="text-sm text-neutral-700 max-w-xl mx-auto leading-relaxed font-medium">
-                Your ₹{claimResult.reservedCreditAmount || claimResult.storeCreditAmount} Store Credit (110% Value — 100% Order Value + 10% Bonus) has been generated and locked to Claim #{claimResult.claimId}! Our courier partner will pick up your unworn original piece (or verify your claim via our Support Desk), and your instant single-use voucher code will be activated and dispatched via Email &amp; WhatsApp immediately upon pickup scan.
+                Your ₹{claimResult.reservedCreditAmount || claimResult.storeCreditAmount} Store Credit (100% Order Value) has been reserved for Claim #{claimResult.claimId}. Please share your 360° unboxing video/photos on WhatsApp (+91 91182 11860) or support@rareember.shop so our team can verify your claim and activate your single-use voucher code.
               </p>
 
               {/* Security & Pickup Status Stepper */}
@@ -176,17 +176,17 @@ export function ReturnsClient() {
                     <span className="text-xs font-bold text-neutral-900">1. Claim Reserved</span>
                   </div>
                   <p className="text-[11px] text-neutral-500 leading-tight">
-                    110% Store credit amount cryptographically generated &amp; secured.
+                    100% Store credit amount cryptographically generated &amp; secured.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 shadow-xs">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="w-5 h-5 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-black flex items-center justify-center">⚡</span>
-                    <span className="text-xs font-bold text-amber-950">2. Courier Pickup</span>
+                    <span className="text-xs font-bold text-amber-950">2. Verification Step</span>
                   </div>
                   <p className="text-[11px] text-amber-800 leading-tight">
-                    Courier scans unworn original garment at your doorstep.
+                    Team verifies unboxing evidence / pickup scan within 24 hours.
                   </p>
                 </div>
 
@@ -314,10 +314,10 @@ export function ReturnsClient() {
                   onChange={(e) => setPreference(e.target.value)}
                   className="w-full px-4 py-3 text-sm rounded-xl border border-black/15 bg-neutral-50/70 text-neutral-900 outline-none focus:border-[#FF4D24] focus:bg-white focus:ring-2 focus:ring-[#FF4D24]/10 transition-all font-medium cursor-pointer"
                 >
-                  <option value="Doorstep 1-to-1 Exchange (Hand over original piece)">Doorstep 1-to-1 Exchange (Hand over original piece to courier)</option>
-                  <option value="Free Defect Reprint (For Print/Fabric Defects)">Free Defect Reprint (100% Free for Defective Print/Tear)</option>
-                  <option value="Store Credit + 10% Extra Bonus">Store Credit + 10% Extra Bonus Coupon</option>
-                  <option value="Full Refund to Bank / UPI">Full Refund (to Bank / UPI)</option>
+                  <option value="Free Defect Reprint (Print / Damage / Wrong Item)">Free Defect Reprint (100% Free for Print/Fabric Defect or Wrong Item)</option>
+                  <option value="100% Store Credit Voucher (Verified Defect Claims)">100% Store Credit Voucher (Upon Claim Verification)</option>
+                  <option value="Full Refund to Bank / UPI (Verified Defect / Transit Loss)">Full Refund to Original Source (Verified Defect / Transit Loss)</option>
+                  <option value="Subsidized Size Reprint Assistance (Buyer Selected Wrong Size)">Subsidized Size Reprint Assistance (Customer-Selected Size Error)</option>
                 </select>
               </div>
             </div>
@@ -340,7 +340,7 @@ export function ReturnsClient() {
                 <strong className="font-mono text-[11px] uppercase tracking-wider text-neutral-900">Defects &amp; Damage:</strong> Verified via WhatsApp photo — 100% free reprint dispatched immediately at zero cost.
               </div>
               <div>
-                <strong className="font-mono text-[11px] uppercase tracking-wider text-neutral-900">Size Exchanges:</strong> 1-to-1 doorstep handover required. Original unworn garment with tags intact must be handed to the courier partner upon delivery.
+                <strong className="font-mono text-[11px] uppercase tracking-wider text-neutral-900">Made-to-Order Sizing:</strong> Every garment is printed fresh to order — please check chest measurements before checkout. Buyer-selected size mistakes can request subsidized reprint assistance within 7 days of delivery.
               </div>
             </div>
 
@@ -362,7 +362,7 @@ export function ReturnsClient() {
             Why 7-Day Returns Guarantee?
           </h2>
           <p className="text-xs text-neutral-600 leading-relaxed">
-            All Rare Ember garments and creator drops are custom-produced on premium heavyweight blanks at our domestic print factory. Traditional returns take 10–14 days and cost customers reverse courier charges. Instead, our <b>7-Day Easy Returns Guarantee</b> provides an instant resolution or full refund directly to your doorstep with zero friction whenever there is an issue.
+            Every Rare Ember garment is custom-printed to order at our domestic ateliers. If an item arrives with a print flaw, stitching defect, transit damage, or wrong size/item sent by us, our <b>7-Day Defect &amp; Misprint Protection</b> provides a 100% free reprint or full refund once verified.
           </p>
         </div>
 
@@ -372,7 +372,8 @@ export function ReturnsClient() {
           </h2>
           <ul className="text-xs text-neutral-600 space-y-2 list-disc pl-5 leading-relaxed">
             <li><b>Factory Defects or Damage:</b> For 100% free instant replacement on any transit or print defect, please record a quick 360° unboxing video showing the shipping label.</li>
-            <li><b>Size Mismatches:</b> To prevent duplicate inventory waste, size exchanges require a 1-to-1 physical handover of the original unworn garment with tags intact to the courier upon delivery of the new size.</li>
+            <li><b>Wrong Item or Size Sent by Us:</b> Free replacement reprint of the correct item/size with zero extra cost once verified via unboxing video or photo.</li>
+            <li><b>Buyer-Selected Wrong Size / Remorse:</b> Because garments are printed individually per order, free returns are not offered for buyer-selected size errors or change of mind. Unworn items within 7 days of delivery qualify for subsidized size-reprint assistance via support@rareember.shop.</li>
           </ul>
         </div>
 
@@ -381,7 +382,7 @@ export function ReturnsClient() {
             Refund Processing Timelines
           </h2>
           <ul className="text-xs text-neutral-600 space-y-2 list-disc pl-5 leading-relaxed">
-            <li><b>Prepaid Orders (UPI, Cards, NetBanking):</b> Refunds are credited back to your original source account within 24–48 hours via Razorpay.</li>
+            <li><b>Prepaid Orders (UPI, Cards, NetBanking):</b> Approved refunds are initiated within 24–48 hours and settle to your original source account in 5–7 business days via Razorpay.</li>
             <li><b>Cash on Delivery (COD) Orders:</b> Once your claim is approved, refunds are sent directly via instant UPI transfer (Google Pay, PhonePe, Paytm) or bank NEFT.</li>
           </ul>
         </div>
@@ -400,7 +401,7 @@ export function ReturnsClient() {
             Need Immediate Assistance?
           </h2>
           <p className="text-xs text-neutral-600 leading-relaxed">
-            Our 24/7 customer care concierge is available in the bottom corner of your screen, or reach our direct care desk:
+            Reach our support team directly (Mon–Sat, 9 AM – 8 PM IST) via ticket desk, email, or WhatsApp:
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a

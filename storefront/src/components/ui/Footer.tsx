@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { COPY } from '@/lib/data/copy';
-import { GoogleCustomerReviewsBadge } from '@/components/google/GoogleCustomerReviewsBadge';
 
 export default function Footer() {
   return (
@@ -66,9 +65,8 @@ export default function Footer() {
 
             <div className="flex flex-wrap items-center gap-2 pt-2">
               <span className="inline-flex items-center px-3 py-1 rounded bg-white/5 border border-white/10 text-white/70 text-[11px] font-medium">
-                Pan-India Express Air Dispatch • Free Prepaid Delivery
+                Pan-India Tracked Air Dispatch • Courier Included (₹0 Extra)
               </span>
-              <GoogleCustomerReviewsBadge variant="inline" />
             </div>
           </div>
 

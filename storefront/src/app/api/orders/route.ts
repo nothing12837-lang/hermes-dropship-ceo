@@ -319,14 +319,64 @@ export async function POST(req: NextRequest) {
     // the COD guards and triggered an unpaid dispatch to the print factory.
     const rawPaymentMethod =
       typeof body.payment_method === 'string' ? body.payment_method.trim().toLowerCase() : '';
-    if (!['cod', 'prepaid', 'online'].includes(rawPaymentMethod)) {
+    if (!['cod', 'partial_cod', 'prepaid', 'online'].includes(rawPaymentMethod)) {
       return NextResponse.json(
         { error: 'Unsupported payment method. Use "cod", "partial_cod", or "prepaid".' },
         { status: 400 }
       );
     }
+
+    // Direct zero-advance COD orders must present a valid cryptographic 6-digit email OTP verification token
+    // issued by /api/cod-otp/verify (unless invoked by authenticated founder admin).
+    if (rawPaymentMethod === 'cod' && !isAdmin(req)) {
+      const otpSecret = process.env.COD_OTP_SECRET || process.env.ADMIN_SECRET;
+      const providedToken = typeof body.codVerifiedToken === 'string' ? body.codVerifiedToken.trim() : '';
+      const orderEmail = normalizeEmail(body.email);
+      const orderPhone = String(body.phone || body.address?.phone || '').replace(/\D/g, '').slice(-10);
+
+      if (!otpSecret) {
+        return NextResponse.json(
+          { error: 'Please complete Partial COD (₹100 Advance) or Online UPI checkout.' },
+          { status: 400 }
+        );
+      }
+
+      const tokenParts = providedToken.split(':');
+      if (
+        tokenParts.length !== 5 ||
+        tokenParts[0] !== 'cod-verified' ||
+        tokenParts[1] !== orderEmail ||
+        tokenParts[2] !== orderPhone
+      ) {
+        return NextResponse.json(
+          { error: 'COD orders require 6-digit email OTP verification or ₹100 advance booking at checkout.' },
+          { status: 400 }
+        );
+      }
+
+      const tokenTs = Number(tokenParts[3]);
+      if (!Number.isFinite(tokenTs) || Date.now() - tokenTs > 30 * 60 * 1000) {
+        return NextResponse.json(
+          { error: 'COD OTP verification expired. Please request a fresh verification code.' },
+          { status: 400 }
+        );
+      }
+
+      const expectedSig = crypto
+        .createHmac('sha256', otpSecret)
+        .update(`cod-verified:${tokenParts[1]}:${tokenParts[2]}:${tokenTs}`)
+        .digest('hex');
+      const sigA = Buffer.from(expectedSig, 'utf8');
+      const sigB = Buffer.from(tokenParts[4], 'utf8');
+      if (sigA.length !== sigB.length || !crypto.timingSafeEqual(sigA, sigB)) {
+        return NextResponse.json(
+          { error: 'Invalid COD OTP verification signature.' },
+          { status: 400 }
+        );
+      }
+    }
     const isCod = rawPaymentMethod === 'cod' || rawPaymentMethod === 'partial_cod';
-    const isPartialCod = rawPaymentMethod === 'partial_cod';
+    const isPartialCod = rawPaymentMethod === 'partial_cod' || body.payment_type === 'partial_cod' || Number(body.advance_paid || 0) === 100;
     const paymentMethod = isPartialCod ? 'partial_cod' : (isCod ? 'cod' : 'prepaid');
 
     const email = normalizeEmail(body.email);
@@ -334,16 +384,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
     }
 
-    // Enforce Partial COD: Free / zero-advance COD is permanently discontinued.
-    if (isCod) {
-      const advance = Number(body.advance_paid || 0);
-      const isPartialCod = advance === 100 || body.payment_type === 'partial_cod';
+    // Enforce Partial COD & Razorpay payment verification: direct /api/orders POST cannot bypass
+    // Razorpay ₹100 advance capture unless invoked by authenticated founder admin.
+    if (isCod && !isAdmin(req)) {
       if (!isPartialCod) {
         return NextResponse.json(
-          { error: 'Zero-advance Cash on Delivery is discontinued. Cash on Delivery orders require a ₹100 booking advance paid online via UPI.' },
+          { error: 'Zero-advance Cash on Delivery is discontinued. Please use ₹100 Advance Booking or Prepaid UPI at checkout.' },
           { status: 400 }
         );
       }
+      return NextResponse.json(
+        { error: 'Partial COD orders must be completed through Razorpay checkout (/api/checkout).' },
+        { status: 400 }
+      );
     }
 
     // Validate checkout items schema and bounded quantities
@@ -636,7 +689,7 @@ export async function POST(req: NextRequest) {
         user_id: verifiedUserId,
         stripe_session_id: orderRef,
         total_amount: chargedTotal,
-        status: isCod ? 'pending_cod' : 'pending',
+        status: orderStatus,
         payment_method: paymentMethod,
         items: enrichedItems,
         subtotal: calculatedSubtotal,
@@ -714,10 +767,8 @@ export async function POST(req: NextRequest) {
     // protecting against ₹345 RTO dead-inventory losses. Prepaid orders dispatch immediately!
     if (isTestOrder(newOrder)) {
       console.log(`[Orders API] Order ${finalOrderId} identified as test/temp order. Skipping Qikink factory dispatch.`);
-    } else if (isCod) {
-      console.log(`[Orders API] Dispatching COD Order ${finalOrderId} to Qikink manufacturing hub.`);
-      // Await, never fire-and-forget: serverless freezes the function once
-      // the response returns, which can kill the factory call mid-flight.
+    } else if (isAdmin(req) && isCod && !isPartialCod) {
+      console.log(`[Orders API] Dispatching Admin-approved COD Order ${finalOrderId} to Qikink manufacturing hub.`);
       await fulfillQikinkOrder(sb, finalOrderId, newOrder).then((res) => {
         if (res.ok) console.log(`[Orders API] COD Order ${finalOrderId} transmitted to Qikink: ${res.qikinkOrderId}`);
         else console.warn(`[Orders API] COD Order ${finalOrderId} Qikink dispatch failed: ${res.reason}`);

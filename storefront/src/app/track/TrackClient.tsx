@@ -120,11 +120,10 @@ function getStatusDetails(status: string, paymentMethod?: string) {
 function getEstimatedDeliveryDate(createdAt: string): string {
   const d = new Date(createdAt);
   const baseTime = isNaN(d.getTime()) ? Date.now() : d.getTime();
-  const deliveryDate = new Date(baseTime + 4 * 86400000);
-  const day = deliveryDate.getDate();
-  const month = deliveryDate.toLocaleString('en-IN', { month: 'short' });
-  const year = deliveryDate.getFullYear();
-  return `Arriving by ${day}-${month}-${year}`;
+  const minDate = new Date(baseTime + 5 * 86400000);
+  const maxDate = new Date(baseTime + 8 * 86400000);
+  const fmt = (dt: Date) => `${dt.getDate()}-${dt.toLocaleString('en-IN', { month: 'short' })}`;
+  return `Est. Delivery: ${fmt(minDate)} – ${fmt(maxDate)}`;
 }
 
 export function TrackClient() {
@@ -377,7 +376,7 @@ export function TrackClient() {
                     },
                     {
                       title: 'Delivered to Doorstep',
-                      desc: 'Handed over at doorstep. 7-Day Easy Returns Guarantee active.',
+                      desc: 'Handed over at doorstep. 7-Day Defect & Misprint Protection active.',
                       label: 'Doorstep',
                     },
                   ];
@@ -995,8 +994,8 @@ export function TrackClient() {
                       </div>
                     )}
                     <div className="flex justify-between text-neutral-600">
-                      <span>Express Air Shipping:</span>
-                      <span className="text-emerald-700 font-bold">FREE</span>
+                      <span>Pan-India Air Shipping:</span>
+                      <span className="text-emerald-700 font-bold">INCLUDED (₹0 Extra)</span>
                     </div>
                     <div className="flex justify-between text-base font-black text-neutral-950 pt-2 border-t-2 border-neutral-900">
                       <span>TOTAL PAYABLE:</span>
@@ -1013,7 +1012,7 @@ export function TrackClient() {
                 {/* Legal Footer & Signatory */}
                 <div className="mt-8 pt-5 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-neutral-500">
                   <div>
-                    <p className="font-bold text-neutral-700">Protected by Rare Ember 7-Day Easy Returns Guarantee</p>
+                    <p className="font-bold text-neutral-700">Protected by Rare Ember 7-Day Defect &amp; Misprint Protection</p>
                     <p className="mt-0.5">This is a system-generated official retail bill. Certified for domestic delivery.</p>
                   </div>
                   <div className="text-right flex flex-col items-end">

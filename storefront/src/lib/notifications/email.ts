@@ -186,10 +186,10 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
 
           <div style="background: #FFFBF5; border: 1px solid rgba(255, 77, 36, 0.2); border-radius: 16px; padding: 16px; margin-bottom: 24px;">
             <div style="font-size: 11px; font-weight: 900; color: #b45309; text-transform: uppercase; letter-spacing: 1px;">
-              ⚡ Estimated Doorstep Delivery
+              📦 Estimated Doorstep Delivery (Made-to-Order)
             </div>
             <div style="font-size: 15px; font-weight: 800; color: #161311; margin-top: 4px;">
-              3–5 Business Days • Express Air Dispatch
+              5–8 Business Days (2–3d Crafting + 3–5d Air Transit)
             </div>
             <div style="font-size: 12px; color: #737373; margin-top: 4px;">
               Courier Partner: <strong>Delhivery Air Express</strong> (Insured)
@@ -375,10 +375,10 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                 <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #737373; letter-spacing: 1px; margin-bottom: 4px;">
                   Seller / Supplier Details
                 </div>
-                <div style="font-weight: 800; font-size: 13px; color: #161311;">Rare Ember Private Limited</div>
+                <div style="font-weight: 800; font-size: 13px; color: #161311;">Rare Ember</div>
                 <div style="color: #525252; margin-top: 4px; line-height: 1.5;">
-                  Streetwear Division<br/>
-                  Near Ayappa Swami Temple, Bangalore, Karnataka - 562107
+                  Indian Streetwear Atelier<br/>
+                  Near Ayyappa Swami Temple, Bangalore, Karnataka - 562107
                 </div>
                 <div style="color: #525252; margin-top: 4px;"><strong>Tax Category:</strong> Composition / Micro-Enterprise D2C</div>
                 <div style="color: #525252; margin-top: 2px;"><strong>Support:</strong> support@rareember.shop</div>
@@ -429,8 +429,8 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                       </tr>
                     ` : ''}
                     <tr>
-                      <td style="color: #737373; padding-bottom: 6px;">Express Air Freight:</td>
-                      <td style="text-align: right; font-weight: bold; color: #059669; padding-bottom: 6px;">FREE</td>
+                      <td style="color: #737373; padding-bottom: 6px;">Pan-India Tracked Air Shipping:</td>
+                      <td style="text-align: right; font-weight: bold; color: #059669; padding-bottom: 6px;">INCLUDED (₹0 Extra)</td>
                     </tr>
                     <tr style="border-top: 2px solid #161311;">
                       <td style="padding-top: 8px; font-size: 14px; font-weight: 900; color: #161311;">Total Invoice Value:</td>
@@ -453,16 +453,16 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
           </div>
 
           ${payload.voucher ? `
-          <!-- Exclusive 90-Day VIP Collector Gift Voucher -->
+          <!-- Exclusive 60-Day VIP Collector Gift Voucher -->
           <div style="background: #0D0D0F; border: 2px solid #F59E0B; border-radius: 18px; padding: 24px 20px; margin-bottom: 24px; text-align: center; color: #FFFFFF; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
             <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #F59E0B; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">
-              🎁 90-Day VIP Collector Reward
+              🎁 60-Day VIP Collector Reward
             </div>
             <div style="font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: #FFFFFF; margin-bottom: 6px;">
               ₹${payload.voucher.amount} Wardrobe Voucher Unlocked
             </div>
             <p style="font-size: 12px; color: #D1D5DB; line-height: 1.6; margin: 0 auto 16px; max-width: 440px;">
-              Thank you for welcoming Rare Ember into your rotation. To celebrate your order, your exclusive ₹${payload.voucher.amount} gift voucher is active for the next 90 days on any drop of ₹${payload.voucher.minOrderValue || 669}+.
+              Thank you for welcoming Rare Ember into your rotation. To celebrate your order, your exclusive ₹${payload.voucher.amount} gift voucher is active for the next 60 days on any drop of ₹${payload.voucher.minOrderValue || 669}+.
             </p>
             <div style="background: rgba(255, 255, 255, 0.05); border: 1.5px dashed #F59E0B; border-radius: 12px; padding: 14px 20px; display: inline-block; margin-bottom: 14px;">
               <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #F59E0B; font-weight: 800; margin-bottom: 4px;">Single-Use Voucher Code</div>
@@ -521,8 +521,8 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                   Merchant ID: 5885607413 • 100% Verified Buyer Protection
                 </div>
               </div>
-              <a href="https://g.page/r/rareember/review" target="_blank" style="background: #0284C7; color: #ffffff; text-decoration: none; font-size: 11px; font-weight: 800; padding: 8px 14px; border-radius: 8px; white-space: nowrap;">
-                Rate on Google ➔
+              <a href="https://www.rareember.shop/track?orderId=${payload.orderId}&email=${encodeURIComponent(payload.email)}#review" style="background: #0284C7; color: #ffffff; text-decoration: none; font-size: 11px; font-weight: 800; padding: 8px 14px; border-radius: 8px; white-space: nowrap;">
+                Leave Verified Review ➔
               </a>
             </div>
           </div>
@@ -538,7 +538,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
           <div style="border-top: 1px solid #f0ede8; padding-top: 20px; text-align: center; font-size: 11px; color: #a3a3a3; line-height: 1.6;">
             <strong>Authorized Signatory — Rare Ember Support Desk</strong><br/>
             This is an authentic, computer-generated Tax Invoice issued in compliance with Indian GST laws.<br/>
-            🛡️ <strong>7-Day Easy Returns Guarantee active.</strong> For any sizing or manufacturing assistance, WhatsApp: <strong>+91 91182 11860</strong>
+            🛡️ <strong>7-Day Defect &amp; Misprint Protection active.</strong> Need help? WhatsApp: <strong>+91 91182 11860</strong>
           </div>
 
         </div>
@@ -670,7 +670,7 @@ export async function sendCodOtpEmail(payload: {
               Confirm Cash on Delivery Order
             </h1>
             <p style="font-size: 13px; color: #52525B; line-height: 1.5; margin: 0;">
-              Hello ${payload.name || 'there'}, please use this one-time security code to verify your delivery address and lock in your order with zero advance payment.
+              Hello ${payload.name || 'there'}, please use this one-time security code to verify your delivery details for your Cash on Delivery request.
             </p>
           </div>
 
@@ -740,7 +740,7 @@ export async function sendReturnClaimConfirmationEmail(payload: {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${isCreditActive ? `Store Credit Issued: ${payload.storeCreditCode}` : isCreditPending ? `110% Store Credit Reserved: #${payload.claimId}` : `Return Request Logged: #${payload.claimId}`} — Rare Ember</title>
+        <title>${isCreditActive ? `Store Credit Issued: ${payload.storeCreditCode}` : isCreditPending ? `Store Credit Reserved: #${payload.claimId}` : `Claim Logged: #${payload.claimId}`} — Rare Ember</title>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #FAF8F5; margin: 0; padding: 32px 16px; color: #0D0D0F;">
         <div style="max-width: 540px; margin: 0 auto; background: #FFFFFF; border-radius: 20px; border: 1px solid rgba(13, 13, 15, 0.08); padding: 36px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
@@ -755,18 +755,18 @@ export async function sendReturnClaimConfirmationEmail(payload: {
 
           <div style="text-align: center; margin-bottom: 24px;">
             <div style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); color: #065F46; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">
-              ${isCreditActive ? '🎉 Instant Store Credit Active' : isCreditPending ? '🔒 110% Store Credit Reserved (Pending Pickup)' : 'Claim Received &amp; Logged'}
+              ${isCreditActive ? '🎉 Store Credit Voucher Active' : isCreditPending ? '🔒 Store Credit Reserved (Pending Verification)' : 'Claim Received &amp; Logged'}
             </div>
             <h1 style="font-size: 22px; font-weight: 800; color: #0D0D0F; margin: 0 0 8px 0; letter-spacing: -0.02em;">
-              ${isCreditActive ? `₹${payload.storeCreditAmount} Store Credit Voucher Issued!` : isCreditPending ? `₹${payload.storeCreditAmount} Store Credit Locked to Account` : "We&#39;ve Got You Covered"}
+              ${isCreditActive ? `₹${payload.storeCreditAmount} Store Credit Voucher Issued!` : isCreditPending ? `₹${payload.storeCreditAmount} Store Credit Reserved` : "Claim Received &amp; Under Review"}
             </h1>
             <p style="font-size: 13px; color: #52525B; line-height: 1.5; margin: 0;">
               ${
                 isCreditActive
-                  ? `Hello ${payload.name || 'there'}, your 110% store credit voucher is now active! Use your single-use code below on any drop.`
+                  ? `Hello ${payload.name || 'there'}, your 100% store credit voucher is now active! Use your single-use code below on any drop.`
                   : isCreditPending
-                  ? `Hello ${payload.name || 'there'}, your ₹${payload.storeCreditAmount} Store Credit (110% Value) has been generated and locked to your account! Our courier partner will pick up your unworn original piece (or verify your claim via our Support Desk), and your instant voucher code will be activated via Email & WhatsApp immediately upon pickup scan.`
-                  : `Hello ${payload.name || 'there'}, your request for Order <strong>#${payload.orderId}</strong> has been logged. Our customer support team will review and contact you on WhatsApp/phone within 24 hours.`
+                  ? `Hello ${payload.name || 'there'}, your ₹${payload.storeCreditAmount} Store Credit (100% Order Value) is reserved for Claim #${payload.claimId}. Please share your 360° unboxing video/photos on WhatsApp (+91 91182 11860) or support@rareember.shop so our team can verify and activate your voucher.`
+                  : `Hello ${payload.name || 'there'}, your claim for Order <strong>#${payload.orderId}</strong> has been logged. Please share a quick unboxing video/photo on WhatsApp (+91 91182 11860) or reply here for priority resolution within 24 hours.`
               }
             </p>
           </div>
@@ -776,7 +776,7 @@ export async function sendReturnClaimConfirmationEmail(payload: {
               ? `
           <div style="background: #0D0D0F; border-radius: 16px; padding: 24px 16px; text-align: center; margin-bottom: 24px; border: 1px solid rgba(245, 158, 11, 0.3);">
             <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px;">
-              Your 10% Bonus Voucher Code
+              Your Store Credit Voucher Code
             </div>
             <div style="font-size: 26px; font-weight: 900; letter-spacing: 0.15em; color: #FFFFFF; font-family: ui-monospace, SFMono-Regular, monospace;">
               ${payload.storeCreditCode}
@@ -969,7 +969,7 @@ export async function sendVoucherReminderEmail(
               ${code}
             </div>
             <div style="font-size: 13px; color: #10B981; font-weight: 800; margin-bottom: 4px;">
-              Flat ₹${amount} OFF on Orders of ₹999+
+              Flat ₹${amount} OFF on Orders of ₹669+
             </div>
             <div style="font-size: 11px; color: #9CA3AF;">
               Valid till <strong style="color: #FFFFFF;">${expiry}</strong>

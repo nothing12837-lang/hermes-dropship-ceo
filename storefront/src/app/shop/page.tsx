@@ -93,7 +93,7 @@ const shopFaqSchema = {
       name: 'What are your delivery timelines across India?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We provide complimentary express air shipping across 29,000+ PIN codes in India via BlueDart Air and Delhivery. Orders are prepared within 24 to 48 hours and arrive at your doorstep within 3 to 5 business days with full milestone tracking.',
+        text: 'Pan-India tracked air shipping (₹100 courier value baked into pricing, ₹0 extra at checkout) is included across 28,000+ PIN codes in India via BlueDart Air and Delhivery. Pieces are custom-printed in 2–3 business days and delivered within 5 to 8 business days total.',
       },
     },
     {
@@ -183,7 +183,7 @@ function ShopInner() {
             All Garments &amp; Graphic Drops
           </h1>
           <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-2 font-medium">
-            Crafted for the rare, never the crowd. 240 to 400 GSM factory-verified architectural silhouettes with museum-grade archival prints and free express air delivery.
+            Crafted for the rare, never the crowd. 240 to 400 GSM architectural silhouettes with high-density archival prints and Pan-India shipping included.
           </p>
 
           

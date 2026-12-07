@@ -65,9 +65,9 @@ export default function PincodeChecker() {
             city: po.District || po.Name,
             state: po.State,
             serviceable: true,
-            deliveryDate: calculateDeliveryDate(4),
+            deliveryDate: `${calculateDeliveryDate(5)} – ${calculateDeliveryDate(8)}`,
             codAvailable: true,
-            stockStatus: 'Ready for Express Air Dispatch',
+            stockStatus: 'Made-to-Order (2–3d Print + 3–5d Air Transit)',
           };
           setResult(checkRes);
           localStorage.setItem('rareember_pincode', clean);
@@ -78,9 +78,9 @@ export default function PincodeChecker() {
             city: 'Pan-India Delivery Hub',
             state: 'India',
             serviceable: true,
-            deliveryDate: calculateDeliveryDate(4),
+            deliveryDate: `${calculateDeliveryDate(5)} – ${calculateDeliveryDate(8)}`,
             codAvailable: true,
-            stockStatus: 'Express Courier Serviceable',
+            stockStatus: 'Made-to-Order (Est. 5–8 Business Days)',
           };
           setResult(checkRes);
           localStorage.setItem('rareember_pincode', clean);
@@ -92,9 +92,9 @@ export default function PincodeChecker() {
           city: 'Standard Delivery Hub',
           state: 'India',
           serviceable: true,
-          deliveryDate: calculateDeliveryDate(4),
+          deliveryDate: `${calculateDeliveryDate(5)} – ${calculateDeliveryDate(8)}`,
           codAvailable: true,
-          stockStatus: 'Verified Courier Serviceable',
+          stockStatus: 'Made-to-Order (Est. 5–8 Business Days)',
         };
         setResult(checkRes);
         localStorage.setItem('rareember_pincode', clean);
@@ -175,7 +175,7 @@ export default function PincodeChecker() {
                 Serviceable: {result.city}, {result.state} ({result.pincode})
               </span>
               <p className="text-[11px] text-neutral-600 font-medium mt-0.5">
-                Delivered via BlueDart &amp; Delhivery Air (2–4 business days)
+                Delivered via BlueDart &amp; Delhivery Air (2–3d printing + 3–5d transit)
               </p>
             </div>
             <button
@@ -188,9 +188,9 @@ export default function PincodeChecker() {
 
           <div className="grid grid-cols-2 gap-2 text-[11px]">
             <div className="p-2.5 rounded-lg bg-neutral-50 border border-black/10">
-              <span className="text-neutral-500 block mb-0.5">Estimated Date</span>
+              <span className="text-neutral-500 block mb-0.5">Est. Delivery Window</span>
               <span className="font-bold text-[#12100E]">
-                {result.deliveryDate || '2–4 Business Days'}
+                {result.deliveryDate || '5–8 Business Days'}
               </span>
             </div>
             <div className="p-2.5 rounded-lg bg-neutral-50 border border-black/10">

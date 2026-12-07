@@ -252,11 +252,11 @@ export function ChatWidget() {
     setMsgs((m) => [...m, { me: true, t: q }]);
     setTimeout(() => {
       const lq = q.toLowerCase();
-      let a = 'For product specs, check the detailed breakdown on any product page. Free express delivery on all orders.';
-      if (lq.includes('track') || lq.includes('where')) a = 'You can track live at /track with your email. Need instant help? support@rareember.shop replies within hours.';
-      else if (lq.includes('ship') || lq.includes('delivery')) a = 'Orders dispatch within 24-48 hours via BlueDart & Delhivery with live SMS & email tracking.';
-      else if (lq.includes('cod') || lq.includes('cash')) a = 'Cash on Delivery is available across 19,000+ PIN codes in India. Pay only when package reaches your door.';
-      else if (lq.includes('return') || lq.includes('refund')) a = '7-day easy replacement policy for damaged or defective items — email support@rareember.shop or WhatsApp us for instant replacement.';
+      let a = 'For fabric GSM and chest specs, check the detailed size chart on any product page. Pan-India tracked shipping is included on all orders.';
+      if (lq.includes('track') || lq.includes('where')) a = 'You can track live at /track with your email and Order ID. Need help? support@rareember.shop replies within 12 hours.';
+      else if (lq.includes('ship') || lq.includes('delivery')) a = 'Each piece is custom-printed in 2–3 business days and delivered in 5–8 business days total via BlueDart & Delhivery Air (shipping included).';
+      else if (lq.includes('cod') || lq.includes('cash')) a = 'Cash on Delivery is available across 28,000+ PIN codes with ₹100 online booking advance (credited to your total, ₹0 extra COD fee).';
+      else if (lq.includes('return') || lq.includes('refund')) a = 'We provide 7-day defect protection (free reprint or refund with unboxing video for print/stitching/transit damage) — check /returns for details.';
       else if (lq.includes('quiz')) a = 'Take the 60-second style quiz at /quiz to find the ideal match for your space.';
       setMsgs((m) => [...m, { me: false, t: a }]);
     }, 600);

@@ -27,7 +27,7 @@ export interface GoogleCustomerReviewsOptInProps {
   deliveryCountry?: string;
 }
 
-export function calculateEstimatedDeliveryDate(daysFromNow: number = 4): string {
+export function calculateEstimatedDeliveryDate(daysFromNow: number = 9): string {
   const d = new Date();
   d.setDate(d.getDate() + daysFromNow);
   return d.toISOString().split('T')[0];
@@ -39,7 +39,7 @@ export function GoogleCustomerReviewsOptIn({
   estimatedDeliveryDate,
   deliveryCountry = 'IN',
 }: GoogleCustomerReviewsOptInProps) {
-  const targetDate = estimatedDeliveryDate || calculateEstimatedDeliveryDate(4);
+  const targetDate = estimatedDeliveryDate || calculateEstimatedDeliveryDate(9);
   const cleanEmail = email && email.includes('@') ? email.trim() : '';
   const cleanOrderId = String(orderId || '').trim();
 

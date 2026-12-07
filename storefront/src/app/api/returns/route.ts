@@ -10,6 +10,9 @@ import { generateSignedStoreCredit } from '@/lib/store-credit';
 export const runtime = 'nodejs';
 
 const REPLACEMENT_WINDOW_DAYS = 7;
+// Made-to-order POD production (2-3 business days) + transit (3-5 business days) typically spans
+// up to 8 business days before delivery, so enforce a 15-day outer window from order creation.
+const POD_ORDER_CLAIM_WINDOW_DAYS = 15;
 
 /**
  * POST /api/returns
@@ -75,18 +78,27 @@ export async function POST(req: NextRequest) {
     if (UUID_REGEX.test(cleanOrderId)) {
       const { data, error: orderErr } = await sb
         .from('orders')
-        .select('id, user_email, total_amount, status, created_at, shipping_address, shipping_name, payment_method, fulfillment_error')
+        .select('id, user_email, total_amount, status, created_at, fulfilled_at, shipping_address, shipping_name, payment_method, fulfillment_error')
         .eq('id', cleanOrderId)
         .maybeSingle();
       if (orderErr && orderErr.code !== '22P02') {
         console.error('[Returns] order lookup error:', orderErr.message);
       }
       order = data;
+    } else if (/^order_[A-Za-z0-9]+$/i.test(cleanOrderId)) {
+      const { data, error: rzpErr } = await sb
+        .from('orders')
+        .select('id, user_email, total_amount, status, created_at, fulfilled_at, shipping_address, shipping_name, payment_method, fulfillment_error')
+        .eq('stripe_session_id', cleanOrderId)
+        .maybeSingle();
+      if (!rzpErr) {
+        order = data;
+      }
     } else if (/^[0-9a-f]{6,36}$/i.test(cleanOrderId)) {
       // 6 to 32 hex character prefix lookup
       const { data, error: prefixErr } = await sb
         .from('orders')
-        .select('id, user_email, total_amount, status, created_at, shipping_address, shipping_name, payment_method, fulfillment_error')
+        .select('id, user_email, total_amount, status, created_at, fulfilled_at, shipping_address, shipping_name, payment_method, fulfillment_error')
         .order('created_at', { ascending: false })
         .limit(200);
       if (!prefixErr && data) {
@@ -118,17 +130,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. The published 7-day replacement window.
+    // 3. The published 7-day post-delivery claim window (15 days from order creation to account for POD transit).
     const createdAt = order.created_at ? new Date(order.created_at).getTime() : NaN;
     if (Number.isFinite(createdAt)) {
       const ageDays = (Date.now() - createdAt) / (1000 * 60 * 60 * 24);
-      if (ageDays > REPLACEMENT_WINDOW_DAYS) {
+      if (ageDays > POD_ORDER_CLAIM_WINDOW_DAYS) {
         return NextResponse.json(
           {
             error:
-              `Our 7-day replacement window for this order closed on ` +
-              `${new Date(createdAt + REPLACEMENT_WINDOW_DAYS * 86400000).toLocaleDateString('en-IN')}. ` +
-              'Please contact support@rareember.shop directly and our team will do our best to assist you.',
+              `Our 7-day post-delivery claim window (within ${POD_ORDER_CLAIM_WINDOW_DAYS} days of order placement) closed on ` +
+              `${new Date(createdAt + POD_ORDER_CLAIM_WINDOW_DAYS * 86400000).toLocaleDateString('en-IN')}. ` +
+              'Please contact support@rareember.shop directly with your unboxing video if your parcel arrived recently.',
           },
           { status: 400 }
         );
@@ -200,9 +212,9 @@ export async function POST(req: NextRequest) {
     const orderTotal = Number(order.total_amount || 0);
     const customerName = order.shipping_name || (order.shipping_address as any)?.name || 'Customer';
 
-    // 5. Automated Store Credit Engine (Cryptographically Signed & Locked behind Reverse Pickup):
+    // 5. Automated Store Credit Engine (Cryptographically Signed & Locked behind Verification):
     const isStoreCredit = preference.toLowerCase().includes('credit');
-    const storeCreditAmount = isStoreCredit ? Math.round(orderTotal * 1.1) : null;
+    const storeCreditAmount = isStoreCredit ? Math.round(orderTotal) : null;
     const storeCreditCode = isStoreCredit
       ? generateSignedStoreCredit(order.id, storeCreditAmount!)
       : null;
@@ -336,8 +348,8 @@ export async function POST(req: NextRequest) {
       isStoreCredit,
       reservedCreditAmount: isStoreCredit ? storeCreditAmount : undefined,
       message: isStoreCredit
-        ? `Your ₹${storeCreditAmount} Store Credit (110% Value) has been generated and locked to your account! Our courier partner will pick up your unworn original piece (or verify your claim via our Support Desk), and your instant voucher code will be activated via Email & WhatsApp immediately upon pickup scan.`
-        : 'Your replacement request has been submitted. Our team will verify and dispatch within 24 hours.',
+        ? `Your ₹${storeCreditAmount} Store Credit (100% Order Value) has been reserved for Claim #${claimId}. Please share your 360° unboxing video/photos on WhatsApp (+91 91182 11860) or support@rareember.shop so our team can verify and activate your voucher code.`
+        : 'Your defect/replacement claim has been logged. Please share a quick photo or unboxing video at support@rareember.shop or WhatsApp (+91 91182 11860) for priority verification within 24 hours.',
     });
   } catch (err: unknown) {
     console.error('Failed to process return claim:', err);

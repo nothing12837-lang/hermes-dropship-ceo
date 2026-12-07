@@ -366,7 +366,7 @@ export default function InvoiceClient() {
                 Tax Invoice / Retail Bill of Supply
               </p>
               <p className="text-xs text-neutral-600 mt-2 leading-relaxed">
-                <strong>Rare Ember Apparel</strong> (Rare Ember Private Limited)<br />
+                <strong>Rare Ember</strong> (Independent Indian Streetwear Label)<br />
                 Headquarters: Near Aerospace Park, Bagalur Main Road, Bangalore, Karnataka — 562107<br />
                 Sourcing Hub: Verified Domestic Maker Network<br />
                 Contact: <strong className="text-neutral-900">support@rareember.shop</strong> | WhatsApp: <strong>+91 91182 11860</strong><br />
@@ -403,7 +403,7 @@ export default function InvoiceClient() {
                 Billed To &amp; Delivery Consignee:
               </p>
               <p className="font-extrabold text-neutral-950 text-sm">
-                {order?.shipping_name || 'Ajay Rajbhar'}
+                {order?.shipping_name || 'Valued Customer'}
               </p>
               <p className="text-neutral-600 mt-1 leading-relaxed">
                 {formattedAddress}
@@ -561,8 +561,8 @@ export default function InvoiceClient() {
                       </tr>
                     )}
                     <tr>
-                      <td className="py-2 text-neutral-500">Pan-India Express Air Shipping:</td>
-                      <td className="py-2 text-right font-bold text-emerald-600">INCLUDED (₹100 Value)</td>
+                      <td className="py-2 text-neutral-500">Pan-India Tracked Air Shipping:</td>
+                      <td className="py-2 text-right font-bold text-emerald-600">INCLUDED (₹0 Extra)</td>
                     </tr>
                     <tr className="border-t-2 border-neutral-900">
                       <td className="py-3 text-base font-black text-neutral-950">Total Payable / Paid:</td>
@@ -591,7 +591,7 @@ export default function InvoiceClient() {
                 We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.
               </p>
               <p>
-                🛡️ <strong>7-Day Returns Guarantee:</strong> Valid for 7 days from delivery date against sizing discrepancies or stitching defects. Reach support@rareember.shop for instant doorstep returns.
+                🛡️ <strong>7-Day Defect &amp; Misprint Protection:</strong> Valid for 7 days from delivery date for verified manufacturing/print defects, transit damage, or wrong item sent. Reach support@rareember.shop with an unboxing video for free reprint or refund.
               </p>
             </div>
 
@@ -600,7 +600,7 @@ export default function InvoiceClient() {
                 [Digitally Signed via Rare Ember Ledger]
               </div>
               <div className="font-black text-neutral-900 text-sm">
-                Rare Ember Pvt. Ltd.
+                Rare Ember
               </div>
               <div className="text-[10px] font-bold text-neutral-500">
                 Authorised Signatory

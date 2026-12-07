@@ -123,15 +123,15 @@ export default function SupportClient() {
             Rare Ember Care Desk
           </h1>
           <p className="text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
-            Direct customer assistance for orders, 7-day returns, size assistance, and tracking inquiries. Raise a ticket, request a direct callback, or contact operations directly.
+            Direct customer assistance for orders, 7-day defect claims, size assistance, and tracking inquiries. Raise a ticket, request a direct callback, or contact operations directly.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-neutral-300">
             <span className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded border border-white/10 font-mono text-[11px]">
-              <span className="text-[#FF4D24] font-bold">SLA:</span> Guaranteed Reply Within 12 Hours
+              <span className="text-[#FF4D24] font-bold">SLA:</span> Target Reply Within 12 Hours
             </span>
             <span className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded border border-white/10 font-mono text-[11px]">
-              <span className="text-[#FF4D24] font-bold">POLICY:</span> 7-Day Easy Returns
+              <span className="text-[#FF4D24] font-bold">POLICY:</span> 7-Day Defect Protection
             </span>
             <span className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded border border-white/10 font-mono text-[11px]">
               <span className="text-[#FF4D24] font-bold">SECURE:</span> 100% Encrypted Checkout
@@ -605,7 +605,7 @@ export default function SupportClient() {
               <p className="text-neutral-500 mt-0.5">Monday – Saturday: 9:00 AM – 8:00 PM IST (Sunday emergency escalations active)</p>
             </div>
             <div className="flex items-center gap-3">
-              <Link href="/returns" className="text-[#FF4D24] font-bold hover:underline">7-Day Easy Returns Policy →</Link>
+              <Link href="/returns" className="text-[#FF4D24] font-bold hover:underline">7-Day Defect &amp; Return Policy →</Link>
               <span className="text-neutral-300">•</span>
               <Link href="/track" className="text-neutral-900 font-bold hover:underline">Track Courier Live →</Link>
             </div>

@@ -891,7 +891,7 @@ export async function fulfillQikinkOrder(
 
   // 4. Update order in Supabase
   if (qikinkRef) {
-    const newStatus = isCod ? 'pending_cod' : 'processing';
+    const newStatus = (isCod && !isPartialCod) ? 'pending_cod' : 'processing';
     const trackingNum = `BD-${qikinkRef}`;
     const trackingLink = 'https://courierupdates.com/?awb=';
 
@@ -957,7 +957,7 @@ export async function fulfillQikinkOrder(
   } else {
     // Graceful queue: Save status for admin review / auto-retry so order is never lost
     const queueId = `QUEUE_${cleanOrderNum}`;
-    const queueStatus = isCod ? 'pending_cod' : 'paid';
+    const queueStatus = (isCod && !isPartialCod) ? 'pending_cod' : (isPartialCod ? 'partial_paid_cod_pending' : 'paid');
 
     await supabase.rpc('update_order_fulfillment', {
       p_order_id: String(order.id),

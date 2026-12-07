@@ -3500,13 +3500,13 @@ export function ProductClient({ product }: Props) {
             <div className="mt-4 p-3 rounded-2xl bg-white border border-black/[0.08] shadow-xs grid grid-cols-4 gap-2 text-center">
               <Link href="/returns" className="flex flex-col items-center justify-center p-1 no-underline text-inherit group">
                 <span className="text-base sm:text-lg">🔄</span>
-                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight group-hover:text-[#FF4D24]">7-Day Return</span>
-                <span className="text-[9px] text-neutral-500 hidden sm:block">Doorstep pickup</span>
+                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight group-hover:text-[#FF4D24]">7-Day Shield</span>
+                <span className="text-[9px] text-neutral-500 hidden sm:block">Defect replacement</span>
               </Link>
               <div className="flex flex-col items-center justify-center p-1">
                 <span className="text-base sm:text-lg">⚡</span>
-                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight">Air Express</span>
-                <span className="text-[9px] text-neutral-500 hidden sm:block">2–4 days delivery</span>
+                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight">Air Tracked</span>
+                <span className="text-[9px] text-neutral-500 hidden sm:block">5–8 business days</span>
               </div>
               <div className="flex flex-col items-center justify-center p-1">
                 <span className="text-base sm:text-lg">💵</span>
@@ -3540,7 +3540,7 @@ export function ProductClient({ product }: Props) {
                 {openAccordion === 'shipping' && (
                   <div className="px-3.5 pb-3.5 text-neutral-600 space-y-2 border-t border-black/[0.06] pt-2.5 leading-relaxed">
                     <p>
-                      ⚡ <strong>Express Pan-India Delivery:</strong> Orders dispatch within 24–48 hours from our domestic fulfillment hub via BlueDart Air &amp; Delhivery Express (Estimated arrival: 2–4 business days).
+                      📦 <strong>Made-to-Order Pan-India Delivery (Shipping Included):</strong> Every piece is custom-printed to order within 2–3 business days and dispatched via BlueDart Air &amp; Delhivery Express (3–5 business days transit — estimated 5–8 business days total). ₹0 extra courier fee at checkout.
                     </p>
                     <p>
                       📦 <strong>Damage-Proof Packaging:</strong>

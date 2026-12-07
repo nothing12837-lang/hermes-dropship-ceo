@@ -30,8 +30,8 @@ export default function AboutPage() {
           {[
             {
               num: '01',
-              title: 'Heavyweight Fabrication',
-              desc: 'Custom-milled 240 GSM super-combed cotton. Pre-shrunk, substantial drape, and structured lines that never cling.',
+              title: '240–400 GSM Architectural Knits',
+              desc: 'Engineered from 240 GSM super-combed cotton tees, 240 GSM Aeroknit mesh jerseys, 260 GSM French Terry, and 320–400 GSM heavyweight winter fleece.',
             },
             {
               num: '02',
@@ -41,7 +41,7 @@ export default function AboutPage() {
             {
               num: '03',
               title: 'Zero Waste Drops',
-              desc: 'Every drop is produced in disciplined batches. No deadstock mountains, no warehouse liquidations, and zero synthetic poly blends on core apparel.',
+              desc: 'Every drop is custom-printed on demand in small batches. No deadstock mountains, no warehouse liquidations, and verified fabric compositions per silhouette.',
             },
             {
               num: '04',
@@ -116,7 +116,7 @@ export default function AboutPage() {
             <div className="p-6 bg-white border border-black/[0.08] h-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
               <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-widest block mb-2">Delivery</span>
               <span className="font-bold text-sm text-[#12100E] block mb-1">Pan-India Courier</span>
-              <span className="text-xs text-neutral-500">Fast tracked free delivery across 19,000+ PIN codes.</span>
+              <span className="text-xs text-neutral-500">Tracked delivery included across 28,000+ PIN codes.</span>
             </div>
           </ScrollReveal>
           <ScrollReveal delay={60}>
@@ -153,7 +153,7 @@ export default function AboutPage() {
                 Explore Active Streetwear Drops
               </h2>
               <p className="text-neutral-400 text-sm mt-3 leading-relaxed">
-                Boxy t-shirts, heavyweight winter hoodies, limited archival drops, and desk essentials.
+                240 GSM structured tees, 260 GSM French Terry cuts, and 320–400 GSM heavyweight winter hoodies.
               </p>
             </div>
             <div>

@@ -19,8 +19,8 @@ function getAdminSupabase() {
 /**
  * POST /api/admin/returns/approve
  *
- * Founder 1-Click Action to Approve and Release 110% Store Credit
- * once courier reverse pickup scan is verified or unworn garment is confirmed.
+ * Founder 1-Click Action to Approve and Release 100% Store Credit
+ * once unboxing/defect verification or original piece return is confirmed.
  *
  * Body: { claimId?: string; orderId?: string; action: 'release_credit' | 'approve_exchange' | 'reject' }
  * Gated by ADMIN_SECRET.
@@ -121,7 +121,7 @@ export async function POST(req: NextRequest) {
       const orderTotal = Number(orderRecord?.total_amount || returnRecord?.order_total_inr || 0);
       const creditAmount = returnRecord?.credit_amount
         ? Number(returnRecord.credit_amount)
-        : Math.max(1, Math.round(orderTotal * 1.10));
+        : Math.max(1, Math.round(orderTotal));
 
       // Get or generate signed voucher code
       let voucherCode = returnRecord?.voucher_code;

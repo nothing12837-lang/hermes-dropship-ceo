@@ -268,8 +268,8 @@ export default function CheckoutPage() {
           state: detectedState,
           serviceable: true,
           codAvailable: true,
-          deliveryDate: '2-4 Days (Express Air)',
-          stockStatus: 'Ready to Dispatch (Express Air)',
+          deliveryDate: '5–8 Business Days (Print + Air Transit)',
+          stockStatus: 'Made-to-Order Dispatch',
         }));
       } else {
         setPincodeInfo({
@@ -1396,7 +1396,7 @@ export default function CheckoutPage() {
                           </span>
                         </div>
                         <p className="text-xs text-neutral-600 mt-1.5 leading-relaxed">
-                          To protect against courier transit damages and guarantee doorstep air delivery, orders of <b>₹3,000 and above</b> require Instant Online Payment (UPI / Cards). Enjoy <b>zero COD fees</b>, <b>complimentary express delivery</b>, and priority domestic fulfillment.
+                          To protect against courier transit damages and guarantee insured air delivery, orders of <b>₹3,000 and above</b> require Instant Online Payment (UPI / Cards). Enjoy <b>zero COD fees</b>, <b>shipping included</b>, and priority domestic tracking.
                         </p>
                       </div>
                     </div>
@@ -1641,12 +1641,12 @@ export default function CheckoutPage() {
                 )}
                 <div className="flex justify-between text-neutral-300">
                     <span>Doorstep COD Fee</span>
-                    <span className="font-bold text-emerald-400">FREE (₹0)</span>
+                    <span className="font-bold text-emerald-400">WAIVED (₹0)</span>
                   </div>
                 <div className="flex justify-between">
-                  <span>Prepaid Express Delivery</span>
+                  <span>Pan-India Courier Dispatch</span>
                   <span className="font-bold text-emerald-400 flex items-center gap-1">
-                    FREE ⚡
+                    INCLUDED (₹0 Extra)
                   </span>
                 </div>
                 {paymentMethod === 'cod' && (
@@ -1754,9 +1754,9 @@ export default function CheckoutPage() {
                 <div className="flex items-center justify-center gap-3 text-neutral-300 font-medium">
                   <span>100% Secure Checkout</span>
                   <span>•</span>
-                  <span>7-Day Returns</span>
+                  <span>7-Day Defect Shield</span>
                   <span>•</span>
-                  <span>Insured Express Air</span>
+                  <span>Est. 5–8 Business Days</span>
                 </div>
                 <p className="text-[10px] text-neutral-500">
                   Instant order confirmation & tracking details sent to your email.

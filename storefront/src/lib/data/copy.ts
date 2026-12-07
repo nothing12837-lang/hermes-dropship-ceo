@@ -4,18 +4,18 @@
 
 export const COPY = {
   brand: 'Rare Ember',
-  slogan: 'Heavyweight streetwear and graphic drops. Crafted in India.',
-  tagline: '240 GSM combed cotton tees, heavyweight full sleeve drops, and functional lifestyle goods.',
-  promise: 'Pan-India express air dispatch • Free prepaid delivery • 7-day easy returns',
+  slogan: 'Architectural streetwear and heavyweight winter fleece. Crafted in India.',
+  tagline: '240 GSM structured cotton tees, 260 GSM French Terry, and 320–400 GSM heavyweight fleece drops.',
+  promise: 'Made-to-order in 2–3 business days • Pan-India tracked air delivery included • 7-day defect protection',
 
   trustBar: [
-    { title: 'Express Air Dispatch', sub: 'Fast air shipping via BlueDart & Delhivery' },
-    { title: 'Verified Seller Sourcing', sub: 'Bio-washed combed cotton & dense fleece' },
-    { title: 'Transparent Pricing', sub: 'All taxes included • 100% Free prepaid delivery' },
-    { title: '7-Day Easy Returns', sub: 'Hassle-free 7-day doorstep returns' },
+    { title: 'Tracked Air Delivery Included', sub: '2–3 days custom printing + 3–5 days air transit via BlueDart & Delhivery' },
+    { title: 'Verified Maker Sourcing', sub: '240–260 GSM combed cotton & 320–400 GSM heavyweight fleece' },
+    { title: 'Transparent All-Inclusive Pricing', sub: 'All GST & ₹100 domestic courier dispatch baked in — ₹0 extra at checkout' },
+    { title: '7-Day Defect Guarantee', sub: 'Free reprint or full refund for print, stitching, or transit damage' },
   ],
 
-  announcement: 'Pan-India express air delivery • Free prepaid delivery on all orders • Cash on Delivery available',
+  announcement: 'Pan-India tracked delivery included (₹0 extra shipping) • Est. 5–8 business days • ₹100 advance COD available',
 
   footer: {
     blurb: 'Independent Indian streetwear. Engineered from heavyweight combed cotton and architectural cuts. Dispatched direct from verified makers with zero middleman markup.',
@@ -52,7 +52,7 @@ export const COPY = {
         title: 'Policies',
         links: [
           { label: 'Shipping & Delivery Policy', href: '/shipping' },
-          { label: '7-Day Return & Refund Policy', href: '/returns' },
+          { label: '7-Day Defect & Return Policy', href: '/returns' },
           { label: 'Terms of Service', href: '/terms' },
           { label: 'Privacy Policy', href: '/privacy' },
         ],
@@ -69,6 +69,6 @@ export const COPY = {
 
   emptyCart: {
     title: 'Your shopping bag is empty.',
-    sub: 'Explore our latest heavyweight graphic drops and blank silhouettes.',
+    sub: 'Explore our custom-printed 240 GSM structured cotton and 320–400 GSM heavyweight fleece drops.',
   },
 } as const;

@@ -87,7 +87,7 @@ export default function Navbar() {
       <header className="fixed top-0 left-0 right-0 z-[100]">
         {/* Top Announcement Bar */}
         <div className="bg-zinc-950 text-[#FAF8F5] text-[11px] py-1.5 px-3 text-center tracking-wide font-medium flex items-center justify-center gap-1.5 border-b border-white/5">
-          <span>⚡ FREE EXPRESS AIR DELIVERY • INSTANT UPI SAVINGS • 7-DAY DOORSTEP REPLACEMENT</span>
+          <span>PAN-INDIA TRACKED AIR DELIVERY INCLUDED • CUSTOM-PRINTED IN 2–3 DAYS • 7-DAY DEFECT PROTECTION</span>
         </div>
 
         {/* Desktop Navbar (>= lg) */}

@@ -205,8 +205,8 @@ export async function notifyTelegramReturnClaim(claim: {
     const waText = claim.storeCreditCode
       ? encodeURIComponent(
           `Namaste ${custName}! 🙏\n\n` +
-          `Team Rare Ember here regarding your Store Credit (+10% Bonus) claim #${claim.claimId} for Order #${claim.orderId}.\n\n` +
-          `Your ₹${claim.storeCreditAmount} Store Credit voucher is reserved! Our courier partner will pick up your unworn original piece, and your instant voucher will be activated immediately upon pickup scan. ✨`
+          `Team Rare Ember here regarding your Store Credit claim #${claim.claimId} for Order #${claim.orderId}.\n\n` +
+          `Your ₹${claim.storeCreditAmount} Store Credit voucher is reserved! Please share your unboxing video/photo here so we can verify and activate your voucher immediately. ✨`
         )
       : encodeURIComponent(
           `Namaste ${custName}! 🙏\n\n` +
@@ -222,7 +222,7 @@ export async function notifyTelegramReturnClaim(claim: {
   const isCredit = Boolean(claim.storeCreditCode);
 
   const text = [
-    isCredit ? `🔒 <b>110% STORE CREDIT CLAIM (PENDING PICKUP SCAN)</b> 💳` : `⚠️ <b>NEW REPLACEMENT / RETURN CLAIM!</b> 🔄`,
+    isCredit ? `🔒 <b>STORE CREDIT CLAIM (PENDING VERIFICATION)</b> 💳` : `⚠️ <b>NEW REPLACEMENT / RETURN CLAIM!</b> 🔄`,
     ``,
     `🎫 <b>Claim Ticket ID:</b> <code>#${escapeHtml(claim.claimId)}</code>`,
     `🆔 <b>Order ID:</b> <code>#${escapeHtml(claim.orderId)}</code>`,
@@ -262,7 +262,7 @@ export async function notifyTelegramStoreCreditReleased(details: {
     details.claimId ? `🎫 <b>Claim ID:</b> <code>#${escapeHtml(details.claimId)}</code>` : '',
     `👤 <b>Customer:</b> ${escapeHtml(details.customerName || 'Customer')} ${details.email ? `(${escapeHtml(details.email)})` : ''}`,
     `🎟️ <b>Active Voucher Code:</b> <code>${escapeHtml(details.voucherCode)}</code>`,
-    `💰 <b>Amount:</b> <b>₹${details.amount}</b> (110% Store Credit Value)`,
+    `💰 <b>Amount:</b> <b>₹${details.amount}</b> (100% Store Credit Value)`,
     ``,
     `✨ Single-use voucher is now active and emailed to customer. Double-spend cryptographic protection enforced.`
   ].filter(Boolean).join('\n');

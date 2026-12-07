@@ -44,13 +44,15 @@ Rare Ember designs and produces architectural, custom-printed Indian streetwear.
 ## Logistics, Delivery & Trust Signals
 - **Couriers**: BlueDart Air Express, Delhivery Air, Shadowfax, Xpressbees.
 - **Coverage**: 28,000+ PIN codes across all 28 Indian States and 8 Union Territories.
-- **Estimated Transit Times**:
-  - Metros (Bengaluru, Mumbai, Delhi-NCR, Hyderabad, Chennai, Kolkata): 2–3 business days.
-  - Tier-2 & Tier-3 Cities: 3–5 business days.
+- **Estimated Delivery Timelines** (includes 2–3 business days custom-printing + air transit):
+  - Metros (Bengaluru, Mumbai, Delhi-NCR, Hyderabad, Chennai, Kolkata): 5–6 business days total.
+  - Tier-2 & Tier-3 Cities: 6–8 business days total.
+  - Shipping Cost: Pan-India domestic shipping (₹100 value) included in product price (₹0 extra at checkout).
 - **Payment Security**:
   - 256-Bit SSL encrypted checkout.
   - Powered by Razorpay Live Gateway (UPI, QR, Cards, NetBanking).
   - Cash on Delivery (₹100 Partial COD Advance Booking) supported up to ₹2,999 with ₹0 COD Surcharge.
 - **Return & Refund Policy**:
-  - 7-Day Doorstep Replacement Guarantee for sizing mismatches or print anomalies.
+  - 7-Day Defect & Misprint Protection for verified print/stitching defects, transit damage, or wrong items sent (with unboxing video).
+  - Made-to-order garments without manufacturing defect are non-returnable for buyer remorse; check chest/length specs before ordering.
   - Direct tracking via https://www.rareember.shop/track.

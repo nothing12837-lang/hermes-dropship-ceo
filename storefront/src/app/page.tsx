@@ -60,23 +60,23 @@ const CATEGORY_TABS = [
 const ASSURANCES = [
   {
     icon: Truck,
-    title: 'Free Prepaid Delivery',
-    desc: 'Pan-India air dispatch via BlueDart & Delhivery Air. 100% free delivery on all prepaid orders.',
+    title: 'Pan-India Air Delivery Included',
+    desc: 'Custom-printed in 2–3 business days and shipped via BlueDart & Delhivery Air (est. 5–8 business days total). ₹0 extra shipping added at checkout.',
   },
   {
     icon: ShieldCheck,
-    title: '7-Day Easy Returns',
-    desc: 'Hassle-free 7-day doorstep returns for defective or unwanted items directly at your door.',
+    title: '7-Day Defect Protection',
+    desc: 'Free reprint or full refund for verified print, stitching, or transit damage within 7 days of delivery with a quick unboxing video.',
   },
   {
     icon: Banknote,
-    title: 'Cash on Delivery Available',
-    desc: 'Pay at your doorstep across 19,000+ PIN codes. 100% Waived handling fee on Prepaid UPI/Cards.',
+    title: '₹100 Advance COD Available',
+    desc: 'Pay across 28,000+ PIN codes. Reserve with ₹100 online UPI advance and settle the exact balance on delivery (₹0 extra COD surcharge).',
   },
   {
     icon: RefreshCw,
-    title: 'Verified Seller Sourcing',
-    desc: 'Every garment is crafted from 100% bio-washed combed cotton, directly sourced from verified makers.',
+    title: 'Verified Studio Craftsmanship',
+    desc: 'Produced on demand in Tirupur & Bengaluru from 240–260 GSM combed cotton, aeroknit mesh, and 320–400 GSM fleece.',
   },
 ];
 
@@ -255,8 +255,8 @@ export default async function Home() {
                   <tr>
                     <td className="p-3 sm:p-4 font-bold text-zinc-950">Delivery &amp; COD</td>
                     <td className="p-3 sm:p-4">Paid shipping + COD extra charge</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Free Express Air + COD Available</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Free Express Air + COD Available</td>
+                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Shipping Included + ₹0 COD Fee</td>
+                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Shipping Included + ₹0 COD Fee</td>
                   </tr>
                 </tbody>
               </table>
@@ -308,21 +308,21 @@ export default async function Home() {
               <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
                 <h4 className="font-bold text-zinc-950">Does Rare Ember offer Cash on Delivery (COD) across India?</h4>
                 <p className="faq-answer text-neutral-700 leading-relaxed">
-                  Yes, Cash on Delivery is supported across 19,000+ PIN codes in India. Book with a ₹100 online booking advance via UPI, and pay the remaining balance at your doorstep upon delivery.
+                  Yes, Cash on Delivery is supported across 28,000+ PIN codes in India. Book with a ₹100 online booking advance via UPI, and pay the remaining balance at your doorstep upon delivery (₹0 COD surcharge).
                 </p>
               </div>
 
               <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
                 <h4 className="font-bold text-zinc-950">How fast is delivery for streetwear orders?</h4>
                 <p className="faq-answer text-neutral-700 leading-relaxed">
-                  All orders are dispatched via express air couriers (BlueDart &amp; Delhivery Air), typically delivering in 2 to 4 business days to metro cities.
+                  Every garment is custom-printed to order in 2–3 business days and dispatched via BlueDart &amp; Delhivery Air (3–5 business days transit — 5–8 business days total).
                 </p>
               </div>
 
               <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
                 <h4 className="font-bold text-zinc-950">What is Rare Ember&apos;s return and replacement policy?</h4>
                 <p className="faq-answer text-neutral-700 leading-relaxed">
-                  We provide a 7-day doorstep replacement guarantee. If there is any sizing mismatch, transit defect, or manufacturing issue, submit a claim on our returns portal.
+                  Because each graphic piece is printed to order, we provide a 100% free replacement or full refund within 7 days of delivery for verified print/stitching defects, transit damage, or wrong items sent.
                 </p>
               </div>
 
