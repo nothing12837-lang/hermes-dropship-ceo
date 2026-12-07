@@ -148,6 +148,8 @@ export async function POST(req: NextRequest) {
       byId = new Map((rows ?? []).map((r) => [r.id, r as DbProduct]));
     }
 
+    const enrichedItems: Array<Record<string, unknown>> = [];
+
     for (const item of items) {
       const baseId = item.id.split('__')[0];
       const rawProd = (byId.get(baseId) || byId.get(item.id) || getProduct(baseId) || getProduct(item.id) || staticCatalog.find((p) => p.id === baseId || p.id === item.id || p.slug === baseId)) as any;
@@ -182,6 +184,12 @@ export async function POST(req: NextRequest) {
         unitPrice = p >= 80 ? Number((p / 85).toFixed(2)) : p;
       }
       subtotal += unitPrice * item.qty;
+      enrichedItems.push({
+        ...item,
+        title: prod.title || item.id,
+        price: unitPrice,
+        imageUrl: item.imageUrl || (prod as any).image_url,
+      });
     }
 
     // ₹0 COD Handling Surcharge across all payment methods
@@ -336,7 +344,7 @@ export async function POST(req: NextRequest) {
             total_amount: finalTotal,
             status: 'pending',
             payment_method: 'prepaid',
-            items,
+            items: enrichedItems,
             subtotal,
             shipping: 0,
           });
@@ -388,7 +396,7 @@ export async function POST(req: NextRequest) {
       total_amount: finalTotal,
       status: 'pending',
       payment_method: isPartialCodOrder ? 'partial_cod' : 'prepaid',
-      items,
+      items: enrichedItems,
       subtotal,
       shipping: 0,
       shipping_name: name || null,

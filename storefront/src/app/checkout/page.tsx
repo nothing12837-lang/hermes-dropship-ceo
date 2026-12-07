@@ -502,6 +502,12 @@ export default function CheckoutPage() {
     setError('');
   };
 
+  interface RazorpaySuccessResponse {
+    razorpay_order_id?: string;
+    razorpay_payment_id?: string;
+    razorpay_signature?: string;
+  }
+
   interface RazorpayInstance {
     open(): void;
     on(event: 'payment.failed', cb: (resp: { error: { description: string } }) => void): void;
@@ -733,7 +739,20 @@ export default function CheckoutPage() {
         name: 'Rare Ember',
         description: 'Secure Store Purchase',
         order_id: data.order_id,
-        handler: function () {
+        handler: async function (response: RazorpaySuccessResponse) {
+          try {
+            await fetch('/api/checkout/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response?.razorpay_order_id || data.order_id,
+                razorpay_payment_id: response?.razorpay_payment_id,
+                razorpay_signature: response?.razorpay_signature,
+              }),
+            });
+          } catch {
+            // Webhook fallback guarantees eventual fulfillment even if client connection drops
+          }
           clear();
           window.location.href = `/success?session_id=${data.order_id}&email=${encodeURIComponent(email.trim())}&total=${total.toFixed(2)}`;
         },
@@ -885,7 +904,20 @@ export default function CheckoutPage() {
         name: 'Rare Ember',
         description: '₹100 COD Advance Booking',
         order_id: data.order_id,
-        handler: function () {
+        handler: async function (response: RazorpaySuccessResponse) {
+          try {
+            await fetch('/api/checkout/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response?.razorpay_order_id || data.order_id,
+                razorpay_payment_id: response?.razorpay_payment_id,
+                razorpay_signature: response?.razorpay_signature,
+              }),
+            });
+          } catch {
+            // Webhook fallback guarantees eventual fulfillment even if client connection drops
+          }
           clear();
           window.location.href = `/success?cod=1&partial=1&session_id=${data.order_id}&email=${encodeURIComponent(email.trim())}&total=${total.toFixed(2)}&advance=100&balance=${Math.max(0, total - 100).toFixed(2)}`;
         },

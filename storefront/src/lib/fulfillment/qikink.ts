@@ -260,7 +260,7 @@ export function isTestOrder(order: any): boolean {
       itemTitle.includes('founder pass') ||
       itemTitle.includes('verification drop') ||
       itemTitle.includes('live test drop') ||
-      Number(item?.price || 0) <= 50
+      (item?.price != null && Number(item.price) > 0 && Number(item.price) <= 50)
     );
   });
   if (hasTestProduct) {
@@ -298,12 +298,10 @@ export function isTestOrder(order: any): boolean {
     return true;
   }
 
-  // Test address strings
+  // Test names and addresses (whole words only so substrings like "West" or "Estate" never false-trigger)
   if (
-    name.includes('test') ||
-    name.includes('dummy') ||
-    addressLine.includes('test') ||
-    addressLine.includes('dummy')
+    /\b(test|dummy)\b/i.test(name) ||
+    /\b(test|dummy)\b/i.test(addressLine)
   ) {
     return true;
   }
@@ -946,7 +944,7 @@ export async function fulfillQikinkOrder(
     }
 
     // Send Telegram Notification about automated Qikink dispatch
-    notifyTelegramQikinkSuccess(order.id, qikinkRef, isCod).catch(() => {});
+    await notifyTelegramQikinkSuccess(order.id, qikinkRef, isCod).catch(() => {});
 
     return {
       ok: true,

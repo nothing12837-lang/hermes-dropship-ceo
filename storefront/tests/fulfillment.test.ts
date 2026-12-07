@@ -34,13 +34,15 @@ describe('isTestOrder', () => {
     })).toBe(true);
   });
 
-  it('passes genuine production orders', () => {
+  it('passes genuine production orders even if items omit price or address has "West"/"Estate"', () => {
     const order = {
       user_email: 'ajaykumar.tech@gmail.com',
       shipping_name: 'Ajay Kumar',
       phone: '9820112345',
+      total_amount: 1399,
+      items: [{ id: 'qikink-32585561-unisex-heavyweight-hoodie', qty: 1, size: 'L', color: 'Light Baby Pink' }],
       shipping_address: {
-        line1: 'Flat 402, Lotus Residency',
+        line1: 'Flat 402, West Lotus Estate',
         city: 'Bengaluru',
         state: 'Karnataka',
         zip: '560001',

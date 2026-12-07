@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
-import { fulfillQikinkOrder, isTestOrder } from '@/lib/fulfillment/qikink';
-import { notifyTelegramOrder } from '@/lib/notifications/telegram';
-import { sendOrderConfirmationEmail } from '@/lib/notifications/email';
 import { releaseStoreCredit } from '@/lib/store-credit';
+import { processCapturedRazorpayOrder } from '@/lib/payments/process-captured-order';
 
 export const runtime = 'nodejs';
 
@@ -73,161 +71,28 @@ export async function POST(req: NextRequest) {
 
   try {
     if (event.event === 'payment.captured') {
-      let lookup = await supabase
-        .from('orders')
-        .select('id, status, user_email, total_amount, shipping_name, shipping_address, items, cj_order_id, payment_method')
-        .eq('stripe_session_id', orderId)
-        .maybeSingle();
-      if (!lookup.data && !lookup.error) {
-        lookup = await supabase
-          .from('orders')
-          .select('id, status, user_email, total_amount, shipping_name, shipping_address, items, cj_order_id, payment_method')
-          .eq('razorpay_order_id', orderId)
-          .maybeSingle();
+      const paymentEntity = event.payload?.payment?.entity;
+      const result = await processCapturedRazorpayOrder({
+        supabase,
+        razorpayOrderId: orderId,
+        razorpayPaymentId: paymentEntity?.id || null,
+        paidAmountPaise: paymentEntity?.amount != null ? Number(paymentEntity.amount) : null,
+      });
+
+      if (result.error) {
+        return NextResponse.json({ error: result.error.message }, { status: result.error.status });
       }
-      if (lookup.error && /column .* does not exist/i.test(lookup.error.message)) {
-        // Migration 0002 hasn't run: no payment-ref column to match on.
-        // Acknowledge so Razorpay stops retrying; run the migration to
-        // restore auto-fulfillment.
-        console.error('Razorpay webhook: orders.stripe_session_id missing — run migration 0002.');
+      if (!result.found) {
+        return NextResponse.json({ received: true, orderId, ignored: 'order not found' });
+      }
+      if (result.alreadyProcessed && !result.fulfilled.ok && result.fulfilled.reason === 'missing stripe_session_id column') {
         return NextResponse.json({ received: true, orderId, deferred: 'missing stripe_session_id column' });
       }
-      const order = lookup.data as {
-        id: string;
-        status: string;
-        user_email?: string;
-        total_amount?: number;
-        shipping_name?: string;
-        shipping_address?: any;
-        items?: any[];
-        cj_order_id?: string | null;
-        payment_method?: string;
-      } | null;
-
-      // Only the transition pending -> paid may trigger fulfilment. Razorpay
-      // replays webhooks; without this guard a replay dispatched a SECOND
-      // physical order from the same payment.
-      const justPaid = Boolean(order && order.status === 'pending');
-
-      if (order && order.status === 'pending') {
-        const isPartialCod = order.payment_method === 'partial_cod';
-        const paidPaise = Number(event?.payload?.payment?.entity?.amount);
-
-        // Anti-Tampering Amount Guard
-        if (isPartialCod) {
-          // Exact enforcement: MUST be exactly 10,000 paise (₹100 advance booking)
-          if (paidPaise !== 10000) {
-            console.error(`[SECURITY ALERT] Partial COD advance mismatch for order ${order.id}: received ${paidPaise}, expected 10000 paise`);
-            return NextResponse.json({ error: 'Invalid advance payment amount' }, { status: 400 });
-          }
-        } else {
-          // Full prepaid: must match expected full total exactly
-          const expectedPaise = Math.round(Number(order.total_amount || 0) * 100);
-          if (!Number.isFinite(paidPaise) || !Number.isFinite(expectedPaise) || paidPaise !== expectedPaise) {
-            console.error(`[SECURITY ALERT] Prepaid amount mismatch for order ${order.id}: received ${paidPaise}, expected ${expectedPaise}`);
-            return NextResponse.json({ error: 'Payment amount mismatch' }, { status: 400 });
-          }
-        }
-
-        const newStatus = 'paid';
-        const codBalance = isPartialCod ? Math.max(0, Math.round(Number(order.total_amount || 0) - 100)) : 0;
-        const advancePaid = isPartialCod ? 100 : Number(order.total_amount || 0);
-        const paymentId = event.payload?.payment?.entity?.id || null;
-        const existingAddress =
-          order.shipping_address && typeof order.shipping_address === 'object'
-            ? order.shipping_address
-            : {};
-
-        const updatePayload: Record<string, unknown> = {
-          status: newStatus,
-          shipping_address: {
-            ...existingAddress,
-            payment_status: isPartialCod ? 'partial_paid' : 'paid_full',
-            advance_paid: advancePaid,
-            cod_balance: codBalance,
-          },
-        };
-        if (paymentId) {
-          updatePayload.razorpay_payment_id = paymentId;
-        }
-
-        const claim = await supabase
-          .from('orders')
-          .update(updatePayload)
-          .eq('id', order.id)
-          .eq('status', 'pending')
-          .select('id')
-          .maybeSingle();
-        if (claim.error) {
-          console.error('Razorpay webhook: failed to mark order paid:', claim.error.message);
-          return NextResponse.json({ error: 'Failed to mark order paid' }, { status: 500 });
-        }
-        if (!claim.data) {
-          // Another replay won the race.
-          return NextResponse.json({ received: true, orderId, idempotent: true });
-        }
-        
-        // Notify store owner on Telegram automatically with 1-click WhatsApp link & dispatch status
-        notifyTelegramOrder({
-          id: order.id,
-          total: Number(order.total_amount || 0),
-          paymentMethod: isPartialCod ? 'partial_cod' : 'online',
-          advancePaid: isPartialCod ? 100 : Number(order.total_amount || 0),
-          codBalance,
-          email: order.user_email || (order as { email?: string }).email || 'customer@rareember.shop',
-          name: order.shipping_name,
-          itemsCount: Array.isArray(order.items) ? order.items.length : 1,
-          items: order.items || [],
-          address: order.shipping_address,
-        }).catch((e) => console.error('Telegram notification error:', e));
-
-        // Send customer order confirmation email immediately after payment capture
-        const customerEmail = order.user_email || (order as { email?: string }).email;
-        if (customerEmail) {
-          const addr = (order.shipping_address as Record<string, any>) || {};
-          sendOrderConfirmationEmail({
-            orderId: order.id,
-            email: customerEmail,
-            name: order.shipping_name,
-            total: Number(order.total_amount || 0),
-            paymentMethod: isPartialCod ? 'partial_cod' : 'prepaid',
-            items: (Array.isArray(order.items) ? order.items : []).map((it: any) => ({
-              title: it.title || it.name,
-              qty: it.qty,
-              price: it.price,
-              size: it.size,
-              color: it.color,
-            })),
-            address: {
-              city: addr.city || '',
-              state: addr.state || '',
-              zip: addr.zip || '',
-            },
-          }).catch((e) => console.error('Order confirmation email error:', e));
-        }
+      if (result.alreadyProcessed && !result.fulfilled.ok) {
+        return NextResponse.json({ received: true, orderId, idempotent: true, fulfilled: result.fulfilled });
       }
 
-      // Best-effort auto-fulfillment. Failures are recorded and retried by
-      // GET /api/fulfillment/retry — always return 200 so Razorpay stops retrying.
-      let fulfilled: { ok: boolean; cjOrderId?: string; reason?: string } = { ok: false };
-      try {
-        if (order && (justPaid || !order.cj_order_id)) {
-          if (isTestOrder(order)) {
-            console.log(`[Razorpay Webhook] Order ${order.id} is a test/gateway verification drop (${order.user_email}). Skipping Qikink factory dispatch.`);
-            await supabase.from('orders').update({ cj_order_id: 'TEST_ORDER_SKIPPED' }).eq('id', order.id);
-            fulfilled = { ok: false, reason: 'Test/gateway verification drop. Qikink factory transmission blocked.' };
-          } else {
-            const result = await fulfillQikinkOrder(supabase, order.id);
-            fulfilled = result.ok
-              ? { ok: true, cjOrderId: result.qikinkOrderId }
-              : { ok: false, reason: result.reason };
-          }
-        }
-      } catch (err) {
-        console.error('Auto-fulfillment error:', err instanceof Error ? err.message : err);
-        fulfilled = { ok: false, reason: 'fulfillment threw (see logs); retry worker will pick it up' };
-      }
-      return NextResponse.json({ received: true, orderId, fulfilled });
+      return NextResponse.json({ received: true, orderId, fulfilled: result.fulfilled });
     }
 
     if (event.event === 'payment.failed') {
