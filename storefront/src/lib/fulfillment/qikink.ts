@@ -763,7 +763,6 @@ export async function fulfillQikinkOrder(
         sku: mappedSku,
         quantity: String(it.qty || 1),
         price: String(Math.round(Number(it.price || order.total_amount / Math.max(1, items.length)))),
-        custom_neck_label: ENABLE_CUSTOM_NECK_LABEL,
       };
     }
 
@@ -803,7 +802,6 @@ export async function fulfillQikinkOrder(
       quantity: String(it.qty || 1),
       price: String(Math.round(Number(it.price || order.total_amount / Math.max(1, items.length)))),
       print_type_id: printTypeId,
-      custom_neck_label: (isApparel && ENABLE_CUSTOM_NECK_LABEL) ? true : undefined,
       designs,
     };
   }));
@@ -970,6 +968,7 @@ export async function fulfillQikinkOrder(
       .update({
         cj_order_id: queueId,
         status: queueStatus,
+        fulfillment_error: qikinkError || 'Order queued for background retry',
       })
       .eq('id', order.id);
 
@@ -1005,7 +1004,7 @@ async function notifyTelegramQikinkSuccess(orderId: string, qikinkOrderId: strin
   ].join('\n');
 
   try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1014,6 +1013,12 @@ async function notifyTelegramQikinkSuccess(orderId: string, qikinkOrderId: strin
         parse_mode: 'HTML',
       }),
     });
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error('[Telegram] Qikink dispatch alert failed (%d): %s', res.status, errText);
+    } else {
+      console.log('[Telegram] Qikink dispatch alert delivered for order %s', orderId);
+    }
   } catch (err) {
     console.error('Failed to send Qikink dispatch telegram notice:', err);
   }

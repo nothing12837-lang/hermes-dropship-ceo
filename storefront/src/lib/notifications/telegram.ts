@@ -24,6 +24,7 @@ function getTelegramConfig(): { token: string; chatId: string } | null {
   const enabled = process.env.TELEGRAM_ALERTS_ENABLED !== 'false';
 
   if (!enabled || !token || !chatId) {
+    console.warn('[Telegram] Alert skipped: enabled=%s tokenSet=%s chatIdSet=%s', enabled, Boolean(token), Boolean(chatId));
     return null;
   }
   return { token, chatId };
@@ -48,6 +49,7 @@ async function sendTelegramMessage(token: string, chatId: string, rawText: strin
       console.error('[Telegram] Message send failed (%d): %s', res.status, err);
       return false;
     }
+    console.log('[Telegram] Alert delivered cleanly');
     return true;
   } catch (err) {
     console.error('[Telegram] Dispatch exception:', err);

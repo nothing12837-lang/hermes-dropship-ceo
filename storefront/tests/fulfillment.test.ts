@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isTestOrder, expandBundleItems } from '@/lib/fulfillment/qikink';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isTestOrder, expandBundleItems, fulfillQikinkOrder } from '@/lib/fulfillment/qikink';
 
 describe('isTestOrder', () => {
   it('detects test emails', () => {
@@ -65,5 +65,94 @@ describe('expandBundleItems', () => {
     const res = expandBundleItems(items);
     expect(res.length).toBeGreaterThan(1);
     expect(res[0].size).toBe('XL');
+  });
+});
+
+describe('fulfillQikinkOrder payload contract', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('omits custom_neck_label from line_items and transmits My Products partial COD payload cleanly', async () => {
+    vi.stubEnv('QIKINK_CLIENT_ID', '658581');
+    vi.stubEnv('QIKINK_CLIENT_SECRET', 'test-secret');
+    vi.stubEnv('QIKINK_API_URL', 'https://api.qikink.com');
+
+    let capturedOrderPayload: Record<string, any> | null = null;
+    const fetchMock = vi.fn(async (url: string | URL, init?: RequestInit) => {
+      const target = String(url);
+      if (target.endsWith('/api/token')) {
+        return new Response(JSON.stringify({ Accesstoken: 'tok_123' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (target.endsWith('/api/order/create')) {
+        capturedOrderPayload = JSON.parse(String(init?.body || '{}'));
+        return new Response(JSON.stringify({ order_id: '78901234', status_code: '200' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response('{}', { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const fakeOrder = {
+      id: '2ebc9526-b0a7-4bbd-903b-043ea61672b6',
+      status: 'paid',
+      payment_method: 'partial_cod',
+      total_amount: 1399,
+      user_email: 'ajayrajbharrr0@gmail.com',
+      shipping_name: 'Ajay Kumar',
+      cj_order_id: null,
+      fulfillment_attempts: 0,
+      items: [
+        {
+          id: 'qikink-32585561-unisex-heavyweight-hoodie__size-L__color-Light_Baby_Pink',
+          title: 'Unisex Heavyweight Hoodie — Cyber Ronin Edition',
+          price: 1399,
+          qty: 1,
+          size: 'L',
+          color: 'Light Baby Pink',
+        },
+      ],
+      shipping_address: {
+        line1: 'Focal Point',
+        city: 'Moga',
+        state: 'Punjab',
+        zip: '142001',
+        phone: '9118211860',
+        advance_paid: 100,
+        cod_balance: 1299,
+      },
+    };
+
+    const makeChain = () => {
+      const chain: any = {
+        select: () => chain,
+        update: () => chain,
+        eq: () => chain,
+        maybeSingle: async () => ({ data: fakeOrder, error: null }),
+        single: async () => ({ data: fakeOrder, error: null }),
+        then: (resolve: (val: any) => void) => resolve({ data: null, error: null }),
+      };
+      return chain;
+    };
+    const fakeSupabase: any = {
+      from: () => makeChain(),
+      rpc: async () => ({ error: null }),
+    };
+
+    const result = await fulfillQikinkOrder(fakeSupabase, fakeOrder.id, fakeOrder);
+    expect(result.ok).toBe(true);
+    expect(result.qikinkOrderId).toBe('78901234');
+    expect(capturedOrderPayload).not.toBeNull();
+    expect(capturedOrderPayload!.gateway).toBe('COD');
+    expect(capturedOrderPayload!.total_order_value).toBe('1299');
+    expect(capturedOrderPayload!.line_items).toHaveLength(1);
+    expect(capturedOrderPayload!.line_items[0]).not.toHaveProperty('custom_neck_label');
+    expect(capturedOrderPayload!.line_items[0].search_from_my_products).toBe(1);
   });
 });
