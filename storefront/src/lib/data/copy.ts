@@ -35,6 +35,7 @@ export const COPY = {
           { label: 'Brand Story', href: '/about' },
           { label: 'Contact Us', href: '/contact' },
           { label: 'All Catalog Drops', href: '/shop' },
+          { label: 'Instagram (@rareember)', href: 'https://www.instagram.com/rareember/' },
         ],
       },
       {

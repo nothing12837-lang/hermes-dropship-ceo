@@ -545,7 +545,7 @@ export default function SupportClient() {
                 </p>
               </div>
               <a
-                href="https://instagram.com/rareember"
+                href="https://www.instagram.com/rareember/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-lg bg-[#12100E] text-white text-xs font-bold no-underline hover:bg-black transition-all"

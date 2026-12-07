@@ -177,7 +177,7 @@ export default function RootLayout({
                 'Drop Shoulder Streetwear Silhouettes',
               ],
               sameAs: [
-                'https://instagram.com/rareember',
+                'https://www.instagram.com/rareember/',
                 'https://twitter.com/rareember',
               ],
               telephone: '+919118211860',

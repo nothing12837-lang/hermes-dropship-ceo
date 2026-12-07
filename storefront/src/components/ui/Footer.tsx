@@ -78,13 +78,25 @@ export default function Footer() {
               </div>
               <div className="flex flex-col gap-2 text-xs font-medium">
                 {c.links.map((l) => (
-                  <Link
-                    key={l.label}
-                    href={l.href}
-                    className="text-white/70 no-underline hover:text-white transition-colors"
-                  >
-                    {l.label}
-                  </Link>
+                  /^https?:\/\//.test(l.href) ? (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/70 no-underline hover:text-white transition-colors"
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={l.label}
+                      href={l.href}
+                      className="text-white/70 no-underline hover:text-white transition-colors"
+                    >
+                      {l.label}
+                    </Link>
+                  )
                 ))}
               </div>
             </div>
