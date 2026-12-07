@@ -60,23 +60,23 @@ const CATEGORY_TABS = [
 const ASSURANCES = [
   {
     icon: Truck,
-    title: 'Pan-India Air Delivery Included',
-    desc: 'Custom-printed in 2–3 business days and shipped via BlueDart & Delhivery Air (est. 5–8 business days total). ₹0 extra shipping added at checkout.',
+    title: 'Air Delivery Included',
+    desc: 'Printed in 2–3 days, delivered Pan-India in 5–8 business days. ₹0 extra.',
   },
   {
     icon: ShieldCheck,
-    title: '7-Day Defect Protection',
-    desc: 'Free reprint or full refund for verified print, stitching, or transit damage within 7 days of delivery with a quick unboxing video.',
+    title: '7-Day Defect Shield',
+    desc: 'Free reprint or refund for print/stitching defects with unboxing video.',
   },
   {
     icon: Banknote,
-    title: '₹100 Advance COD Available',
-    desc: 'Pay across 28,000+ PIN codes. Reserve with ₹100 online UPI advance and settle the exact balance on delivery (₹0 extra COD surcharge).',
+    title: '₹100 Advance COD',
+    desc: '28,000+ PINs covered. ₹100 UPI advance, pay exact balance at doorstep.',
   },
   {
     icon: RefreshCw,
-    title: 'Verified Studio Craftsmanship',
-    desc: 'Produced on demand in Tirupur & Bengaluru from 240–260 GSM combed cotton, aeroknit mesh, and 320–400 GSM fleece.',
+    title: '240–400 GSM Cuts',
+    desc: '100% super-combed cotton & heavy fleece made in Tirupur & Bengaluru.',
   },
 ];
 
@@ -166,173 +166,95 @@ export default async function Home() {
         {/* 1.5 DEDICATED GSM CATEGORIZER SECTION */}
         <GsmCategorizerSection products={allProducts} />
 
-        {/* 4. GEO & SEO AUTHORITY SECTION: STREETWEAR CRAFTSMANSHIP, SIZING & SCIENCE */}
-        <section id="streetwear-craftsmanship" className="scroll-mt-24 bg-white border border-black/[0.08] rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm space-y-8">
-          <div>
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#E04F33] font-bold block mb-1">
-              Fabric Engineering • Sizing Science
-            </span>
-            <h2 id="fabric-guide" className="text-xl sm:text-2xl lg:text-3xl font-black text-zinc-950">
-              Streetwear Craftsmanship &amp; Fabric Science Guide
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 mt-1 max-w-3xl leading-relaxed">
-              Why fabric weight, yarn density, and enzyme washing define the difference between disposable fast fashion and authentic streetwear.
-            </p>
+        {/* 4. COMPACT FABRIC ENGINEERING & QUICK FAQ */}
+        <section id="streetwear-craftsmanship" className="scroll-mt-24 bg-white border border-black/[0.08] rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#E04F33] font-bold block mb-1">
+                Fabric Engineering • Fit Guide
+              </span>
+              <h2 id="fabric-guide" className="text-lg sm:text-2xl font-black text-zinc-950">
+                Built Above Fast Fashion
+              </h2>
+            </div>
+            <Link
+              href="/gsm"
+              className="text-xs font-bold text-[#E04F33] hover:underline whitespace-nowrap"
+            >
+              Read Full GSM Guide →
+            </Link>
           </div>
 
-          {/* Question-Based Headings & Answer Snippets */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-            <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-2">
-              <h3 id="what-is-240-gsm" className="text-sm sm:text-base font-bold text-zinc-950">
-                What is a 240 GSM Oversized T-Shirt?
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-black/[0.05] space-y-1">
+              <h3 id="what-is-240-gsm" className="text-xs sm:text-sm font-bold text-zinc-950">
+                240 GSM Structured Tees
               </h3>
-              <p className="speakable-lead text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                A 240 GSM oversized t-shirt is a 240 GSM structured cotton streetwear garment crafted from dense, super-combed cotton fabric. Unlike lightweight 160–180 GSM commercial t-shirts that turn transparent or deform after two washes, 240 GSM fabric delivers an architectural drop-shoulder silhouette, thick non-sagging ribbed collar, and substantial drape that maintains structure all day in Indian weather.
+              <p className="speakable-lead text-xs text-neutral-700 leading-relaxed">
+                Super-combed bio-washed cotton with a thick 2×1 Lycra neck rib—zero transparency, zero collar sag, crisp boxy drape.
               </p>
             </div>
 
-            <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-2">
-              <h3 id="what-is-acid-wash-hoodie" className="text-sm sm:text-base font-bold text-zinc-950">
-                What is an Acid Wash French Terry Hoodie?
+            <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-black/[0.05] space-y-1">
+              <h3 id="what-is-acid-wash-hoodie" className="text-xs sm:text-sm font-bold text-zinc-950">
+                320–400 GSM Hoodies
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                Our heavyweight streetwear hoodies span 320 GSM to 400 GSM French terry, enzyme acid-wash cotton, and thermal brushed fleece—engineered for crisp structural drape, deep double-lined hoods, and zero transparency.
+              <p className="text-xs text-neutral-700 leading-relaxed">
+                French terry, brushed fleece &amp; mineral acid-wash with deep double-lined hoods built for Indian winters.
               </p>
             </div>
 
-            <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-2">
-              <h3 id="how-to-size-streetwear" className="text-sm sm:text-base font-bold text-zinc-950">
-                How to choose the right size for a boxy streetwear fit?
+            <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-black/[0.05] space-y-1">
+              <h3 id="how-to-size-streetwear" className="text-xs sm:text-sm font-bold text-zinc-950">
+                Drop-Shoulder Sizing
               </h3>
-              <ol className="list-decimal pl-4 space-y-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                <li>Measure your chest circumference across the fullest part using a soft measuring tape.</li>
-                <li>For a true relaxed boxy look, select your regular size as Rare Ember silhouettes feature built-in drop shoulders and 2 inches of ease.</li>
-                <li>For an exaggerated streetwear drape, size up one level.</li>
-              </ol>
+              <p className="text-xs text-neutral-700 leading-relaxed">
+                Pick your regular size for an authentic relaxed fit (+2&quot; built-in chest ease), or size up once for an oversized drape.
+              </p>
             </div>
           </div>
 
-          {/* Structured Comparison Data Table */}
-          <div className="space-y-3 pt-2">
-            <h3 id="fabric-comparison-table" className="text-base sm:text-lg font-bold text-zinc-950">
-              Fabric Comparison: Commercial Fast Fashion vs Rare Ember
-            </h3>
-            <div className="overflow-x-auto rounded-2xl border border-black/[0.08]">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white">
-                <thead>
-                  <tr className="bg-zinc-100/80 border-b border-black/[0.08] text-zinc-900 font-bold">
-                    <th className="p-3 sm:p-4">Specification</th>
-                    <th className="p-3 sm:p-4">Standard Fast Fashion</th>
-                    <th className="p-3 sm:p-4 text-[#E04F33]">Rare Ember 240 GSM Tees</th>
-                    <th className="p-3 sm:p-4 text-[#E04F33]">Rare Ember 320–400 GSM Hoodies</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-black/[0.06] text-neutral-700">
-                  <tr>
-                    <td className="p-3 sm:p-4 font-bold text-zinc-950">Fabric Density</td>
-                    <td className="p-3 sm:p-4">160–180 GSM (Lightweight)</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">240 GSM (Dense Structured Cotton)</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">320–400 GSM (Heavyweight &amp; French Terry Fleece)</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 sm:p-4 font-bold text-zinc-950">Cotton Grade</td>
-                    <td className="p-3 sm:p-4">Short-Staple Open-End Yarn</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">100% Super-Combed Bio-Washed</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">100% Combed Cotton Loopback</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 sm:p-4 font-bold text-zinc-950">Collar Durability</td>
-                    <td className="p-3 sm:p-4">1×1 Lightweight Rib (Stretches Out)</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">2.5cm Heavy 2×1 Lycra Rib (Retains Shape)</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Double-Layer Thermal Hood &amp; Drawcords</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 sm:p-4 font-bold text-zinc-950">Indian Weather Drape</td>
-                    <td className="p-3 sm:p-4">Clings to body &amp; Translucent</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Opaque, Breathable &amp; Boxy Drape</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Thermal Insulation with Breathable Loopback</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 sm:p-4 font-bold text-zinc-950">Delivery &amp; COD</td>
-                    <td className="p-3 sm:p-4">Paid shipping + COD extra charge</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Shipping Included + ₹0 COD Fee</td>
-                    <td className="p-3 sm:p-4 font-semibold text-zinc-950">Shipping Included + ₹0 COD Fee</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {/* Collapsible FAQs */}
+          <div id="faq-section" className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-black/[0.06]">
+            <details className="group bg-[#FAF8F5] rounded-xl border border-black/[0.05] px-4 py-3 text-xs">
+              <summary className="font-bold text-zinc-950 cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>Cash on Delivery (COD) across India?</span>
+                <span className="text-neutral-400 group-open:rotate-45 transition-transform text-sm">+</span>
+              </summary>
+              <p className="faq-answer text-neutral-700 mt-2 leading-relaxed">
+                Supported on 28,000+ PIN codes. Pay ₹100 online UPI advance to confirm dispatch and settle the exact balance at your doorstep (₹0 COD fee).
+              </p>
+            </details>
 
-          {/* Definition List (<dl>, <dt>, <dd>) */}
-          <div className="space-y-3 pt-2">
-            <h3 id="streetwear-glossary" className="text-base sm:text-lg font-bold text-zinc-950">
-              Streetwear Terminology Glossary
-            </h3>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-black/[0.05]">
-                <dt className="font-bold text-zinc-950 text-xs sm:text-sm">GSM (Grams per Square Meter)</dt>
-                <dd className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                  Metric measuring fabric density. Commercial tees run 160–180 GSM, while true streetwear silhouettes begin at 240+ GSM.
-                </dd>
-              </div>
+            <details className="group bg-[#FAF8F5] rounded-xl border border-black/[0.05] px-4 py-3 text-xs">
+              <summary className="font-bold text-zinc-950 cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>Delivery &amp; dispatch timeline?</span>
+                <span className="text-neutral-400 group-open:rotate-45 transition-transform text-sm">+</span>
+              </summary>
+              <p className="faq-answer text-neutral-700 mt-2 leading-relaxed">
+                Custom-printed in 2–3 business days and shipped via BlueDart/Delhivery Air (5–8 business days total).
+              </p>
+            </details>
 
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-black/[0.05]">
-                <dt className="font-bold text-zinc-950 text-xs sm:text-sm">Super-Combed Cotton</dt>
-                <dd className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                  Premium long-staple cotton fibers combed to remove short fibers and impurities, completely preventing surface fuzz and pilling.
-                </dd>
-              </div>
+            <details className="group bg-[#FAF8F5] rounded-xl border border-black/[0.05] px-4 py-3 text-xs">
+              <summary className="font-bold text-zinc-950 cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>7-Day return &amp; replacement policy?</span>
+                <span className="text-neutral-400 group-open:rotate-45 transition-transform text-sm">+</span>
+              </summary>
+              <p className="faq-answer text-neutral-700 mt-2 leading-relaxed">
+                Free replacement or full refund within 7 days of delivery for verified print/stitching defects or transit damage.
+              </p>
+            </details>
 
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-black/[0.05]">
-                <dt className="font-bold text-zinc-950 text-xs sm:text-sm">Bio-Washed Finish</dt>
-                <dd className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                  Enzymatic bath that treats cellulose fibers, delivering a rich silky-smooth hand feel with enhanced dye retention over dozens of washes.
-                </dd>
-              </div>
-
-              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-black/[0.05]">
-                <dt className="font-bold text-zinc-950 text-xs sm:text-sm">Drop-Shoulder Fit</dt>
-                <dd className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                  Architectural tailoring pattern where sleeve seams rest below the natural shoulder line for a boxy, contemporary streetwear silhouette.
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* 5. PAA FREQUENTLY ASKED QUESTIONS */}
-          <div className="space-y-4 pt-4 border-t border-black/[0.08]">
-            <h3 id="faq-section" className="text-lg sm:text-xl font-black text-zinc-950">
-              Frequently Asked Questions (FAQ)
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-              <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
-                <h4 className="font-bold text-zinc-950">Does Rare Ember offer Cash on Delivery (COD) across India?</h4>
-                <p className="faq-answer text-neutral-700 leading-relaxed">
-                  Yes, Cash on Delivery is supported across 28,000+ PIN codes in India. Book with a ₹100 online booking advance via UPI, and pay the remaining balance at your doorstep upon delivery (₹0 COD surcharge).
-                </p>
-              </div>
-
-              <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
-                <h4 className="font-bold text-zinc-950">How fast is delivery for streetwear orders?</h4>
-                <p className="faq-answer text-neutral-700 leading-relaxed">
-                  Every garment is custom-printed to order in 2–3 business days and dispatched via BlueDart &amp; Delhivery Air (3–5 business days transit — 5–8 business days total).
-                </p>
-              </div>
-
-              <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
-                <h4 className="font-bold text-zinc-950">What is Rare Ember&apos;s return and replacement policy?</h4>
-                <p className="faq-answer text-neutral-700 leading-relaxed">
-                  Because each graphic piece is printed to order, we provide a 100% free replacement or full refund within 7 days of delivery for verified print/stitching defects, transit damage, or wrong items sent.
-                </p>
-              </div>
-
-              <div className="bg-[#FAF8F5] p-5 rounded-2xl border border-black/[0.05] space-y-1.5">
-                <h4 className="font-bold text-zinc-950">How should I wash 240 GSM tees and acid wash hoodies?</h4>
-                <p className="faq-answer text-neutral-700 leading-relaxed">
-                  Turn garments inside-out and machine wash in cold water with mild liquid detergent. Line dry in the shade. Never iron directly on graphic print surfaces.
-                </p>
-              </div>
-            </div>
+            <details className="group bg-[#FAF8F5] rounded-xl border border-black/[0.05] px-4 py-3 text-xs">
+              <summary className="font-bold text-zinc-950 cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>Wash &amp; print care?</span>
+                <span className="text-neutral-400 group-open:rotate-45 transition-transform text-sm">+</span>
+              </summary>
+              <p className="faq-answer text-neutral-700 mt-2 leading-relaxed">
+                Wash inside-out in cold water, line dry in shade, and never iron directly on prints.
+              </p>
+            </details>
           </div>
         </section>
 
