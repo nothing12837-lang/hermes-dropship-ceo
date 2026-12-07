@@ -17,6 +17,49 @@ function getAdminSupabase() {
 }
 
 /**
+ * GET /api/admin/returns/approve
+ * Lists all customer return/replacement/store-credit claims from returns & return_claims.
+ * Gated by ADMIN_SECRET.
+ */
+export async function GET(req: NextRequest) {
+  const rl = checkRateLimit(`admin_returns_get:${clientIp(req.headers)}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
+  if (!isAdmin(req)) {
+    return NextResponse.json({ error: 'Unauthorized — Admin passkey required' }, { status: 401 });
+  }
+  const supabase = getAdminSupabase();
+  if (!supabase) {
+    return NextResponse.json({ error: 'Supabase database credentials not configured' }, { status: 503 });
+  }
+
+  const seen = new Map<string, any>();
+  for (const tableName of ['returns', 'return_claims'] as const) {
+    try {
+      const { data, error } = await supabase
+        .from(tableName)
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (!error && Array.isArray(data)) {
+        for (const row of data) {
+          const key = String(row.claim_id || row.id);
+          if (!seen.has(key)) seen.set(key, { ...row, _source: tableName });
+        }
+      }
+    } catch {
+      // ignore absent fallback table
+    }
+  }
+
+  const claims = Array.from(seen.values()).sort(
+    (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+  );
+  return NextResponse.json({ claims });
+}
+
+/**
  * POST /api/admin/returns/approve
  *
  * Founder 1-Click Action to Approve and Release 100% Store Credit
@@ -167,7 +210,7 @@ export async function POST(req: NextRequest) {
           .from('orders')
           .update({
             status: 'refunded',
-            fulfillment_error: `STORE_CREDIT_RELEASED: [${voucherCode}] Value: ₹${creditAmount} (+10% Bonus) | Claim: ${effectiveClaimId}`,
+            fulfillment_error: `STORE_CREDIT_RELEASED: [${voucherCode}] Value: ₹${creditAmount} (100% Store Credit) | Claim: ${effectiveClaimId}`,
             updated_at: new Date().toISOString(),
           })
           .eq('id', effectiveOrderId);

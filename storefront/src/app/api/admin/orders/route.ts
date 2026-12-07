@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { fulfillQikinkOrder } from '@/lib/fulfillment/qikink';
-import { sendOrderDeliveredInvoiceEmail } from '@/lib/notifications/email';
+import { fulfillQikinkOrder, syncQikinkOrderStatus, syncActiveQikinkOrders, verifyQikinkAuth, estimateOrderFactoryCost, isTestOrder, isPlaceholderTracking, sanitizeTrackingUrl } from '@/lib/fulfillment/qikink';
+import { sendOrderConfirmationEmail, sendOrderDeliveredInvoiceEmail } from '@/lib/notifications/email';
 import { issueOrderLoyaltyVoucher } from '@/lib/loyalty';
 import { isAdmin } from '@/lib/security/auth';
 import { checkRateLimit } from '@/lib/security/rate-limit';
@@ -48,37 +48,122 @@ export async function GET(req: NextRequest) {
   const params = new URL(req.url).searchParams;
   const limit = Math.min(100, Math.max(1, parseInt(params.get('limit') ?? '50', 10) || 50));
   const status = params.get('status')?.trim();
+  const shouldSync = params.get('sync') === '1' || params.get('sync') === 'true';
+  const includeHealth = params.get('health') === '1' || params.get('health') === 'true';
 
-  // Primary: Select every single detail (items, payment_method, shipping_name, address, tracking_url, totals, fulfillment_error)
-  let query = supabase
-    .from('orders')
-    .select(
-      'id,user_email,total_amount,subtotal,shipping,status,cj_order_id,meesho_order_id,meesho_url,tracking_number,tracking_url,items,payment_method,shipping_name,shipping_address,fulfillment_error,created_at'
-    )
-    .order('created_at', { ascending: false })
-    .limit(limit);
-  if (status) query = query.eq('status', status);
-
-  const queryResult = await query;
-  let { data } = queryResult;
-  const { error } = queryResult;
-  if (error) {
-    console.warn('[Admin API] Comprehensive column select warning, falling back to base columns:', error.message);
-    // Safe fallback if optional legacy columns are absent
-    let fallbackQuery = supabase
+  const fetchOrdersList = async () => {
+    let query = supabase
       .from('orders')
-      .select('id,user_email,total_amount,status,cj_order_id,tracking_number,tracking_url,items,payment_method,shipping_name,shipping_address,fulfillment_error,created_at')
+      .select(
+        'id,user_email,total_amount,subtotal,shipping,status,cj_order_id,meesho_order_id,meesho_url,tracking_number,tracking_url,items,payment_method,shipping_name,shipping_address,fulfillment_error,created_at'
+      )
       .order('created_at', { ascending: false })
       .limit(limit);
-    if (status) fallbackQuery = fallbackQuery.eq('status', status);
-    const fallbackRes = await fallbackQuery;
-    if (!fallbackRes.error) {
-      data = fallbackRes.data as any;
-    } else {
-      return NextResponse.json({ error: 'Order query failed' }, { status: 500 });
+    if (status) query = query.eq('status', status);
+
+    const queryResult = await query;
+    let rows = queryResult.data;
+    if (queryResult.error) {
+      console.warn('[Admin API] Comprehensive column select warning, falling back to base columns:', queryResult.error.message);
+      let fallbackQuery = supabase
+        .from('orders')
+        .select('id,user_email,total_amount,status,cj_order_id,tracking_number,tracking_url,items,payment_method,shipping_name,shipping_address,fulfillment_error,created_at')
+        .order('created_at', { ascending: false })
+        .limit(limit);
+      if (status) fallbackQuery = fallbackQuery.eq('status', status);
+      const fallbackRes = await fallbackQuery;
+      if (fallbackRes.error) return { data: null, error: fallbackRes.error };
+      rows = fallbackRes.data as any;
+    }
+    return { data: rows ?? [], error: null };
+  };
+
+  let fetched = await fetchOrdersList();
+  if (fetched.error) {
+    return NextResponse.json({ error: 'Order query failed' }, { status: 500 });
+  }
+
+  let syncSummary: { checked: number; updated: number } | undefined;
+  if (shouldSync && Array.isArray(fetched.data)) {
+    syncSummary = await syncActiveQikinkOrders(supabase, fetched.data as any[], 15);
+    if (syncSummary.updated > 0) {
+      fetched = await fetchOrdersList();
     }
   }
-  return NextResponse.json({ orders: data ?? [] });
+
+  const orders = ((fetched.data ?? []) as any[]).map((o) => {
+    const addr = (o.shipping_address as Record<string, any>) || {};
+    const syncMeta = (addr.qikink_sync as Record<string, any>) || null;
+    const rawTn = o.tracking_number ? String(o.tracking_number) : null;
+    const cjId = o.cj_order_id ? String(o.cj_order_id) : null;
+    const cleanTn = isPlaceholderTracking(rawTn, cjId) ? null : rawTn;
+    const cleanUrl = sanitizeTrackingUrl(o.tracking_url ? String(o.tracking_url) : null, rawTn, cjId);
+    const isPartialCod = String(o.payment_method || '').toLowerCase() === 'partial_cod' || Number(addr.advance_paid || 0) === 100;
+    const isFullCod = String(o.payment_method || '').toLowerCase() === 'cod';
+    const advancePaid = isPartialCod
+      ? Number(addr.advance_paid ?? 100)
+      : isFullCod
+      ? (o.status === 'delivered' ? Number(o.total_amount || 0) : 0)
+      : ['paid', 'processing', 'shipped', 'delivered'].includes(String(o.status || '').toLowerCase())
+      ? Number(o.total_amount || 0)
+      : 0;
+    const codBalance = isPartialCod
+      ? Number(addr.cod_balance ?? Math.max(0, Number(o.total_amount || 0) - 100))
+      : isFullCod
+      ? Number(o.total_amount || 0)
+      : 0;
+    const costBreakdown = estimateOrderFactoryCost(o.items);
+
+    return {
+      ...o,
+      tracking_number: cleanTn,
+      tracking_url: cleanUrl,
+      advance_paid: advancePaid,
+      cod_balance: o.status === 'delivered' ? 0 : codBalance,
+      courier: syncMeta?.courier || null,
+      qikink_status: syncMeta?.qikink_status || null,
+      qikink_synced_at: syncMeta?.synced_at || null,
+      estimated_base_cost: costBreakdown.baseCost,
+      estimated_shipping_cost: costBreakdown.shippingCost,
+      estimated_landed_cost: costBreakdown.landedCost,
+      is_test_order: isTestOrder(o),
+    };
+  });
+
+  let health: Record<string, any> | undefined;
+  if (includeHealth) {
+    const qikinkAuth = await verifyQikinkAuth();
+    const resendKey = (process.env.RESEND_API_KEY || '').trim();
+    const resendFrom = (process.env.RESEND_FROM_EMAIL || '').trim() || 'Rare Ember <support@rareember.shop>';
+    const tgToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const tgChat = (process.env.TELEGRAM_CHAT_ID || '').trim();
+    const tgEnabled = process.env.TELEGRAM_ALERTS_ENABLED !== 'false';
+    health = {
+      checkedAt: new Date().toISOString(),
+      supabase: { ok: true },
+      qikink: {
+        ok: qikinkAuth.ok,
+        apiUrl: qikinkAuth.apiUrl,
+        clientId: process.env.QIKINK_CLIENT_ID || '658581',
+        reason: qikinkAuth.reason || null,
+      },
+      razorpay: {
+        ok: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET),
+        webhookConfigured: Boolean(process.env.RAZORPAY_WEBHOOK_SECRET),
+      },
+      resend: {
+        ok: Boolean(resendKey && resendFrom.includes('rareember.shop')),
+        fromEmail: resendFrom,
+        domainVerified: resendFrom.includes('rareember.shop'),
+      },
+      telegram: {
+        ok: Boolean(tgEnabled && tgToken && tgChat),
+        enabled: tgEnabled,
+      },
+    };
+  }
+
+  return NextResponse.json({ orders, syncSummary, health });
 }
 
 export async function PATCH(req: NextRequest) {
@@ -244,8 +329,57 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
-  if (typeof orderId !== 'string' || orderId.length === 0) {
+  if (action !== 'sync_qikink' && (typeof orderId !== 'string' || orderId.length === 0)) {
     return NextResponse.json({ error: 'orderId required' }, { status: 400 });
+  }
+
+  // Action: Sync live status, AWB & courier directly from Qikink API
+  if (action === 'sync_qikink') {
+    if (typeof orderId === 'string' && orderId.length > 0 && orderId !== 'all') {
+      const { data: ord } = await supabase
+        .from('orders')
+        .select('id,cj_order_id,status,tracking_number,tracking_url,shipping_address')
+        .eq('id', orderId)
+        .maybeSingle();
+      if (!ord) return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+      const syncRes = await syncQikinkOrderStatus(supabase, ord as any);
+      return NextResponse.json({ ok: syncRes.synced, ...syncRes });
+    }
+
+    const { data: activeList } = await supabase
+      .from('orders')
+      .select('id,cj_order_id,status,tracking_number,tracking_url,shipping_address')
+      .in('status', ['paid', 'pending_cod', 'processing', 'shipped'])
+      .not('cj_order_id', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(25);
+    const batchRes = await syncActiveQikinkOrders(supabase, (activeList ?? []) as any[], 25);
+    return NextResponse.json({ ok: true, ...batchRes });
+  }
+
+  // Action: Resend Order Confirmation Email cleanly to customer
+  if (action === 'send_confirmation') {
+    const { data: fullOrder } = await supabase
+      .from('orders')
+      .select('*')
+      .eq('id', String(orderId))
+      .maybeSingle();
+    if (!fullOrder) return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    const addr = (fullOrder.shipping_address as any) || {};
+    const emailRes = await sendOrderConfirmationEmail({
+      orderId: String(fullOrder.id),
+      email: String(fullOrder.user_email || ''),
+      name: fullOrder.shipping_name,
+      total: Number(fullOrder.total_amount || 0),
+      paymentMethod: String(fullOrder.payment_method || 'prepaid'),
+      items: Array.isArray(fullOrder.items) ? fullOrder.items : [],
+      address: {
+        city: addr.city || '',
+        state: addr.state || '',
+        zip: addr.zip || '',
+      },
+    });
+    return NextResponse.json({ ok: emailRes.ok, error: emailRes.error });
   }
 
   // Action: Manually send/resend original Tax Invoice email for delivered order
@@ -308,7 +442,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: emailResult.ok, error: emailResult.error });
   }
 
-  const result = await fulfillQikinkOrder(supabase, orderId, undefined, { force });
+  const result = await fulfillQikinkOrder(supabase, String(orderId), undefined, { force });
   if (result.ok) return NextResponse.json({ ok: true, qikinkOrderId: result.qikinkOrderId, trackingUrl: result.trackingUrl });
   return NextResponse.json(
     { ok: false, reason: result.reason },

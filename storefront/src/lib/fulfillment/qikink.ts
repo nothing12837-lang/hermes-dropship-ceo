@@ -14,6 +14,122 @@ export interface QikinkFulfillmentResult {
   status?: string;
 }
 
+export interface QikinkCredentials {
+  clientId: string;
+  clientSecret: string;
+  apiUrl: string;
+}
+
+export function getQikinkCredentials(): QikinkCredentials {
+  return {
+    clientId: (process.env.QIKINK_CLIENT_ID || '658581').trim(),
+    clientSecret: (process.env.QIKINK_CLIENT_SECRET || '').trim(),
+    apiUrl: (process.env.QIKINK_API_URL || 'https://api.qikink.com').replace(/\/$/, '').trim(),
+  };
+}
+
+export async function verifyQikinkAuth(): Promise<{ ok: boolean; apiUrl: string; reason?: string }> {
+  const { clientId, clientSecret, apiUrl } = getQikinkCredentials();
+  if (!clientSecret) return { ok: false, apiUrl, reason: 'QIKINK_CLIENT_SECRET not configured' };
+  try {
+    await getQikinkToken(clientId, clientSecret, apiUrl);
+    return { ok: true, apiUrl };
+  } catch (err) {
+    return { ok: false, apiUrl, reason: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+export function buildCourierTrackingUrl(awb: string, courier?: string | null): string {
+  const cleanAwb = String(awb || '').replace(/^(BD|DL)-/i, '').trim();
+  if (!cleanAwb) return '';
+  const c = String(courier || '').toLowerCase();
+  if (c.includes('delhivery')) return `https://www.delhivery.com/track-v2/package/${encodeURIComponent(cleanAwb)}`;
+  if (c.includes('blue') || c.includes('dart')) return `https://www.bluedart.com/tracking?trackRef=${encodeURIComponent(cleanAwb)}`;
+  return `https://courierupdates.com/?awb=${encodeURIComponent(cleanAwb)}`;
+}
+
+export function isPlaceholderTracking(trackingNumber?: string | null, cjOrderId?: string | null): boolean {
+  const tn = String(trackingNumber || '').trim();
+  if (!tn) return true;
+  if (cjOrderId && (tn === String(cjOrderId).trim() || tn.toUpperCase() === `BD-${String(cjOrderId).trim().toUpperCase()}`)) {
+    return true;
+  }
+  return false;
+}
+
+export function sanitizeTrackingUrl(trackingUrl?: string | null, trackingNumber?: string | null, cjOrderId?: string | null): string | null {
+  if (isPlaceholderTracking(trackingNumber, cjOrderId)) return null;
+  const raw = String(trackingUrl || '').trim();
+  if (!raw || raw.endsWith('?awb=') || raw.endsWith('awb=')) {
+    return trackingNumber ? buildCourierTrackingUrl(trackingNumber) : null;
+  }
+  return raw;
+}
+
+export function estimateOrderFactoryCost(items: any[] | null | undefined, shippingInr = 100): {
+  baseCost: number;
+  shippingCost: number;
+  landedCost: number;
+} {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { baseCost: 0, shippingCost: 0, landedCost: 0 };
+  }
+  let baseCost = 0;
+  for (const it of items) {
+    const qty = Math.max(1, Number(it?.qty || 1));
+    const rawId = String(it?.id || it?.product_id || '');
+    const clientProductId = rawId.match(/(\d{8})/)?.[1] || it?.qikinkClientProductId;
+    const colorKey = String(it?.color || 'white').toLowerCase().trim();
+    const rawSizeKey = String(it?.size || 'm').toLowerCase().trim();
+    const sizeKey = rawSizeKey === '2xl' ? 'xxl' : rawSizeKey;
+
+    let variantCost = 0;
+    if (clientProductId) {
+      const mapped =
+        (qikinkVariantsMap as Record<string, any>)[`${clientProductId}_${colorKey}_${sizeKey}`] ||
+        (qikinkVariantsMap as Record<string, any>)[`${clientProductId}_${colorKey}_${rawSizeKey}`] ||
+        Object.values(qikinkVariantsMap as Record<string, any>).find(
+          (v: any) => String(v?.product_id) === String(clientProductId) && String(v?.size || '').toLowerCase() === sizeKey
+        ) ||
+        Object.values(qikinkVariantsMap as Record<string, any>).find(
+          (v: any) => String(v?.product_id) === String(clientProductId)
+        );
+      variantCost = Number(mapped?.cost_price || 0);
+    }
+
+    if (variantCost <= 0) {
+      const t = String(it?.title || it?.id || '').toLowerCase();
+      if (t.includes('hoodie')) variantCost = 850;
+      else if (t.includes('terry')) variantCost = 470;
+      else if (t.includes('jersey')) variantCost = 407;
+      else variantCost = 407;
+    }
+
+    baseCost += variantCost * qty;
+  }
+
+  baseCost = Math.round(baseCost);
+  const shippingCost = Math.round(shippingInr);
+  return {
+    baseCost,
+    shippingCost,
+    landedCost: baseCost + shippingCost,
+  };
+}
+
+export function mapQikinkStatusToOrderStatus(qStatus: string, currentStatus: string, awb: string | null, deliveredOn?: string | null): string {
+  const raw = String(qStatus || '').trim();
+  const cur = String(currentStatus || '').toLowerCase().trim();
+  if (['refunded', 'returned', 'return_requested'].includes(cur)) {
+    return cur;
+  }
+  if (/cancel/i.test(raw)) return 'cancelled';
+  if (/deliver/i.test(raw) || Boolean(deliveredOn)) return 'delivered';
+  if (/ship|transit|dispatch|manifest|picked|out for delivery/i.test(raw) || Boolean(awb)) return 'shipped';
+  if (/print|process|prod|live|hold|queue/i.test(raw)) return 'processing';
+  return cur || 'processing';
+}
+
 // In-memory token cache to prevent redundant auth calls
 let cachedToken: string | null = null;
 let tokenExpiresAt = 0;
@@ -885,17 +1001,15 @@ export async function fulfillQikinkOrder(
     qikinkError = 'QIKINK_CLIENT_SECRET not configured';
   }
 
-  // 4. Update order in Supabase
+  // 4. Update order in Supabase (keep tracking blank until Qikink assigns a real courier AWB)
   if (qikinkRef) {
     const newStatus = (isCod && !isPartialCod) ? 'pending_cod' : 'processing';
-    const trackingNum = `BD-${qikinkRef}`;
-    const trackingLink = 'https://courierupdates.com/?awb=';
 
     const { error: rpcErr } = await supabase.rpc('update_order_fulfillment', {
       p_order_id: String(order.id),
       p_qikink_order_id: qikinkRef,
-      p_tracking_number: trackingNum,
-      p_tracking_url: trackingLink,
+      p_tracking_number: '',
+      p_tracking_url: '',
       p_status: newStatus,
     });
 
@@ -903,8 +1017,8 @@ export async function fulfillQikinkOrder(
       .from('orders')
       .update({
         cj_order_id: qikinkRef,
-        tracking_number: trackingNum,
-        tracking_url: trackingLink,
+        tracking_number: '',
+        tracking_url: '',
         status: newStatus,
         fulfilled_at: new Date().toISOString(),
         fulfillment_error: null,
@@ -947,8 +1061,7 @@ export async function fulfillQikinkOrder(
     return {
       ok: true,
       qikinkOrderId: qikinkRef,
-      courier: 'BlueDart Express (Qikink)',
-      trackingUrl: trackingLink,
+      courier: 'Awaiting Courier Assignment (Qikink)',
     };
   } else {
     // Graceful queue: Save status for admin review / auto-retry so order is never lost
@@ -1022,4 +1135,157 @@ async function notifyTelegramQikinkSuccess(orderId: string, qikinkOrderId: strin
   } catch (err) {
     console.error('Failed to send Qikink dispatch telegram notice:', err);
   }
+}
+
+export interface QikinkLiveSyncOutcome {
+  synced: boolean;
+  updated: boolean;
+  qikinkStatus?: string;
+  mappedStatus?: string;
+  awb?: string | null;
+  courier?: string | null;
+  trackingUrl?: string | null;
+  reason?: string;
+}
+
+/**
+ * Queries Qikink's live `/api/order?id=...` endpoint for a numeric `cj_order_id`
+ * and synchronizes status (`processing` | `shipped` | `delivered` | `cancelled`),
+ * genuine courier AWB, and tracking link into Supabase `orders`.
+ */
+export async function syncQikinkOrderStatus(
+  supabase: SupabaseClient,
+  order: {
+    id: string;
+    cj_order_id?: string | null;
+    status?: string | null;
+    tracking_number?: string | null;
+    tracking_url?: string | null;
+    shipping_address?: Record<string, any> | null;
+  }
+): Promise<QikinkLiveSyncOutcome> {
+  const qid = String(order.cj_order_id || '').trim();
+  if (!/^\d{5,20}$/.test(qid)) {
+    return { synced: false, updated: false, reason: 'No numeric Qikink order ID to sync' };
+  }
+
+  const { clientId, clientSecret, apiUrl } = getQikinkCredentials();
+  if (!clientSecret) {
+    return { synced: false, updated: false, reason: 'QIKINK_CLIENT_SECRET not configured' };
+  }
+
+  try {
+    const token = await getQikinkToken(clientId, clientSecret, apiUrl);
+    const resp = await fetch(`${apiUrl}/api/order?id=${encodeURIComponent(qid)}`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(6000),
+      headers: {
+        ClientId: String(clientId),
+        Accesstoken: token,
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      },
+    });
+
+    if (!resp.ok) {
+      return { synced: false, updated: false, reason: `Qikink HTTP ${resp.status}` };
+    }
+
+    const rawJson = await resp.json();
+    const record = Array.isArray(rawJson) ? rawJson[0] : rawJson;
+    if (!record || typeof record !== 'object') {
+      return { synced: false, updated: false, reason: 'Empty Qikink order record' };
+    }
+
+    const qStatus = String(record.status || '').trim();
+    const ship = (record.shipping && typeof record.shipping === 'object') ? record.shipping : {};
+    const awb = typeof ship.awb === 'string' && ship.awb.trim() ? ship.awb.trim() : null;
+    const courier = typeof ship.courier_provider_name === 'string' && ship.courier_provider_name.trim()
+      ? ship.courier_provider_name.trim()
+      : null;
+    const deliveredOn = typeof record.delivered_on === 'string' && record.delivered_on.trim() ? record.delivered_on.trim() : null;
+    const liveDate = typeof record.live_date === 'string' && record.live_date.trim() ? record.live_date.trim() : null;
+
+    const rawLink = typeof ship.tracking_link === 'string' ? ship.tracking_link.trim() : '';
+    const resolvedTrackingUrl = awb
+      ? (rawLink && !rawLink.endsWith('?awb=') ? rawLink : buildCourierTrackingUrl(awb, courier))
+      : '';
+    const resolvedTrackingNumber = awb || '';
+    const mappedStatus = mapQikinkStatusToOrderStatus(qStatus, String(order.status || 'processing'), awb, deliveredOn);
+
+    const currentTnClean = isPlaceholderTracking(order.tracking_number, qid) ? '' : String(order.tracking_number || '').trim();
+    const currentUrlClean = sanitizeTrackingUrl(order.tracking_url, order.tracking_number, qid) || '';
+    const existingSync = (order.shipping_address as any)?.qikink_sync || {};
+
+    const changed =
+      mappedStatus !== String(order.status || '') ||
+      resolvedTrackingNumber !== currentTnClean ||
+      resolvedTrackingUrl !== currentUrlClean ||
+      existingSync.qikink_status !== qStatus ||
+      existingSync.courier !== courier;
+
+    if (changed) {
+      const nextAddress = {
+        ...(order.shipping_address && typeof order.shipping_address === 'object' ? order.shipping_address : {}),
+        qikink_sync: {
+          qikink_status: qStatus,
+          courier,
+          awb,
+          live_date: liveDate,
+          delivered_on: deliveredOn,
+          synced_at: new Date().toISOString(),
+        },
+      };
+
+      await supabase
+        .from('orders')
+        .update({
+          status: mappedStatus,
+          tracking_number: resolvedTrackingNumber,
+          tracking_url: resolvedTrackingUrl,
+          shipping_address: nextAddress,
+        })
+        .eq('id', order.id);
+    }
+
+    return {
+      synced: true,
+      updated: changed,
+      qikinkStatus: qStatus,
+      mappedStatus,
+      awb,
+      courier,
+      trackingUrl: resolvedTrackingUrl || null,
+    };
+  } catch (err) {
+    return {
+      synced: false,
+      updated: false,
+      reason: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+export async function syncActiveQikinkOrders(
+  supabase: SupabaseClient,
+  orders: Array<{
+    id: string;
+    cj_order_id?: string | null;
+    status?: string | null;
+    tracking_number?: string | null;
+    tracking_url?: string | null;
+    shipping_address?: Record<string, any> | null;
+  }>,
+  limit = 15
+): Promise<{ checked: number; updated: number }> {
+  const candidates = orders
+    .filter((o) => /^\d{5,20}$/.test(String(o.cj_order_id || '').trim()))
+    .filter((o) => !['delivered', 'cancelled', 'refunded', 'returned'].includes(String(o.status || '').toLowerCase()))
+    .slice(0, limit);
+
+  let updated = 0;
+  for (const ord of candidates) {
+    const res = await syncQikinkOrderStatus(supabase, ord);
+    if (res.updated) updated += 1;
+  }
+  return { checked: candidates.length, updated };
 }

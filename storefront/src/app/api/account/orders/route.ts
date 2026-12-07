@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { getServiceSupabase } from '@/lib/supabase-server';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
+import { isPlaceholderTracking, sanitizeTrackingUrl } from '@/lib/fulfillment/qikink';
 
 export const runtime = 'nodejs';
 
@@ -53,7 +54,7 @@ export async function GET(req: NextRequest) {
     // Fetch user orders matching either verified user_id or verified email
     let q = serviceSb
       .from('orders')
-      .select('id, user_email, total_amount, status, payment_method, items, created_at, tracking_number, tracking_url, shipping_address, shipping_name')
+      .select('id, user_email, total_amount, status, payment_method, cj_order_id, items, created_at, tracking_number, tracking_url, shipping_address, shipping_name')
       .order('created_at', { ascending: false })
       .limit(50);
 
@@ -71,9 +72,15 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Failed to retrieve orders' }, { status: 500 });
     }
 
+    const cleanOrders = (orders || []).map((o: any) => ({
+      ...o,
+      tracking_number: isPlaceholderTracking(o.tracking_number, o.cj_order_id) ? null : o.tracking_number,
+      tracking_url: sanitizeTrackingUrl(o.tracking_url, o.tracking_number, o.cj_order_id),
+    }));
+
     return NextResponse.json({
       ok: true,
-      orders: orders || [],
+      orders: cleanOrders,
     });
   } catch (err: any) {
     console.error('[Account Orders] Exception:', err);

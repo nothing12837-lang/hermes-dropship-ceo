@@ -41,20 +41,60 @@ interface Order {
     advance_paid?: number | null;
     cod_balance?: number | null;
   } | null;
+  cj_order_id?: string | null;
+  courier?: string | null;
+  qikink_status?: string | null;
   tracking_number: string | null;
   tracking_url: string | null;
   created_at: string;
 }
 
-function getStatusDetails(status: string, paymentMethod?: string) {
+function getStatusDetails(status: string, paymentMethod?: string, courier?: string | null) {
   const s = (status || 'pending').toLowerCase();
-  const isCod = s.includes('cod') || paymentMethod === 'cod' || paymentMethod === 'partial_cod';
+  const isPartialCod = paymentMethod === 'partial_cod' || s === 'partial_paid_cod_pending';
+  const isCod = isPartialCod || s.includes('cod') || paymentMethod === 'cod';
+  const courierLabel = courier || 'Express Air';
+
+  if (s === 'cancelled') {
+    return {
+      label: 'Order Cancelled',
+      badgeBg: 'bg-rose-500/10 text-rose-800 border-rose-500/30',
+      stepIndex: -1,
+      isTerminalClosed: true,
+      stageOneTitle: 'Order Cancelled',
+      stageOneDesc: 'This order has been cancelled and removed from the active production queue.',
+      icon: '✕',
+    };
+  }
+  if (s === 'refunded' || s === 'returned') {
+    return {
+      label: s === 'refunded' ? 'Refund / Store Credit Issued' : 'Returned to Warehouse',
+      badgeBg: 'bg-neutral-500/15 text-neutral-800 border-neutral-500/30',
+      stepIndex: -1,
+      isTerminalClosed: true,
+      stageOneTitle: s === 'refunded' ? 'Refund Processed' : 'Return Completed',
+      stageOneDesc: 'Your return/refund adjustment has been processed.',
+      icon: '↩',
+    };
+  }
+  if (s === 'return_requested') {
+    return {
+      label: 'Return / Exchange Requested',
+      badgeBg: 'bg-amber-500/15 text-amber-900 border-amber-500/30',
+      stepIndex: 3,
+      isTerminalClosed: false,
+      stageOneTitle: isCod ? 'Order Confirmed' : 'Payment Confirmed',
+      stageOneDesc: 'Order delivered; return/exchange review in progress.',
+      icon: '↺',
+    };
+  }
 
   if (s === 'partial_paid_cod_pending' || (s === 'paid' && paymentMethod === 'partial_cod')) {
     return {
       label: 'Partial COD Booked (₹100 Paid)',
       badgeBg: 'bg-amber-500/15 text-amber-900 border-amber-500/30',
       stepIndex: 0,
+      isTerminalClosed: false,
       stageOneTitle: '₹100 Advance Confirmed',
       stageOneDesc: 'Booking advance received via UPI. Factory queued & doorstep COD balance recorded.',
       icon: '•',
@@ -66,6 +106,7 @@ function getStatusDetails(status: string, paymentMethod?: string) {
       label: 'Cash on Delivery Confirmed',
       badgeBg: 'bg-amber-500/10 text-amber-900 border-amber-500/20',
       stepIndex: 0,
+      isTerminalClosed: false,
       stageOneTitle: 'Order Confirmed',
       stageOneDesc: 'Cash on Delivery verified. Warehouse preparing dispatch.',
       icon: '•',
@@ -76,6 +117,7 @@ function getStatusDetails(status: string, paymentMethod?: string) {
       label: 'Payment Verified',
       badgeBg: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/20',
       stepIndex: 0,
+      isTerminalClosed: false,
       stageOneTitle: 'Payment Confirmed',
       stageOneDesc: 'Payment secured and verified. Warehouse notified.',
       icon: '•',
@@ -86,18 +128,24 @@ function getStatusDetails(status: string, paymentMethod?: string) {
       label: 'In Production & Quality Check',
       badgeBg: 'bg-indigo-500/10 text-indigo-900 border-indigo-500/20',
       stepIndex: 1,
-      stageOneTitle: isCod ? 'Order Confirmed' : 'Payment Confirmed',
-      stageOneDesc: isCod ? 'COD order placed & verified.' : 'Prepaid transaction verified.',
+      isTerminalClosed: false,
+      stageOneTitle: isPartialCod ? '₹100 Advance Paid' : isCod ? 'Order Confirmed' : 'Payment Confirmed',
+      stageOneDesc: isPartialCod
+        ? '₹100 advance secured; remaining balance payable via Cash/UPI on delivery.'
+        : isCod
+        ? 'COD order placed & verified.'
+        : 'Prepaid transaction verified.',
       icon: '•',
     };
   }
   if (s === 'shipped' || s === 'in transit') {
     return {
-      label: 'Dispatched (Delhivery Air)',
+      label: `Dispatched (${courierLabel})`,
       badgeBg: 'bg-purple-500/10 text-purple-900 border-purple-500/20',
       stepIndex: 2,
-      stageOneTitle: isCod ? 'Order Confirmed' : 'Payment Confirmed',
-      stageOneDesc: isCod ? 'COD order placed.' : 'Prepaid transaction verified.',
+      isTerminalClosed: false,
+      stageOneTitle: isPartialCod ? '₹100 Advance Paid' : isCod ? 'Order Confirmed' : 'Payment Confirmed',
+      stageOneDesc: isPartialCod ? '₹100 advance secured via UPI.' : isCod ? 'COD order placed.' : 'Prepaid transaction verified.',
       icon: '•',
     };
   }
@@ -106,8 +154,9 @@ function getStatusDetails(status: string, paymentMethod?: string) {
       label: 'Delivered to Destination',
       badgeBg: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/20',
       stepIndex: 3,
-      stageOneTitle: isCod ? 'Order Confirmed' : 'Payment Confirmed',
-      stageOneDesc: isCod ? 'COD order placed.' : 'Prepaid transaction verified.',
+      isTerminalClosed: false,
+      stageOneTitle: isPartialCod ? '₹100 Advance Paid' : isCod ? 'Order Confirmed' : 'Payment Confirmed',
+      stageOneDesc: isPartialCod ? '₹100 advance + doorstep balance settled.' : isCod ? 'COD order placed.' : 'Prepaid transaction verified.',
       icon: '•',
     };
   }
@@ -115,7 +164,8 @@ function getStatusDetails(status: string, paymentMethod?: string) {
     label: isCod ? 'COD Order Placed' : 'Order Registered',
     badgeBg: 'bg-neutral-500/10 text-neutral-800 border-neutral-500/20',
     stepIndex: 0,
-    stageOneTitle: isCod ? 'Order Confirmed (COD)' : 'Order Received',
+    isTerminalClosed: false,
+    stageOneTitle: isPartialCod ? 'Awaiting ₹100 Advance' : isCod ? 'Order Confirmed (COD)' : 'Order Received',
     stageOneDesc: 'Order registered in system. Preparing warehouse dispatch queue.',
     icon: '•',
   };
@@ -311,7 +361,7 @@ export function TrackClient() {
                 value={orderId}
                 onChange={(e) => setOrderId(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleManualLookup()}
-                placeholder="Order ID (e.g. #7792e434 or INV-RE-…)"
+                placeholder="Order ID (e.g. #2ebc9526, order_..., INV-RE-...)"
                 className="flex-1 px-4 py-3.5 text-sm rounded-full border border-black/10 bg-neutral-50/50 text-neutral-900 outline-none focus:border-[#FF4D24] focus:bg-white focus:ring-2 focus:ring-[#FF4D24]/10 transition-all font-mono"
               />
               <input
@@ -356,26 +406,42 @@ export function TrackClient() {
             ) : (
               <div className="flex flex-col gap-6">
                 {orders.map((o) => {
-                  const meta = getStatusDetails(o.status, o.payment_method);
-                  const isCod = o.status.toLowerCase().includes('cod') || o.payment_method === 'cod';
+                  const meta = getStatusDetails(o.status, o.payment_method, o.courier);
+                  const isPartialCod =
+                    o.payment_method === 'partial_cod' ||
+                    Number(o.advance_paid ?? o.shipping_address?.advance_paid ?? 0) === 100;
+                  const isFullCod = o.status.toLowerCase() === 'pending_cod' || o.payment_method === 'cod';
+                  const isCod = isPartialCod || isFullCod;
+                  const advancePaidAmount = isPartialCod
+                    ? Number(o.advance_paid ?? o.shipping_address?.advance_paid ?? 100)
+                    : isFullCod
+                    ? 0
+                    : o.total;
+                  const doorstepDueAmount = isPartialCod
+                    ? Number(o.cod_balance ?? o.shipping_address?.cod_balance ?? Math.max(0, o.total - advancePaidAmount))
+                    : isFullCod
+                    ? o.total
+                    : 0;
                   const estimatedDelivery = getEstimatedDeliveryDate(o.created_at);
 
                   const timeline = [
                     {
                       title: meta.stageOneTitle,
-                      desc: isCod
+                      desc: isPartialCod
+                        ? `₹${advancePaidAmount} UPI advance verified. ₹${doorstepDueAmount.toLocaleString('en-IN')} COD due on delivery.`
+                        : isFullCod
                         ? 'Cash on Delivery verified & queued on factory ledger.'
                         : 'Prepaid transaction verified & confirmed.',
                       label: 'Verified',
                     },
                     {
                       title: 'In Production & Quality Check',
-                      desc: 'Garment blank pulled from warehouse. High-def DTF print applied & dual QA inspected.',
+                      desc: 'Garment pulled at hub, custom graphic printed & dual QA inspected.',
                       label: 'Printing & QA',
                     },
                     {
                       title: 'Dispatched with Courier',
-                      desc: 'Packed in tamper-proof mailer. Handed to Delhivery Air Express.',
+                      desc: `Packed in tamper-proof mailer. Handed to ${o.courier || 'BlueDart / Delhivery Air Express'}.`,
                       label: 'Air Transit',
                     },
                     {
@@ -389,24 +455,31 @@ export function TrackClient() {
                     ? o.items.reduce((acc, curr) => acc + (Number(curr.qty) || 1), 0)
                     : 1;
 
-                  // Clean tracking number & external courier URLs
+                  // Real carrier AWB resolution (ignore placeholder factory IDs & blank ?awb= URLs)
                   const trackingNum = (o.tracking_number || '').trim();
-                  const rawAwb = trackingNum.replace(/^(BD|DL)-/i, '').trim();
-                  const isExplicitBlueDart = trackingNum.toUpperCase().startsWith('BD-');
+                  const cjOrderId = (o.cj_order_id || '').trim();
+                  const isPlaceholderAwb =
+                    !trackingNum ||
+                    (cjOrderId &&
+                      (trackingNum === cjOrderId || trackingNum.toUpperCase() === `BD-${cjOrderId.toUpperCase()}`));
+                  const rawAwb = isPlaceholderAwb ? '' : trackingNum.replace(/^(BD|DL)-/i, '').trim();
+                  const isExplicitBlueDart = trackingNum.toUpperCase().startsWith('BD-') || String(o.courier || '').toLowerCase().includes('blue');
                   const isDelhivery = !isExplicitBlueDart;
 
-                  const destCity = o.shipping_address?.city || 'Bangalore';
-                  const destZip = o.shipping_address?.zip || '562107';
+                  const destCity = o.shipping_address?.city || 'India';
+                  const destZip = o.shipping_address?.zip || '';
 
-                  const liveCourierUpdatesUrl = o.tracking_url || `https://courierupdates.com/?awb=${encodeURIComponent(rawAwb || trackingNum)}`;
-                  const bluedartUrl = `https://www.bluedart.com/tracking?trackRef=${encodeURIComponent(rawAwb || trackingNum)}`;
-                  const delhiveryUrl = `https://www.delhivery.com/track/package/${encodeURIComponent(rawAwb || trackingNum)}`;
-                  const delhiveryDirectPortal = `https://www.delhivery.com/tracking?wbn=${encodeURIComponent(rawAwb || trackingNum)}`;
+                  const rawUrl = (o.tracking_url || '').trim();
+                  const hasValidTrackingUrl = Boolean(rawUrl && !rawUrl.endsWith('?awb=') && !rawUrl.endsWith('awb='));
+                  const primaryCourierUrl = rawAwb
+                    ? hasValidTrackingUrl
+                      ? rawUrl
+                      : isExplicitBlueDart
+                      ? `https://www.bluedart.com/tracking?trackRef=${encodeURIComponent(rawAwb)}`
+                      : `https://courierupdates.com/?awb=${encodeURIComponent(rawAwb)}`
+                    : '';
 
-                  const carrierName = isDelhivery ? 'Delhivery Air' : 'Blue Dart Express';
-                  const primaryCourierUrl = liveCourierUpdatesUrl;
-                  const secondaryCourierUrl = isDelhivery ? delhiveryUrl : bluedartUrl;
-                  const secondaryCarrierName = isDelhivery ? 'Delhivery Portal' : 'Blue Dart Express';
+                  const carrierName = o.courier || (isDelhivery ? 'Delhivery Air' : 'Blue Dart Express');
 
                   return (
                     <div
@@ -449,28 +522,53 @@ export function TrackClient() {
                         </div>
                       </div>
 
-                      {/* Estimated Delivery Highlight Banner */}
-                      <div className="mt-5 p-4 rounded-xl bg-neutral-50 border border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-[#12100E] text-white flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
-                            ETA
-                          </div>
+                      {/* Estimated Delivery Highlight Banner or Cancellation Notice */}
+                      {meta.isTerminalClosed ? (
+                        <div className="mt-5 p-4 rounded-xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider font-mono">
-                              Estimated Doorstep Delivery
+                            <p className="text-[10px] font-bold text-rose-700 uppercase tracking-wider font-mono">
+                              {meta.label}
                             </p>
-                            <p className="text-sm font-extrabold text-neutral-900">
-                              {estimatedDelivery}{' '}
-                              <span className="text-xs font-normal text-neutral-500">(Domestic Express)</span>
+                            <p className="text-sm font-bold text-rose-950 mt-0.5">
+                              {o.status.toLowerCase() === 'cancelled'
+                                ? 'This order has been cancelled in our fulfillment system. Any paid advance/amount eligible for refund is processed per policy or reach out to support.'
+                                : 'Return/refund finalized for this order.'}
                             </p>
                           </div>
+                          {cjOrderId && (
+                            <span className="text-[11px] font-mono font-bold text-rose-800 bg-white border border-rose-200 px-3 py-1 rounded-full">
+                              Hub Ref: #{cjOrderId}
+                            </span>
+                          )}
                         </div>
-                        <div className="text-[11px] font-bold text-neutral-800 bg-white border border-black/[0.08] px-3 py-1 rounded-full font-mono">
-                          {isCod ? 'COD — Cash / UPI on Delivery' : 'Prepaid & Insured'}
+                      ) : (
+                        <div className="mt-5 p-4 rounded-xl bg-neutral-50 border border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-[#12100E] text-white flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
+                              ETA
+                            </div>
+                            <div>
+                              <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider font-mono">
+                                Estimated Doorstep Delivery
+                              </p>
+                              <p className="text-sm font-extrabold text-neutral-900">
+                                {estimatedDelivery}{' '}
+                                <span className="text-xs font-normal text-neutral-500">(Domestic Express)</span>
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-[11px] font-bold text-neutral-800 bg-white border border-black/[0.08] px-3 py-1 rounded-full font-mono">
+                            {isPartialCod
+                              ? `₹${advancePaidAmount} Paid • ₹${doorstepDueAmount.toLocaleString('en-IN')} COD on Delivery`
+                              : isFullCod
+                              ? 'COD — Cash / UPI on Delivery'
+                              : 'Prepaid & Insured'}
+                          </div>
                         </div>
-                      </div>
+                      )}
 
                       {/* Connected Fulfillment Stepper (Responsive) */}
+                      {!meta.isTerminalClosed && (
                       <div className="pt-7">
                         <div className="flex items-center justify-between mb-4">
                           <p className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
@@ -559,6 +657,7 @@ export function TrackClient() {
                           })}
                         </div>
                       </div>
+                      )}
 
                       {/* Purchased Items Section */}
                       {o.items && o.items.length > 0 && (
@@ -656,14 +755,30 @@ export function TrackClient() {
                               <div className="flex items-center justify-between text-xs pt-0.5">
                                 <span className="text-neutral-600">Payment Mode:</span>
                                 <span className="font-bold text-neutral-900">
-                                  {isCod ? 'Cash on Delivery (COD)' : 'Prepaid Online'}
+                                  {isPartialCod
+                                    ? 'Partial COD (₹100 Advance + COD)'
+                                    : isFullCod
+                                    ? 'Cash on Delivery (COD)'
+                                    : 'Prepaid Online'}
                                 </span>
                               </div>
                               <div className="flex items-center justify-between text-xs">
                                 <span className="text-neutral-600">Grand Total:</span>
                                 <span className="font-black text-neutral-900">{geoFormatPrice(o.total)}</span>
                               </div>
-                              {isCod && (
+                              {isPartialCod && (
+                                <div className="text-[10px] text-amber-900 font-medium bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded mt-1 space-y-0.5">
+                                  <div className="flex justify-between">
+                                    <span>Paid Online (UPI Advance):</span>
+                                    <strong className="text-emerald-700">{geoFormatPrice(advancePaidAmount)}</strong>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span>Balance Due at Doorstep:</span>
+                                    <strong>{geoFormatPrice(doorstepDueAmount)}</strong>
+                                  </div>
+                                </div>
+                              )}
+                              {isFullCod && (
                                 <p className="text-[10px] text-neutral-700 font-medium bg-neutral-100 border border-black/[0.08] px-2 py-1 rounded mt-1">
                                   Pay {geoFormatPrice(o.total)} via Cash or UPI QR to delivery executive
                                 </p>
@@ -674,9 +789,8 @@ export function TrackClient() {
                       )}
 
                       {/* Live Carrier Air Tracking Card */}
-                      {(o.tracking_number || primaryCourierUrl) && (
+                      {!meta.isTerminalClosed && (rawAwb ? (
                         <div className="mt-6 p-6 rounded-2xl bg-neutral-900 text-white border border-neutral-800 shadow-lg flex flex-col gap-5">
-                          {/* Top Header */}
                           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800 pb-4">
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 rounded-xl bg-white/10 text-emerald-400 flex items-center justify-center text-xs font-mono font-black shrink-0">
@@ -700,42 +814,63 @@ export function TrackClient() {
                             </div>
                           </div>
 
-                          {/* Waybill / AWB & 1-Click Track Action */}
                           <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
                               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
                                 Official Air Waybill (AWB)
                               </span>
                               <div className="mt-1 font-mono font-black text-lg text-emerald-400 tracking-wider select-all">
-                                {rawAwb || o.tracking_number}
+                                {rawAwb}
                               </div>
                               <p className="text-[11px] text-neutral-400 mt-0.5">
-                                Destination: {destCity}, {destZip}
+                                Destination: {destCity}{destZip ? `, ${destZip}` : ''}
                               </p>
                             </div>
 
                             <div className="flex items-center gap-2 flex-wrap">
                               <button
                                 type="button"
-                                onClick={() => copyToClipboard(rawAwb || o.tracking_number || '')}
+                                onClick={() => copyToClipboard(rawAwb)}
                                 className="no-print px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold border border-white/15 cursor-pointer transition-all flex items-center gap-1.5"
                                 title="Copy AWB Number"
                               >
-                                <span>{copiedId === (rawAwb || o.tracking_number) ? '✓ Copied' : '📋 Copy AWB'}</span>
+                                <span>{copiedId === rawAwb ? '✓ Copied' : '📋 Copy AWB'}</span>
                               </button>
 
-                              <a
-                                href={primaryCourierUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="no-print px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black no-underline transition-all shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
-                              >
-                                <span>🚀 Live Courier Tracker ↗</span>
-                              </a>
+                              {primaryCourierUrl && (
+                                <a
+                                  href={primaryCourierUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="no-print px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black no-underline transition-all shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                                >
+                                  <span>🚀 Live Courier Tracker ↗</span>
+                                </a>
+                              )}
                             </div>
                           </div>
                         </div>
-                      )}
+                      ) : (
+                        <div className="mt-6 p-5 rounded-2xl bg-neutral-900 text-white border border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                              <h3 className="text-sm font-bold text-white">
+                                Printing &amp; QC In Progress
+                              </h3>
+                            </div>
+                            <p className="text-xs text-neutral-400 mt-1">
+                              Live Courier AWB &amp; BlueDart/Delhivery tracking link will appear here automatically once your parcel is handed over to the courier (usually 48–72h).
+                            </p>
+                          </div>
+                          {cjOrderId && (
+                            <div className="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-right shrink-0">
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-400 block">Production Ref</span>
+                              <span className="font-mono text-xs font-bold text-amber-300">#{cjOrderId}</span>
+                            </div>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   );
                 })}
@@ -907,10 +1042,14 @@ export function TrackClient() {
                       Fulfillment &amp; Payment Terms
                     </p>
                     <p className="font-bold text-neutral-900">
-                      Payment Method: {selectedInvoiceOrder.payment_method?.toUpperCase() === 'COD' ? 'Cash on Delivery (COD)' : 'Prepaid (Online UPI/Cards)'}
+                      Payment Method: {selectedInvoiceOrder.payment_method === 'partial_cod'
+                        ? 'Partial COD (₹100 Online + COD)'
+                        : selectedInvoiceOrder.payment_method?.toUpperCase() === 'COD'
+                        ? 'Cash on Delivery (COD)'
+                        : 'Prepaid (Online UPI/Cards)'}
                     </p>
                     <p className="text-neutral-600 mt-0.5">
-                      Carrier: Delhivery Air Express (Domestic Air)
+                      Carrier: {selectedInvoiceOrder.courier || 'BlueDart / Delhivery Air Express'}
                     </p>
                     <p className="font-mono text-neutral-700 font-bold mt-0.5">
                       AWB Ref: {selectedInvoiceOrder.tracking_number || 'Awaiting Courier Assignment'}

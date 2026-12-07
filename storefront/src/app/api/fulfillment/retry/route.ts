@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { fulfillQikinkOrder } from '@/lib/fulfillment/qikink';
+import { fulfillQikinkOrder, syncActiveQikinkOrders } from '@/lib/fulfillment/qikink';
 import { isCron } from '@/lib/security/auth';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
@@ -89,7 +89,20 @@ async function runBatch() {
     }
   }
 
-  return NextResponse.json({ processed: ids.length, fulfilled, failed });
+  // Also sync status + real courier AWB for already-dispatched active Qikink orders
+  let syncSummary = { checked: 0, updated: 0 };
+  const { data: activeOrders } = await supabase
+    .from('orders')
+    .select('id,cj_order_id,status,tracking_number,tracking_url,shipping_address')
+    .in('status', ['paid', 'pending_cod', 'processing', 'shipped'])
+    .not('cj_order_id', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(20);
+  if (Array.isArray(activeOrders) && activeOrders.length > 0) {
+    syncSummary = await syncActiveQikinkOrders(supabase, activeOrders, 20);
+  }
+
+  return NextResponse.json({ processed: ids.length, fulfilled, failed, qikinkSync: syncSummary });
 }
 
 function guard(req: NextRequest): NextResponse | null {

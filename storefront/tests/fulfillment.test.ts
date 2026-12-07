@@ -1,5 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isTestOrder, expandBundleItems, fulfillQikinkOrder } from '@/lib/fulfillment/qikink';
+import {
+  isTestOrder,
+  expandBundleItems,
+  fulfillQikinkOrder,
+  syncQikinkOrderStatus,
+  isPlaceholderTracking,
+  sanitizeTrackingUrl,
+  estimateOrderFactoryCost,
+  mapQikinkStatusToOrderStatus,
+} from '@/lib/fulfillment/qikink';
 
 describe('isTestOrder', () => {
   it('detects test emails', () => {
@@ -148,11 +157,96 @@ describe('fulfillQikinkOrder payload contract', () => {
     const result = await fulfillQikinkOrder(fakeSupabase, fakeOrder.id, fakeOrder);
     expect(result.ok).toBe(true);
     expect(result.qikinkOrderId).toBe('78901234');
+    expect(result.trackingUrl).toBeUndefined();
     expect(capturedOrderPayload).not.toBeNull();
     expect(capturedOrderPayload!.gateway).toBe('COD');
     expect(capturedOrderPayload!.total_order_value).toBe('1299');
     expect(capturedOrderPayload!.line_items).toHaveLength(1);
     expect(capturedOrderPayload!.line_items[0]).not.toHaveProperty('custom_neck_label');
     expect(capturedOrderPayload!.line_items[0].search_from_my_products).toBe(1);
+  });
+
+  it('syncs Qikink Cancelled status cleanly and strips placeholder BD- tracking', async () => {
+    vi.stubEnv('QIKINK_CLIENT_ID', '658581');
+    vi.stubEnv('QIKINK_CLIENT_SECRET', 'test-secret');
+    vi.stubEnv('QIKINK_API_URL', 'https://api.qikink.com');
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string | URL) => {
+        const target = String(url);
+        if (target.endsWith('/api/token')) {
+          return new Response(JSON.stringify({ Accesstoken: 'tok_sync' }), { status: 200 });
+        }
+        if (target.includes('/api/order?id=18502421952')) {
+          return new Response(
+            JSON.stringify([
+              {
+                order_id: 18502421952,
+                status: 'Cancelled',
+                delivered_on: null,
+                live_date: null,
+                shipping: {
+                  awb: null,
+                  tracking_link: 'https://courierupdates.com/?awb=',
+                  courier_provider_name: null,
+                },
+              },
+            ]),
+            { status: 200 }
+          );
+        }
+        return new Response('{}', { status: 404 });
+      })
+    );
+
+    let updatedRow: Record<string, any> | null = null;
+    const makeChain = () => {
+      const chain: any = {
+        update: (vals: any) => {
+          updatedRow = vals;
+          return chain;
+        },
+        eq: async () => ({ error: null }),
+      };
+      return chain;
+    };
+    const fakeSupabase: any = { from: () => makeChain() };
+
+    const res = await syncQikinkOrderStatus(fakeSupabase, {
+      id: '2ebc9526-b0a7-4bbd-903b-043ea61672b6',
+      cj_order_id: '18502421952',
+      status: 'processing',
+      tracking_number: 'BD-18502421952',
+      tracking_url: 'https://courierupdates.com/?awb=',
+      shipping_address: { city: 'Moga', advance_paid: 100, cod_balance: 1299 },
+    });
+
+    expect(res.synced).toBe(true);
+    expect(res.updated).toBe(true);
+    expect(res.qikinkStatus).toBe('Cancelled');
+    expect(res.mappedStatus).toBe('cancelled');
+    expect(updatedRow).not.toBeNull();
+    expect(updatedRow!.status).toBe('cancelled');
+    expect(updatedRow!.tracking_number).toBe('');
+    expect(updatedRow!.tracking_url).toBe('');
+  });
+
+  it('strips fake BD- tracking and estimates variant factory costs accurately', () => {
+    expect(isPlaceholderTracking('BD-18502421952', '18502421952')).toBe(true);
+    expect(isPlaceholderTracking('46600611743280', '18023747616')).toBe(false);
+    expect(sanitizeTrackingUrl('https://courierupdates.com/?awb=', 'BD-18502421952', '18502421952')).toBeNull();
+    expect(sanitizeTrackingUrl('https://courierupdates.com/?awb=46600611743280', '46600611743280', '18023747616')).toBe(
+      'https://courierupdates.com/?awb=46600611743280'
+    );
+    expect(mapQikinkStatusToOrderStatus('Delivered', 'processing', '46600611743280', '2026-10-30')).toBe('delivered');
+    expect(mapQikinkStatusToOrderStatus('In Transit', 'processing', '46600611743280', null)).toBe('shipped');
+
+    const est = estimateOrderFactoryCost([
+      { id: 'qikink-32585561-unisex-heavyweight-hoodie', size: 'L', color: 'Light Baby Pink', qty: 1 },
+    ]);
+    expect(est.baseCost).toBeGreaterThan(700);
+    expect(est.shippingCost).toBe(100);
+    expect(est.landedCost).toBe(est.baseCost + 100);
   });
 });

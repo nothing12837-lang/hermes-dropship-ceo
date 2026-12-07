@@ -10,7 +10,7 @@ import { isAdmin } from '@/lib/security/auth';
 import { validateCouponCode } from '@/lib/festivals';
 import { verifyStoreCreditCode, redeemStoreCredit } from '@/lib/store-credit';
 import { products as fallbackCatalog, getProduct, enforcePriceFloor } from '@/lib/data/products';
-import { fulfillQikinkOrder, isTestOrder } from '@/lib/fulfillment/qikink';
+import { fulfillQikinkOrder, isTestOrder, isPlaceholderTracking, sanitizeTrackingUrl, syncQikinkOrderStatus } from '@/lib/fulfillment/qikink';
 
 async function getVerifiedUserId(req: NextRequest, supabase: any): Promise<string | null> {
   const authHeader = req.headers.get('authorization');
@@ -95,13 +95,23 @@ export async function GET(req: NextRequest) {
       error = res.error;
     } else {
       const normalizedEmail = email!.toLowerCase().trim();
+      const PUBLIC_SELECT = 'id,user_email,total_amount,subtotal,status,cj_order_id,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at';
       // Secure public tracking: exact match on both order ID and email via service-role query
       if (isUuid(orderId!)) {
         const res = await sb
           .from('orders')
-          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
+          .select(PUBLIC_SELECT)
           .eq('id', orderId!)
           .eq('user_email', normalizedEmail)
+          .limit(1);
+        data = res.data;
+        error = res.error;
+      } else if (isRazorpayOrderId(rawOrderId)) {
+        const res = await sb
+          .from('orders')
+          .select(PUBLIC_SELECT)
+          .eq('user_email', normalizedEmail)
+          .eq('stripe_session_id', rawOrderId)
           .limit(1);
         data = res.data;
         error = res.error;
@@ -109,27 +119,17 @@ export async function GET(req: NextRequest) {
         const num = isNumericTracking(rawOrderId) ? rawOrderId : orderId!;
         const res = await sb
           .from('orders')
-          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
+          .select(PUBLIC_SELECT)
           .eq('user_email', normalizedEmail)
           .or(`tracking_number.eq.${num},cj_order_id.eq.${num}`)
           .limit(1);
-        if (res.data && res.data.length > 0) {
-          data = res.data;
-          error = res.error;
-        } else if (isRazorpayOrderId(rawOrderId)) {
-        const res = await sb
-          .from('orders')
-          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
-          .eq('user_email', normalizedEmail)
-          .eq('stripe_session_id', rawOrderId)
-          .limit(1);
         data = res.data;
         error = res.error;
-      } else if (isHexPrefix(orderId!)) {
+        if ((!data || data.length === 0) && isHexPrefix(orderId!)) {
           const p = orderId!.slice(0, 8).toLowerCase();
           const pRes = await sb
             .from('orders')
-            .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
+            .select(PUBLIC_SELECT)
             .gte('id', `${p}-0000-0000-0000-000000000000`)
             .lte('id', `${p}-ffff-ffff-ffff-ffffffffffff`)
             .eq('user_email', normalizedEmail)
@@ -137,20 +137,11 @@ export async function GET(req: NextRequest) {
           data = pRes.data;
           error = pRes.error;
         }
-      } else if (isRazorpayOrderId(rawOrderId)) {
-        const res = await sb
-          .from('orders')
-          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
-          .eq('user_email', normalizedEmail)
-          .eq('stripe_session_id', rawOrderId)
-          .limit(1);
-        data = res.data;
-        error = res.error;
       } else if (isHexPrefix(orderId!)) {
         const p = orderId!.slice(0, 8).toLowerCase();
         const res = await sb
           .from('orders')
-          .select('id,user_email,total_amount,subtotal,status,items,payment_method,shipping_name,shipping_address,tracking_number,tracking_url,created_at')
+          .select(PUBLIC_SELECT)
           .gte('id', `${p}-0000-0000-0000-000000000000`)
           .lte('id', `${p}-ffff-ffff-ffff-ffffffffffff`)
           .eq('user_email', normalizedEmail)
@@ -171,10 +162,43 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ orders: [], error: 'Lookup failed' }, { status: 500 });
     }
 
+    // Live Qikink AWB / status sync when a tracked active order has a numeric Qikink ID
+    if (Array.isArray(data) && data.length === 1 && !adminAuthorized) {
+      const target = data[0] as Record<string, any>;
+      if (
+        target.cj_order_id &&
+        /^\d{5,20}$/.test(String(target.cj_order_id)) &&
+        !['delivered', 'cancelled', 'refunded', 'returned'].includes(String(target.status || '').toLowerCase())
+      ) {
+        const syncRes = await syncQikinkOrderStatus(sb, {
+          id: String(target.id),
+          cj_order_id: String(target.cj_order_id),
+          status: target.status,
+          tracking_number: target.tracking_number,
+          tracking_url: target.tracking_url,
+          shipping_address: target.shipping_address,
+        });
+        if (syncRes.synced && syncRes.updated) {
+          target.status = syncRes.mappedStatus || target.status;
+          target.tracking_number = syncRes.awb || '';
+          target.tracking_url = syncRes.trackingUrl || '';
+          target.shipping_address = {
+            ...(target.shipping_address || {}),
+            qikink_sync: {
+              qikink_status: syncRes.qikinkStatus,
+              courier: syncRes.courier,
+              awb: syncRes.awb,
+            },
+          };
+        }
+      }
+    }
+
     // Public view masks full street address / sensitive PII
     const orders = (data ?? []).map((o: Record<string, unknown>) => {
       const isPublic = !adminAuthorized;
       const addr = (o.shipping_address as Record<string, unknown>) || {};
+      const syncMeta = (addr.qikink_sync as Record<string, unknown>) || null;
       const safeAddress = isPublic
         ? {
             city: addr.city || null,
@@ -186,6 +210,10 @@ export async function GET(req: NextRequest) {
 
       const advancePaid = addr.advance_paid != null ? Number(addr.advance_paid) : null;
       const codBalance = addr.cod_balance != null ? Number(addr.cod_balance) : null;
+      const rawTn = (o.tracking_number as string) ?? null;
+      const cjId = (o.cj_order_id as string) ?? null;
+      const cleanTn = isPlaceholderTracking(rawTn, cjId) ? null : rawTn;
+      const cleanUrl = sanitizeTrackingUrl((o.tracking_url as string) ?? null, rawTn, cjId);
 
       return {
         id: String(o.id),
@@ -201,8 +229,11 @@ export async function GET(req: NextRequest) {
         payment_method: String(o.payment_method ?? 'online'),
         shipping_name: (o.shipping_name as string) ?? null,
         shipping_address: safeAddress,
-        tracking_number: (o.tracking_number as string) ?? null,
-        tracking_url: (o.tracking_url as string) ?? null,
+        cj_order_id: cjId,
+        courier: syncMeta?.courier ? String(syncMeta.courier) : null,
+        qikink_status: syncMeta?.qikink_status ? String(syncMeta.qikink_status) : null,
+        tracking_number: cleanTn,
+        tracking_url: cleanUrl,
         created_at: String(o.created_at ?? ''),
       };
     });

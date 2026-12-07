@@ -74,26 +74,26 @@ interface QikinkVerificationResult {
 }
 
 const CATEGORY_TABS = [
-  { id: 'all', label: 'All Catalog' },
-  { id: 'mens', label: "Men's & Unisex" },
-  { id: 'womens', label: "Women's" },
-  { id: 'kids', label: 'Kids' },
-  { id: 'fashion', label: 'Streetwear' },
-  { id: 'blanks', label: 'Blanks' },
+  { id: 'all', label: 'All Drops' },
+  { id: 'hoodies', label: 'Heavyweight Hoodies' },
+  { id: 'tees', label: 'Structured & Terry Tees' },
+  { id: 'jerseys', label: 'Aeroknit Jerseys' },
+  { id: 'shirts', label: 'Embroidered Shirts' },
 ];
 
 const SUGGESTED_QIKINK_DROPS = [
-  { id: '32493953', label: 'Acid Washed Hoodie (UH62)', blank: 'UH62' },
-  { id: '32493938', label: 'Unstoppable Tiger Hoodie (UHd)', blank: 'UHd' },
-  { id: '32493470', label: 'Pullover Hoodie (UH83)', blank: 'UPuHd' },
-  { id: '32476280', label: 'Oversized Jersey (UJ35)', blank: 'UJ35' },
-  { id: '32477737', label: 'Full Sleeve Tee (MRnFs)', blank: 'MRnFs' },
-  { id: '32476824', label: 'Red Mecha Full Sleeve', blank: 'MRnFs' },
-  { id: '32476620', label: 'Terry Boxy Tee (UT27)', blank: 'UT27' },
-  { id: '32476431', label: 'Bengaluru Cyber Tee', blank: 'US22' },
-  { id: '32476332', label: 'Tokyo Street Graphic', blank: 'UC22' },
-  { id: '32476874', label: "Women's Classic Tee", blank: 'FRnHs' },
-  { id: '32476851', label: 'Street Crop Top (FC39)', blank: 'FC39' },
+  { id: '32585561', label: 'Cyber Ronin Hoodie', blank: 'UHd' },
+  { id: '32585570', label: 'Chrome Lotus Hoodie', blank: 'UHd' },
+  { id: '32585577', label: 'Apex Motorsport 260 GSM Tee', blank: 'UT27' },
+  { id: '32585584', label: 'Monolith Wings Tee', blank: 'UC22' },
+  { id: '32493953', label: 'Acid Washed Hoodie — Skull & Dragon', blank: 'UH62' },
+  { id: '32493938', label: 'Unstoppable Tiger Hoodie', blank: 'UHd' },
+  { id: '32493470', label: 'Pullover Hoodie — Cyber Designer', blank: 'UH83' },
+  { id: '32476431', label: 'Bengaluru Cyber Drop Tee', blank: 'US22' },
+  { id: '32476620', label: 'Not Today 260 GSM Terry Tee', blank: 'UT27' },
+  { id: '32476280', label: 'Cyber Sublimation Jersey', blank: 'UJ35' },
+  { id: '32476332', label: 'Tokyo Street Graphic Tee', blank: 'UC22' },
+  { id: '32476629', label: 'Flame Embroidered Icon Tee', blank: 'UC22' },
 ];
 
 export default function AdminProductsDashboard() {
@@ -421,13 +421,11 @@ export default function AdminProductsDashboard() {
       }
 
       if (selectedCategory !== 'all') {
-        const cat = (p.category || '').toLowerCase();
-        const gender = (p.gender || '').toLowerCase();
-        if (selectedCategory === 'mens' && !(gender === 'men' || cat === 'mens')) return false;
-        if (selectedCategory === 'womens' && !(gender === 'women' || cat === 'womens')) return false;
-        if (selectedCategory === 'kids' && !(gender === 'kids' || cat === 'kids')) return false;
-        if (selectedCategory === 'fashion' && !(cat === 'fashion' || cat === 'mens' || cat === 'womens')) return false;
-        if (selectedCategory === 'blanks' && p.is_printed !== false) return false;
+        const titleLower = (p.title || '').toLowerCase();
+        if (selectedCategory === 'hoodies' && !titleLower.includes('hoodie')) return false;
+        if (selectedCategory === 'tees' && !titleLower.includes('tee') && !titleLower.includes('t-shirt')) return false;
+        if (selectedCategory === 'jerseys' && !titleLower.includes('jersey')) return false;
+        if (selectedCategory === 'shirts' && (!titleLower.includes('shirt') || titleLower.includes('t-shirt'))) return false;
       }
 
       if (statusFilter === 'active' && !p.active) return false;
@@ -437,36 +435,44 @@ export default function AdminProductsDashboard() {
     });
   }, [products, searchQuery, selectedCategory, statusFilter]);
 
-  // Aggregate Metrics
+  // Aggregate Metrics (with ₹100 domestic shipping included in landed cost)
   const metrics = useMemo(() => {
     const total = products.length;
     const activeCount = products.filter((p) => p.active).length;
     const pausedCount = products.filter((p) => !p.active).length;
     const totalVariants = products.reduce((acc, p) => acc + (p.totalVariants || 0), 0);
     const avgMarginPct =
-      total > 0 ? Math.round(products.reduce((acc, p) => acc + (p.marginPct || 0), 0) / total) : 0;
+      total > 0
+        ? Math.round(
+            products.reduce((acc, p) => {
+              const price = Number(p.price || 0);
+              const landed = Number(p.baseCost || 0) + 100;
+              return acc + (price > 0 ? ((price - landed) / price) * 100 : 0);
+            }, 0) / total
+          )
+        : 0;
     return { total, activeCount, pausedCount, totalVariants, avgMarginPct };
   }, [products]);
 
   // 1. LOCKED VAULT GATE
   if (!unlocked) {
     return (
-      <main className="min-h-screen bg-[#0B0F19] text-white flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-[#131B2E] border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-6">
+      <main className="min-h-screen bg-[#080A0F] text-white flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-[#10131C] border border-white/10 rounded-3xl p-8 shadow-2xl space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-2xl bg-orange-500/10 border border-orange-500/30 mx-auto flex items-center justify-center text-3xl shadow-inner">
-              👑
+            <div className="w-14 h-14 rounded-2xl bg-[#FF4D24]/15 border border-[#FF4D24]/30 mx-auto flex items-center justify-center text-2xl font-black text-[#FF4D24]">
+              RE
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-white">Rare Ember Admin</h1>
-            <p className="text-xs text-slate-400">
-              Founder &amp; Executive Product Command Vault
+            <h1 className="text-xl font-black tracking-tight text-white">Rare Ember Catalog Studio</h1>
+            <p className="text-xs text-neutral-400">
+              Sign in with `ADMIN_SECRET` to manage drops, verify Qikink items, and inspect margins.
             </p>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                Security Passphrase
+              <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">
+                Master Admin Secret
               </label>
               <div className="relative">
                 <input
@@ -474,15 +480,15 @@ export default function AdminProductsDashboard() {
                   value={key}
                   onChange={(e) => setKey(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleUnlock()}
-                  placeholder="Enter ADMIN_SECRET..."
-                  className="w-full bg-[#0B0F19] border border-slate-700 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all pr-20"
+                  placeholder="Enter ADMIN_SECRET"
+                  className="w-full bg-[#080A0F] border border-white/15 focus:border-[#FF4D24] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition-all pr-20 font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowKey(!showKey)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-orange-400 px-2 py-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400 hover:text-white px-2 py-1 bg-transparent border-none cursor-pointer"
                 >
-                  {showKey ? 'HIDE' : 'SHOW'}
+                  {showKey ? 'Hide' : 'Show'}
                 </button>
               </div>
             </div>
@@ -490,22 +496,14 @@ export default function AdminProductsDashboard() {
             <button
               onClick={handleUnlock}
               disabled={loading}
-              className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-orange-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full bg-[#FF4D24] hover:bg-[#e5431e] text-white font-black py-3.5 px-6 rounded-xl active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer border-none disabled:opacity-50"
             >
-              {loading ? (
-                <>
-                  <span className="animate-spin text-lg">↻</span> Verifying Vault Key...
-                </>
-              ) : (
-                <>
-                  <span>🔓</span> Unlock Product Command Center
-                </>
-              )}
+              {loading ? 'Unlocking…' : 'Unlock Catalog Studio'}
             </button>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold flex items-center gap-2">
-                <span>⚠️</span> {error}
+              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+                {error}
               </div>
             )}
           </div>
@@ -516,52 +514,48 @@ export default function AdminProductsDashboard() {
 
   // 2. UNLOCKED EXECUTIVE DASHBOARD
   return (
-    <main className="min-h-screen bg-[#0B0F19] text-white pt-24 pb-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <main className="min-h-screen bg-[#080A0F] text-neutral-100 pt-20 pb-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto space-y-6">
         {/* Top Header Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#131B2E] border border-slate-800 rounded-2xl p-5 shadow-xl">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
-              🔥
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#10131C] border border-white/10 rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#FF4D24]/15 border border-[#FF4D24]/30 flex items-center justify-center text-sm font-black text-[#FF4D24] shrink-0">
+              RE
             </div>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                  RareEmber Product Controls
+                <h1 className="text-lg sm:text-xl font-black tracking-tight text-white">
+                  Catalog Studio
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> LIVE OPS
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/10 border border-orange-500/30 text-orange-400">
-                  QIKINK FACTORY INTEGRATED
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                  QIKINK ACCOUNT 658581
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Founder: <span className="text-white font-bold">Ajay Kumar</span> • Real-Time Drop Controls, Pause/Resume &amp; Qikink Verification
+              <p className="text-xs text-neutral-400 mt-0.5">
+                Live drop pricing, pause/resume switches &amp; variant landed margins (incl. ₹100 shipping)
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             <Link
               href="/admin/orders"
-              className="px-3 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-xs font-bold text-orange-300 transition-all no-underline flex items-center gap-1.5 shadow-sm shadow-orange-500/10"
+              className="px-3.5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#e5431e] text-xs font-black text-white transition-all no-underline flex items-center gap-1.5"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>🚚 Live Orders &amp; Fulfillment ↗</span>
+              <span>Command Center / Orders ↗</span>
             </Link>
             <Link
               href="/"
               target="_blank"
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-all no-underline flex items-center gap-1"
+              className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-neutral-200 transition-all no-underline"
             >
-              <span>🌐</span> Live Store ↗
+              Storefront ↗
             </Link>
             <button
               onClick={handleLock}
-              className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-400 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs font-bold text-rose-300 transition-all cursor-pointer"
             >
-              <span>🔒</span> Lock Vault
+              Lock
             </button>
           </div>
         </div>
@@ -842,38 +836,44 @@ export default function AdminProductsDashboard() {
                       </p>
                     </div>
 
-                    {/* Financial Margins Grid */}
-                    <div className="bg-[#0B0F19] rounded-xl p-2.5 border border-slate-800 space-y-1.5 mb-3 text-xs">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-slate-400">Retail Price:</span>
-                        <span className="font-extrabold text-amber-400 font-mono">
-                          ₹{p.price.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-slate-400">Landed Cost:</span>
-                        <span className="font-semibold text-slate-400 font-mono">
-                          ₹{p.baseCost.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between pt-1 border-t border-slate-800/80">
-                        <span className="text-[10px] font-bold text-slate-300">Profit Margin:</span>
-                        <span className="font-black text-emerald-400 font-mono">
-                          ₹{p.margin.toLocaleString('en-IN')}{' '}
-                          <span className="text-[10px] font-normal text-emerald-500">({p.marginPct}%)</span>
-                        </span>
-                      </div>
+                    {/* Financial Margins Grid (with ₹100 domestic shipping included) */}
+                    {(() => {
+                      const totalLanded = Math.round((p.baseCost || 0) + 100);
+                      const netMargin = Math.round((p.price || 0) - totalLanded);
+                      const netMarginPct = p.price > 0 ? Math.round((netMargin / p.price) * 100) : 0;
+                      return (
+                        <div className="bg-[#080A0F] rounded-xl p-2.5 border border-white/10 space-y-1.5 mb-3 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] text-neutral-400">Retail Price:</span>
+                            <span className="font-extrabold text-amber-400 font-mono">
+                              ₹{p.price.toLocaleString('en-IN')}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] text-neutral-400">Base + ₹100 Ship:</span>
+                            <span className="font-semibold text-neutral-300 font-mono">
+                              ₹{totalLanded.toLocaleString('en-IN')}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between pt-1 border-t border-white/10">
+                            <span className="text-[10px] font-bold text-neutral-300">Pre-Tax Margin:</span>
+                            <span className="font-black text-emerald-400 font-mono">
+                              ₹{netMargin.toLocaleString('en-IN')}{' '}
+                              <span className="text-[10px] font-normal text-emerald-500">({netMarginPct}%)</span>
+                            </span>
+                          </div>
 
-                      {/* Visual Margin Bar */}
-                      <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-1">
-                        <div
-                          className={`h-full ${
-                            p.marginPct >= 50 ? 'bg-emerald-500' : p.marginPct >= 30 ? 'bg-amber-500' : 'bg-red-500'
-                          }`}
-                          style={{ width: `${Math.min(100, Math.max(10, p.marginPct))}%` }}
-                        />
-                      </div>
-                    </div>
+                          <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-1">
+                            <div
+                              className={`h-full ${
+                                netMarginPct >= 22 ? 'bg-emerald-500' : netMarginPct >= 15 ? 'bg-amber-500' : 'bg-rose-500'
+                              }`}
+                              style={{ width: `${Math.min(100, Math.max(10, netMarginPct))}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })()}
 
                     {/* Action Controls */}
                     <div className="space-y-2 pt-2 border-t border-slate-800">
@@ -1115,12 +1115,10 @@ export default function AdminProductsDashboard() {
                     <select
                       value={importCustomCategory}
                       onChange={(e) => setImportCustomCategory(e.target.value)}
-                      className="w-full bg-[#131B2E] border border-slate-700 focus:border-orange-500 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                      className="w-full bg-[#10131C] border border-white/15 focus:border-[#FF4D24] rounded-xl px-3 py-2 text-xs text-white outline-none"
                     >
-                      <option value="mens">Men's &amp; Unisex</option>
-                      <option value="womens">Women's Collection</option>
-                      <option value="fashion">Fashion &amp; Tops</option>
-                      <option value="blanks">Essential Blanks</option>
+                      <option value="mens">Unisex Heavyweight / Structured</option>
+                      <option value="fashion">Streetwear Drops</option>
                     </select>
                   </div>
                 </div>
@@ -1222,12 +1220,10 @@ export default function AdminProductsDashboard() {
                   <select
                     value={editCategory}
                     onChange={(e) => setEditCategory(e.target.value)}
-                    className="w-full bg-[#0B0F19] border border-slate-700 focus:border-orange-500 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                    className="w-full bg-[#080A0F] border border-white/15 focus:border-[#FF4D24] rounded-xl px-3 py-2 text-xs text-white outline-none"
                   >
-                    <option value="mens">Men's &amp; Unisex</option>
-                    <option value="womens">Women's Collection</option>
-                    <option value="fashion">Fashion &amp; Tops</option>
-                    <option value="blanks">Essential Blanks</option>
+                    <option value="mens">Unisex Heavyweight / Structured</option>
+                    <option value="fashion">Streetwear Drops</option>
                   </select>
                 </div>
 

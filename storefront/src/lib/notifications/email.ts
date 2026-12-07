@@ -203,15 +203,18 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
               5–8 Business Days (2–3d Crafting + 3–5d Air Transit)
             </div>
             <div style="font-size: 12px; color: #737373; margin-top: 4px;">
-              Courier Partner: <strong>Delhivery Air Express</strong> (Insured)
+              Courier Partner: <strong>BlueDart / Delhivery Air Express</strong> (Insured)
             </div>
             ${
               isPartialCod
-                ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px;">⚡ Partial COD Booked: ₹100 Advance Paid Online (UPI) • Keep remaining <strong>₹${codBalance}</strong> ready in Cash or UPI QR upon delivery.</div>`
+                ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(180,83,9,0.25);">⚡ Booking Advance Paid Online: <strong>₹100</strong> • Balance Due at Doorstep: <strong>₹${codBalance}</strong> (Cash / UPI QR)</div>`
                 : isCod
-                ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px;">💵 Cash on Delivery: Please keep ₹${payload.total} ready in Cash or UPI QR upon delivery.</div>`
-                : ''
+                ? `<div style="font-size: 12px; font-weight: bold; color: #b45309; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(180,83,9,0.25);">💵 Cash on Delivery: Please keep ₹${payload.total} ready in Cash or UPI QR upon delivery.</div>`
+                : `<div style="font-size: 12px; font-weight: bold; color: #047857; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(4,120,87,0.25);">✅ Paid Full Online: <strong>₹${payload.total}</strong> • Zero extra balance payable at doorstep.</div>`
             }
+            <div style="font-size: 11px; color: #525252; margin-top: 8px;">
+              Track Reference ID: <strong style="font-family: monospace;">#${shortOrderId}</strong>
+            </div>
           </div>
 
           <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px;">
