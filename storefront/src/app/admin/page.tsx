@@ -44,6 +44,14 @@ interface ProductItem {
   is_printed?: boolean;
   active: boolean;
   baseCost: number;
+  maxBaseCost?: number;
+  shippingCost?: number;
+  paymentGatewayFee?: number;
+  landedCost?: number;
+  netProfitPreGst?: number;
+  netMarginPreGstPct?: number;
+  netProfitPostGst?: number;
+  netMarginPostGstPct?: number;
   margin: number;
   marginPct: number;
   totalVariants: number;
@@ -435,7 +443,7 @@ export default function AdminProductsDashboard() {
     });
   }, [products, searchQuery, selectedCategory, statusFilter]);
 
-  // Aggregate Metrics (with ₹100 domestic shipping included in landed cost)
+  // Aggregate Metrics (with ₹100 domestic shipping + 2.36% PG fee included)
   const metrics = useMemo(() => {
     const total = products.length;
     const activeCount = products.filter((p) => p.active).length;
@@ -446,8 +454,9 @@ export default function AdminProductsDashboard() {
         ? Math.round(
             products.reduce((acc, p) => {
               const price = Number(p.price || 0);
-              const landed = Number(p.baseCost || 0) + 100;
-              return acc + (price > 0 ? ((price - landed) / price) * 100 : 0);
+              const pgFee = p.paymentGatewayFee ?? Math.round(price * 0.0236);
+              const landed = (p.landedCost ?? (Number(p.baseCost || 0) + 100)) + pgFee;
+              return acc + (p.netMarginPreGstPct ?? (price > 0 ? ((price - landed) / price) * 100 : 0));
             }, 0) / total
           )
         : 0;
@@ -836,39 +845,50 @@ export default function AdminProductsDashboard() {
                       </p>
                     </div>
 
-                    {/* Financial Margins Grid (with ₹100 domestic shipping included) */}
+                    {/* Financial Margins Grid (with Qikink print+blank + ₹100 ship + 2.36% PG) */}
                     {(() => {
-                      const totalLanded = Math.round((p.baseCost || 0) + 100);
-                      const netMargin = Math.round((p.price || 0) - totalLanded);
-                      const netMarginPct = p.price > 0 ? Math.round((netMargin / p.price) * 100) : 0;
+                      const ship = p.shippingCost ?? 100;
+                      const pgFee = p.paymentGatewayFee ?? Math.round(p.price * 0.0236);
+                      const landed = p.landedCost ?? Math.round((p.baseCost + ship) * 100) / 100;
+                      const preGst = p.netProfitPreGst ?? Math.round((p.price - landed - pgFee) * 100) / 100;
+                      const preGstPct = p.netMarginPreGstPct ?? (p.price > 0 ? Math.round((preGst / p.price) * 100) : 0);
+                      const postGst = p.netProfitPostGst ?? Math.round((preGst - (p.price * 5) / 105) * 100) / 100;
+                      const postGstPct = p.netMarginPostGstPct ?? (p.price > 0 ? Math.round((postGst / p.price) * 100) : 0);
+                      const hasRange = Boolean(p.maxBaseCost && p.maxBaseCost > p.baseCost + 1);
                       return (
-                        <div className="bg-[#080A0F] rounded-xl p-2.5 border border-white/10 space-y-1.5 mb-3 text-xs">
+                        <div className="bg-[#080A0F] rounded-xl p-2.5 border border-white/10 space-y-1.5 mb-3 text-xs font-mono">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] text-neutral-400">Retail Price:</span>
-                            <span className="font-extrabold text-amber-400 font-mono">
+                            <span className="font-extrabold text-amber-400">
                               ₹{p.price.toLocaleString('en-IN')}
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] text-neutral-400">Base + ₹100 Ship:</span>
-                            <span className="font-semibold text-neutral-300 font-mono">
-                              ₹{totalLanded.toLocaleString('en-IN')}
+                            <span className="text-[10px] text-neutral-400">Print+Blank / Landed:</span>
+                            <span className="font-semibold text-neutral-300">
+                              ₹{Math.round(p.baseCost)}{hasRange ? `–${Math.round(p.maxBaseCost!)}` : ''} · ₹{Math.round(landed + pgFee)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between pt-1 border-t border-white/10">
-                            <span className="text-[10px] font-bold text-neutral-300">Pre-Tax Margin:</span>
-                            <span className="font-black text-emerald-400 font-mono">
-                              ₹{netMargin.toLocaleString('en-IN')}{' '}
-                              <span className="text-[10px] font-normal text-emerald-500">({netMarginPct}%)</span>
+                            <span className="text-[10px] font-bold text-neutral-300">Net (Pre-GST):</span>
+                            <span className="font-black text-emerald-400">
+                              ₹{Math.round(preGst).toLocaleString('en-IN')}{' '}
+                              <span className="text-[10px] font-normal text-emerald-500">({preGstPct}%)</span>
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between text-[10px] text-neutral-400">
+                            <span>After 5% Out-GST:</span>
+                            <span className={postGst >= 0 ? 'text-neutral-300' : 'text-rose-400'}>
+                              ₹{Math.round(postGst).toLocaleString('en-IN')} ({postGstPct}%)
                             </span>
                           </div>
 
                           <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-1">
                             <div
                               className={`h-full ${
-                                netMarginPct >= 22 ? 'bg-emerald-500' : netMarginPct >= 15 ? 'bg-amber-500' : 'bg-rose-500'
+                                preGstPct >= 22 ? 'bg-emerald-500' : preGstPct >= 15 ? 'bg-amber-500' : 'bg-rose-500'
                               }`}
-                              style={{ width: `${Math.min(100, Math.max(10, netMarginPct))}%` }}
+                              style={{ width: `${Math.min(100, Math.max(10, preGstPct))}%` }}
                             />
                           </div>
                         </div>
@@ -1067,15 +1087,18 @@ export default function AdminProductsDashboard() {
                       <span>📦 Variants: {verifiedDrop.totalVariants}</span>
                     </div>
 
-                    <div className="flex items-center gap-4 pt-1 font-mono text-xs">
-                      <span className="text-slate-400">
-                        Factory Cost: <b className="text-white">₹{verifiedDrop.baseCost}</b>
+                    <div className="flex items-center gap-4 pt-1 font-mono text-xs flex-wrap">
+                      <span className="text-neutral-400">
+                        Base + ₹100 Ship: <b className="text-white">₹{Math.round(verifiedDrop.baseCost + 100)}</b>
                       </span>
                       <span className="text-emerald-400">
-                        Margin:{' '}
+                        Net (Pre-GST):{' '}
                         <b>
-                          ₹{(importCustomPrice - verifiedDrop.baseCost).toFixed(0)} (
-                          {Math.round(((importCustomPrice - verifiedDrop.baseCost) / importCustomPrice) * 100)}%)
+                          ₹{Math.round(importCustomPrice - verifiedDrop.baseCost - 100 - importCustomPrice * 0.0236)} (
+                          {importCustomPrice > 0
+                            ? Math.round(((importCustomPrice - verifiedDrop.baseCost - 100 - importCustomPrice * 0.0236) / importCustomPrice) * 100)
+                            : 0}
+                          %)
                         </b>
                       </span>
                     </div>
@@ -1263,11 +1286,16 @@ export default function AdminProductsDashboard() {
               </div>
 
               {/* Projected Margin Preview */}
-              <div className="bg-[#0B0F19] rounded-xl p-3 border border-slate-800 flex items-center justify-between font-mono">
-                <span className="text-[11px] text-slate-400">Factory Landed: ₹{editingProduct.baseCost}</span>
+              <div className="bg-[#080A0F] rounded-xl p-3 border border-white/10 flex items-center justify-between font-mono">
+                <span className="text-[11px] text-neutral-400">
+                  Landed (+₹100 ship + PG): ₹{Math.round(editingProduct.baseCost + 100 + editPrice * 0.0236)}
+                </span>
                 <span className="text-[11px] font-bold text-emerald-400">
-                  Margin: ₹{(editPrice - editingProduct.baseCost).toFixed(0)} (
-                  {Math.round(((editPrice - editingProduct.baseCost) / editPrice) * 100)}%)
+                  Net (Pre-GST): ₹{Math.round(editPrice - editingProduct.baseCost - 100 - editPrice * 0.0236)} (
+                  {editPrice > 0
+                    ? Math.round(((editPrice - editingProduct.baseCost - 100 - editPrice * 0.0236) / editPrice) * 100)
+                    : 0}
+                  %)
                 </span>
               </div>
             </div>

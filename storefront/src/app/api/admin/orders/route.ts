@@ -113,6 +113,7 @@ export async function GET(req: NextRequest) {
       ? Number(o.total_amount || 0)
       : 0;
     const costBreakdown = estimateOrderFactoryCost(o.items);
+    const estimatedPgFee = Math.round(Number(advancePaid || 0) * 0.0236 * 100) / 100;
 
     return {
       ...o,
@@ -125,7 +126,8 @@ export async function GET(req: NextRequest) {
       qikink_synced_at: syncMeta?.synced_at || null,
       estimated_base_cost: costBreakdown.baseCost,
       estimated_shipping_cost: costBreakdown.shippingCost,
-      estimated_landed_cost: costBreakdown.landedCost,
+      estimated_pg_fee: estimatedPgFee,
+      estimated_landed_cost: Math.round((costBreakdown.landedCost + estimatedPgFee) * 100) / 100,
       is_test_order: isTestOrder(o),
     };
   });

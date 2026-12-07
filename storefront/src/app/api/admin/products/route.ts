@@ -62,17 +62,40 @@ const BLANK_DEFAULT_COSTS: Record<string, number> = {
   CMg: 179.0,
 };
 
-function resolveBaseCost(p: any): number {
-  if (p.variants && p.variants.length > 0) {
-    const v = p.variants[0];
-    const cost = Number(v.cost_price || v.updated_base_price || 0);
-    if (cost > 0) return Math.round(cost * 100) / 100;
+function resolveCostRange(p: any): { minCost: number; maxCost: number } {
+  const qid = p.qikinkClientProductId || (typeof p.id === 'string' ? p.id.match(/(\d{8})/)?.[1] : null);
+  const allMapValues = Object.values(variantsMap as Record<string, any>);
+
+  if (qid) {
+    const matchedCosts = allMapValues
+      .filter((v: any) => String(v?.product_id || '') === String(qid))
+      .map((v: any) => Number(v?.cost_price || v?.updated_base_price || 0))
+      .filter((n: number) => Number.isFinite(n) && n > 0);
+    if (matchedCosts.length > 0) {
+      return {
+        minCost: Math.round(Math.min(...matchedCosts) * 100) / 100,
+        maxCost: Math.round(Math.max(...matchedCosts) * 100) / 100,
+      };
+    }
   }
+
+  if (Array.isArray(p.variants) && p.variants.length > 0) {
+    const inlineCosts = p.variants
+      .map((v: any) => Number(v?.cost_price || v?.updated_base_price || 0))
+      .filter((n: number) => Number.isFinite(n) && n > 0);
+    if (inlineCosts.length > 0) {
+      return {
+        minCost: Math.round(Math.min(...inlineCosts) * 100) / 100,
+        maxCost: Math.round(Math.max(...inlineCosts) * 100) / 100,
+      };
+    }
+  }
+
   const prefix = p.qikinkSkuPrefix || '';
   if (BLANK_DEFAULT_COSTS[prefix]) {
-    return BLANK_DEFAULT_COSTS[prefix];
+    return { minCost: BLANK_DEFAULT_COSTS[prefix], maxCost: BLANK_DEFAULT_COSTS[prefix] };
   }
-  return 399.0;
+  return { minCost: 426.0, maxCost: 426.0 };
 }
 
 function persistLocalCatalog(updatedCatalog: any[]) {
@@ -147,13 +170,19 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  // Enrich with financial margins, active defaults, variant stats
+  // Enrich with accurate Qikink unit economics (+ ₹100 domestic shipping + 2.36% PG + 5% output GST option)
   const enriched = productsList.map((p) => {
     const sellingPrice = Number(p.price_inr || p.price || 0);
     const compareAt = Number(p.compareAtPrice || p.compare_at_price || Math.round(sellingPrice * 1.6));
-    const baseCost = resolveBaseCost(p);
-    const margin = Math.round((sellingPrice - baseCost) * 100) / 100;
-    const marginPct = sellingPrice > 0 ? Math.round((margin / sellingPrice) * 100) : 0;
+    const { minCost: baseCost, maxCost: maxBaseCost } = resolveCostRange(p);
+    const shippingCost = 100;
+    const paymentGatewayFee = Math.round(sellingPrice * 0.0236 * 100) / 100;
+    const landedCost = Math.round((baseCost + shippingCost) * 100) / 100;
+    const outputGstAmount = Math.round(((sellingPrice * 5) / 105) * 100) / 100;
+    const netProfitPreGst = Math.round((sellingPrice - landedCost - paymentGatewayFee) * 100) / 100;
+    const netMarginPreGstPct = sellingPrice > 0 ? Math.round((netProfitPreGst / sellingPrice) * 100) : 0;
+    const netProfitPostGst = Math.round((netProfitPreGst - outputGstAmount) * 100) / 100;
+    const netMarginPostGstPct = sellingPrice > 0 ? Math.round((netProfitPostGst / sellingPrice) * 100) : 0;
     const active = p.active !== false;
 
     return {
@@ -164,8 +193,17 @@ export async function GET(req: NextRequest) {
       compareAtPrice: compareAt,
       compare_at_price: compareAt,
       baseCost,
-      margin,
-      marginPct,
+      maxBaseCost,
+      shippingCost,
+      paymentGatewayFee,
+      landedCost,
+      outputGstAmount,
+      netProfitPreGst,
+      netMarginPreGstPct,
+      netProfitPostGst,
+      netMarginPostGstPct,
+      margin: netProfitPreGst,
+      marginPct: netMarginPreGstPct,
       totalVariants: p.variants?.length || (p.colors?.length || 1) * (p.sizes?.length || 4),
     };
   });

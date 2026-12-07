@@ -99,10 +99,19 @@ export function estimateOrderFactoryCost(items: any[] | null | undefined, shippi
 
     if (variantCost <= 0) {
       const t = String(it?.title || it?.id || '').toLowerCase();
-      if (t.includes('hoodie')) variantCost = 850;
-      else if (t.includes('terry')) variantCost = 470;
-      else if (t.includes('jersey')) variantCost = 407;
-      else variantCost = 407;
+      if (t.includes('acid') || t.includes('skull') || t.includes('32493953')) variantCost = 1116.04;
+      else if (t.includes('cyber ronin') || t.includes('32585561')) variantCost = 861;
+      else if (t.includes('tiger') || t.includes('32493938')) variantCost = 621.57;
+      else if (t.includes('lotus') || t.includes('32585570')) variantCost = 598.5;
+      else if (t.includes('hoodie')) variantCost = 638.23;
+      else if (t.includes('not today') || t.includes('32476620')) variantCost = 478.12;
+      else if (t.includes('apex') || t.includes('32585577')) variantCost = 392.7;
+      else if (t.includes('flame') || t.includes('32476629')) variantCost = 472.5;
+      else if (t.includes('tokyo') || t.includes('32476332')) variantCost = 426.23;
+      else if (t.includes('bengaluru') || t.includes('32476431')) variantCost = 411.68;
+      else if (t.includes('monolith') || t.includes('32585584')) variantCost = 357;
+      else if (t.includes('jersey') || t.includes('32476280')) variantCost = 220.5;
+      else variantCost = 426;
     }
 
     baseCost += variantCost * qty;

@@ -89,6 +89,15 @@ interface LiveProductRow {
   qikinkSkuPrefix?: string;
   active: boolean;
   baseCost: number;
+  maxBaseCost?: number;
+  shippingCost?: number;
+  paymentGatewayFee?: number;
+  landedCost?: number;
+  outputGstAmount?: number;
+  netProfitPreGst?: number;
+  netMarginPreGstPct?: number;
+  netProfitPostGst?: number;
+  netMarginPostGstPct?: number;
   margin: number;
   marginPct: number;
   totalVariants: number;
@@ -1488,7 +1497,7 @@ export default function AdminCommandCenter() {
               <div>
                 <h2 className="text-sm font-black text-white">Live Storefront Catalog ({liveProducts.length} Drops)</h2>
                 <p className="text-xs text-neutral-400">
-                  Real Supabase + Qikink variant costs (add ₹100 domestic shipping for total landed cost).
+                  Real Qikink garment+print cost + ₹100 domestic shipping + 2.36% Razorpay fee (pre &amp; post 5% GST).
                 </p>
               </div>
               <Link
@@ -1501,9 +1510,15 @@ export default function AdminCommandCenter() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
               {liveProducts.map((p) => {
-                const landedWithShip = Math.round(p.baseCost + 100);
-                const trueMargin = p.price - landedWithShip;
-                const trueMarginPct = p.price > 0 ? Math.round((trueMargin / p.price) * 100) : 0;
+                const ship = p.shippingCost ?? 100;
+                const pgFee = p.paymentGatewayFee ?? Math.round(p.price * 0.0236);
+                const landed = p.landedCost ?? Math.round((p.baseCost + ship) * 100) / 100;
+                const preGst = p.netProfitPreGst ?? Math.round((p.price - landed - pgFee) * 100) / 100;
+                const preGstPct = p.netMarginPreGstPct ?? (p.price > 0 ? Math.round((preGst / p.price) * 100) : 0);
+                const postGst = p.netProfitPostGst ?? Math.round((preGst - (p.price * 5) / 105) * 100) / 100;
+                const postGstPct = p.netMarginPostGstPct ?? (p.price > 0 ? Math.round((postGst / p.price) * 100) : 0);
+                const hasRange = Boolean(p.maxBaseCost && p.maxBaseCost > p.baseCost + 1);
+
                 return (
                   <div
                     key={p.id}
@@ -1522,17 +1537,29 @@ export default function AdminCommandCenter() {
                         <p className="font-bold text-white truncate" title={p.title}>
                           {p.title}
                         </p>
-                        <p className="font-mono font-black text-emerald-400 mt-0.5">₹{p.price}</p>
+                        <p className="font-mono font-black text-white mt-0.5">₹{p.price}</p>
                       </div>
                     </div>
                     <div className="bg-[#080A0F] border border-white/10 rounded-xl p-2.5 space-y-1 font-mono text-[11px]">
                       <div className="flex justify-between text-neutral-400">
-                        <span>Base + ₹100 ship:</span>
-                        <span>₹{landedWithShip}</span>
+                        <span>Qikink Print+Blank:</span>
+                        <span className="text-neutral-200">
+                          ₹{Math.round(p.baseCost)}{hasRange ? `–${Math.round(p.maxBaseCost!)}` : ''}
+                        </span>
                       </div>
-                      <div className="flex justify-between font-bold text-emerald-400">
-                        <span>Net Pre-Tax Margin:</span>
-                        <span>₹{trueMargin} ({trueMarginPct}%)</span>
+                      <div className="flex justify-between text-neutral-400">
+                        <span>+ ₹{ship} Ship + ₹{Math.round(pgFee)} PG:</span>
+                        <span className="text-neutral-200">₹{Math.round(landed + pgFee)}</span>
+                      </div>
+                      <div className="flex justify-between font-bold text-emerald-400 pt-1 border-t border-white/10">
+                        <span>Net (Pre-GST):</span>
+                        <span>₹{Math.round(preGst)} ({preGstPct}%)</span>
+                      </div>
+                      <div className="flex justify-between text-[10px] text-neutral-400">
+                        <span>After 5% Out-GST:</span>
+                        <span className={postGst >= 0 ? 'text-neutral-300' : 'text-rose-400'}>
+                          ₹{Math.round(postGst)} ({postGstPct}%)
+                        </span>
                       </div>
                     </div>
                     <div className="flex items-center justify-between pt-1">

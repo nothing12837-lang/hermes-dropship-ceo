@@ -67,6 +67,18 @@ describe('Admin Product Controls & Qikink Verification API', () => {
       expect(json.products.length).toBeGreaterThan(0);
       expect(json.metrics).toBeDefined();
       expect(json.metrics.total).toBeGreaterThan(0);
+
+      // Regression guard: hoodies must resolve live variant costs instead of ₹399 fallback
+      const skull = json.products.find((p: any) => p.qikinkClientProductId === '32493953');
+      const tiger = json.products.find((p: any) => p.qikinkClientProductId === '32493938');
+      const designer = json.products.find((p: any) => p.qikinkClientProductId === '32493470');
+      if (skull) {
+        expect(skull.baseCost).toBeGreaterThanOrEqual(1110);
+        expect(skull.landedCost).toBeGreaterThanOrEqual(1210);
+        expect(skull.netProfitPreGst).toBeLessThan(350);
+      }
+      if (tiger) expect(tiger.baseCost).toBeGreaterThanOrEqual(620);
+      if (designer) expect(designer.baseCost).toBeGreaterThanOrEqual(635);
     });
   });
 
