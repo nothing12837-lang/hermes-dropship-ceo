@@ -188,6 +188,14 @@ export default function CartDrawer() {
 
   const inCart = new Set(items.map((i) => i.id));
 
+  const FLAGSHIP_PRIORITY: Record<string, number> = {
+    '32585570': 1, // Chrome Lotus Hoodie (best profit)
+    '32493938': 2, // Unstoppable Tiger Hoodie
+    '32585584': 3, // Monolith Wings Tee (high-margin add-on to cross ₹1,000)
+    '32585577': 4, // Apex Motorsport 260 GSM Terry
+    '32493470': 5, // Cyber Designer Hoodie
+  };
+
   const upsells = products
     .filter(
       (p) =>
@@ -206,7 +214,12 @@ export default function CartDrawer() {
       const aAdd = isAddOn(a) ? 1 : 0;
       const bAdd = isAddOn(b) ? 1 : 0;
       if (aAdd !== bAdd) return bAdd - aAdd;
-      return (a.price_inr || a.price) - (b.price_inr || b.price);
+      const aIdMatch = String(a.id).match(/(\d{8})/)?.[1] || '';
+      const bIdMatch = String(b.id).match(/(\d{8})/)?.[1] || '';
+      const aRank = FLAGSHIP_PRIORITY[aIdMatch] ?? 99;
+      const bRank = FLAGSHIP_PRIORITY[bIdMatch] ?? 99;
+      if (aRank !== bRank) return aRank - bRank;
+      return (b.price_inr || b.price) - (a.price_inr || a.price);
     })
     .slice(0, 3)
     .map((p) => ({
@@ -477,6 +490,8 @@ export default function CartDrawer() {
                                 title: u.title,
                                 price: Number(((u.price_inr || u.price) / 85).toFixed(2)),
                                 price_inr: u.price_inr || u.price,
+                                size: detailed[0]?.size || 'M',
+                                color: u.colors?.[0] || detailed[0]?.color,
                                 emoji: u.emoji,
                                 imageUrl: u.image_url,
                                 gradient: u.gradient,

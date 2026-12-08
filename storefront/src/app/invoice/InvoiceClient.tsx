@@ -119,7 +119,8 @@ export default function InvoiceClient() {
   const [emailStatus, setEmailStatus] = useState('');
 
   const fetchInvoiceOrder = async (orderIdToFetch: string, emailToFetch: string) => {
-    if (!orderIdToFetch.trim()) return;
+    const cleanId = orderIdToFetch.trim();
+    if (!cleanId || cleanId.toLowerCase() === 'preview') return;
     setLoading(true);
     setError('');
     setEmailStatus('');
@@ -129,6 +130,11 @@ export default function InvoiceClient() {
       const adminKey = typeof window !== 'undefined' 
         ? sessionStorage.getItem('rareember_admin_vault_key') || localStorage.getItem('rareember_admin_vault_key')
         : null;
+
+      if (!emailToFetch.trim() && !adminKey) {
+        setLoading(false);
+        return;
+      }
 
       const headers: Record<string, string> = {};
       if (adminKey) {
@@ -215,7 +221,7 @@ export default function InvoiceClient() {
 
   const shortId = order?.id ? order.id.slice(0, 8).toUpperCase() : 'PREVIEW';
   const invoiceNo = `INV-RE-${shortId}`;
-  const totalAmount = Number(order?.total_amount || order?.total || 0);
+  const totalAmount = Number(order?.total_amount || order?.total || (!order ? 1449 : 0));
   const pmLower = (order?.payment_method || '').toLowerCase();
   const isPartialCod = pmLower === 'partial_cod' || Number(order?.shipping_address?.advance_paid || 0) === 100;
   const isCod = pmLower.includes('cod') || isPartialCod;
@@ -245,7 +251,7 @@ export default function InvoiceClient() {
   ].filter(Boolean).join(', ') : 'Bangalore, Karnataka, 562107, India';
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-[#0D0D0F] py-8 px-4 sm:px-6 print:p-0 print:bg-white print:text-black">
+    <main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-12 px-4 sm:px-6 print:p-0 print:bg-white print:text-black">
       {/* Print-specific style rules */}
       <style jsx global>{`
         @media print {
@@ -480,11 +486,11 @@ export default function InvoiceClient() {
               <tbody className="divide-y divide-neutral-200 font-sans">
                 {(order?.items && order.items.length > 0 ? order.items : [
                   {
-                    title: "Men's Full Sleeve T-Shirt — Rare Ember Signature Graphic",
-                    size: 'M',
-                    color: 'Grey Melange',
+                    title: 'Unisex Heavyweight Hoodie — Chrome Lotus Edition',
+                    size: 'L',
+                    color: 'Royal Blue',
                     qty: 1,
-                    price: 899,
+                    price: 1449,
                   }
                 ]).map((it, idx) => {
                   const itemQty = it.qty || 1;

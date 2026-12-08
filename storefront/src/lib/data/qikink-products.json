@@ -2112,7 +2112,6 @@
     "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476620/images/Front_1_c_54.jpg",
     "images": [
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476620/images/Front_1_c_54.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476620/images/Back_2_c_54.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476620/images/Front_1_c_10.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476620/images/Front_1_c_56.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476620/images/Front_1_c_57.jpg",
@@ -2207,7 +2206,6 @@
     "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476332/images/Front_1_c_35.jpg",
     "images": [
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476332/images/Front_1_c_35.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476332/images/Back_2_c_35.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476332/images/Front_1_c_9.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476332/images/Front_1_c_10.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476332/images/Front_1_c_53.jpg",
@@ -2313,7 +2311,6 @@
     "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_45.jpg",
     "images": [
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_45.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Back_3_c_45.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_54.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_49.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_1.jpg",
@@ -2391,7 +2388,6 @@
     "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476431/images/Front_1_c_1.jpg",
     "images": [
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476431/images/Front_1_c_1.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476431/images/Back_2_c_1.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476431/images/Front_1_c_49.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476431/images/Front_1_c_45.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476431/images/Front_1_c_51.jpg",
@@ -2469,8 +2465,7 @@
     "reviews": 245,
     "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476280/images/Front_1_c_1.jpg",
     "images": [
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476280/images/Front_1_c_1.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476280/images/Back_2_c_1.jpg"
+      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476280/images/Front_1_c_1.jpg"
     ],
     "category": "mens",
     "gender": "men",

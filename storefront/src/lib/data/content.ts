@@ -70,20 +70,50 @@ export const blogPosts: BlogPost[] = [
       'Every piece dispatched from our workshops carries this uncompromising standard of luxury transparency. Acquire your authentic studio piece today at https://www.rareember.shop/shop.',
     ],
   },
+  {
+    slug: 'best-240-gsm-oversized-t-shirts-india-structured-cotton',
+    emoji: '👕',
+    category: 'Fabric Buyers Guide',
+    title: 'Best 240 GSM Oversized T-Shirts in India: 240 GSM Structured Cotton vs Thin 180 GSM',
+    excerpt: 'Why 240 GSM super-combed cotton outlasts regular 180 GSM tees in Indian heat and humidity — collar durability, boxy drop-shoulder sizing, and care.',
+    readTime: '4 min',
+    wash: '#f3f4f6',
+    body: [
+      'Most budget oversized t-shirts sold online in India use lightweight 160–180 GSM single-jersey blanks. After two cold washes, the neckline loses tension, the shoulders collapse inward, and bright colors turn slightly translucent in sunlight.',
+      'Switching to 240 GSM structured cotton completely changes how an oversized silhouette wears. The thicker gauge combed yarn holds an architectural boxy drape away from the body, keeping airflow crisp in warm Indian weather while maintaining total opacity.',
+      'Every Rare Ember 240 GSM drop uses super-combed, bio-washed cotton paired with a dense 2x1 ribbed neckband so the collar lays flat wash after wash. Whether you prefer Monolith Wings, Tokyo Street, or Chrome Bengaluru, domestic air shipping is included across 28,000+ PIN codes.',
+      'Explore all 240 GSM oversized cotton drops at https://www.rareember.shop/shop?cat=tees or check exact measurements in our /gsm fabric guide.',
+    ],
+  },
+  {
+    slug: '380-gsm-heavyweight-hoodies-india-winter-guide',
+    emoji: '❄️',
+    category: 'Winter Streetwear Guide',
+    title: '380 GSM Heavyweight Hoodies in India: Brushed Fleece vs Enzyme Acid Wash',
+    excerpt: 'Comparing 320 GSM French terry, enzyme acid-washed cotton, and 380–400 GSM brushed fleece hoodies for North & Metro Indian winters.',
+    readTime: '4 min',
+    wash: '#e0e7ff',
+    body: [
+      'When shopping for winter streetwear hoodies in India, GSM (grams per square meter) tells you immediately whether a hoodie has structure or feels like a thin cotton sweatshirt. True heavyweight winter hoodies start at 320 GSM and climb to 380–400 GSM brushed thermal fleece.',
+      'For extreme winter warmth and structured drape, 380–400 GSM brushed fleece drops like Chrome Lotus, Unstoppable Tiger, and Cyber Ronin trap warmth cleanly with a deep double-lined hood that holds shape without flopping backwards.',
+      'For textured vintage character, 320 GSM enzyme acid-wash cotton (Skull & Dragon) and French terry loopback (Cyber Designer) pair breathable layering comfort with crisp print adhesion across Punjab, Delhi NCR, Bengaluru, and Mumbai evenings.',
+      'Browse the complete 320–400 GSM winter collection at https://www.rareember.shop/shop?cat=hoodies with ₹0 extra shipping and ₹100 COD advance booking available.',
+    ],
+  },
 ];
 
 export const faqs = [
   {
-    q: 'How fast is express delivery across India? Is shipping really free?',
-    a: 'All orders qualify for 100% Complimentary Express Air Delivery across 29,000+ PIN codes in India. We dispatch within 24 to 48 hours from our domestic workshops via BlueDart Air and Delhivery Air with live milestone tracking (typical transit time 3–5 business days).',
+    q: 'How fast is delivery across India? Is shipping really free?',
+    a: 'All orders include Pan-India tracked air shipping across 28,000+ PIN codes (₹0 extra at checkout). Pieces are custom-printed in 2–3 business days and delivered in 5–8 business days total via BlueDart or Delhivery Air.',
   },
   {
     q: 'Can I pay via Cash on Delivery (COD)?',
-    a: 'Yes. Verified Cash on Delivery (COD) is supported nationwide. We use automated instant OTP confirmation at checkout to ensure seamless doorstep handoff.',
+    a: 'Yes. Verified Cash on Delivery (COD) is available nationwide with a ₹100 online UPI advance booking and 6-digit email OTP verification (₹0 COD surcharge).',
   },
   {
-    q: 'What is the 7-Day Doorstep Size Exchange policy?',
-    a: 'We offer an effortless 7-day doorstep size exchange guarantee. If your garment silhouette or size does not fit your proportions as desired, visit our /returns portal for a prompt doorstep collection and free size exchange.',
+    q: 'What is the 7-Day Defect & Misprint Protection policy?',
+    a: 'Every piece is made to order, so we provide a free replacement or full refund within 7 days of delivery for verified print/stitching defects, transit damage, or wrong items via our /returns portal.',
   },
   {
     q: 'How are RareEmber garments engineered and constructed?',

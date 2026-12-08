@@ -101,7 +101,23 @@ export async function GET() {
       const rawId = p.id;
       const mpn = escapeXml((p.slug || rawId).replace(/^qikink-?/i, 'RE-').toUpperCase());
       const id = escapeXml(String(rawId));
-      const title = escapeXml(String(p.title || 'RareEmber Curated Drop'));
+      const rawTitle = String(p.title || 'RareEmber Curated Drop');
+      const titleLower = rawTitle.toLowerCase();
+      const seoTitle =
+        titleLower.includes('cyber ronin')
+          ? `${rawTitle} — 400 GSM Heavyweight Winter Hoodie (Men & Women)`
+          : titleLower.includes('chrome lotus') || titleLower.includes('tiger')
+          ? `${rawTitle} — 380 GSM Heavyweight Cotton Hoodie (Men & Women)`
+          : titleLower.includes('hoodie')
+          ? `${rawTitle} — 320 GSM Heavyweight Streetwear Hoodie (Men & Women)`
+          : titleLower.includes('terry')
+          ? `${rawTitle} — French Terry Oversized T-Shirt (Men & Women)`
+          : titleLower.includes('jersey')
+          ? `${rawTitle} — 240 GSM Aeroknit Mesh Oversized Jersey`
+          : titleLower.includes('shirt') && !titleLower.includes('t-shirt')
+          ? `${rawTitle} — 240 GSM Structured Cotton Oversized Shirt`
+          : `${rawTitle} — 240 GSM Structured Cotton Oversized T-Shirt`;
+      const title = escapeXml(seoTitle);
       const desc = escapeXml(
         String(
           (p as any).description ||

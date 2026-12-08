@@ -147,11 +147,9 @@ export default function ProductCard({
   const showImage = Boolean(resolvedSrc) && !imgFailed;
   const hoverSrc = (() => {
     if (!Array.isArray(images) || images.length === 0) return null;
-    const back = images.find((u) => u && u !== resolvedSrc && /Back_/i.test(u));
-    if (back) return back;
-    return images.find((u) => u && u !== resolvedSrc) || null;
+    return images.find((u) => u && u !== resolvedSrc && !/Back_/i.test(u)) || null;
   })();
-  const hasBackHover = Boolean(hoverSrc && /Back_/i.test(hoverSrc));
+  const hasAltHover = Boolean(hoverSrc);
   const [hoverImgFailed, setHoverImgFailed] = useState(false);
   const isInStock = inStock !== false && (stock == null || stock > 0);
 
@@ -175,7 +173,7 @@ export default function ProductCard({
     if (!isApparelCard && (/\b(mat|pad|desk\s*mat|mouse\s*pad)\b|desk-mat/i.test(itemSearch))) return 'Quick View • 900×400mm Extended Surface';
     if (!isApparelCard && (/\b(mug|cup|drinkware)\b/i.test(itemSearch))) return 'Quick View • 330ml / 11 Oz Ceramic';
     if (!isApparelCard && (/\b(case|phone|iphone|samsung)\b/i.test(itemSearch))) return 'Quick View • Precision Drop Protection';
-    if (hasBackHover) return `Hovering Back Print • ${sizes?.length ? formatSizeRange(sizes) : 'Sizes XS–3XL'}`;
+    if (hasAltHover) return `Alternate Colorway • ${sizes?.length ? formatSizeRange(sizes) : 'Sizes XS–3XL'}`;
     if (sizes && sizes.length > 0) {
       return `Quick View • ${formatSizeRange(sizes)}`;
     }
