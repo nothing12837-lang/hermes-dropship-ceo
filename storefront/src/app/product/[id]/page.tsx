@@ -229,14 +229,14 @@ export default async function ProductPage({ params }: Props) {
           '@type': 'ShippingDeliveryTime',
           handlingTime: {
             '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 1,
+            minValue: 2,
+            maxValue: 3,
             unitCode: 'd',
           },
           transitTime: {
             '@type': 'QuantitativeValue',
-            minValue: 2,
-            maxValue: 4,
+            minValue: 3,
+            maxValue: 5,
             unitCode: 'd',
           },
         },
