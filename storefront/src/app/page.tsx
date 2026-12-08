@@ -4,6 +4,7 @@ import { Truck, ShieldCheck, Banknote, RefreshCw } from 'lucide-react';
 import ProductCard from '@/components/ui/ProductCard';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import GsmCategorizerSection from '@/components/GsmCategorizerSection';
+import BundlesAndOffersSection from '@/components/BundlesAndOffersSection';
 import { formatPrice, computeDiscount, getGarmentSpecBadge, enforcePriceFloor, isKidsProduct, type Product } from '@/lib/data/products';
 import { getProductsFromDB } from '@/lib/products-server';
 
@@ -208,6 +209,9 @@ export default async function Home() {
             </div>
           </section>
         )}
+
+        {/* 1.2 CURATED DROP BUNDLES & PRIVILEGE OFFERS */}
+        <BundlesAndOffersSection />
 
         {/* 1.5 DEDICATED GSM CATEGORIZER SECTION */}
         <GsmCategorizerSection products={allProducts} />

@@ -997,20 +997,33 @@ export default function CheckoutPage() {
                 >
                   {appliedCouponCode === 'FIRST50' ? '✓ FIRST50 (−₹50)' : 'Tap: FIRST50 (₹50 OFF)'}
                 </button>
-                {subtotal >= 1499 && (
-                  <button
-                    type="button"
-                    onClick={() => applyCoupon('DUO99')}
-                    className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
-                      appliedCouponCode === 'DUO99'
-                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-                        : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
-                    }`}
-                  >
-                    {appliedCouponCode === 'DUO99' ? '✓ DUO99 (−₹99)' : 'Tap: DUO99 (₹99 OFF)'}
-                  </button>
-                )}
-              </div>
+                  {subtotal >= 1499 && (
+                    <button
+                      type="button"
+                      onClick={() => applyCoupon('DUO99')}
+                      className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                        appliedCouponCode === 'DUO99'
+                          ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                          : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
+                      }`}
+                    >
+                      {appliedCouponCode === 'DUO99' ? '✓ DUO99 (−₹99)' : 'Tap: DUO99 (₹99 OFF)'}
+                    </button>
+                  )}
+                  {subtotal >= 1349 && detailed.reduce((sum, d) => sum + d.qty, 0) >= 2 && (
+                    <button
+                      type="button"
+                      onClick={() => applyCoupon('EMBERARCHIVE')}
+                      className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                        appliedCouponCode === 'EMBERARCHIVE'
+                          ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                          : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
+                      }`}
+                    >
+                      {appliedCouponCode === 'EMBERARCHIVE' ? '✓ EMBERARCHIVE (−₹100)' : 'Tap: EMBERARCHIVE (₹100 OFF)'}
+                    </button>
+                  )}
+                </div>
             )}
             {showMobileSummary && (
               <div className="p-3.5 pt-0 border-t border-white/10 space-y-3">
@@ -1705,6 +1718,19 @@ export default function CheckoutPage() {
                       }`}
                     >
                       {appliedCouponCode === 'DUO99' ? '✓ DUO99' : 'DUO99 (₹99 OFF)'}
+                    </button>
+                  )}
+                  {subtotal >= 1349 && detailed.reduce((sum, d) => sum + d.qty, 0) >= 2 && (
+                    <button
+                      type="button"
+                      onClick={() => applyCoupon('EMBERARCHIVE')}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                        appliedCouponCode === 'EMBERARCHIVE'
+                          ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                          : 'bg-white/[0.06] border-white/10 text-neutral-200 hover:border-[#FF4D24]/60'
+                      }`}
+                    >
+                      {appliedCouponCode === 'EMBERARCHIVE' ? '✓ EMBERARCHIVE' : 'EMBERARCHIVE (₹100 OFF)'}
                     </button>
                   )}
                 </div>

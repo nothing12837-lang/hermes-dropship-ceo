@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { generateVoucherCode, isEligible240Tee, calculateTeeBundleSavings, calculateTierAutoDiscount, isPrepaidOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 import { validateCouponCode } from '@/lib/festivals';
+import { ACTIVE_OFFERS, resolveCuratedBundles } from '@/lib/data/bundles';
 
 describe('Loyalty Voucher, Tier Auto-Discounts & 240 GSM Bundle Engine', () => {
   it('generates random uppercase 6-character RE-GIFT-XXXXXX codes', () => {
@@ -125,5 +126,25 @@ describe('Loyalty Voucher, Tier Auto-Discounts & 240 GSM Bundle Engine', () => {
     expect(isPrepaidOnlyCoupon('FIRST50')).toBe(false);
     // Customer-owned store credits are never clipped by promo cap
     expect(applyMarginSafeDiscountCap(1349, 69, 500, 'CREDIT-500-TAG')).toBe(569);
+  });
+
+  it('resolves all curated drop bundles using only printed Qikink SKUs and margin-safe offer codes', () => {
+    const resolved = resolveCuratedBundles();
+    expect(resolved.length).toBe(3);
+    for (const bundle of resolved) {
+      expect(bundle.resolvedItems.length).toBe(2);
+      for (const item of bundle.resolvedItems) {
+        expect(item.product.is_printed).toBe(true);
+        expect(Boolean(item.product.qikinkClientProductId)).toBe(true);
+      }
+      expect(bundle.withAutoTierInr).toBeLessThan(bundle.regularTotalInr);
+      expect(bundle.withCouponInr).toBeLessThan(bundle.withAutoTierInr);
+      const couponCheck = validateCouponCode(bundle.couponHint, bundle.regularTotalInr);
+      expect(couponCheck.valid).toBe(true);
+    }
+    for (const offer of ACTIVE_OFFERS) {
+      const check = validateCouponCode(offer.code, offer.minOrderInr);
+      expect(check.valid).toBe(true);
+    }
   });
 });
