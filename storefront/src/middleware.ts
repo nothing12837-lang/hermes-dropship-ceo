@@ -19,11 +19,6 @@ export function middleware(request: NextRequest) {
 
   const { pathname, search } = request.nextUrl;
 
-  // Block legacy test/sandbox drops at the edge with immediate 404
-  if (/^\/product\/(?:rare-ember-gateway-test-pass|.*test[-_ ]?pass.*)/i.test(pathname)) {
-    return new NextResponse('Drop Not Located', { status: 404 });
-  }
-
   if (!isLocal) {
     const isBareDomain = hostname === 'rareember.shop';
     const isVercelDomain = hostname.endsWith('.vercel.app');
@@ -31,6 +26,20 @@ export function middleware(request: NextRequest) {
     if (isBareDomain || isVercelDomain) {
       const destination = `https://www.rareember.shop${pathname}${search}`;
       return NextResponse.redirect(destination, 308);
+    }
+  }
+
+  // Block legacy test/sandbox or purged blank/unprinted/180-GSM product URLs at the edge with true 404/410
+  if (pathname.startsWith('/product/')) {
+    const ACTIVE_ID_RE = /(?:32585561|32585584|32585570|32493470|32476629|32585577|32493953|32493938|32476280|32476431|32476620|32476332)/;
+    if (/^\/product\/(?:rare-ember-gateway-test-pass|.*test[-_ ]?pass.*)/i.test(pathname)) {
+      return new NextResponse('Drop Not Located', { status: 404 });
+    }
+    if (
+      !ACTIVE_ID_RE.test(pathname) &&
+      /(?:^|[-_/])(blank|180[-_ ]?gsm|classic[-_ ]?crew|basic[-_ ]?t[-_ ]?shirt|crop[-_ ]?top|baby[-_ ]?tee|tank[-_ ]?top|raglan|ringer|v[-_ ]?neck|desk[-_ ]?mat|mouse[-_ ]?pad|coffee[-_ ]?mug|coaster|bookmark|scrunchie|tattoo|button[-_ ]?badge|romper|kids|girl|boy|balaclava|arm[-_ ]?sleeve)(?:[-_/]|$)/i.test(pathname)
+    ) {
+      return new NextResponse('Drop Permanently Removed', { status: 410 });
     }
   }
 

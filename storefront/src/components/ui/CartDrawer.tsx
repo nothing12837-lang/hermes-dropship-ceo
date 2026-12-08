@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/lib/store/cart';
-import { formatPrice, products, cleanBrandTitle, getProduct, enforcePriceFloor, type Product } from '@/lib/data/products';
+import { formatPrice, products, cleanBrandTitle, getProduct, enforcePriceFloor, getGarmentSpecBadge, type Product } from '@/lib/data/products';
 import { calculateTierAutoDiscount } from '@/lib/loyalty';
 import { COPY } from '@/lib/data/copy';
 import Image from 'next/image';
@@ -474,8 +474,9 @@ export default function CartDrawer() {
                             <Link href={`/product/${(((u as any)?.slug || u.id).replace(/^qikink-(?:t-shirts-|tops-|hoodies-|accessories-|bottomwear-|bags-|drinkware-|home-decor-|kids-clothes-|pet-products-)?/, 'rare-ember-').replace(/^qikink-/, 'rare-ember-').replace(/^meesho-/, ''))}`} className="no-underline">
                               <p className="font-bold text-xs text-neutral-900 truncate">{u.title}</p>
                             </Link>
-                            <p className="text-xs text-amber-600 font-extrabold mt-0.5">
-                              {formatCartPrice(getItemPrice(u))} <span className="text-neutral-400 font-medium">★ {u.rating}</span>
+                            <p className="text-xs text-amber-600 font-extrabold mt-0.5 flex items-center gap-1.5 flex-wrap">
+                              <span>{formatCartPrice(getItemPrice(u))}</span>
+                              <span className="text-[10px] text-neutral-500 font-bold uppercase">{getGarmentSpecBadge(u)}</span>
                             </p>
                           </div>
                           <motion.button

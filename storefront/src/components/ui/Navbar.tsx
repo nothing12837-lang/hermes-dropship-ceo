@@ -86,8 +86,9 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-[100]">
         {/* Top Announcement Bar */}
-        <div className="bg-zinc-950 text-[#FAF8F5] text-[11px] py-1.5 px-3 text-center tracking-wide font-medium flex items-center justify-center gap-1.5 border-b border-white/5">
-          <span>FIRST ORDER: USE CODE <strong className="text-[#FF4D24]">FIRST50</strong> FOR ₹50 OFF (₹669+) • ₹0 SHIPPING PAN-INDIA • COD BOOKING AVAILABLE</span>
+        <div className="bg-zinc-950 text-[#FAF8F5] text-[10px] sm:text-[11px] py-1.5 px-3 text-center tracking-wide font-medium flex items-center justify-center gap-1.5 border-b border-white/5 whitespace-nowrap overflow-hidden">
+          <span className="sm:hidden">CODE <strong className="text-[#FF4D24]">FIRST50</strong>: ₹50 OFF • ₹0 SHIPPING • COD</span>
+          <span className="hidden sm:inline">FIRST ORDER: USE CODE <strong className="text-[#FF4D24]">FIRST50</strong> FOR ₹50 OFF (₹669+) • ₹0 SHIPPING PAN-INDIA • COD BOOKING AVAILABLE</span>
         </div>
 
         {/* Desktop Navbar (>= lg) */}

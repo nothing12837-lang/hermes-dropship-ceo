@@ -118,10 +118,8 @@ export function computeDiscount(rawPrice: number, rawCompare?: number, priceInr?
 }
 
 export const SHOP_CATEGORIES = [
-  { id: 'mens-printed', label: 'Graphic Drops', count: 12, hint: '240–400 GSM Architectural Streetwear' },
-  { id: 'printed', label: 'All Graphic Prints', count: 12, hint: 'High-Density Direct-to-Film Prints' },
   { id: 'hoodies', label: 'Heavyweight Hoodies', count: 5, hint: '320–400 GSM Heavy Fleece' },
-  { id: 'tees', label: 'Oversized Tees', count: 7, hint: '240–260 GSM Structured Cotton' },
+  { id: 'tees', label: 'Oversized Tees & Jerseys', count: 7, hint: '240–260 GSM Structured Cotton' },
 ];
 
 export function isKidsProduct(p: { id?: string; title?: string; category?: string; gender?: string; sizes?: string[] } | null | undefined): boolean {

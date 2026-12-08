@@ -167,6 +167,13 @@ export default function ProductCard({
   // Technical Streetwear Tag (Clean, concise fabric & cut descriptor bound directly to product)
   const itemSearch = `${cleanTitle} ${id} ${tag || ''}`.toLowerCase();
   const fabricTag = getGarmentSpecBadge({ title: cleanTitle, id, tag });
+  const compactFabricTag = fabricTag
+    .replace('380 GSM BRUSHED FLEECE', '380 GSM FLEECE')
+    .replace('400 GSM HEAVYWEIGHT FLEECE', '400 GSM FLEECE')
+    .replace('320 GSM ACID WASH FLEECE', '320 GSM ACID FLEECE')
+    .replace('320 GSM FRENCH TERRY', '320 GSM TERRY')
+    .replace('240 GSM STRUCTURED COTTON', '240 GSM COTTON')
+    .replace('240 GSM AEROKNIT MESH', '240 GSM MESH');
 
   const quickViewText = (() => {
     const isApparelCard = /jersey|tee|shirt|hoodie|dress|crop|jogger|polo|sweatshirt|jacket|skirt|vest/i.test(itemSearch);
@@ -279,8 +286,9 @@ export default function ProductCard({
 
           {/* Top Overlay Row: Non-overlapping Fabric Pill & Wishlist Button */}
           <div className="absolute top-2.5 inset-x-2.5 z-10 flex items-start justify-between gap-2 pointer-events-none">
-            <span className="min-w-0 truncate text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded bg-black/80 text-white tracking-wider uppercase backdrop-blur-xs leading-none">
-              {fabricTag}
+            <span className="min-w-0 truncate text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded bg-black/85 text-white tracking-wide uppercase backdrop-blur-xs leading-none">
+              <span className="sm:hidden">{compactFabricTag}</span>
+              <span className="hidden sm:inline">{fabricTag}</span>
             </span>
 
             <button
@@ -378,7 +386,7 @@ export default function ProductCard({
         {isInStock ? (
           <button
             onClick={handleOrderNow}
-            className="w-full py-2.5 sm:py-3 rounded-lg font-bold text-xs sm:text-sm tracking-wide cursor-pointer btn-ember shine-hover animate-shimmer-sweep active:scale-[0.98]"
+            className="w-full min-h-[44px] py-3 rounded-lg font-bold text-xs sm:text-sm tracking-wide cursor-pointer btn-ember shine-hover animate-shimmer-sweep active:scale-[0.98]"
           >
             {ctaLabel}
           </button>

@@ -139,11 +139,14 @@ export async function GET() {
       const color = p.colors && p.colors.length > 0 ? escapeXml(p.colors[0]) : 'Obsidian Black';
       const size = p.sizes && p.sizes.length > 0 ? escapeXml(p.sizes.slice(0, 6).join('/')) : 'One Size';
 
-      // Additional images if available
+      // Additional images if available (absolute HTTPS URLs for GMC)
       const additionalImages = (p.images || [])
         .filter((img) => img && img !== p.image_url)
         .slice(0, 4)
-        .map((img) => `      <g:additional_image_link>${escapeXml(img)}</g:additional_image_link>`)
+        .map((img) => {
+          const absUrl = img.startsWith('http') ? img : `${siteUrl}${img.startsWith('/') ? '' : '/'}${img}`;
+          return `      <g:additional_image_link>${escapeXml(absUrl)}</g:additional_image_link>`;
+        })
         .join('\n');
 
       return `    <item>

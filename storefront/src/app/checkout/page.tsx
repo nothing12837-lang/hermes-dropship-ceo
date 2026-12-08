@@ -983,6 +983,35 @@ export default function CheckoutPage() {
               </div>
               <span className="text-sm font-black text-white">{formatCheckoutPrice(total)}</span>
             </button>
+            {isFirstOrder && !hasBundle && subtotal >= 669 && (
+              <div className="px-3.5 pb-3 pt-0.5 flex flex-wrap items-center gap-1.5 border-t border-white/10">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mr-1">Save now:</span>
+                <button
+                  type="button"
+                  onClick={() => applyCoupon('FIRST50')}
+                  className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                    appliedCouponCode === 'FIRST50'
+                      ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                      : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
+                  }`}
+                >
+                  {appliedCouponCode === 'FIRST50' ? '✓ FIRST50 (−₹50)' : 'Tap: FIRST50 (₹50 OFF)'}
+                </button>
+                {subtotal >= 1499 && (
+                  <button
+                    type="button"
+                    onClick={() => applyCoupon('DUO99')}
+                    className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                      appliedCouponCode === 'DUO99'
+                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                        : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
+                    }`}
+                  >
+                    {appliedCouponCode === 'DUO99' ? '✓ DUO99 (−₹99)' : 'Tap: DUO99 (₹99 OFF)'}
+                  </button>
+                )}
+              </div>
+            )}
             {showMobileSummary && (
               <div className="p-3.5 pt-0 border-t border-white/10 space-y-3">
                 <div className="flex flex-col gap-2.5 max-h-56 overflow-y-auto no-scrollbar pt-2">

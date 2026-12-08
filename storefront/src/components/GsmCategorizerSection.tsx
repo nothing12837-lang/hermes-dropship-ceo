@@ -127,7 +127,7 @@ function toCard(rawP: Product, rank?: number) {
 }
 
 export default function GsmCategorizerSection({ products }: Props) {
-  const [activeTierId, setActiveTierId] = useState<string>('all');
+  const [activeTierId, setActiveTierId] = useState<string>('380');
 
   const activeTier = useMemo(() => {
     return GSM_TIERS.find((t) => t.id === activeTierId) || GSM_TIERS[0];

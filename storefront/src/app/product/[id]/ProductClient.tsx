@@ -1422,7 +1422,7 @@ export function ProductClient({ product }: Props) {
         'Zero-Irritation Tagless Care Label for All-Day Playground Comfort',
         'OEKO-TEX Certified Non-Toxic Archival Print with Zero Cracking',
         'Pre-Shrunk & Colorfast Treated to Withstand 50+ Rough Machine Washes',
-        'Fast 2–4 Day Express Dispatch with 7-Day Returns',
+        'Printed in 2–3 Days • 5–8 Business Day Delivery with 7-Day Shield',
       ];
     }
     if (isPenOrStationery) {
@@ -1442,7 +1442,7 @@ export function ProductClient({ product }: Props) {
         'Available in Ruled (Lined) & Unruled (Artist Plain) 120-Page Formats',
         'Twin-Loop Wire-O Metal Binding for Flat 360° Desktop Lay',
         'Precision Rounded Corner Cutting Prevents Backpack Scuffing',
-        'Pan-India 2–4 Day Express Dispatch with 7-Day Returns Guarantee',
+        'Printed in 2–3 Days • 5–8 Business Day Air Delivery Guarantee',
       ];
     }
     if (isJewelryOrTag) {
@@ -1462,7 +1462,7 @@ export function ProductClient({ product }: Props) {
         'Archival High-Density Print (Zero Cracking, Peeling, or Wash Fade)',
         'Dual Deep Interior Organizer Pockets for Phone, Keys & Water Bottle',
         'Machine Washable, High-Capacity Reusable Daily Utility Carry',
-        'Fast 2–4 Day Express Dispatch with 7-Day Returns',
+        'Printed in 2–3 Days • 5–8 Business Day Delivery with 7-Day Shield',
       ];
     }
     if (isHeadwear) {
@@ -1492,7 +1492,7 @@ export function ProductClient({ product }: Props) {
         'Archival Edge-to-Edge Dye Sublimation (Wash-Fast & Fade-Resistant)',
         'Stain-Resistant & Machine Washable Fabric',
         'Dispatched in Moisture-Proof Protective Mailer',
-        'Fast 2–4 Day Express Dispatch with 7-Day Returns',
+        'Printed in 2–3 Days • 5–8 Business Day Delivery with 7-Day Shield',
       ];
     }
     if (isBottomwear) {
@@ -1522,7 +1522,7 @@ export function ProductClient({ product }: Props) {
         'Dual Welt Front Handwarmer Pockets & Metal Snap Button Closure',
         'Striped Derby Ribbed Anti-Sag Hem & Cuffs with Reinforced Stitching',
         'Pre-Shrunk Silicone Soft-Wash Treated for Zero Shrinkage',
-        'Pan-India Tracked 2–4 Day Express Delivery via BlueDart & Delhivery',
+        'Tracked 5–8 Business Day Pan-India Air Delivery via BlueDart & Delhivery',
       ];
     }
     if (isPolo) {
@@ -1532,7 +1532,7 @@ export function ProductClient({ product }: Props) {
         'Breathable Honeycomb Pique Weave for Daily Smart-Casual Rotation',
         'Pre-Shrunk & Colorfast Treated for 50+ Wash Longevity',
         'Precision Double-Needle Sleeve and Bottom Hemming',
-        'Fast 2–4 Day Express Dispatch with 7-Day Returns',
+        'Printed in 2–3 Days • 5–8 Business Day Delivery with 7-Day Shield',
       ];
     }
     if (isCrewneckSweatshirt) {
@@ -1542,7 +1542,7 @@ export function ProductClient({ product }: Props) {
         'Derby Ribbed Anti-Sag Collar, Hem & Cuffs with Reinforced Stitching',
         '1200 DPI High-Density Archival DTF Screen Print (50+ Wash Tested)',
         'Pre-Shrunk Silicone Soft-Wash Treated for Zero Shrinkage',
-        'Pan-India Tracked 2–4 Day Express Delivery via BlueDart & Delhivery',
+        'Tracked 5–8 Business Day Pan-India Air Delivery via BlueDart & Delhivery',
       ];
     }
     if (isHoodie) {
@@ -1552,7 +1552,7 @@ export function ProductClient({ product }: Props) {
         'Derby Ribbed Anti-Sag Hem & Cuffs with Reinforced Stitching',
         '1200 DPI High-Density Archival DTF Screen Print (50+ Wash Tested)',
         'Pre-Shrunk Silicone Soft-Wash Treated for Zero Shrinkage',
-        'Pan-India Tracked 2–4 Day Express Delivery via BlueDart & Delhivery',
+        'Tracked 5–8 Business Day Pan-India Air Delivery via BlueDart & Delhivery',
       ];
     }
     if (isHoodieOrSweatshirt) {
@@ -1561,7 +1561,7 @@ export function ProductClient({ product }: Props) {
         'Derby Ribbed Anti-Sag Hem & Cuffs with Reinforced Stitching',
         '1200 DPI High-Density Archival DTF Screen Print (50+ Wash Tested)',
         'Pre-Shrunk Silicone Soft-Wash Treated for Zero Shrinkage',
-        'Pan-India Tracked 2–4 Day Express Delivery via BlueDart & Delhivery',
+        'Tracked 5–8 Business Day Pan-India Air Delivery via BlueDart & Delhivery',
       ];
     }
     if (isCropTopOrPolySpandex) {
@@ -1571,7 +1571,7 @@ export function ProductClient({ product }: Props) {
         'Tailored Athletic Fit with Reinforced Anti-Chafe Flatlock Seams',
         'Quick-Drying & Moisture-Wicking Performance Fabric',
         'Non-Pilling & Shape-Retaining Elastic Memory',
-        'Fast 2–4 Day Express Dispatch with 7-Day Returns',
+        'Printed in 2–3 Days • 5–8 Business Day Delivery with 7-Day Shield',
       ];
     }
     if (isJerseyOrDryFit) {
@@ -1581,7 +1581,7 @@ export function ProductClient({ product }: Props) {
         'Athletic Ribbed Collar & Armhole Construction for Dynamic Motion',
         'High-Ventilation Moisture-Wicking Fiber Matrix',
         'Engineered for Heavy Sweating, Gym Workouts & Street Styling',
-        'Pan-India Tracked 2–4 Day Express Delivery via BlueDart & Delhivery',
+        'Tracked 5–8 Business Day Pan-India Air Delivery via BlueDart & Delhivery',
       ];
     }
     if (isDeskMat) {
@@ -1621,7 +1621,7 @@ export function ProductClient({ product }: Props) {
         'Anti-Scratch Non-Slip Cork Base Layer Protects Furniture',
         'Precision Laser-Polished Beveled Edges',
         'Dispatched in Rare Ember Studio Presentation Box',
-        'Pan-India 2–4 Day Express Delivery with Live Real-Time Tracking',
+        'Pan-India 5–8 Business Day Air Delivery with Live Tracking',
       ];
     }
     if (isCottonTee || isApparel) {
@@ -1631,7 +1631,7 @@ export function ProductClient({ product }: Props) {
         '1.25-Inch Lycra Ribbed Anti-Sag Neckband with Reinforced Collar',
         '1200 DPI Direct-to-Film (DTF) Archival Print with Zero Cracking',
         'Pre-Shrunk & Colorfast Treated for 50+ Wash Color Longevity',
-        'Fast 2–4 Day Express Dispatch with 7-Day Returns',
+        'Printed in 2–3 Days • 5–8 Business Day Delivery with 7-Day Shield',
       ];
     }
     return [
@@ -1640,7 +1640,7 @@ export function ProductClient({ product }: Props) {
       'Strict Multi-Point Factory Inspection Before Packaging',
       '100% Genuine Certified Quality Assurance',
       'Dispatched in Protective Damage-Proof Courier Packaging',
-      'Fast 2–4 Day Pan-India Express Delivery with 7-Day Returns',
+      'Tracked 5–8 Business Day Pan-India Air Delivery with 7-Day Shield',
     ];
   })();
 
@@ -2113,7 +2113,7 @@ export function ProductClient({ product }: Props) {
                     overflowX: 'auto',
                     padding: '0.2rem 0.1rem',
                     scrollbarWidth: 'none',
-                    justifyContent: 'center',
+                    justifyContent: galleryImages.length <= 6 ? 'center' : 'flex-start',
                   }}
                 >
                 {galleryImages.map((imgUrl: string, idx: number) => {
@@ -2591,7 +2591,12 @@ export function ProductClient({ product }: Props) {
                             <div className="mb-2 p-2 rounded-lg bg-amber-500/[0.08] border border-amber-500/25 text-[11px]">
                               <div className="flex items-center justify-between font-bold text-neutral-800 flex-wrap gap-1">
                                 <span className="text-[#FF4D24] font-black uppercase tracking-wider text-[10px]">Exact Chest:</span>
-                                <span className="font-mono text-neutral-900 font-bold text-[11px]">S: 38" | M: 40" | L: 42" | XL: 44" | XXL: 46" | 3XL: 48"</span>
+                                <span className="font-mono text-neutral-900 font-bold text-[11px]">
+                                  {currentSizeList
+                                    .filter((sz) => currentSpecs[sz]?.chest)
+                                    .map((sz) => `${sz}: ${currentSpecs[sz].chest}`)
+                                    .join(' | ')}
+                                </span>
                               </div>
                               <p className="text-[10px] text-neutral-600 mt-0.5 italic leading-tight">
                                 True Oversized Drop-Shoulder Cut — Select your regular size.
@@ -3475,14 +3480,34 @@ export function ProductClient({ product }: Props) {
                   </button>
                   <a
                     href={`https://wa.me/919118211860?text=${encodeURIComponent(
-                      `Hi Rare Ember! Quick fit question for ${displayTitle} (Size ${selectedSize || 'M'}, Color ${selectedColor || 'Default'})`
+                      `Hi Rare Ember! Interested in ${displayTitle} (Size: ${selectedSize || 'M'}, Color: ${selectedColor || 'Default'}, ₹${effectiveInr}). Help me confirm fit / place order with FIRST50.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold no-underline transition-colors flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold no-underline transition-colors flex items-center justify-center gap-1.5"
                   >
-                    <span>💬 Ask Fit on WhatsApp</span>
+                    <span>💬 Order / Ask Fit on WhatsApp</span>
                   </a>
+                </div>
+
+                {/* What You Get For This Price — 4-Tile Guarantee Strip */}
+                <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
+                    <span className="block font-black text-neutral-950">🧵 {getGarmentFabricSpecs(product).gsm || 240} GSM Spec</span>
+                    <span className="text-[10px] text-neutral-500">Zero thin blanks</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
+                    <span className="block font-black text-neutral-950">🖨️ 2–3 Day Print</span>
+                    <span className="text-[10px] text-neutral-500">5–8d India delivery</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
+                    <span className="block font-black text-neutral-950">🛡️ 7-Day Shield</span>
+                    <span className="text-[10px] text-neutral-500">Free defect reprint</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
+                    <span className="block font-black text-neutral-950">💳 Code FIRST50</span>
+                    <span className="text-[10px] text-neutral-500">₹50 OFF at checkout</span>
+                  </div>
                 </div>
 
                 {/* 3-Line Quality Comparison Box */}
@@ -3784,6 +3809,9 @@ export function ProductClient({ product }: Props) {
         {/* Size Guide & Fit Advice Modal */}
         {showSizeGuide && (
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Apparel Sizing & Fit Guide"
             onClick={() => setShowSizeGuide(false)}
             style={{
               position: 'fixed',
@@ -4014,13 +4042,21 @@ export function ProductClient({ product }: Props) {
             </div>
           </div>
 
-          {/* 1-Tap CTA */}
-          <button
-            onClick={handleOrderNow}
-            className="shrink-0 px-5 py-3 rounded-lg bg-[#FF4D24] text-white font-bold text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer border-none"
-          >
-            <span>ORDER NOW</span>
-          </button>
+          {/* 2-Tap Mobile Bar: Add to Bag + Order Now */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={handleAddToCart}
+              className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161311] text-white font-bold text-xs uppercase tracking-wider active:scale-95 transition-all flex items-center justify-center cursor-pointer border-none whitespace-nowrap"
+            >
+              <span>+ Bag</span>
+            </button>
+            <button
+              onClick={handleOrderNow}
+              className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FF4D24] text-white font-bold text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer border-none whitespace-nowrap"
+            >
+              <span>ORDER NOW</span>
+            </button>
+          </div>
         </div>
       )}
     </main>

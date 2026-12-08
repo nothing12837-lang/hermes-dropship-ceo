@@ -16,12 +16,12 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  if (/gateway|test[-_ ]?pass|test[-_ ]?sku|sandbox|verification|10rs|5rs|rare-ember-custom|blank-/i.test(id)) {
+  if (/gateway|test[-_ ]?pass|test[-_ ]?sku|sandbox|verification|10rs|5rs|rare-ember-custom|blank-|-blank$/i.test(id)) {
     notFound();
   }
   const product = await getProductFromDB(id);
 
-  if (!product || isKidsProduct(product)) notFound();
+  if (!product || product.active === false || isKidsProduct(product)) notFound();
 
   const cleanSlug = product.slug || product.id;
   const currentPrice = product.price_inr || product.price || 999;
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seoTitle = `${cleanTitle} (${gsmTag}) — Rare Ember Streetwear India`;
   const description =
     product.short ||
-    `Buy ${cleanTitle} online in India for ₹${currentPrice}. Premium ${gsmTag}, ${fabricSpec.composition}, drop-shoulder streetwear fit. Express 2-4 day pan-India delivery with Cash on Delivery (COD) & 7-day easy returns.`;
+    `Buy ${cleanTitle} online in India for ₹${currentPrice}. Premium ${gsmTag}, ${fabricSpec.composition}, drop-shoulder streetwear fit. Pan-India tracked air delivery in 5–8 business days with Cash on Delivery & 7-day replacement shield.`;
 
   const canonicalUrl = `${siteUrl}/product/${cleanSlug}`;
   const rawImage = product.image_url || '/flame-icon.png';
@@ -94,12 +94,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { id } = await params;
-  if (/gateway|test[-_ ]?pass|test[-_ ]?sku|sandbox|verification|10rs|5rs|rare-ember-custom|blank-/i.test(id)) {
-    redirect('/shop');
+  if (/gateway|test[-_ ]?pass|test[-_ ]?sku|sandbox|verification|10rs|5rs|rare-ember-custom|blank-|-blank$/i.test(id)) {
+    notFound();
   }
   const product = await getProductFromDB(id);
 
-  if (!product || isKidsProduct(product)) notFound();
+  if (!product || product.active === false || isKidsProduct(product)) notFound();
 
   const cleanSlug = (product.slug || product.id).replace(/^meesho-/, '');
   // Automatically redirect legacy, raw supplier, or old qikink- SKU links to clean brand URL

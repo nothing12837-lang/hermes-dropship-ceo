@@ -110,15 +110,18 @@ const shopFaqSchema = {
 function ShopInner() {
   const search = useSearchParams();
   const param = search.get('cat') || 'all';
-  const initial = TABS.some((t) => t.id === param) ? param : 'all';
+  const normalizeParam = (v: string) =>
+    v === 'mens-printed' || v === 'printed' || v === 'mens' ? 'all' : v;
+  const initial = normalizeParam(param);
   const [cat, setCat] = useState<string>(initial);
+  const [sizeFilter, setSizeFilter] = useState<string>('ALL');
   const [query, setQuery] = useState(search.get('q') || '');
   const [sort, setSort] = useState('featured');
   const [stockFilter, setStockFilter] = useState<'all' | 'in_stock' | 'out_of_stock'>('all');
   const [products, setProducts] = useState<ProductRow[]>(localProducts as unknown as ProductRow[]);
 
   useEffect(() => {
-    setCat(TABS.some((t) => t.id === param) ? param : 'all');
+    setCat(normalizeParam(param));
     const q = search.get('q') || '';
     if (q) setQuery(q);
   }, [param, search]);
@@ -156,6 +159,16 @@ function ShopInner() {
       l = l.filter((p) => p.active === false || (p.stock != null && Number(p.stock) <= 0));
     }
 
+    if (sizeFilter !== 'ALL') {
+      l = l.filter((p) => {
+        const sArr = Array.isArray((p as any).sizes) ? (p as any).sizes : [];
+        return sArr.some((sz: string) => {
+          const norm = String(sz).toUpperCase();
+          if (sizeFilter === 'XXL' || sizeFilter === '2XL') return norm === 'XXL' || norm === '2XL';
+          return norm === sizeFilter;
+        });
+      });
+    }
     if (query) {
       const q = query.toLowerCase();
       l = l.filter((p) =>
@@ -167,9 +180,9 @@ function ShopInner() {
     if (sort === 'rating')
       l = [...l].sort((a, b) => Number(b.rating ?? 5) - Number(a.rating ?? 5));
     return l;
-  }, [products, cat, query, sort, stockFilter]);
+  }, [products, cat, sizeFilter, query, sort, stockFilter]);
 
-  const active = TABS.find((c) => c.id === cat) ?? TABS[0];
+  const active = TABS.find((c) => c.id === cat) ?? { id: cat, label: cat === 'accessories' || cat === 'womens' || cat === 'blanks' ? 'Archived Category' : 'All Drops' };
 
   return (
     <main className="page-top min-h-screen text-[#0D0D0F] pb-20">
@@ -245,6 +258,25 @@ function ShopInner() {
               </button>
             </div>
           </div>
+
+          {/* Urban Monkey-Style Quick Size Filter Chips */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 justify-start sm:justify-center">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500 mr-1 shrink-0">Your Size:</span>
+            {['ALL', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'].map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                onClick={() => setSizeFilter(sz)}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-all shrink-0 ${
+                  sizeFilter === sz
+                    ? 'bg-[#FF4D24] text-white shadow-xs'
+                    : 'bg-white text-neutral-700 border border-black/10 hover:border-black/30'
+                }`}
+              >
+                {sz === 'ALL' ? 'All Sizes' : sz}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -319,8 +351,8 @@ function ShopInner() {
               Try adjusting your search query or switching to another category.
             </p>
             <button
-              onClick={() => { setQuery(''); setCat('all'); setStockFilter('all'); }}
-              className="px-4 py-2 rounded-lg bg-[#12100E] text-white text-xs font-bold"
+              onClick={() => { setQuery(''); setCat('all'); setSizeFilter('ALL'); setStockFilter('all'); }}
+              className="px-4 py-2 rounded-lg bg-[#12100E] text-white text-xs font-bold cursor-pointer"
             >
               Reset Filters
             </button>

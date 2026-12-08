@@ -360,12 +360,12 @@
 
   /* ── Header spacing ── */
   .page-top {
-    padding-top: 96px;
+    padding-top: 108px;
   }
 
   @media (min-width: 1024px) {
     .page-top {
-      padding-top: 108px;
+      padding-top: 114px;
     }
   }
 
