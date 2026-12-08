@@ -146,5 +146,12 @@ describe('Loyalty Voucher, Tier Auto-Discounts & 240 GSM Bundle Engine', () => {
       const check = validateCouponCode(offer.code, offer.minOrderInr);
       expect(check.valid).toBe(true);
     }
+
+    // Returning buyer restrictions & multi-item enforcement
+    expect(validateCouponCode('FIRST50', 699, undefined, { isFirstOrder: false, totalQty: 1 }).valid).toBe(false);
+    expect(validateCouponCode('WELCOME10', 1349, undefined, { isFirstOrder: false, totalQty: 1 }).valid).toBe(false);
+    expect(validateCouponCode('EMBERARCHIVE', 1349, undefined, { isFirstOrder: true, totalQty: 1 }).valid).toBe(false);
+    expect(validateCouponCode('EMBERARCHIVE', 1458, undefined, { isFirstOrder: false, totalQty: 2 }).valid).toBe(true);
+    expect(validateCouponCode('DUO99', 1999, undefined, { isFirstOrder: false, totalQty: 2 }).valid).toBe(true);
   });
 });

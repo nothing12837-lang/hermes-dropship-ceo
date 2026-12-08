@@ -64,6 +64,17 @@ export function isPrepaidOnlyCoupon(code?: string | null): boolean {
   return Boolean(code && PREPAID_ONLY_COUPONS.has(code.trim().toUpperCase()));
 }
 
+export const FIRST_ORDER_ONLY_COUPONS = new Set([
+  'FIRST50',
+  'WELCOME_UPI100',
+  'WELCOME10',
+  'FIRST10',
+]);
+
+export function isFirstOrderOnlyCoupon(code?: string | null): boolean {
+  return Boolean(code && FIRST_ORDER_ONLY_COUPONS.has(code.trim().toUpperCase()));
+}
+
 /**
  * Caps combined promotional/loyalty discounts (excluding customer-owned CREDIT- vouchers)
  * at 14% of subtotal so stacked seasonal + first-order promos stay profitable.

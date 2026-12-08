@@ -261,7 +261,8 @@ export async function POST(req: NextRequest) {
         couponSavings = voucherCheck.discountAmount;
         verifiedCoupon = rawCode;
       } else {
-        const couponCheck = validateCouponCode(body.coupon_code, subtotal);
+        const totalQty = items.reduce((sum: number, it: any) => sum + Math.max(1, Number(it.qty) || 1), 0);
+        const couponCheck = validateCouponCode(body.coupon_code, subtotal, undefined, { isFirstOrder, totalQty });
         if (couponCheck.valid) {
           couponSavings = couponCheck.discountAmount;
           verifiedCoupon = rawCode;

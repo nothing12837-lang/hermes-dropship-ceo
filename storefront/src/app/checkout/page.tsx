@@ -11,7 +11,7 @@ import { CURATED_PRODUCT_GALLERIES } from '@/lib/data/product-gallery';
 import { supabase } from '@/lib/supabase-client';
 import { useGeo } from '@/context/GeoContext';
 import { validateCouponCode } from '@/lib/festivals';
-import { calculateTierAutoDiscount, PREPAID_ONLY_COUPONS, applyMarginSafeDiscountCap } from '@/lib/loyalty';
+import { calculateTierAutoDiscount, PREPAID_ONLY_COUPONS, isFirstOrderOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 import { scoreRtoRisk } from '@/lib/rto';
 import { trackBeginCheckout, trackAddShippingInfo } from '@/lib/telemetry/dataLayer';
 
@@ -390,7 +390,20 @@ export default function CheckoutPage() {
     return p.price >= 80 ? p.price / 85 : p.price;
   };
   const subtotal = detailed.reduce((a, b) => a + getProductItemPrice(b.product) * b.qty, 0);
+  const totalQty = detailed.reduce((sum, d) => sum + Math.max(1, d.qty || 1), 0);
   const hasBundle = detailed.some((d) => String(d.product?.id || d.id).startsWith('bundle-'));
+
+  // Clear first-order-only coupons immediately if lookup identifies a returning customer
+  useEffect(() => {
+    if (!isFirstOrder && appliedCouponCode && isFirstOrderOnlyCoupon(appliedCouponCode)) {
+      setCoupon('');
+      setAppliedCouponCode('');
+      setAppliedCouponLabel('');
+      setDiscount(0);
+      setCouponApplied(false);
+      setError('Welcome back! First-order codes apply to 1st orders only — use DUO99 / EMBERARCHIVE (2+ items) or your RE-GIFT- voucher.');
+    }
+  }, [isFirstOrder, appliedCouponCode]);
 
   // Clear prepaid-only coupons if switching to COD
   useEffect(() => {
@@ -490,7 +503,7 @@ export default function CheckoutPage() {
       }
     }
 
-      const res = validateCouponCode(rawCode, subtotal);
+      const res = validateCouponCode(rawCode, subtotal, undefined, { isFirstOrder, totalQty });
       if (!res.valid) {
         setError(res.error || 'Invalid coupon code.');
         setCouponApplied(false);
@@ -983,20 +996,22 @@ export default function CheckoutPage() {
               </div>
               <span className="text-sm font-black text-white">{formatCheckoutPrice(total)}</span>
             </button>
-            {isFirstOrder && !hasBundle && subtotal >= 669 && (
+            {!hasBundle && ((isFirstOrder && subtotal >= 669) || subtotal >= 1499 || (subtotal >= 1349 && totalQty >= 2)) && (
               <div className="px-3.5 pb-3 pt-0.5 flex flex-wrap items-center gap-1.5 border-t border-white/10">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mr-1">Save now:</span>
-                <button
-                  type="button"
-                  onClick={() => applyCoupon('FIRST50')}
-                  className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
-                    appliedCouponCode === 'FIRST50'
-                      ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-                      : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
-                  }`}
-                >
-                  {appliedCouponCode === 'FIRST50' ? '✓ FIRST50 (−₹50)' : 'Tap: FIRST50 (₹50 OFF)'}
-                </button>
+                {isFirstOrder && subtotal >= 669 && (
+                  <button
+                    type="button"
+                    onClick={() => applyCoupon('FIRST50')}
+                    className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                      appliedCouponCode === 'FIRST50'
+                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                        : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
+                    }`}
+                  >
+                    {appliedCouponCode === 'FIRST50' ? '✓ FIRST50 (−₹50)' : 'Tap: FIRST50 (₹50 OFF)'}
+                  </button>
+                )}
                   {subtotal >= 1499 && (
                     <button
                       type="button"
@@ -1010,7 +1025,7 @@ export default function CheckoutPage() {
                       {appliedCouponCode === 'DUO99' ? '✓ DUO99 (−₹99)' : 'Tap: DUO99 (₹99 OFF)'}
                     </button>
                   )}
-                  {subtotal >= 1349 && detailed.reduce((sum, d) => sum + d.qty, 0) >= 2 && (
+                  {subtotal >= 1349 && totalQty >= 2 && (
                     <button
                       type="button"
                       onClick={() => applyCoupon('EMBERARCHIVE')}
@@ -1693,20 +1708,22 @@ export default function CheckoutPage() {
               </div>
 
               {/* 1-Tap Eligible Privilege Pills */}
-              {isFirstOrder && !hasBundle && subtotal >= 669 && (
+              {!hasBundle && ((isFirstOrder && subtotal >= 669) || subtotal >= 1499 || (subtotal >= 1349 && totalQty >= 2)) && (
                 <div className="flex flex-wrap items-center gap-1.5 mb-4 pb-4 border-b border-white/10">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mr-1">Available:</span>
-                  <button
-                    type="button"
-                    onClick={() => applyCoupon('FIRST50')}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
-                      appliedCouponCode === 'FIRST50'
-                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-                        : 'bg-white/[0.06] border-white/10 text-neutral-200 hover:border-[#FF4D24]/60'
-                    }`}
-                  >
-                    {appliedCouponCode === 'FIRST50' ? '✓ FIRST50' : 'FIRST50 (₹50 OFF)'}
-                  </button>
+                  {isFirstOrder && subtotal >= 669 && (
+                    <button
+                      type="button"
+                      onClick={() => applyCoupon('FIRST50')}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                        appliedCouponCode === 'FIRST50'
+                          ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                          : 'bg-white/[0.06] border-white/10 text-neutral-200 hover:border-[#FF4D24]/60'
+                      }`}
+                    >
+                      {appliedCouponCode === 'FIRST50' ? '✓ FIRST50' : 'FIRST50 (₹50 OFF)'}
+                    </button>
+                  )}
                   {subtotal >= 1499 && (
                     <button
                       type="button"
@@ -1720,7 +1737,7 @@ export default function CheckoutPage() {
                       {appliedCouponCode === 'DUO99' ? '✓ DUO99' : 'DUO99 (₹99 OFF)'}
                     </button>
                   )}
-                  {subtotal >= 1349 && detailed.reduce((sum, d) => sum + d.qty, 0) >= 2 && (
+                  {subtotal >= 1349 && totalQty >= 2 && (
                     <button
                       type="button"
                       onClick={() => applyCoupon('EMBERARCHIVE')}
@@ -1735,7 +1752,7 @@ export default function CheckoutPage() {
                   )}
                 </div>
               )}
-              {!(isFirstOrder && !hasBundle && subtotal >= 669) && (
+              {(hasBundle || !((isFirstOrder && subtotal >= 669) || subtotal >= 1499 || (subtotal >= 1349 && totalQty >= 2))) && (
                 <div className="mb-4 pb-2 border-b border-white/10" />
               )}
 

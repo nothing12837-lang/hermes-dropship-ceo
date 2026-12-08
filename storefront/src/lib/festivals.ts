@@ -1,4 +1,5 @@
 // Indian Festive Calendar & Automatic Theme & Coupon Expiry Engine for RareEmber
+import { isFirstOrderOnlyCoupon } from './loyalty';
 
 export interface ScheduledFestival {
   id: string;
@@ -309,7 +310,8 @@ export function getActiveFestival(overrideId?: string | null): ScheduledFestival
 export function validateCouponCode(
   rawCode: string,
   subtotal: number,
-  overrideDate?: Date
+  overrideDate?: Date,
+  options?: { isFirstOrder?: boolean; totalQty?: number }
 ): {
   valid: boolean;
   discountAmount: number;
@@ -321,11 +323,28 @@ export function validateCouponCode(
     return { valid: false, discountAmount: 0, label: '', error: 'Please enter a coupon code.' };
   }
 
+  if (options?.isFirstOrder === false && isFirstOrderOnlyCoupon(code)) {
+    return {
+      valid: false,
+      discountAmount: 0,
+      label: '',
+      error: `Code ${code} is strictly valid on first orders only. Returning buyers can use DUO99 / EMBERARCHIVE (2+ items) or your RE-GIFT- voucher.`,
+    };
+  }
+
   const now = overrideDate || new Date();
 
   // 1. Check Evergreen Coupons
   if (EVERGREEN_COUPONS[code]) {
     const c = EVERGREEN_COUPONS[code];
+    if (code === 'EMBERARCHIVE' && options?.totalQty != null && options.totalQty < 2) {
+      return {
+        valid: false,
+        discountAmount: 0,
+        label: '',
+        error: 'Code EMBERARCHIVE requires 2 or more items in your bag.',
+      };
+    }
     if (subtotal < c.minOrder) {
       return {
         valid: false,
