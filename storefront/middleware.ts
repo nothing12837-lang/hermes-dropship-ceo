@@ -30,15 +30,27 @@ export function middleware(req: NextRequest) {
     req.headers.get('x-real-ip')?.trim() ||
     'unknown';
 
-  // Strict edge block: return HTTP 404 immediately for any blacklisted/medicinal/pet URLs
+  // Strict edge block: return HTTP 404/410 immediately for blacklisted/medicinal/pet or purged blank URLs
   const pathname = req.nextUrl.pathname.toLowerCase();
+  const ACTIVE_PRODUCT_ID_RE = /(?:32585561|32585584|32585570|32493470|32476629|32585577|32493953|32493938|32476280|32476431|32476620|32476332)/;
   if (
     /(calmcloud|lickmat|warm-paw|ember-glow|pawtrack|cozy-nest|aesthetic-scratch|smart-fetch|disinfectant|medicine|medicinal|pharma|pharmaceutical|drug|anti-anxiety|veterinary|antibacterial|sanitizer)/i.test(
       pathname
-    )
+    ) ||
+    (pathname.startsWith('/product/') && /^\/product\/(?:rare-ember-gateway-test-pass|.*test[-_ ]?pass.*)/i.test(pathname))
   ) {
     return new NextResponse('404 Not Found', {
       status: 404,
+      headers: { 'Content-Type': 'text/plain' },
+    });
+  }
+  if (
+    pathname.startsWith('/product/') &&
+    !ACTIVE_PRODUCT_ID_RE.test(pathname) &&
+    /(?:^|[-_/])(blank|180[-_ ]?gsm|classic[-_ ]?crew|basic[-_ ]?t[-_ ]?shirt|crop[-_ ]?top|baby[-_ ]?tee|tank[-_ ]?top|raglan|ringer|v[-_ ]?neck|desk[-_ ]?mat|mouse[-_ ]?pad|coffee[-_ ]?mug|coaster|bookmark|scrunchie|tattoo|button[-_ ]?badge|romper|kids|girl|boy|balaclava|arm[-_ ]?sleeve)(?:[-_/]|$)/i.test(pathname)
+  ) {
+    return new NextResponse('Drop Permanently Removed', {
+      status: 410,
       headers: { 'Content-Type': 'text/plain' },
     });
   }
