@@ -175,18 +175,9 @@ export default function CartDrawer() {
       ? '240–380 GSM Luxury Knits'
       : '240–260 GSM Structured Cotton';
 
-  const isAddOn = (p: Product) => {
-    const t = p.title.toLowerCase();
-    return (
-      t.includes('mug') ||
-      t.includes('coaster') ||
-      t.includes('tote') ||
-      t.includes('pad') ||
-      t.includes('mat')
-    );
-  };
+  const isAddOn = (p: Product) => /\b(mug|coaster|tote|desk\s*pad|desk\s*mat|mouse\s*pad)\b/i.test(p.title);
 
-  const inCart = new Set(items.map((i) => i.id));
+  const inCart = new Set(items.flatMap((i) => [i.id, i.id.split('__')[0]]));
 
   const FLAGSHIP_PRIORITY: Record<string, number> = {
     '32585570': 1, // Chrome Lotus Hoodie (best profit)
@@ -194,6 +185,12 @@ export default function CartDrawer() {
     '32585584': 3, // Monolith Wings Tee (high-margin add-on to cross ₹1,000)
     '32585577': 4, // Apex Motorsport 260 GSM Terry
     '32493470': 5, // Cyber Designer Hoodie
+  };
+
+  const getRank = (p: Product) => {
+    const raw = `${(p as any).qikinkClientProductId || ''} ${p.id} ${(p as any).slug || ''}`;
+    const qId = raw.match(/(\d{8})/)?.[1] || '';
+    return FLAGSHIP_PRIORITY[qId] ?? 99;
   };
 
   const upsells = products
@@ -211,14 +208,12 @@ export default function CartDrawer() {
         !p.id.toLowerCase().includes('paw')
     )
     .sort((a, b) => {
+      const aRank = getRank(a);
+      const bRank = getRank(b);
+      if (aRank !== bRank) return aRank - bRank;
       const aAdd = isAddOn(a) ? 1 : 0;
       const bAdd = isAddOn(b) ? 1 : 0;
       if (aAdd !== bAdd) return bAdd - aAdd;
-      const aIdMatch = String(a.id).match(/(\d{8})/)?.[1] || '';
-      const bIdMatch = String(b.id).match(/(\d{8})/)?.[1] || '';
-      const aRank = FLAGSHIP_PRIORITY[aIdMatch] ?? 99;
-      const bRank = FLAGSHIP_PRIORITY[bIdMatch] ?? 99;
-      if (aRank !== bRank) return aRank - bRank;
       return (b.price_inr || b.price) - (a.price_inr || a.price);
     })
     .slice(0, 3)

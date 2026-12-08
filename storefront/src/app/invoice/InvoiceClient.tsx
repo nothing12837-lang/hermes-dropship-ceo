@@ -507,7 +507,11 @@ export default function InvoiceClient() {
                           {[
                             it.size ? `Size: ${it.size}` : null,
                             it.color ? `Color: ${it.color}` : null,
-                            '240 GSM Super-Combed Bio-Washed Cotton',
+                            (it.title || '').toLowerCase().includes('hoodie')
+                              ? '320–380 GSM Heavyweight Fleece'
+                              : (it.title || '').toLowerCase().includes('terry')
+                              ? '260 GSM French Terry Cotton'
+                              : '240 GSM Structured Cotton',
                           ].filter(Boolean).join(' • ')}
                         </p>
                       </td>
