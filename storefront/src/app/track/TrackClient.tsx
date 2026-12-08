@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { ChapterHeading } from '@/components/ui/Story';
 import { products, cleanBrandTitle } from '@/lib/data/products';
 import { useGeo } from '@/context/GeoContext';
+import { getGstDeclarationText, getReceiptDocumentTitle, isGstRegistered } from '@/lib/billing';
 
 interface OrderItem {
   id: string;
@@ -211,7 +212,7 @@ export function TrackClient() {
       });
       const data = await res.json();
       if (!res.ok || data.ok === false) throw new Error(data.error || 'Failed to email invoice');
-      setEmailInvoiceSuccess('✅ Official Tax Invoice dispatched to your email!');
+      setEmailInvoiceSuccess(`✅ ${getReceiptDocumentTitle()} dispatched to your email!`);
       setTimeout(() => setEmailInvoiceSuccess(null), 6000);
     } catch (err: any) {
       setEmailInvoiceSuccess(err?.message || 'Invoice email dispatch failed');
@@ -512,9 +513,9 @@ export function TrackClient() {
                               type="button"
                               onClick={() => setSelectedInvoiceOrder(o)}
                               className="no-print px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[11px] text-neutral-800 font-bold border border-black/5 cursor-pointer inline-flex items-center gap-1 font-sans transition-all"
-                              title="View & Download Official Retail Bill / Tax Invoice"
+                              title={`View & Download ${getReceiptDocumentTitle()}`}
                             >
-                              <span>View Tax Invoice</span>
+                              <span>{isGstRegistered() ? 'View Tax Invoice' : 'View Receipt'}</span>
                             </button>
                           </div>
                           <p className="text-xs text-neutral-400 mt-1">
@@ -948,7 +949,7 @@ export function TrackClient() {
               {/* Action Bar (hidden when printing) */}
               <div className="no-print flex items-center justify-between mb-3 text-white">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider">Official Tax Invoice / Bill of Supply</span>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider">{getReceiptDocumentTitle()}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -956,16 +957,16 @@ export function TrackClient() {
                     onClick={() => void handleEmailInvoice(selectedInvoiceOrder)}
                     disabled={emailingInvoice}
                     className="px-3.5 py-2 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/20 shadow-sm cursor-pointer flex items-center gap-1.5 transition-all disabled:opacity-50"
-                    title="Send official Tax Invoice copy directly to your email"
+                    title="Send receipt copy directly to your email"
                   >
-                    <span>{emailingInvoice ? 'Sending...' : 'Email Invoice'}</span>
+                    <span>{emailingInvoice ? 'Sending...' : 'Email Receipt'}</span>
                   </button>
                   <a
                     href={`/invoice?orderId=${selectedInvoiceOrder.id}&email=${encodeURIComponent(email.trim().toLowerCase() || selectedInvoiceOrder.email)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3.5 py-2 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/20 shadow-sm cursor-pointer flex items-center gap-1.5 transition-all text-center"
-                    title="Open dedicated official GST tax invoice page in new tab"
+                    title="Open dedicated receipt page in new tab"
                   >
                     <span>Full Page ↗</span>
                   </a>
@@ -999,7 +1000,7 @@ export function TrackClient() {
                   <div>
                     <div className="text-2xl font-black tracking-tight text-neutral-950">RARE EMBER™</div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF4D24] mt-0.5">
-                      Official Tax Invoice / Retail Bill
+                      {getReceiptDocumentTitle()}
                     </p>
                     <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
                       Rare Ember • Bangalore Hub<br />
@@ -1123,13 +1124,17 @@ export function TrackClient() {
                 {/* Totals & Tax Calculation Breakdown */}
                 <div className="pt-4 border-t-2 border-neutral-900 flex flex-col sm:flex-row justify-between gap-6 text-xs">
                   <div className="space-y-1.5 max-w-sm">
-                    <p className="font-bold text-neutral-900">Tax Classification:</p>
-                    <p className="text-[11px] text-neutral-500 leading-relaxed">
-                      Composite supply under HSN 6109 (5% inclusive GST: 2.5% CGST + 2.5% SGST). All taxes &amp; domestic courier shipping are inclusive in total collectible value.
+                    <p className="font-bold text-neutral-900">
+                      {isGstRegistered() ? 'Tax Classification:' : 'Billing Notice:'}
                     </p>
-                    <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-[11px] text-neutral-600">
-                      <span>Tax Breakdown: CGST (2.5%): ₹{(selectedInvoiceOrder.total * 0.0238).toFixed(2)} | SGST (2.5%): ₹{(selectedInvoiceOrder.total * 0.0238).toFixed(2)}</span>
-                    </div>
+                    <p className="text-[11px] text-neutral-500 leading-relaxed">
+                      {getGstDeclarationText()}
+                    </p>
+                    {isGstRegistered() && (
+                      <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-[11px] text-neutral-600">
+                        <span>Tax Breakdown: CGST (2.5%): ₹{(selectedInvoiceOrder.total * 0.0238).toFixed(2)} | SGST (2.5%): ₹{(selectedInvoiceOrder.total * 0.0238).toFixed(2)}</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-2 w-full sm:w-64 shrink-0">

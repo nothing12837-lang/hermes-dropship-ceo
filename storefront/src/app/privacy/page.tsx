@@ -60,7 +60,7 @@ export default function PrivacyPage() {
                 <li><b>Fulfillment of Contractual Obligations:</b> Manufacturing, tailoring, quality checking, and dispatching your streetwear orders.</li>
                 <li><b>Doorstep Logistics & Tracking:</b> Sharing delivery coordinates with integrated courier partners (e.g. BlueDart, Delhivery) and generating live AWB tracking updates.</li>
                 <li><b>Transaction Notifications:</b> Sending instant order confirmations, live dispatch updates, and delivery OTP verification via SMS/Email/WhatsApp.</li>
-                <li><b>Statutory & Tax Compliance:</b> Generating GST invoices, handling returns within our 7-day guarantee window, and maintaining statutory accounting records as per Indian laws.</li>
+                <li><b>Statutory &amp; Billing Compliance:</b> Generating order receipts/bills of supply, handling returns within our 7-day guarantee window, and maintaining accounting records as per Indian laws.</li>
               </ul>
             </section>
 

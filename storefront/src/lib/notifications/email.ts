@@ -6,6 +6,8 @@
  * Configured with RESEND_API_KEY.
  */
 
+import { getGstDeclarationText, getReceiptDocumentTitle, getSellerGstin, isGstRegistered } from '@/lib/billing';
+
 export interface OrderEmailPayload {
   orderId: string;
   email: string;
@@ -293,10 +295,14 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
     'India',
   ].filter(Boolean).join(', ');
 
-  // GST Calculation (5% inclusive on apparel)
-  const cgst = (totalAmount * 0.0238).toFixed(2);
-  const sgst = (totalAmount * 0.0238).toFixed(2);
-  const taxableValue = (totalAmount - Number(cgst) - Number(sgst)).toFixed(2);
+  // GST Breakdown (STRICT: only displayed when NEXT_PUBLIC_SELLER_GSTIN is configured per CGST Sec 32)
+  const gstRegistered = isGstRegistered();
+  const sellerGstin = getSellerGstin();
+  const docTitle = getReceiptDocumentTitle();
+  const gstDeclaration = getGstDeclarationText();
+  const cgst = gstRegistered ? (totalAmount * 0.0238).toFixed(2) : '0.00';
+  const sgst = gstRegistered ? (totalAmount * 0.0238).toFixed(2) : '0.00';
+  const taxableValue = gstRegistered ? (totalAmount - Number(cgst) - Number(sgst)).toFixed(2) : totalAmount.toFixed(2);
 
   const itemsHtml = (payload.items || []).map((it, idx) => {
     const unitPrice = it.price || Math.round(totalAmount / Math.max(1, payload.items.length));
@@ -332,7 +338,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
     <html>
       <head>
         <meta charset="utf-8">
-        <title>Original Tax Invoice & Delivery Receipt — Rare Ember #${shortOrderId}</title>
+        <title>${docTitle} & Delivery Receipt — Rare Ember #${shortOrderId}</title>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FFFBF5; margin: 0; padding: 32px 16px; color: #161311;">
         <div style="max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 24px; border: 1px solid rgba(0,0,0,0.08); padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
@@ -343,10 +349,10 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
               <div>
                 <div style="font-size: 26px; font-weight: 900; letter-spacing: -0.5px; color: #161311;">RARE EMBER™</div>
                 <div style="font-size: 10px; font-weight: 800; color: #FF4D24; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px;">
-                  Original Tax Invoice / Bill of Supply
+                  ${docTitle}
                 </div>
                 <div style="font-size: 10px; color: #737373; margin-top: 4px;">
-                  Issued under Section 31 of CGST Act, 2017 & Rule 46 of CGST Rules
+                  ${gstRegistered ? `GSTIN: ${sellerGstin} • Issued under Section 31 of CGST Act, 2017` : 'Unregistered under GST • Retail Order Receipt (No GST charged separately)'}
                 </div>
               </div>
               <div style="text-align: right;">
@@ -429,11 +435,16 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
               <tr>
                 <td style="vertical-align: top; width: 55%; padding-right: 12px;">
                   <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px; font-size: 11px; color: #525252; line-height: 1.6;">
-                    <strong>GST Tax Breakdown (5% Inclusive):</strong><br/>
-                    • Taxable Value: ₹${taxableValue}<br/>
-                    • CGST (2.5%): ₹${cgst}<br/>
-                    • SGST (2.5%): ₹${sgst}<br/>
-                    <em>All taxes are fully inclusive in the collectible total.</em>
+                    ${gstRegistered ? `
+                      <strong>GST Tax Breakdown (5% Inclusive):</strong><br/>
+                      • Taxable Value: ₹${taxableValue}<br/>
+                      • CGST (2.5%): ₹${cgst}<br/>
+                      • SGST (2.5%): ₹${sgst}<br/>
+                      <em>All taxes are fully inclusive in the collectible total.</em>
+                    ` : `
+                      <strong>Billing Declaration:</strong><br/>
+                      ${gstDeclaration}
+                    `}
                   </div>
                 </td>
                 <td style="vertical-align: top; width: 45%;">
@@ -557,7 +568,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
           <!-- Signatory & Returns Guarantee -->
           <div style="border-top: 1px solid #f0ede8; padding-top: 20px; text-align: center; font-size: 11px; color: #a3a3a3; line-height: 1.6;">
             <strong>Authorized Signatory — Rare Ember Support Desk</strong><br/>
-            This is an authentic, computer-generated Tax Invoice issued in compliance with Indian GST laws.<br/>
+            This is a computer-generated ${docTitle.toLowerCase()} issued for your order.<br/>
             🛡️ <strong>7-Day Defect &amp; Misprint Protection active.</strong> Need help? WhatsApp: <strong>+91 91182 11860</strong>
           </div>
 
@@ -570,7 +581,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
     apiKey,
     fromEmail,
     toEmail: payload.email,
-    subjectLine: `Tax Invoice & Delivery Receipt: #${shortOrderId} — Rare Ember`,
+    subjectLine: `${docTitle}: #${shortOrderId} — Rare Ember`,
     html,
   });
 }

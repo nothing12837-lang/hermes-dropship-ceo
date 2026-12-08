@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { ChapterHeading } from '@/components/ui/Story';
 import { trackPurchase } from '@/lib/telemetry/dataLayer';
 import { GoogleCustomerReviewsOptIn, calculateEstimatedDeliveryDate } from '@/components/google/GoogleCustomerReviewsOptIn';
+import { getGstDeclarationText, getReceiptDocumentTitle, isGstRegistered } from '@/lib/billing';
 
 function SuccessInner() {
   const q = useSearchParams();
@@ -153,10 +154,13 @@ function SuccessInner() {
   const whatsappVipUrl = `https://wa.me/919118211860?text=${encodeURIComponent(`Hi Rare Ember Support! Please lock in VIP dispatch updates for my Order #${orderId}`)}`;
   const whatsappSizeSwitchUrl = `https://wa.me/919118211860?text=${encodeURIComponent(`Hi Rare Ember Support! I need to switch my size/colorway for Order #${orderId} within the 2-hour grace window.`)}`;
 
-  // GST Breakdown calculations
-  const cgst = (orderTotal * 0.0238).toFixed(2);
-  const sgst = (orderTotal * 0.0238).toFixed(2);
-  const taxableValue = (orderTotal - Number(cgst) - Number(sgst)).toFixed(2);
+  // GST Breakdown (STRICT: only when NEXT_PUBLIC_SELLER_GSTIN is configured)
+  const gstRegistered = isGstRegistered();
+  const docTitle = getReceiptDocumentTitle();
+  const gstDeclaration = getGstDeclarationText();
+  const cgst = gstRegistered ? (orderTotal * 0.0238).toFixed(2) : '0.00';
+  const sgst = gstRegistered ? (orderTotal * 0.0238).toFixed(2) : '0.00';
+  const taxableValue = gstRegistered ? (orderTotal - Number(cgst) - Number(sgst)).toFixed(2) : orderTotal.toFixed(2);
 
   return (
     <main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] py-10 px-4">
@@ -472,13 +476,13 @@ function SuccessInner() {
             <span>Get Live Dispatch Photos on WhatsApp</span>
           </a>
 
-          {/* Action 2: Download / Print Official GST Tax Invoice */}
+          {/* Action 2: Download / Print Receipt */}
           <button
             onClick={handlePrintInvoice}
             className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-white hover:bg-neutral-50 text-neutral-800 font-bold text-xs border border-black/15 cursor-pointer transition-all text-center inline-flex items-center justify-center gap-2 shadow-xs active:scale-95"
           >
             <span>📄</span>
-            <span>Download / Print Official GST Tax Invoice</span>
+            <span>Download / Print {gstRegistered ? 'Official GST Tax Invoice' : 'Order Receipt'}</span>
           </button>
 
           {/* Action 3: Open Live Order Tracker */}
@@ -509,14 +513,14 @@ function SuccessInner() {
       <div className={`${showInvoiceModal ? 'fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm p-4 overflow-y-auto flex items-center justify-center' : 'hidden'} print:block print:p-0`}>
         <div className="tax-invoice-printable-sheet bg-white text-[#161311] rounded-2xl p-6 sm:p-10 shadow-2xl border border-black/10 text-left font-sans max-w-2xl w-full my-8">
           <div className="no-print flex justify-between items-center mb-4 pb-3 border-b border-neutral-200">
-            <span className="font-mono text-xs font-bold text-neutral-500">Official GST Invoice Preview</span>
+            <span className="font-mono text-xs font-bold text-neutral-500">{docTitle} Preview</span>
             <div className="flex gap-2 items-center">
               <a
                 href={`/invoice?orderId=${encodeURIComponent(orderId)}${customerEmail ? `&email=${encodeURIComponent(customerEmail)}` : ''}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-bold transition-all inline-flex items-center gap-1"
-                title="Open dedicated official GST tax invoice page in new tab"
+                title={`Open dedicated ${docTitle} page in new tab`}
               >
                 <span>Full Page ↗</span>
               </a>
@@ -542,7 +546,7 @@ function SuccessInner() {
             <div>
               <div className="text-2xl font-black tracking-tight text-neutral-950">RARE EMBER™</div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF4D24] mt-0.5">
-                Original Tax Invoice / Bill of Supply
+                {docTitle}
               </p>
               <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
                 Rare Ember • Indian Streetwear Atelier<br />
@@ -629,21 +633,25 @@ function SuccessInner() {
             </table>
           </div>
 
-          {/* Totals & GST Summary */}
+          {/* Totals & Summary */}
           <div className="pt-4 border-t-2 border-neutral-900 flex justify-end">
             <div className="w-full sm:w-64 space-y-1.5 text-xs">
-              <div className="flex justify-between text-neutral-600">
-                <span>Taxable Value:</span>
-                <span className="font-mono">₹{taxableValue}</span>
-              </div>
-              <div className="flex justify-between text-neutral-600">
-                <span>CGST (2.5%):</span>
-                <span className="font-mono">₹{cgst}</span>
-              </div>
-              <div className="flex justify-between text-neutral-600">
-                <span>SGST (2.5%):</span>
-                <span className="font-mono">₹{sgst}</span>
-              </div>
+              {gstRegistered && (
+                <>
+                  <div className="flex justify-between text-neutral-600">
+                    <span>Taxable Value:</span>
+                    <span className="font-mono">₹{taxableValue}</span>
+                  </div>
+                  <div className="flex justify-between text-neutral-600">
+                    <span>CGST (2.5%):</span>
+                    <span className="font-mono">₹{cgst}</span>
+                  </div>
+                  <div className="flex justify-between text-neutral-600">
+                    <span>SGST (2.5%):</span>
+                    <span className="font-mono">₹{sgst}</span>
+                  </div>
+                </>
+              )}
               <div className="flex justify-between font-black text-sm text-neutral-950 pt-2 border-t border-neutral-200">
                 <span>Total Amount:</span>
                 <span className="font-mono">₹{orderTotal}</span>
@@ -651,9 +659,9 @@ function SuccessInner() {
             </div>
           </div>
 
-          {/* Tax Invoice Footer */}
+          {/* Receipt / Invoice Footer */}
           <div className="mt-8 pt-4 border-t border-dashed border-neutral-200 text-[10px] text-neutral-500 flex justify-between items-center flex-wrap gap-2">
-            <span>GST Composition / Micro-Enterprise D2C Declaration. This is a computer-generated tax invoice.</span>
+            <span>{gstDeclaration}</span>
             <span className="font-bold text-neutral-800">support@rareember.shop</span>
           </div>
         </div>

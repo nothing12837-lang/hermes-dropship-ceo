@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { getGstDeclarationText, getReceiptDocumentTitle, getSellerGstin, isGstRegistered } from '@/lib/billing';
 
 interface InvoiceItem {
   id?: string;
@@ -201,7 +202,7 @@ export default function InvoiceClient() {
 
       const data = await res.json();
       if (res.ok) {
-        setEmailStatus(`✅ Official Tax Invoice dispatched to ${order.user_email || order.email || 'customer email'} from support@rareember.shop.`);
+        setEmailStatus(`✅ ${getReceiptDocumentTitle()} dispatched to ${order.user_email || order.email || 'customer email'} from support@rareember.shop.`);
       } else {
         setEmailStatus(`⚠️ ${data.error || 'Failed to dispatch email'}`);
       }
@@ -221,10 +222,14 @@ export default function InvoiceClient() {
   const advancePaid = isPartialCod ? Number(order?.shipping_address?.advance_paid || 100) : (isCod ? 0 : totalAmount);
   const codBalance = isCod ? Number(order?.shipping_address?.cod_balance ?? Math.max(0, totalAmount - advancePaid)) : 0;
 
-  // 5% Inclusive Apparel GST breakdown
-  const cgst = (totalAmount * 0.0238).toFixed(2);
-  const sgst = (totalAmount * 0.0238).toFixed(2);
-  const taxableValue = (totalAmount - Number(cgst) - Number(sgst)).toFixed(2);
+  // GST Breakdown (STRICT: only when NEXT_PUBLIC_SELLER_GSTIN is configured)
+  const gstRegistered = isGstRegistered();
+  const sellerGstin = getSellerGstin();
+  const docTitle = getReceiptDocumentTitle();
+  const gstDeclaration = getGstDeclarationText();
+  const cgst = gstRegistered ? (totalAmount * 0.0238).toFixed(2) : '0.00';
+  const sgst = gstRegistered ? (totalAmount * 0.0238).toFixed(2) : '0.00';
+  const taxableValue = gstRegistered ? (totalAmount - Number(cgst) - Number(sgst)).toFixed(2) : totalAmount.toFixed(2);
 
   const customerState = (order?.shipping_address?.state || 'Karnataka').toLowerCase();
   const stateCode = STATE_CODES[customerState] || '29';
@@ -278,14 +283,16 @@ export default function InvoiceClient() {
               <div className="flex items-center gap-2">
                 <span className="text-xl">📄</span>
                 <h1 className="text-lg font-black tracking-tight text-neutral-900">
-                  Official GST Tax Invoice Generator
+                  {gstRegistered ? 'Official GST Tax Invoice' : 'Retail Bill of Supply / Order Receipt'}
                 </h1>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black border border-emerald-200">
-                  Section 31 CGST Act Compliant
+                  {gstRegistered ? `GSTIN ${sellerGstin}` : 'No GST Charged Separately'}
                 </span>
               </div>
               <p className="text-xs text-neutral-500 mt-1">
-                Authentic retail bill of supply with HSN 6109 classification, GSTIN itemization, and Delhivery Air Express carrier reference.
+                {gstRegistered
+                  ? 'Authentic retail tax invoice with HSN 6109 classification and courier reference.'
+                  : 'Authentic retail order receipt / bill of supply (unregistered supplier under GST) with courier reference.'}
               </p>
             </div>
 
@@ -369,7 +376,7 @@ export default function InvoiceClient() {
                 </span>
               </div>
               <p className="text-[11px] font-black uppercase tracking-wider text-[#E04F33] mt-1 font-mono">
-                Tax Invoice / Retail Bill of Supply
+                {docTitle}
               </p>
               <p className="text-xs text-neutral-600 mt-2 leading-relaxed">
                 <strong>Rare Ember</strong> (Independent Indian Streetwear Label)<br />
@@ -461,8 +468,12 @@ export default function InvoiceClient() {
                   <th className="py-2.5 px-2 text-center">HSN</th>
                   <th className="py-2.5 px-2 text-center">Qty</th>
                   <th className="py-2.5 px-2 text-right">Unit Rate (₹)</th>
-                  <th className="py-2.5 px-2 text-right">Taxable Value (₹)</th>
-                  <th className="py-2.5 px-2 text-right">GST (5%)</th>
+                  {gstRegistered && (
+                    <>
+                      <th className="py-2.5 px-2 text-right">Taxable Value (₹)</th>
+                      <th className="py-2.5 px-2 text-right">GST (5%)</th>
+                    </>
+                  )}
                   <th className="py-2.5 px-2 text-right">Net Amount (₹)</th>
                 </tr>
               </thead>
@@ -496,9 +507,13 @@ export default function InvoiceClient() {
                       </td>
                       <td className="py-3 px-2 text-center font-mono text-neutral-600">6109</td>
                       <td className="py-3 px-2 text-center font-bold text-neutral-900">{itemQty}</td>
-                      <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{itemTaxable}</td>
-                      <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{itemTaxable}</td>
-                      <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{itemGst}</td>
+                      <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{gstRegistered ? itemTaxable : itemPrice}</td>
+                      {gstRegistered && (
+                        <>
+                          <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{itemTaxable}</td>
+                          <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{itemGst}</td>
+                        </>
+                      )}
                       <td className="py-3 px-2 text-right font-mono font-bold text-neutral-900">₹{itemPrice}</td>
                     </tr>
                   );
@@ -514,8 +529,12 @@ export default function InvoiceClient() {
                     <td className="py-2.5 px-2 text-center font-mono text-neutral-600">6109</td>
                     <td className="py-2.5 px-2 text-center font-bold text-neutral-900">1</td>
                     <td className="py-2.5 px-2 text-right font-mono text-emerald-700 font-bold">FREE</td>
-                    <td className="py-2.5 px-2 text-right font-mono text-neutral-600">₹0.00</td>
-                    <td className="py-2.5 px-2 text-right font-mono text-neutral-600">₹0.00</td>
+                    {gstRegistered && (
+                      <>
+                        <td className="py-2.5 px-2 text-right font-mono text-neutral-600">₹0.00</td>
+                        <td className="py-2.5 px-2 text-right font-mono text-neutral-600">₹0.00</td>
+                      </>
+                    )}
                     <td className="py-2.5 px-2 text-right font-mono font-bold text-emerald-700">₹0.00</td>
                   </tr>
                 )}
@@ -528,21 +547,32 @@ export default function InvoiceClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
               <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-700 leading-relaxed">
-                  <p className="font-mono font-bold text-[10px] uppercase text-neutral-500 mb-1">
-                    GST Tax Assessment (5.0% Inclusive on Apparel):
-                  </p>
-                  <p>• Taxable Goods Value: <strong>₹{taxableValue}</strong></p>
-                  {isInterstate ? (
-                    <p>• Integrated GST (IGST 5.0%): <strong>₹{(Number(cgst) + Number(sgst)).toFixed(2)}</strong></p>
+                  {gstRegistered ? (
+                    <>
+                      <p className="font-mono font-bold text-[10px] uppercase text-neutral-500 mb-1">
+                        GST Tax Assessment (5.0% Inclusive on Apparel):
+                      </p>
+                      <p>• Taxable Goods Value: <strong>₹{taxableValue}</strong></p>
+                      {isInterstate ? (
+                        <p>• Integrated GST (IGST 5.0%): <strong>₹{(Number(cgst) + Number(sgst)).toFixed(2)}</strong></p>
+                      ) : (
+                        <>
+                          <p>• Central GST (CGST 2.5%): <strong>₹{cgst}</strong></p>
+                          <p>• State GST (SGST 2.5%): <strong>₹{sgst}</strong></p>
+                        </>
+                      )}
+                      <p className="text-[11px] text-neutral-500 mt-1 italic">
+                        Note: All goods are dispatched via express courier from verified domestic makers. All taxes are inclusive in retail collectible value.
+                      </p>
+                    </>
                   ) : (
                     <>
-                      <p>• Central GST (CGST 2.5%): <strong>₹{cgst}</strong></p>
-                      <p>• State GST (SGST 2.5%): <strong>₹{sgst}</strong></p>
+                      <p className="font-mono font-bold text-[10px] uppercase text-neutral-500 mb-1">
+                        Billing Summary:
+                      </p>
+                      <p className="text-[11px] text-neutral-700 font-medium">{gstDeclaration}</p>
                     </>
                   )}
-                  <p className="text-[11px] text-neutral-500 mt-1 italic">
-                    Note: All goods are dispatched via express courier from verified domestic makers. All taxes are inclusive in retail collectible value.
-                  </p>
                 </div>
 
                 <div className="text-[11px] text-neutral-600 font-mono">

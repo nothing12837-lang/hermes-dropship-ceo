@@ -542,7 +542,7 @@ export default function CheckoutPage() {
     // COMPULSORY FIELD 3: Email Address
     const cleanEmail = email.trim();
     if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      return setError('Email Address is compulsory for order confirmation, tracking updates, and GST invoice.');
+      return setError('Email Address is compulsory for order confirmation, tracking updates, and order receipt.');
     }
 
     // COMPULSORY FIELD 4: 6-Digit Indian Postal PIN Code (Strictly ^[1-9][0-9]{5}$)
