@@ -243,6 +243,9 @@ export default async function Home() {
               <p className="speakable-lead text-xs text-neutral-700 leading-relaxed">
                 Super-combed bio-washed cotton with a thick 2×1 Lycra neck rib—zero transparency, zero collar sag, crisp boxy drape.
               </p>
+              <Link href="/journal/best-240-gsm-oversized-t-shirts-india-structured-cotton" className="inline-block text-[11px] font-bold text-[#E04F33] hover:underline pt-1">
+                240 GSM Tees Buyer Guide →
+              </Link>
             </div>
 
             <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-black/[0.05] space-y-1">
@@ -252,6 +255,9 @@ export default async function Home() {
               <p className="text-xs text-neutral-700 leading-relaxed">
                 French terry, brushed fleece &amp; mineral acid-wash with deep double-lined hoods built for Indian winters.
               </p>
+              <Link href="/journal/380-gsm-heavyweight-hoodies-india-winter-guide" className="inline-block text-[11px] font-bold text-[#E04F33] hover:underline pt-1">
+                380 GSM Winter Hoodie Guide →
+              </Link>
             </div>
 
             <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-black/[0.05] space-y-1">
