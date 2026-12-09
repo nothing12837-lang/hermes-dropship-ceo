@@ -3,7 +3,7 @@
 import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Script from 'next/script';
-import { trackPageView } from '@/lib/telemetry/dataLayer';
+import { trackPageView, resolveSafeGaMeasurementId } from '@/lib/telemetry/dataLayer';
 
 function TelemetryNavigationTracker() {
   const pathname = usePathname();
@@ -21,6 +21,7 @@ function TelemetryNavigationTracker() {
 
 export function TelemetryProvider() {
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  const gaId = resolveSafeGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
   // Initialize dataLayer on client mount
@@ -35,6 +36,26 @@ export function TelemetryProvider() {
       <Suspense fallback={null}>
         <TelemetryNavigationTracker />
       </Suspense>
+
+      {/* Google Analytics 4 Direct Measurement (when GTM container is absent) */}
+      {gaId && !gtmId && (
+        <>
+          <Script
+            id="ga4-gtag-init"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+if(!window._reGaInited){window._reGaInited=true;window.gtag('js', new Date());window.gtag('config', '${gaId}', { send_page_view: false });}`,
+            }}
+          />
+          <Script
+            id="ga4-gtag-src"
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            strategy="afterInteractive"
+          />
+        </>
+      )}
 
       {/* Google Tag Manager Container Injection */}
       {gtmId && (

@@ -14,11 +14,43 @@ type FbqFunc = ((...args: unknown[]) => void) & {
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
     fbq?: FbqFunc;
     _fbq?: FbqFunc;
     _reMetaPixelInited?: boolean;
+    _reGaInited?: boolean;
   }
+}
+
+/** Validates a GA4 Measurement ID before injecting or calling gtag. */
+export function resolveSafeGaMeasurementId(raw?: string | null): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  return /^G-[A-Z0-9]{6,16}$/i.test(trimmed) ? trimmed : null;
+}
+
+function sendGtagEvent(eventName: string, params: Record<string, unknown>) {
+  if (typeof window === 'undefined') return;
+  // Let GTM route dataLayer events when a GTM container is explicitly configured
+  if (process.env.NEXT_PUBLIC_GTM_ID) return;
+  const gaId = resolveSafeGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
+  if (!gaId) return;
+
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () {
+      // gtag.js requires raw Arguments objects when draining queued commands
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
+    };
+  }
+  if (!window._reGaInited) {
+    window._reGaInited = true;
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { send_page_view: false });
+  }
+  window.gtag('event', eventName, params);
 }
 
 function trackMetaPixel(
@@ -74,10 +106,23 @@ export interface PurchasePayload {
   items: EcomItem[];
 }
 
+function formatEcomItems(items: EcomItem[]) {
+  return items.map((item, index) => ({
+    item_id: item.id,
+    item_name: item.title,
+    index,
+    item_brand: 'RareEmber',
+    item_category: item.category || 'Streetwear Apparel',
+    item_variant: item.variant || item.size || 'L',
+    price: item.price,
+    quantity: item.qty || 1,
+  }));
+}
+
 function getSafeDataLayer(): Record<string, unknown>[] {
   if (typeof window === 'undefined') return [];
   window.dataLayer = window.dataLayer || [];
-  return window.dataLayer;
+  return window.dataLayer as Record<string, unknown>[];
 }
 
 export function generateEventId(prefix = 'evt'): string {
@@ -103,13 +148,21 @@ export function trackPageView(pathname: string, title?: string) {
   if (typeof window === 'undefined') return;
   const dl = getSafeDataLayer();
   const eventId = generateEventId('pv');
+  const pageTitle = title || (typeof document !== 'undefined' ? document.title : '');
+  const pageLocation = typeof window !== 'undefined' ? window.location.href : '';
 
   dl.push({
     event: 'page_view',
     event_id: eventId,
     page_path: pathname,
-    page_title: title || (typeof document !== 'undefined' ? document.title : ''),
-    page_location: typeof window !== 'undefined' ? window.location.href : '',
+    page_title: pageTitle,
+    page_location: pageLocation,
+  });
+
+  sendGtagEvent('page_view', {
+    page_path: pathname,
+    page_title: pageTitle,
+    page_location: pageLocation,
   });
 
   trackMetaPixel('PageView', {}, eventId);
@@ -124,29 +177,21 @@ export function trackViewItem(item: EcomItem, currency = 'INR') {
   if (typeof window === 'undefined') return;
   const dl = getSafeDataLayer();
   const eventId = generateEventId('vi');
+  const ecommerce = {
+    currency,
+    value: item.price * (item.qty || 1),
+    items: formatEcomItems([item]),
+  };
 
   // GA4 requires clearing ecommerce object first
   dl.push({ ecommerce: null });
   dl.push({
     event: 'view_item',
     event_id: eventId,
-    ecommerce: {
-      currency,
-      value: item.price * (item.qty || 1),
-      items: [
-        {
-          item_id: item.id,
-          item_name: item.title,
-          index: 0,
-          item_brand: 'RareEmber',
-          item_category: item.category || 'Streetwear Apparel',
-          item_variant: item.variant || item.size || 'L',
-          price: item.price,
-          quantity: item.qty || 1,
-        },
-      ],
-    },
+    ecommerce,
   });
+
+  sendGtagEvent('view_item', ecommerce);
 
   trackMetaPixel(
     'ViewContent',
@@ -172,28 +217,20 @@ export function trackAddToCart(item: EcomItem, currency = 'INR') {
   const eventId = generateEventId('atc');
 
   const totalValue = item.price * item.qty;
+  const ecommerce = {
+    currency,
+    value: totalValue,
+    items: formatEcomItems([item]),
+  };
 
   dl.push({ ecommerce: null });
   dl.push({
     event: 'add_to_cart',
     event_id: eventId,
-    ecommerce: {
-      currency,
-      value: totalValue,
-      items: [
-        {
-          item_id: item.id,
-          item_name: item.title,
-          index: 0,
-          item_brand: 'RareEmber',
-          item_category: item.category || 'Streetwear Apparel',
-          item_variant: item.variant || item.size || 'L',
-          price: item.price,
-          quantity: item.qty,
-        },
-      ],
-    },
+    ecommerce,
   });
+
+  sendGtagEvent('add_to_cart', ecommerce);
 
   trackMetaPixel(
     'AddToCart',
@@ -218,29 +255,21 @@ export function trackBeginCheckout(items: EcomItem[], value: number, currency = 
   if (typeof window === 'undefined') return;
   const dl = getSafeDataLayer();
   const eventId = generateEventId('chk');
-
-  const formattedItems = items.map((i, idx) => ({
-    item_id: i.id,
-    item_name: i.title,
-    index: idx,
-    item_brand: 'RareEmber',
-    item_category: i.category || 'Streetwear Apparel',
-    item_variant: i.variant || i.size || 'L',
-    price: i.price,
-    quantity: i.qty,
-  }));
+  const ecommerce = {
+    currency,
+    value,
+    coupon,
+    items: formatEcomItems(items),
+  };
 
   dl.push({ ecommerce: null });
   dl.push({
     event: 'begin_checkout',
     event_id: eventId,
-    ecommerce: {
-      currency,
-      value,
-      coupon,
-      items: formattedItems,
-    },
+    ecommerce,
   });
+
+  sendGtagEvent('begin_checkout', ecommerce);
 
   trackMetaPixel(
     'InitiateCheckout',
@@ -264,29 +293,21 @@ export function trackAddShippingInfo(items: EcomItem[], value: number, shippingT
   if (typeof window === 'undefined') return;
   const dl = getSafeDataLayer();
   const eventId = generateEventId('shp');
-
-  const formattedItems = items.map((i, idx) => ({
-    item_id: i.id,
-    item_name: i.title,
-    index: idx,
-    item_brand: 'RareEmber',
-    item_category: i.category || 'Streetwear Apparel',
-    item_variant: i.variant || i.size || 'L',
-    price: i.price,
-    quantity: i.qty,
-  }));
+  const ecommerce = {
+    currency,
+    value,
+    shipping_tier: shippingTier,
+    items: formatEcomItems(items),
+  };
 
   dl.push({ ecommerce: null });
   dl.push({
     event: 'add_shipping_info',
     event_id: eventId,
-    ecommerce: {
-      currency,
-      value,
-      shipping_tier: shippingTier,
-      items: formattedItems,
-    },
+    ecommerce,
   });
+
+  sendGtagEvent('add_shipping_info', ecommerce);
 
   trackMetaPixel(
     'AddShippingInfo',
@@ -310,32 +331,24 @@ export function trackPurchase(payload: PurchasePayload) {
   const dl = getSafeDataLayer();
   const eventId = generateEventId('pur');
   const currency = payload.currency || 'INR';
-
-  const formattedItems = payload.items.map((i, idx) => ({
-    item_id: i.id,
-    item_name: i.title,
-    index: idx,
-    item_brand: 'RareEmber',
-    item_category: i.category || 'Streetwear Apparel',
-    item_variant: i.variant || i.size || 'L',
-    price: i.price,
-    quantity: i.qty,
-  }));
+  const ecommerce = {
+    transaction_id: payload.transactionId,
+    value: payload.value,
+    tax: payload.tax || 0,
+    shipping: payload.shipping || 0,
+    currency,
+    coupon: payload.coupon,
+    items: formatEcomItems(payload.items),
+  };
 
   dl.push({ ecommerce: null });
   dl.push({
     event: 'purchase',
     event_id: eventId,
-    ecommerce: {
-      transaction_id: payload.transactionId,
-      value: payload.value,
-      tax: payload.tax || 0,
-      shipping: payload.shipping || 0,
-      currency,
-      coupon: payload.coupon,
-      items: formattedItems,
-    },
+    ecommerce,
   });
+
+  sendGtagEvent('purchase', ecommerce);
 
   trackMetaPixel(
     'Purchase',
