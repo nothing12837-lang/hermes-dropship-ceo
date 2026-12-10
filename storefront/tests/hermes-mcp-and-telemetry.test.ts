@@ -167,6 +167,7 @@ vi.mock('@/lib/supabase-server', () => ({
 import { POST as telemetryPost } from '@/app/api/telemetry/collect/route';
 import { GET as mcpGet, POST as mcpPost } from '@/app/api/mcp/route';
 import { POST as telegramWebhookPost } from '@/app/api/telegram/webhook/route';
+import { POST as hostingerWebhookPost } from '@/app/api/hostinger/mail-webhook/route';
 import { executeApprovedAction } from '@/lib/agent/control-plane';
 import { autoStageSupportTicketReply } from '@/lib/agent/auto-triage';
 
@@ -230,7 +231,7 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     );
     expect(authedGet.status).toBe(200);
     const meta = await authedGet.json();
-    expect(meta.toolCount).toBe(19);
+    expect(meta.toolCount).toBe(22);
 
     const listRes = await mcpPost(
       new NextRequest('https://www.rareember.shop/api/mcp', {
@@ -246,6 +247,8 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     const names = listJson.result.tools.map((t: { name: string }) => t.name);
     expect(names).toContain('get_realtime_visitors');
     expect(names).toContain('send_support_reply');
+    expect(names).toContain('list_inbox_emails');
+    expect(names).toContain('reply_inbox_email');
     expect(names).toContain('approve_and_execute');
   });
 
@@ -438,5 +441,43 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     const okRes = await telegramWebhookPost(okReq);
     expect(okRes.status).toBe(200);
     expect((await okRes.json()).ok).toBe(true);
+  });
+
+  it('guards Hostinger mail webhook and auto-stages APR-... draft reply on real customer email', async () => {
+    vi.stubEnv('HOSTINGER_WEBHOOK_SECRET', 'hostinger_hook_test');
+    vi.stubEnv('GEMINI_API_KEY', '');
+
+    const unauth = await hostingerWebhookPost(
+      new NextRequest('https://www.rareember.shop/api/hostinger/mail-webhook', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ event: 'message.received', message: { from: 'buyer@example.com', subject: 'Order status', text: 'Where is my hoodie?' } }),
+      })
+    );
+    expect(unauth.status).toBe(401);
+
+    const valid = await hostingerWebhookPost(
+      new NextRequest('https://www.rareember.shop/api/hostinger/mail-webhook', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: 'Bearer hostinger_hook_test',
+        },
+        body: JSON.stringify({
+          event: 'message.received',
+          message: {
+            uid: 42,
+            path: 'INBOX',
+            from: { name: 'Aarav', address: 'aarav@example.com' },
+            subject: 'Sizing question for Chrome Lotus',
+            text: 'Does size L fit 43 inch chest?',
+          },
+        }),
+      })
+    );
+    expect(valid.status).toBe(200);
+    const json = await valid.json();
+    expect(json.ok).toBe(true);
+    expect(json.approvalId).toMatch(/^APR-[A-Z0-9]{6}$/);
   });
 });

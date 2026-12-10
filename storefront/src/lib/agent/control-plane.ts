@@ -6,6 +6,7 @@ import { estimateOrderFactoryCost, isTestOrder, verifyQikinkAuth } from '@/lib/f
 import { isDisallowed180GsmOrThin, isKidsProduct } from '@/lib/data/products';
 import localCatalog from '@/lib/data/qikink-products.json';
 import { escapeHtml, sendFounderTelegramAlert } from '@/lib/notifications/telegram';
+import { listHostingerInboxEmails, readHostingerEmail, sendHostingerReply } from '@/lib/mail/hostinger';
 import { GET as adminOrdersGet, PATCH as adminOrdersPatch, POST as adminOrdersPost, DELETE as adminOrdersDelete } from '@/app/api/admin/orders/route';
 import { GET as adminSupportGet, PATCH as adminSupportPatch, POST as adminSupportPost, DELETE as adminSupportDelete } from '@/app/api/admin/support/route';
 import { GET as adminReturnsGet, POST as adminReturnsPost } from '@/app/api/admin/returns/approve/route';
@@ -16,6 +17,7 @@ export type ImportantActionName =
   | 'fulfill_qikink_order'
   | 'update_order_status'
   | 'send_support_reply'
+  | 'reply_inbox_email'
   | 'release_return_action'
   | 'update_product'
   | 'run_daily_retention'
@@ -25,6 +27,7 @@ export const IMPORTANT_ACTIONS = new Set<ImportantActionName>([
   'fulfill_qikink_order',
   'update_order_status',
   'send_support_reply',
+  'reply_inbox_email',
   'release_return_action',
   'update_product',
   'run_daily_retention',
@@ -344,6 +347,7 @@ export async function getBusinessSummary(days = 30) {
       qikink: qikinkHealth.ok,
       razorpay: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET),
       resendEmail: Boolean(process.env.RESEND_API_KEY),
+      hostingerMail: Boolean(process.env.HOSTINGER_MAIL_API_TOKEN),
       telegramAlerts: Boolean(process.env.TELEGRAM_BOT_TOKEN),
       ga4MeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || null,
     },
@@ -423,6 +427,14 @@ export async function listSupportOps() {
   const res = await adminSupportGet(makeInternalAdminRequest('/api/admin/support', 'GET'));
   const data = await res.json();
   return { ok: res.ok, ...data };
+}
+
+export async function listInboxEmailsOps(opts: { folder?: string; limit?: number; unseenOnly?: boolean } = {}) {
+  return await listHostingerInboxEmails(opts);
+}
+
+export async function readInboxEmailOps(opts: { uid: number; folder?: string }) {
+  return await readHostingerEmail(opts);
 }
 
 export async function listReturnsOps() {
@@ -530,6 +542,30 @@ async function buildActionPreview(action: ImportantActionName, args: Record<stri
     };
   }
 
+  if (action === 'reply_inbox_email') {
+    const message = String(args.message || '').trim();
+    if (!message || message.length < 3) return { error: 'message is required' };
+    let toEmail = String(args.toEmail || '').trim();
+    let subject = String(args.subject || '').trim();
+    const uid = args.inReplyToUid != null ? Number(args.inReplyToUid) : undefined;
+    const folder = String(args.folder || 'INBOX');
+    if (uid && (!toEmail || !subject)) {
+      const email = await readHostingerEmail({ uid, folder });
+      if (email.ok) {
+        if (!toEmail) toEmail = String(email.replyTo || email.fromAddress || '').trim();
+        if (!subject) subject = /^re:/i.test(String(email.subject)) ? String(email.subject) : `Re: ${email.subject}`;
+      }
+    }
+    if (!toEmail || !toEmail.includes('@')) {
+      return { error: 'Valid recipient toEmail (or valid inReplyToUid) is required' };
+    }
+    args.toEmail = toEmail;
+    args.subject = subject || 'Re: Rare Ember Support';
+    return {
+      preview: `Send email via Hostinger (support@rareember.shop) to ${toEmail}${uid ? ` [Thread UID #${uid}]` : ''} — Subject: "${args.subject}"`,
+    };
+  }
+
   if (action === 'release_return_action') {
     const claimId = String(args.claimId || '').trim();
     const orderId = String(args.orderId || '').trim();
@@ -616,7 +652,7 @@ export async function stageImportantAction(
   }
 
   const draftLine =
-    action === 'send_support_reply' && typeof args.message === 'string'
+    (action === 'send_support_reply' || action === 'reply_inbox_email') && typeof args.message === 'string'
       ? `\n\n✉️ <b>Draft Reply:</b>\n<blockquote>${escapeHtml(args.message.slice(0, 600))}</blockquote>`
       : '';
 
@@ -730,6 +766,16 @@ async function dispatchApprovedAction(action: ImportantActionName, args: Record<
       })
     );
     return { httpStatus: res.status, ...(await res.json()) };
+  }
+
+  if (action === 'reply_inbox_email') {
+    return await sendHostingerReply({
+      toEmail: String(args.toEmail || ''),
+      subject: String(args.subject || 'Re: Rare Ember Support'),
+      message: String(args.message || ''),
+      inReplyToUid: args.inReplyToUid != null ? Number(args.inReplyToUid) : undefined,
+      folder: args.folder ? String(args.folder) : 'INBOX',
+    });
   }
 
   if (action === 'release_return_action') {

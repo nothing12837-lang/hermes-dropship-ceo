@@ -13,6 +13,8 @@ import {
   listProductsOps,
   listReturnsOps,
   listSupportOps,
+  listInboxEmailsOps,
+  readInboxEmailOps,
   lookupCustomerOps,
   rejectPendingAction,
   stageImportantAction,
@@ -135,6 +137,45 @@ const MCP_TOOLS = [
     },
   },
   {
+    name: 'list_inbox_emails',
+    description: 'Read incoming emails in support@rareember.shop (Hostinger Mail INBOX, Sent, Drafts). Safe read-only.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        folder: { type: 'string', description: 'Folder name (default INBOX).' },
+        limit: { type: 'number', description: 'Max messages to fetch (1-50, default 15).' },
+        unseenOnly: { type: 'boolean', description: 'Return only unread messages.' },
+      },
+    },
+  },
+  {
+    name: 'read_inbox_email',
+    description: 'Read the full body text and headers of a specific support@rareember.shop email by UID.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        uid: { type: 'number', description: 'Email UID from list_inbox_emails.' },
+        folder: { type: 'string', description: 'Folder name (default INBOX).' },
+      },
+      required: ['uid'],
+    },
+  },
+  {
+    name: 'reply_inbox_email',
+    description: 'IMPORTANT ACTION (REQUIRES APPROVAL): Sends a threaded reply or new email from support@rareember.shop via Hostinger Mail API. Always stages APR-XXXXXX preview first.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        toEmail: { type: 'string', description: 'Optional if inReplyToUid is supplied.' },
+        subject: { type: 'string' },
+        message: { type: 'string' },
+        inReplyToUid: { type: 'number', description: 'Optional UID from INBOX to thread reply directly.' },
+        folder: { type: 'string' },
+      },
+      required: ['message'],
+    },
+  },
+  {
     name: 'fulfill_qikink_order',
     description: 'IMPORTANT ACTION (REQUIRES APPROVAL): Submits a verified order to Qikink live print-on-demand production. Always stages an approvalId first for founder confirmation.',
     inputSchema: {
@@ -239,6 +280,7 @@ const MCP_TOOLS = [
 
 const STAGED_TOOLS = new Set<string>([
   'send_support_reply',
+  'reply_inbox_email',
   'fulfill_qikink_order',
   'update_order_status',
   'release_return_action',
@@ -278,6 +320,17 @@ async function executeMcpTool(name: string, args: Record<string, unknown>) {
       });
     case 'list_returns':
       return await listReturnsOps();
+    case 'list_inbox_emails':
+      return await listInboxEmailsOps({
+        folder: typeof args.folder === 'string' ? args.folder : 'INBOX',
+        limit: typeof args.limit === 'number' ? args.limit : 15,
+        unseenOnly: Boolean(args.unseenOnly),
+      });
+    case 'read_inbox_email':
+      return await readInboxEmailOps({
+        uid: Number(args.uid),
+        folder: typeof args.folder === 'string' ? args.folder : 'INBOX',
+      });
     case 'list_products':
       return await listProductsOps({
         search: typeof args.search === 'string' ? args.search : undefined,

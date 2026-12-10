@@ -135,6 +135,15 @@ def main():
     sub.add_parser("tickets", help="List support tickets & B2B leads")
     sub.add_parser("returns", help="List return/exchange/store-credit claims")
 
+    p_inb = sub.add_parser("inbox", help="List support@rareember.shop inbox emails")
+    p_inb.add_argument("--folder", default="INBOX")
+    p_inb.add_argument("--limit", type=int, default=15)
+    p_inb.add_argument("--unread", action="store_true")
+
+    p_rdm = sub.add_parser("read-email", help="Read full email body by UID")
+    p_rdm.add_argument("uid", type=int)
+    p_rdm.add_argument("--folder", default="INBOX")
+
     p_prod = sub.add_parser("products", help="List catalog drops & margins")
     p_prod.add_argument("--status", choices=["active", "paused", "all"], default="active")
     p_prod.add_argument("--search", type=str, default=None)
@@ -157,6 +166,7 @@ def main():
         "fulfill_qikink_order",
         "update_order_status",
         "send_support_reply",
+        "reply_inbox_email",
         "release_return_action",
         "update_product",
         "run_daily_retention",
@@ -197,6 +207,10 @@ def main():
         _print(_mcp_call("list_support_tickets"))
     elif args.cmd == "returns":
         _print(_mcp_call("list_returns"))
+    elif args.cmd == "inbox":
+        _print(_mcp_call("list_inbox_emails", {"folder": args.folder, "limit": args.limit, "unseenOnly": args.unread}))
+    elif args.cmd == "read-email":
+        _print(_mcp_call("read_inbox_email", {"uid": args.uid, "folder": args.folder}))
     elif args.cmd == "products":
         payload = {"status": args.status}
         if args.search:

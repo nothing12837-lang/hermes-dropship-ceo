@@ -18,16 +18,19 @@ Use this skill whenever Ajay asks about Rare Ember (`https://www.rareember.shop`
   - `python hermes_rareember_tool.py visitors --minutes 30`
   - `python hermes_rareember_tool.py funnel --days 7`
   - `python hermes_rareember_tool.py tickets`
+  - `python hermes_rareember_tool.py inbox`
+  - `python hermes_rareember_tool.py read-email <uid>`
   - `python hermes_rareember_tool.py customer <email|phone|orderId>`
   - `python hermes_rareember_tool.py orders --sync`
   - `python hermes_rareember_tool.py approvals`
   - `python hermes_rareember_tool.py approve APR-XXXXXX --confirm`
 
 ## 2. CRITICAL RULE: APPROVE BEFORE ANYTHING IMPORTANT
-Read-only queries (`get_realtime_visitors`, `get_visitor_funnel`, `get_business_summary`, `list_orders`, `lookup_customer`, `list_support_tickets`, `list_returns`, `list_products`, `list_pending_approvals`) run immediately.
+Read-only queries (`get_realtime_visitors`, `get_visitor_funnel`, `get_business_summary`, `list_orders`, `lookup_customer`, `list_support_tickets`, `list_returns`, `list_inbox_emails`, `read_inbox_email`, `list_products`, `list_pending_approvals`) run immediately.
 
 For ANY important mutation:
-- `send_support_reply` (emails real customers from `support@rareember.shop`)
+- `send_support_reply` (emails support ticket customers from `support@rareember.shop`)
+- `reply_inbox_email` (replies directly inside `support@rareember.shop` Hostinger email threads)
 - `fulfill_qikink_order` (spends Qikink wallet balance & triggers factory printing)
 - `update_order_status` (marks `delivered` -> sends tax invoice & loyalty voucher, or `cancelled`/`refunded`)
 - `release_return_action` (issues 100% store credit, approves exchange, or rejects return)
