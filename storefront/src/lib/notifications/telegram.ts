@@ -427,3 +427,10 @@ export async function notifyTelegramOtp(params: {
 
   return await sendTelegramMessage(token, chatId, text, true);
 }
+
+/** Sends a founder operational / approval-gate Telegram message when configured. */
+export async function sendFounderTelegramAlert(htmlText: string, disablePreview = true): Promise<boolean> {
+  const cfg = getTelegramConfig();
+  if (!cfg) return false;
+  return await sendTelegramMessage(cfg.token, cfg.chatId, htmlText, disablePreview);
+}

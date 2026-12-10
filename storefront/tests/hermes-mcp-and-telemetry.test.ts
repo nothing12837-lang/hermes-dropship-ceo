@@ -1,0 +1,386 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NextRequest } from 'next/server';
+
+const insertedReports: Array<Record<string, unknown>> = [];
+const insertedAnalytics: Array<Record<string, unknown>> = [];
+
+vi.mock('@/lib/notifications/telegram', () => ({
+  escapeHtml: (s: string) => s,
+  sendFounderTelegramAlert: vi.fn().mockResolvedValue(true),
+}));
+
+vi.mock('@/lib/loyalty', async (importOriginal) => {
+  const actual = (await importOriginal()) as Record<string, unknown>;
+  return {
+    ...actual,
+    processVoucherReminders: vi.fn().mockResolvedValue({ sent: 0, checked: 2 }),
+  };
+});
+
+vi.mock('@/lib/fulfillment/qikink', async (importOriginal) => {
+  const actual = (await importOriginal()) as Record<string, unknown>;
+  return {
+    ...actual,
+    verifyQikinkAuth: vi.fn().mockResolvedValue({ ok: true, apiUrl: 'https://api.qikink.com' }),
+  };
+});
+
+function createMockSupabase() {
+  return {
+    from(table: string) {
+      if (table === 'analytics_events') {
+        return {
+          insert: async (row: Record<string, unknown>) => {
+            insertedAnalytics.push(row);
+            return { error: null };
+          },
+          select: () => ({
+            gte: () => ({
+              order: () => ({
+                limit: async () => ({
+                  data: insertedAnalytics.map((r, idx) => ({
+                    id: idx + 1,
+                    ts: new Date().toISOString(),
+                    ...r,
+                  })),
+                  error: null,
+                }),
+              }),
+            }),
+          }),
+        };
+      }
+
+      if (table === 'agent_reports') {
+        return {
+          insert: async (row: Record<string, unknown>) => {
+            insertedReports.push({ id: insertedReports.length + 1, ts: new Date().toISOString(), ...row });
+            return { error: null };
+          },
+          select: () => ({
+            eq: (_col: string, val: unknown) => ({
+              ilike: (_sCol: string, pattern: string) => ({
+                limit: async () => {
+                  const prefix = pattern.replace(/%$/, '').toLowerCase();
+                  return {
+                    data: insertedReports.filter(
+                      (r) => r.kind === val && String(r.summary || '').toLowerCase().startsWith(prefix)
+                    ),
+                    error: null,
+                  };
+                },
+              }),
+              order: () => ({
+                limit: async () => ({
+                  data: insertedReports.filter((r) => r.kind === val),
+                  error: null,
+                }),
+              }),
+            }),
+            in: () => ({
+              order: () => ({
+                limit: async () => ({ data: [...insertedReports], error: null }),
+              }),
+            }),
+          }),
+          update: (updates: Record<string, unknown>) => ({
+            eq: (col1: string, val1: unknown) => {
+              const chain = {
+                eq: (col2: string, val2: unknown) => ({
+                  select: async () => {
+                    const matched = insertedReports.filter((r) => r[col1] === val1 && r[col2] === val2);
+                    for (const row of matched) Object.assign(row, updates);
+                    return { data: matched.map((m) => ({ id: m.id })), error: null };
+                  },
+                }),
+                then: (resolve: (v: { error: null }) => void) => {
+                  for (const row of insertedReports) {
+                    if (row[col1] === val1) Object.assign(row, updates);
+                  }
+                  resolve({ error: null });
+                },
+              };
+              return chain;
+            },
+          }),
+        };
+      }
+
+      if (table === 'support_tickets') {
+        return {
+          select: () => ({
+            eq: (_c: string, id: string) => ({
+              maybeSingle: async () => ({
+                data: {
+                  id,
+                  name: 'Rohan',
+                  email: 'rohan@example.com',
+                  subject: 'Size guide question',
+                  order_id: 'ord_1234',
+                },
+                error: null,
+              }),
+            }),
+          }),
+          update: () => ({ eq: async () => ({ error: null }) }),
+        };
+      }
+
+      if (table === 'orders') {
+        return {
+          select: () => ({
+            eq: (_c: string, id: string) => ({
+              maybeSingle: async () => ({
+                data: {
+                  id,
+                  shipping_name: 'Rohan',
+                  total_amount: 1349,
+                  payment_method: 'prepaid',
+                  status: 'paid',
+                  items: [{ title: 'Unisex Heavyweight Hoodie', qty: 1 }],
+                },
+                error: null,
+              }),
+            }),
+            order: () => ({
+              limit: async () => ({ data: [], error: null }),
+            }),
+          }),
+        };
+      }
+
+      return {
+        select: () => ({
+          order: () => ({ limit: async () => ({ data: [], error: null }) }),
+          limit: async () => ({ data: [], error: null }),
+        }),
+      };
+    },
+  };
+}
+
+vi.mock('@/lib/supabase-server', () => ({
+  getServiceSupabase: () => createMockSupabase(),
+  requireServiceSupabase: () => createMockSupabase(),
+}));
+
+import { POST as telemetryPost } from '@/app/api/telemetry/collect/route';
+import { GET as mcpGet, POST as mcpPost } from '@/app/api/mcp/route';
+import { executeApprovedAction } from '@/lib/agent/control-plane';
+
+describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
+  beforeEach(() => {
+    insertedReports.length = 0;
+    insertedAnalytics.length = 0;
+    vi.stubEnv('ADMIN_SECRET', 'hermes_test_secret_12345');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('ingests privacy-safe live visitor events via /api/telemetry/collect and rejects bad payloads gracefully', async () => {
+    const reqOk = new NextRequest('https://www.rareember.shop/api/telemetry/collect', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-vercel-ip-city': 'Bengaluru',
+        'x-vercel-ip-country': 'IN',
+        'user-agent': 'Mozilla/5.0 (Linux; Android 14)',
+      },
+      body: JSON.stringify({
+        type: 'view_item',
+        sessionId: 're_test_sid_1',
+        path: '/product/unisex-heavyweight-hoodie-chrome-lotus-32585570',
+        productId: '32585570',
+        referrer: 'https://www.instagram.com/',
+        meta: { title: 'Chrome Lotus', value: 1349 },
+      }),
+    });
+    const resOk = await telemetryPost(reqOk);
+    expect(resOk.status).toBe(204);
+    expect(insertedAnalytics).toHaveLength(1);
+    expect(insertedAnalytics[0]).toMatchObject({
+      type: 'view_item',
+      session_id: 're_test_sid_1',
+      product_id: '32585570',
+      meta: expect.objectContaining({ d: 'mobile', city: 'Bengaluru', country: 'IN', value: 1349 }),
+    });
+
+    const reqBad = new NextRequest('https://www.rareember.shop/api/telemetry/collect', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ type: 'drop_database' }),
+    });
+    const resBad = await telemetryPost(reqBad);
+    expect(resBad.status).toBe(204);
+    expect(insertedAnalytics).toHaveLength(1);
+  });
+
+  it('enforces Bearer auth on /api/mcp and lists all business tools', async () => {
+    const unauth = await mcpGet(new NextRequest('https://www.rareember.shop/api/mcp'));
+    expect(unauth.status).toBe(401);
+
+    const authedGet = await mcpGet(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        headers: { Authorization: 'Bearer hermes_test_secret_12345' },
+      })
+    );
+    expect(authedGet.status).toBe(200);
+    const meta = await authedGet.json();
+    expect(meta.toolCount).toBe(19);
+
+    const listRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+      })
+    );
+    const listJson = await listRes.json();
+    const names = listJson.result.tools.map((t: { name: string }) => t.name);
+    expect(names).toContain('get_realtime_visitors');
+    expect(names).toContain('send_support_reply');
+    expect(names).toContain('approve_and_execute');
+  });
+
+  it('returns live visitors safely and blocks unapproved important mutations behind APR-... gate', async () => {
+    insertedAnalytics.push({
+      type: 'page_view',
+      session_id: 're_live_1',
+      path: '/shop',
+      referrer: 'https://l.instagram.com/',
+      product_id: null,
+      meta: { d: 'mobile', city: 'Mumbai', country: 'IN' },
+    });
+
+    const visRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 2,
+          method: 'tools/call',
+          params: { name: 'get_realtime_visitors', arguments: { minutes: 30 } },
+        }),
+      })
+    );
+    const visPayload = JSON.parse((await visRes.json()).result.content[0].text);
+    expect(visPayload.ok).toBe(true);
+    expect(visPayload.activeVisitorsLast5m).toBe(1);
+    expect(visPayload.liveSessions[0].referrerSource).toBe('Instagram');
+
+    // Important mutation: must stage APR-... preview and NOT execute immediately
+    const replyRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 3,
+          method: 'tools/call',
+          params: {
+            name: 'send_support_reply',
+            arguments: { ticketId: 'RE-TKT-111', message: 'Hi Rohan, size L fits chest 44 inches comfortably.' },
+          },
+        }),
+      })
+    );
+    const stagePayload = JSON.parse((await replyRes.json()).result.content[0].text);
+    expect(stagePayload.ok).toBe(true);
+    expect(stagePayload.status).toBe('APPROVAL_REQUIRED');
+    expect(stagePayload.approvalId).toMatch(/^APR-[A-Z0-9]{6}$/);
+    expect(insertedReports).toHaveLength(1);
+
+    // Must refuse execution if founderApproved !== true
+    const deniedExec = await executeApprovedAction({
+      approvalId: stagePayload.approvalId,
+      founderApproved: false,
+    });
+    expect(deniedExec.ok).toBe(false);
+    expect(deniedExec.error).toContain('founderApproved: true');
+
+    // Blocks AGENTS.md banned 180 GSM / blank activation even before staging
+    const badProdRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 4,
+          method: 'tools/call',
+          params: {
+            name: 'update_product',
+            arguments: { productId: 'qikink-t-shirts-mens-classic-crew-t-shirt-uc01', active: true },
+          },
+        }),
+      })
+    );
+    const badProdPayload = JSON.parse((await badProdRes.json()).result.content[0].text);
+    expect(badProdPayload.ok).toBe(false);
+    expect(badProdPayload.error).toContain('AGENTS.md');
+  });
+
+  it('executes staged action once when founderApproved=true and blocks replay', async () => {
+    const stageRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 5,
+          method: 'tools/call',
+          params: { name: 'run_daily_retention', arguments: {} },
+        }),
+      })
+    );
+    const staged = JSON.parse((await stageRes.json()).result.content[0].text);
+    expect(staged.status).toBe('APPROVAL_REQUIRED');
+
+    const execRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 6,
+          method: 'tools/call',
+          params: {
+            name: 'approve_and_execute',
+            arguments: { approvalId: staged.approvalId, founderApproved: true },
+          },
+        }),
+      })
+    );
+    const execPayload = JSON.parse((await execRes.json()).result.content[0].text);
+    expect(execPayload.ok).toBe(true);
+    expect(execPayload.action).toBe('run_daily_retention');
+    expect(execPayload.result.voucherReminders).toEqual({ sent: 0, checked: 2 });
+
+    // Replay attempt must fail
+    const replay = await executeApprovedAction({
+      approvalId: staged.approvalId,
+      founderApproved: true,
+    });
+    expect(replay.ok).toBe(false);
+  });
+});

@@ -30,6 +30,65 @@ export function resolveSafeGaMeasurementId(raw?: string | null): string | null {
   return /^G-[A-Z0-9]{6,16}$/i.test(trimmed) ? trimmed : null;
 }
 
+function getAnonymousSessionId(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const key = 're_sid';
+    const existing = window.sessionStorage?.getItem(key);
+    if (existing) return existing.slice(0, 64);
+    const created = `re_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    window.sessionStorage?.setItem(key, created);
+    return created;
+  } catch {
+    return null;
+  }
+}
+
+export function sendFirstPartyTelemetry(event: {
+  type: 'page_view' | 'view_item' | 'add_to_cart' | 'begin_checkout' | 'add_shipping_info' | 'purchase' | 'session_ping';
+  path?: string;
+  productId?: string;
+  title?: string;
+  value?: number;
+}) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  try {
+    const path = event.path || window.location?.pathname || '/';
+    if (path.startsWith('/admin')) return;
+    const payload = JSON.stringify({
+      type: event.type,
+      sessionId: getAnonymousSessionId(),
+      path: path.slice(0, 300),
+      referrer: (document.referrer || '').slice(0, 700),
+      productId: event.productId ? String(event.productId).slice(0, 200) : undefined,
+      meta: {
+        title: event.title ? String(event.title).slice(0, 120) : undefined,
+        value: typeof event.value === 'number' && Number.isFinite(event.value) ? Math.round(event.value) : undefined,
+      },
+    });
+    if (payload.length > 1500) return;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+      const blob = new Blob([payload], { type: 'application/json' });
+      if (navigator.sendBeacon('/api/telemetry/collect', blob)) return;
+    }
+    if (typeof fetch === 'function') {
+      void fetch('/api/telemetry/collect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => undefined);
+    }
+  } catch {
+    // Non-blocking telemetry
+  }
+}
+
+export function trackSessionPing(pathname: string) {
+  sendFirstPartyTelemetry({ type: 'session_ping', path: pathname });
+}
+
 function sendGtagEvent(eventName: string, params: Record<string, unknown>) {
   if (typeof window === 'undefined') return;
   // Let GTM route dataLayer events when a GTM container is explicitly configured
@@ -165,6 +224,12 @@ export function trackPageView(pathname: string, title?: string) {
     page_location: pageLocation,
   });
 
+  sendFirstPartyTelemetry({
+    type: 'page_view',
+    path: pathname,
+    title: pageTitle,
+  });
+
   trackMetaPixel('PageView', {}, eventId);
 
   logTelemetry('page_view', eventId, { pathname, title });
@@ -192,6 +257,13 @@ export function trackViewItem(item: EcomItem, currency = 'INR') {
   });
 
   sendGtagEvent('view_item', ecommerce);
+
+  sendFirstPartyTelemetry({
+    type: 'view_item',
+    productId: item.id,
+    title: item.title,
+    value: ecommerce.value,
+  });
 
   trackMetaPixel(
     'ViewContent',
@@ -232,6 +304,13 @@ export function trackAddToCart(item: EcomItem, currency = 'INR') {
 
   sendGtagEvent('add_to_cart', ecommerce);
 
+  sendFirstPartyTelemetry({
+    type: 'add_to_cart',
+    productId: item.id,
+    title: item.title,
+    value: totalValue,
+  });
+
   trackMetaPixel(
     'AddToCart',
     {
@@ -271,6 +350,13 @@ export function trackBeginCheckout(items: EcomItem[], value: number, currency = 
 
   sendGtagEvent('begin_checkout', ecommerce);
 
+  sendFirstPartyTelemetry({
+    type: 'begin_checkout',
+    path: '/checkout',
+    productId: items[0]?.id,
+    value,
+  });
+
   trackMetaPixel(
     'InitiateCheckout',
     {
@@ -308,6 +394,13 @@ export function trackAddShippingInfo(items: EcomItem[], value: number, shippingT
   });
 
   sendGtagEvent('add_shipping_info', ecommerce);
+
+  sendFirstPartyTelemetry({
+    type: 'add_shipping_info',
+    path: '/checkout',
+    productId: items[0]?.id,
+    value,
+  });
 
   trackMetaPixel(
     'AddShippingInfo',
@@ -349,6 +442,14 @@ export function trackPurchase(payload: PurchasePayload) {
   });
 
   sendGtagEvent('purchase', ecommerce);
+
+  sendFirstPartyTelemetry({
+    type: 'purchase',
+    path: '/success',
+    productId: payload.items[0]?.id,
+    title: payload.transactionId,
+    value: payload.value,
+  });
 
   trackMetaPixel(
     'Purchase',

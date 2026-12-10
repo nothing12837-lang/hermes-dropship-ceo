@@ -3,7 +3,7 @@
 import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Script from 'next/script';
-import { trackPageView, resolveSafeGaMeasurementId } from '@/lib/telemetry/dataLayer';
+import { trackPageView, trackSessionPing, resolveSafeGaMeasurementId } from '@/lib/telemetry/dataLayer';
 
 function TelemetryNavigationTracker() {
   const pathname = usePathname();
@@ -15,6 +15,18 @@ function TelemetryNavigationTracker() {
       trackPageView(url);
     }
   }, [pathname, searchParams]);
+
+  useEffect(() => {
+    if (!pathname || pathname.startsWith('/admin')) return;
+    let count = 0;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible' && count < 5) {
+        count += 1;
+        trackSessionPing(pathname);
+      }
+    }, 45_000);
+    return () => window.clearInterval(timer);
+  }, [pathname]);
 
   return null;
 }

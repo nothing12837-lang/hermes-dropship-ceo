@@ -63,8 +63,29 @@ export function middleware(req: NextRequest) {
     return res;
   }
 
-  // Newsletter + checkout abuse guard (stricter bucket)
-  if (req.nextUrl.pathname.startsWith('/api/')) {
+  // Newsletter + checkout abuse guard (separate generous bucket for telemetry beacons & authed MCP/admin calls)
+  if (req.nextUrl.pathname === '/api/telemetry/collect') {
+    const key = `telemetry:${ip}`;
+    const now = Date.now();
+    const hits = (buckets.get(key) || []).filter(t => now - t < WINDOW_MS);
+    hits.push(now);
+    buckets.set(key, hits);
+    if (hits.length > 120) {
+      return new NextResponse(null, { status: 204 });
+    }
+  } else if (req.nextUrl.pathname === '/api/mcp' || req.nextUrl.pathname.startsWith('/api/admin/')) {
+    const key = `ops:${ip}`;
+    const now = Date.now();
+    const hits = (buckets.get(key) || []).filter(t => now - t < WINDOW_MS);
+    hits.push(now);
+    buckets.set(key, hits);
+    if (hits.length > 90) {
+      return NextResponse.json(
+        { ok: false, error: 'Too many requests' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+  } else if (req.nextUrl.pathname.startsWith('/api/')) {
     const key = `api:${ip}`;
     const now = Date.now();
     const hits = (buckets.get(key) || []).filter(t => now - t < WINDOW_MS);

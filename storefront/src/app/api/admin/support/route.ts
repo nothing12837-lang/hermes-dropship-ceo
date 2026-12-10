@@ -3,6 +3,7 @@ import { isAdmin } from '@/lib/security/auth';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
 import { getServiceSupabase } from '@/lib/supabase-server';
+import { sendSupportReplyEmail } from '@/lib/notifications/email';
 
 export const runtime = 'nodejs';
 
@@ -76,12 +77,94 @@ export async function PATCH(req: NextRequest) {
 
     const { error } = await supabase.from(table).update(updates).eq(idColumn, id);
     if (error) {
+      // Fallback if optional `notes` column is absent in an older schema migration
+      if (notes && /notes/i.test(error.message)) {
+        delete updates.notes;
+        const retry = await supabase.from(table).update(updates).eq(idColumn, id);
+        if (!retry.error) return NextResponse.json({ ok: true, id, status });
+      }
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
     return NextResponse.json({ ok: true, id, status });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || 'Update failed' }, { status: 500 });
+  }
+}
+
+/**
+ * POST /api/admin/support
+ * Send a support reply email to a customer via Resend and update the ticket status.
+ */
+export async function POST(req: NextRequest) {
+  const rl = checkRateLimit(`admin:support:post:${clientIp(req.headers)}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
+  if (!isAdmin(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const supabase = getServiceSupabase();
+  if (!supabase) {
+    return NextResponse.json({ error: 'Database service unavailable' }, { status: 503 });
+  }
+
+  try {
+    const body = await req.json();
+    const ticketId = String(body.ticketId || '').trim();
+    const message = String(body.message || '').trim();
+    const markResolved = body.markResolved !== false;
+
+    if (!message || message.length < 3) {
+      return NextResponse.json({ error: 'Reply message is required' }, { status: 400 });
+    }
+
+    let ticket: Record<string, any> | null = null;
+    if (ticketId) {
+      const { data } = await supabase.from('support_tickets').select('*').eq('id', ticketId).maybeSingle();
+      ticket = data;
+    }
+
+    const toEmail = String(body.toEmail || ticket?.email || '').trim();
+    if (!toEmail || !toEmail.includes('@') || toEmail === 'callback@rareember.shop') {
+      return NextResponse.json({ error: 'Valid customer recipient email is required (callbacks must be answered by phone/WhatsApp)' }, { status: 400 });
+    }
+
+    const subject = String(body.subject || ticket?.subject || 'Update on your Rare Ember request').trim();
+    const customerName = String(body.customerName || ticket?.name || 'Valued Collector').trim();
+    const orderId = body.orderId ? String(body.orderId).trim() : (ticket?.order_id ? String(ticket.order_id) : null);
+
+    const emailRes = await sendSupportReplyEmail({
+      ticketId: ticketId || 'CARE-DESK',
+      toEmail,
+      customerName,
+      subject,
+      message,
+      orderId,
+    });
+
+    if (!emailRes.ok) {
+      return NextResponse.json({ ok: false, error: emailRes.error || 'Email delivery failed' }, { status: 502 });
+    }
+
+    if (ticketId && ticket) {
+      const nextStatus = markResolved ? 'resolved' : 'in_progress';
+      await supabase
+        .from('support_tickets')
+        .update({ status: nextStatus, updated_at: new Date().toISOString() })
+        .eq('id', ticketId);
+    }
+
+    return NextResponse.json({
+      ok: true,
+      ticketId: ticketId || null,
+      toEmail,
+      status: markResolved ? 'resolved' : 'in_progress',
+      emailSent: true,
+    });
+  } catch (err: any) {
+    return NextResponse.json({ error: err?.message || 'Failed to send support reply' }, { status: 500 });
   }
 }
 

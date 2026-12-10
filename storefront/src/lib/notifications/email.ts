@@ -1027,3 +1027,81 @@ export async function sendVoucherReminderEmail(
     html,
   });
 }
+
+function escapeEmailHtml(input: string): string {
+  return String(input || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * 5. Support Ticket Founder / Hermes Agent Reply Email (Resend)
+ */
+export async function sendSupportReplyEmail(payload: {
+  ticketId: string;
+  toEmail: string;
+  customerName?: string | null;
+  subject: string;
+  message: string;
+  orderId?: string | null;
+}): Promise<{ ok: boolean; error?: string }> {
+  const cfg = getResendConfig();
+  if (!cfg) return { ok: false, error: 'RESEND_API_KEY not configured' };
+
+  const safeName = escapeEmailHtml(payload.customerName || 'Valued Collector');
+  const safeTicket = escapeEmailHtml(payload.ticketId);
+  const safeSubject = escapeEmailHtml(payload.subject.replace(/[\r\n]+/g, ' ').trim());
+  const safeMessageHtml = escapeEmailHtml(payload.message).replace(/\r?\n/g, '<br/>');
+  const safeOrder = payload.orderId ? escapeEmailHtml(payload.orderId) : '';
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Re: ${safeSubject} — Rare Ember</title>
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0D0D0F; margin: 0; padding: 36px 16px; color: #FFFFFF;">
+        <div style="max-width: 560px; margin: 0 auto; background: #16161A; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); padding: 36px 28px;">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFFFF;">
+              RARE EMBER<span style="color: #FF4D24;">.</span>
+            </div>
+            <div style="font-size: 10px; letter-spacing: 0.14em; color: #A1A1AA; text-transform: uppercase; margin-top: 4px;">
+              Care Desk Update • Ticket ${safeTicket}${safeOrder ? ` • Order #${safeOrder}` : ''}
+            </div>
+          </div>
+
+          <p style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin: 0 0 14px;">Hi ${safeName},</p>
+
+          <div style="font-size: 14px; color: #E5E7EB; line-height: 1.65; background: rgba(255,255,255,0.03); border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;">
+            ${safeMessageHtml}
+          </div>
+
+          <div style="text-align: center; margin-bottom: 24px;">
+            <a href="https://www.rareember.shop/track" style="display: inline-block; padding: 12px 26px; background: #FF4D24; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 12px; border-radius: 10px; letter-spacing: 0.05em; text-transform: uppercase;">
+              Track Order / Visit Care Desk
+            </a>
+          </div>
+
+          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; text-align: center; font-size: 11px; color: #71717A; line-height: 1.6;">
+            Reply directly to this email (<strong style="color:#D4D4D8;">support@rareember.shop</strong>) or WhatsApp <strong style="color:#D4D4D8;">+91 91182 11860</strong>.<br/>
+            Rare Ember Atelier • Bengaluru, India
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+
+  return await sendEmailWithFallback({
+    apiKey: cfg.apiKey,
+    fromEmail: cfg.fromEmail,
+    toEmail: payload.toEmail.trim(),
+    subjectLine: `[Ticket ${payload.ticketId}] ${payload.subject.replace(/[\r\n]+/g, ' ').trim()} — Rare Ember`,
+    html,
+  });
+}
