@@ -30,19 +30,29 @@ function getTelegramConfig(): { token: string; chatId: string } | null {
   return { token, chatId };
 }
 
-async function sendTelegramMessage(token: string, chatId: string, rawText: string, disablePreview = false): Promise<boolean> {
+async function sendTelegramMessage(
+  token: string,
+  chatId: string,
+  rawText: string,
+  disablePreview = false,
+  inlineKeyboard?: Array<Array<{ text: string; callback_data: string }>>
+): Promise<boolean> {
   // Truncate to Telegram's 4096 character limit
   const text = rawText.length > 4000 ? `${rawText.slice(0, 3990)}…\n[truncated]` : rawText;
   try {
+    const payload: Record<string, unknown> = {
+      chat_id: chatId,
+      text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: disablePreview,
+    };
+    if (inlineKeyboard && inlineKeyboard.length > 0) {
+      payload.reply_markup = { inline_keyboard: inlineKeyboard };
+    }
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: disablePreview,
-      }),
+      body: JSON.stringify(payload),
     });
     if (!res.ok) {
       const err = await res.text();
@@ -429,8 +439,12 @@ export async function notifyTelegramOtp(params: {
 }
 
 /** Sends a founder operational / approval-gate Telegram message when configured. */
-export async function sendFounderTelegramAlert(htmlText: string, disablePreview = true): Promise<boolean> {
+export async function sendFounderTelegramAlert(
+  htmlText: string,
+  disablePreview = true,
+  inlineKeyboard?: Array<Array<{ text: string; callback_data: string }>>
+): Promise<boolean> {
   const cfg = getTelegramConfig();
   if (!cfg) return false;
-  return await sendTelegramMessage(cfg.token, cfg.chatId, htmlText, disablePreview);
+  return await sendTelegramMessage(cfg.token, cfg.chatId, htmlText, disablePreview, inlineKeyboard);
 }

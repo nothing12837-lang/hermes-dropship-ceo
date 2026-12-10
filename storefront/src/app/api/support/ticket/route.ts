@@ -4,6 +4,7 @@ import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp, normalizeEmail } from '@/lib/security/validation';
 import { notifyTelegramSupportTicket } from '@/lib/notifications/telegram';
 import { sendSupportTicketConfirmationEmail } from '@/lib/notifications/email';
+import { autoStageSupportTicketReply } from '@/lib/agent/auto-triage';
 
 export const runtime = 'nodejs';
 
@@ -112,6 +113,25 @@ export async function POST(req: NextRequest) {
       console.warn('[Support Ticket] Confirmation email warning:', emailErr);
     }
 
+    // 4. Auto-draft support reply & stage APR-XXXXXX founder approval
+    let approvalId: string | undefined;
+    try {
+      const auto = await autoStageSupportTicketReply({
+        ticketId,
+        name,
+        email,
+        category,
+        subject,
+        message,
+        orderId: orderId || null,
+      });
+      if (auto?.staged?.ok && auto.staged.approvalId) {
+        approvalId = auto.staged.approvalId;
+      }
+    } catch (triageErr) {
+      console.warn('[Support Ticket] Auto-triage staging warning:', triageErr);
+    }
+
     if (!dbSaved && !alertSent) {
       return NextResponse.json(
         { error: 'Unable to register support ticket at this time. Please WhatsApp us directly.' },
@@ -122,6 +142,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       ticketId,
+      approvalId,
       sla: '12 Hours Guarantee',
       message: 'Your ticket has been officially registered with our founder desk. We will reply to your email and phone within 12 hours.',
       createdAt: new Date().toISOString(),

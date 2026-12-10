@@ -166,7 +166,9 @@ vi.mock('@/lib/supabase-server', () => ({
 
 import { POST as telemetryPost } from '@/app/api/telemetry/collect/route';
 import { GET as mcpGet, POST as mcpPost } from '@/app/api/mcp/route';
+import { POST as telegramWebhookPost } from '@/app/api/telegram/webhook/route';
 import { executeApprovedAction } from '@/lib/agent/control-plane';
+import { autoStageSupportTicketReply } from '@/lib/agent/auto-triage';
 
 describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
   beforeEach(() => {
@@ -382,5 +384,59 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
       founderApproved: true,
     });
     expect(replay.ok).toBe(false);
+  });
+
+  it('auto-drafts order-aware support reply and stages APR-... approval cleanly', async () => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    const res = await autoStageSupportTicketReply({
+      ticketId: 'RE-TKT-555',
+      name: 'Rohan Sharma',
+      email: 'rohan@example.com',
+      category: 'Product Sizing & Fit Inquiry',
+      subject: 'Exchange L to XL',
+      message: 'Need help exchanging my hoodie size',
+      orderId: 'ord_1234',
+    });
+    expect(res).not.toBeNull();
+    expect(res!.staged.ok).toBe(true);
+    expect(res!.staged.status).toBe('APPROVAL_REQUIRED');
+    expect(res!.draft).toContain('Rohan');
+    expect(res!.draft).toContain('ord_1234');
+  });
+
+  it('guards Telegram approval webhook with secret token and allowed user IDs', async () => {
+    vi.stubEnv('TELEGRAM_WEBHOOK_SECRET', 'tg_secret_test');
+    vi.stubEnv('TELEGRAM_ALLOWED_USERS', '5238068527');
+
+    const badReq = new NextRequest('https://www.rareember.shop/api/telegram/webhook', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: { from: { id: 5238068527 }, chat: { id: 5238068527 }, text: '/status' } }),
+    });
+    const badRes = await telegramWebhookPost(badReq);
+    expect(badRes.status).toBe(401);
+
+    const intruderReq = new NextRequest('https://www.rareember.shop/api/telegram/webhook', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-telegram-bot-api-secret-token': 'tg_secret_test',
+      },
+      body: JSON.stringify({ message: { from: { id: 99999999 }, chat: { id: 99999999 }, text: '/status' } }),
+    });
+    const intruderRes = await telegramWebhookPost(intruderReq);
+    expect((await intruderRes.json()).ignored).toBe('unauthorized');
+
+    const okReq = new NextRequest('https://www.rareember.shop/api/telegram/webhook', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-telegram-bot-api-secret-token': 'tg_secret_test',
+      },
+      body: JSON.stringify({ message: { from: { id: 5238068527 }, chat: { id: 5238068527 }, text: '/approvals' } }),
+    });
+    const okRes = await telegramWebhookPost(okReq);
+    expect(okRes.status).toBe(200);
+    expect((await okRes.json()).ok).toBe(true);
   });
 });

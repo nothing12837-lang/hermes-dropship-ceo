@@ -6,6 +6,7 @@ import { sendReturnClaimConfirmationEmail } from '@/lib/notifications/email';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
 import { generateSignedStoreCredit } from '@/lib/store-credit';
+import { autoStageReturnClaimAction } from '@/lib/agent/auto-triage';
 
 export const runtime = 'nodejs';
 
@@ -341,6 +342,15 @@ export async function POST(req: NextRequest) {
         isPendingPickup: true,
       }).catch((e) => console.error('[Returns] Email dispatch failed:', e));
     }
+
+    // 9. Auto-stage approval-gated action for Hermes / founder confirmation
+    await autoStageReturnClaimAction({
+      claimId,
+      orderId: order.id,
+      preference,
+      isStoreCredit,
+      reason,
+    }).catch((e) => console.warn('[Returns] Auto-stage warning:', e));
 
     return NextResponse.json({
       success: true,

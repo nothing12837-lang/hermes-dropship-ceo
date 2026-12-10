@@ -615,16 +615,36 @@ export async function stageImportantAction(
     return { ok: false, error: `Failed to stage approval request: ${error.message}` };
   }
 
-  void sendFounderTelegramAlert(
+  const draftLine =
+    action === 'send_support_reply' && typeof args.message === 'string'
+      ? `\n\n✉️ <b>Draft Reply:</b>\n<blockquote>${escapeHtml(args.message.slice(0, 600))}</blockquote>`
+      : '';
+
+  const inlineKeyboard =
+    process.env.TELEGRAM_WEBHOOK_ENABLED === 'true'
+      ? [
+          [
+            { text: `✅ Approve ${approvalId}`, callback_data: `apr:approve:${approvalId}` },
+            { text: `❌ Reject`, callback_data: `apr:reject:${approvalId}` },
+          ],
+        ]
+      : undefined;
+
+  await sendFounderTelegramAlert(
     [
       `🛡️ <b>APPROVAL NEEDED (${escapeHtml(approvalId)})</b>`,
       `<b>Action:</b> <code>${escapeHtml(action)}</code>`,
       `<b>Summary:</b> ${escapeHtml(preview)}`,
       `<b>Source:</b> ${escapeHtml(requestedBy)}`,
+      draftLine,
       ``,
-      `<i>Reply "approve ${escapeHtml(approvalId)}" to Hermes on your phone to execute (expires in 30 mins).</i>`,
-    ].join('\n')
-  );
+      `<i>Reply "approve ${escapeHtml(approvalId)}" in Hermes on your phone${process.env.TELEGRAM_WEBHOOK_ENABLED === 'true' ? ' or tap below' : ''} to execute (30m expiry).</i>`,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    true,
+    inlineKeyboard
+  ).catch(() => false);
 
   return {
     ok: true,
@@ -854,13 +874,13 @@ export async function executeApprovedAction(params: {
     })
     .eq('id', row.id);
 
-  void sendFounderTelegramAlert(
+  await sendFounderTelegramAlert(
     [
       `${finalOk ? '✅' : '❌'} <b>APPROVAL ${finalOk ? 'EXECUTED' : 'FAILED'} (${escapeHtml(approvalId)})</b>`,
       `<b>Action:</b> <code>${escapeHtml(body.action)}</code>`,
       `<b>Actor:</b> ${escapeHtml(actor)}`,
     ].join('\n')
-  );
+  ).catch(() => false);
 
   return {
     ok: finalOk,

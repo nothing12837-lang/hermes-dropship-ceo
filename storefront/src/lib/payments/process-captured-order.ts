@@ -2,6 +2,7 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import { fulfillQikinkOrder, isTestOrder } from '@/lib/fulfillment/qikink';
 import { notifyTelegramOrder } from '@/lib/notifications/telegram';
 import { sendOrderConfirmationEmail } from '@/lib/notifications/email';
+import { autoHandleOrderLifecycleForHermes } from '@/lib/agent/auto-triage';
 
 export interface ProcessCapturedOrderResult {
   found: boolean;
@@ -209,6 +210,18 @@ export async function processCapturedRazorpayOrder(params: {
   } catch (err) {
     console.error('[Razorpay Capture] Auto-fulfillment error:', err instanceof Error ? err.message : err);
     fulfilled = { ok: false, reason: 'Fulfillment queued for retry worker' };
+  }
+
+  if (justPaid) {
+    await autoHandleOrderLifecycleForHermes({
+      orderId: order.id,
+      totalAmount: Number(order.total_amount || 0),
+      paymentMethod: order.payment_method === 'partial_cod' ? 'partial_cod' : 'prepaid',
+      fulfilledOk: fulfilled.ok,
+      cjOrderId: fulfilled.cjOrderId,
+      reason: fulfilled.reason,
+      isTest: isTestOrder(order),
+    }).catch(() => undefined);
   }
 
   return {
