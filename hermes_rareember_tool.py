@@ -40,7 +40,8 @@ def _load_env():
 
 _load_env()
 
-SITE_URL = (os.environ.get("RAREEMBER_URL") or os.environ.get("SITE_URL") or "https://www.rareember.shop").strip().rstrip("/")
+_raw_site_url = (os.environ.get("RAREEMBER_URL") or os.environ.get("SITE_URL") or "https://www.rareember.shop").strip().rstrip("/")
+SITE_URL = "https://www.rareember.shop" if _raw_site_url == "https://rareember.shop" else _raw_site_url
 ADMIN_SECRET = os.environ.get("ADMIN_SECRET", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_ALLOWED_USERS", "").split(",")[0].strip()
