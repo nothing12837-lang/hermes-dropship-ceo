@@ -396,21 +396,23 @@ export default function InvoiceClient() {
             <div className="sm:text-right shrink-0">
               <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200 text-xs font-mono space-y-1">
                 <div>
-                  <span className="text-neutral-500">Invoice No:</span>{' '}
+                  <span className="text-neutral-500">{gstRegistered ? 'Invoice No:' : 'Receipt No:'}</span>{' '}
                   <strong className="text-neutral-950 font-bold">{invoiceNo}</strong>
                 </div>
                 <div>
-                  <span className="text-neutral-500">Invoice Date:</span>{' '}
+                  <span className="text-neutral-500">{gstRegistered ? 'Invoice Date:' : 'Receipt Date:'}</span>{' '}
                   <strong>{order?.created_at ? new Date(order.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
                 </div>
                 <div>
                   <span className="text-neutral-500">Order Ref:</span>{' '}
                   <strong>#{shortId}</strong>
                 </div>
-                <div>
-                  <span className="text-neutral-500">Reverse Charge:</span>{' '}
-                  <strong>No (B2C)</strong>
-                </div>
+                {gstRegistered && (
+                  <div>
+                    <span className="text-neutral-500">Reverse Charge:</span>{' '}
+                    <strong>No (B2C)</strong>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -471,7 +473,7 @@ export default function InvoiceClient() {
                 <tr className="border-b-2 border-neutral-900 text-[10px] font-black uppercase tracking-wider text-neutral-600 font-mono">
                   <th className="py-2.5 px-2">#</th>
                   <th className="py-2.5 px-2">Item Description &amp; Specifications</th>
-                  <th className="py-2.5 px-2 text-center">HSN</th>
+                  {gstRegistered && <th className="py-2.5 px-2 text-center">HSN</th>}
                   <th className="py-2.5 px-2 text-center">Qty</th>
                   <th className="py-2.5 px-2 text-right">Unit Rate (₹)</th>
                   {gstRegistered && (
@@ -515,7 +517,7 @@ export default function InvoiceClient() {
                           ].filter(Boolean).join(' • ')}
                         </p>
                       </td>
-                      <td className="py-3 px-2 text-center font-mono text-neutral-600">6109</td>
+                      {gstRegistered && <td className="py-3 px-2 text-center font-mono text-neutral-600">6109</td>}
                       <td className="py-3 px-2 text-center font-bold text-neutral-900">{itemQty}</td>
                       <td className="py-3 px-2 text-right font-mono text-neutral-600">₹{gstRegistered ? itemTaxable : itemPrice}</td>
                       {gstRegistered && (
@@ -536,7 +538,7 @@ export default function InvoiceClient() {
                       <p className="font-bold text-neutral-900">Cash on Delivery (COD) Doorstep Handling</p>
                       <p className="text-[10px] text-neutral-500 font-mono">Courier Cash Collection &amp; Verification</p>
                     </td>
-                    <td className="py-2.5 px-2 text-center font-mono text-neutral-600">6109</td>
+                    {gstRegistered && <td className="py-2.5 px-2 text-center font-mono text-neutral-600">6109</td>}
                     <td className="py-2.5 px-2 text-center font-bold text-neutral-900">1</td>
                     <td className="py-2.5 px-2 text-right font-mono text-emerald-700 font-bold">FREE</td>
                     {gstRegistered && (

@@ -559,7 +559,7 @@ function SuccessInner() {
                 Original for Recipient
               </span>
               <p className="text-xs font-mono font-bold text-neutral-900 mt-2">
-                Invoice No: INV-RE-{passId}
+                {gstRegistered ? 'Invoice No:' : 'Receipt No:'} INV-RE-{passId}
               </p>
               <p className="text-[11px] text-neutral-500">
                 Date: {currentDateStr}
@@ -612,7 +612,7 @@ function SuccessInner() {
                 <tr className="border-b-2 border-neutral-900 text-[10px] uppercase font-black tracking-wider text-neutral-600">
                   <th className="py-2.5">#</th>
                   <th className="py-2.5">Item Description</th>
-                  <th className="py-2.5 text-center">HSN</th>
+                  {gstRegistered && <th className="py-2.5 text-center">HSN</th>}
                   <th className="py-2.5 text-center">Qty</th>
                   <th className="py-2.5 text-right">Unit Rate</th>
                   <th className="py-2.5 text-right">Amount</th>
@@ -624,7 +624,7 @@ function SuccessInner() {
                   <td className="py-3 font-bold text-neutral-900">
                     Rare Ember Curated Garment Drop (Limited Edition Drop)
                   </td>
-                  <td className="py-3 text-center font-mono text-neutral-500">6109</td>
+                  {gstRegistered && <td className="py-3 text-center font-mono text-neutral-500">6109</td>}
                   <td className="py-3 text-center font-bold text-neutral-900">1</td>
                   <td className="py-3 text-right text-neutral-600">₹{orderTotal}</td>
                   <td className="py-3 text-right font-extrabold text-neutral-900">₹{orderTotal}</td>

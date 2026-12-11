@@ -1013,7 +1013,7 @@ export function TrackClient() {
                       Original for Recipient
                     </span>
                     <p className="text-xs font-mono font-bold text-neutral-900 mt-2">
-                      Invoice No: INV-RE-{selectedInvoiceOrder.id.slice(0, 8).toUpperCase()}
+                      {isGstRegistered() ? 'Invoice No:' : 'Receipt No:'} INV-RE-{selectedInvoiceOrder.id.slice(0, 8).toUpperCase()}
                     </p>
                     <p className="text-[11px] text-neutral-500">
                       Date: {new Date(selectedInvoiceOrder.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
@@ -1075,7 +1075,7 @@ export function TrackClient() {
                       <tr className="border-b-2 border-neutral-900 text-[10px] uppercase font-black tracking-wider text-neutral-600">
                         <th className="py-2.5">#</th>
                         <th className="py-2.5">Item Description</th>
-                        <th className="py-2.5 text-center">HSN</th>
+                        {isGstRegistered() && <th className="py-2.5 text-center">HSN</th>}
                         <th className="py-2.5 text-center">Variant</th>
                         <th className="py-2.5 text-center">Qty</th>
                         <th className="py-2.5 text-right">Unit Rate</th>
@@ -1094,7 +1094,7 @@ export function TrackClient() {
                             <td className="py-3 font-bold text-neutral-900">
                               {displayTitle}
                             </td>
-                            <td className="py-3 text-center font-mono text-neutral-500">6109</td>
+                            {isGstRegistered() && <td className="py-3 text-center font-mono text-neutral-500">6109</td>}
                             <td className="py-3 text-center text-neutral-600">
                               {[it.size ? `Size: ${it.size}` : '', it.color ? `Color: ${it.color}` : ''].filter(Boolean).join(' / ') || 'Standard'}
                             </td>
@@ -1110,7 +1110,7 @@ export function TrackClient() {
                           <td className="py-3 font-bold text-neutral-900">
                             Cash on Delivery (COD) Express Doorstep Handling
                           </td>
-                          <td className="py-3 text-center font-mono text-neutral-500">6109</td>
+                          {isGstRegistered() && <td className="py-3 text-center font-mono text-neutral-500">6109</td>}
                           <td className="py-3 text-center text-neutral-600">Standard Air</td>
                           <td className="py-3 text-center font-bold text-neutral-900">1</td>
                           <td className="py-3 text-right text-emerald-700 font-bold">FREE</td>

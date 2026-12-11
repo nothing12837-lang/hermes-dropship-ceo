@@ -313,7 +313,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
           ${idx + 1}. ${it.title || 'Curated Garment Drop'}
           ${it.size || it.color ? `<br/><span style="font-size: 11px; color: #737373; font-weight: normal;">${[it.size ? `Size: ${it.size}` : '', it.color ? `Color: ${it.color}` : ''].filter(Boolean).join(' • ')}</span>` : ''}
         </td>
-        <td style="padding: 10px 8px; text-align: center; font-family: monospace; font-size: 12px; color: #525252;">6109</td>
+        ${gstRegistered ? `<td style="padding: 10px 8px; text-align: center; font-family: monospace; font-size: 12px; color: #525252;">6109</td>` : ''}
         <td style="padding: 10px 8px; text-align: center; color: #525252; font-size: 13px;">${it.qty || 1}</td>
         <td style="padding: 10px 8px; text-align: right; color: #525252; font-size: 13px;">₹${unitPrice}</td>
         <td style="padding: 10px 8px; text-align: right; font-weight: bold; color: #161311; font-size: 13px;">₹${itemTotal}</td>
@@ -326,7 +326,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
       <td style="padding: 10px 8px; font-weight: bold; color: #161311; font-size: 13px;">
         Courier COD Doorstep Handling (Waived 100%)
       </td>
-      <td style="padding: 10px 8px; text-align: center; font-family: monospace; font-size: 12px; color: #525252;">6109</td>
+      ${gstRegistered ? `<td style="padding: 10px 8px; text-align: center; font-family: monospace; font-size: 12px; color: #525252;">6109</td>` : ''}
       <td style="padding: 10px 8px; text-align: center; color: #525252; font-size: 13px;">1</td>
       <td style="padding: 10px 8px; text-align: right; color: #059669; font-size: 13px;">FREE</td>
       <td style="padding: 10px 8px; text-align: right; font-weight: bold; color: #059669; font-size: 13px;">₹0.00</td>
@@ -395,7 +395,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                 <div style="color: #525252; margin-top: 4px; line-height: 1.5;">${formattedAddress || 'India'}</div>
                 ${payload.phone ? `<div style="color: #525252; margin-top: 4px;"><strong>Phone:</strong> +91 ${payload.phone}</div>` : ''}
                 <div style="color: #525252; margin-top: 2px;"><strong>Email:</strong> ${payload.email}</div>
-                <div style="color: #525252; margin-top: 2px;"><strong>Place of Supply:</strong> ${addr.state || 'Karnataka'} (State Code: 29)</div>
+                ${gstRegistered ? `<div style="color: #525252; margin-top: 2px;"><strong>Place of Supply:</strong> ${addr.state || 'Karnataka'} (State Code: 29)</div>` : ''}
               </td>
               <td style="width: 50%; vertical-align: top; padding-left: 12px; border-left: 1px solid #f0ede8;">
                 <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #737373; letter-spacing: 1px; margin-bottom: 4px;">
@@ -406,7 +406,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                   Indian Streetwear Atelier<br/>
                   Near Ayyappa Swami Temple, Bangalore, Karnataka - 562107
                 </div>
-                <div style="color: #525252; margin-top: 4px;"><strong>Tax Category:</strong> Composition / Micro-Enterprise D2C</div>
+                <div style="color: #525252; margin-top: 4px;">${gstRegistered ? '<strong>Tax Category:</strong> GST Registered Apparel D2C' : '<strong>Billing Category:</strong> Retail Order Receipt (Unregistered under GST)'}</div>
                 <div style="color: #525252; margin-top: 2px;"><strong>Support:</strong> support@rareember.shop</div>
               </td>
             </tr>
@@ -417,7 +417,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
             <thead>
               <tr style="border-bottom: 2px solid #161311; text-align: left; font-size: 10px; text-transform: uppercase; color: #737373;">
                 <th style="padding: 8px 4px;">Item Description</th>
-                <th style="padding: 8px 4px; text-align: center;">HSN</th>
+                ${gstRegistered ? '<th style="padding: 8px 4px; text-align: center;">HSN</th>' : ''}
                 <th style="padding: 8px 4px; text-align: center;">Qty</th>
                 <th style="padding: 8px 4px; text-align: right;">Rate</th>
                 <th style="padding: 8px 4px; text-align: right;">Amount</th>
@@ -464,7 +464,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                       <td style="text-align: right; font-weight: bold; color: #059669; padding-bottom: 6px;">INCLUDED (₹0 Extra)</td>
                     </tr>
                     <tr style="border-top: 2px solid #161311;">
-                      <td style="padding-top: 8px; font-size: 14px; font-weight: 900; color: #161311;">Total Invoice Value:</td>
+                      <td style="padding-top: 8px; font-size: 14px; font-weight: 900; color: #161311;">${gstRegistered ? 'Total Invoice Value:' : 'Total Order Value:'}</td>
                       <td style="padding-top: 8px; font-size: 16px; font-weight: 900; text-align: right; color: #FF4D24;">₹${totalAmount}</td>
                     </tr>
                     ${isPartialCod ? `
