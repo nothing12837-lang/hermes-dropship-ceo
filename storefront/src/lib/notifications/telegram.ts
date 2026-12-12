@@ -16,8 +16,17 @@ export function escapeHtml(str: string | null | undefined): string {
     .replace(/>/g, '&gt;');
 }
 
+function getSecondaryBotTokens(): string[] {
+  return (process.env.TELEGRAM_SECONDARY_BOT_TOKENS || '')
+    .split(',')
+    .map((t) => t.trim())
+    .filter(Boolean);
+}
+
 function getTelegramConfig(): { token: string; chatId: string } | null {
-  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const primaryToken = process.env.TELEGRAM_BOT_TOKEN?.trim() || '';
+  const secondaryTokens = getSecondaryBotTokens();
+  const token = primaryToken || secondaryTokens[0] || '';
   const chatId =
     process.env.TELEGRAM_CHAT_ID?.trim() ||
     (process.env.TELEGRAM_ALLOWED_USERS || '').split(',')[0].trim();
@@ -30,15 +39,13 @@ function getTelegramConfig(): { token: string; chatId: string } | null {
   return { token, chatId };
 }
 
-async function sendTelegramMessage(
+async function postTelegramMessage(
   token: string,
   chatId: string,
-  rawText: string,
-  disablePreview = false,
+  text: string,
+  disablePreview: boolean,
   inlineKeyboard?: Array<Array<{ text: string; callback_data: string }>>
 ): Promise<boolean> {
-  // Truncate to Telegram's 4096 character limit
-  const text = rawText.length > 4000 ? `${rawText.slice(0, 3990)}…\n[truncated]` : rawText;
   try {
     const payload: Record<string, unknown> = {
       chat_id: chatId,
@@ -65,6 +72,32 @@ async function sendTelegramMessage(
     console.error('[Telegram] Dispatch exception:', err);
     return false;
   }
+}
+
+async function sendTelegramMessage(
+  token: string,
+  chatId: string,
+  rawText: string,
+  disablePreview = false,
+  inlineKeyboard?: Array<Array<{ text: string; callback_data: string }>>
+): Promise<boolean> {
+  if (process.env.TELEGRAM_ALERTS_ENABLED === 'false') {
+    return false;
+  }
+  // Truncate to Telegram's 4096 character limit
+  const text = rawText.length > 4000 ? `${rawText.slice(0, 3990)}…\n[truncated]` : rawText;
+  const primaryEnvToken = process.env.TELEGRAM_BOT_TOKEN?.trim() || '';
+  const allTokens = Array.from(new Set([token.trim(), ...getSecondaryBotTokens()].filter(Boolean)));
+  if (allTokens.length === 0) return false;
+
+  const results = await Promise.allSettled(
+    allTokens.map((botToken) => {
+      // Only attach interactive approval buttons on the store's primary webhook bot
+      const isPrimaryBot = Boolean(primaryEnvToken) && botToken === primaryEnvToken;
+      return postTelegramMessage(botToken, chatId, text, disablePreview, isPrimaryBot ? inlineKeyboard : undefined);
+    })
+  );
+  return results.some((r) => r.status === 'fulfilled' && r.value === true);
 }
 
 export async function notifyTelegramOrder(order: {

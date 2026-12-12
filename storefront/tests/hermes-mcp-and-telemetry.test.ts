@@ -4,10 +4,24 @@ import { NextRequest } from 'next/server';
 const insertedReports: Array<Record<string, unknown>> = [];
 const insertedAnalytics: Array<Record<string, unknown>> = [];
 
+const { mockListHostingerInboxEmails, mockReadHostingerEmail } = vi.hoisted(() => ({
+  mockListHostingerInboxEmails: vi.fn(),
+  mockReadHostingerEmail: vi.fn(),
+}));
+
 vi.mock('@/lib/notifications/telegram', () => ({
   escapeHtml: (s: string) => s,
   sendFounderTelegramAlert: vi.fn().mockResolvedValue(true),
 }));
+
+vi.mock('@/lib/mail/hostinger', async (importOriginal) => {
+  const actual = (await importOriginal()) as Record<string, unknown>;
+  return {
+    ...actual,
+    listHostingerInboxEmails: mockListHostingerInboxEmails,
+    readHostingerEmail: mockReadHostingerEmail,
+  };
+});
 
 vi.mock('@/lib/loyalty', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
@@ -170,11 +184,15 @@ import { POST as telegramWebhookPost } from '@/app/api/telegram/webhook/route';
 import { POST as hostingerWebhookPost } from '@/app/api/hostinger/mail-webhook/route';
 import { executeApprovedAction } from '@/lib/agent/control-plane';
 import { autoStageSupportTicketReply } from '@/lib/agent/auto-triage';
+import { sendFounderTelegramAlert } from '@/lib/notifications/telegram';
 
 describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
   beforeEach(() => {
     insertedReports.length = 0;
     insertedAnalytics.length = 0;
+    vi.mocked(sendFounderTelegramAlert).mockClear();
+    mockListHostingerInboxEmails.mockReset().mockResolvedValue({ ok: true, emails: [] });
+    mockReadHostingerEmail.mockReset().mockResolvedValue({ ok: false, error: 'not mocked' });
     vi.stubEnv('ADMIN_SECRET', 'hermes_test_secret_12345');
   });
 
@@ -443,7 +461,7 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     expect((await okRes.json()).ok).toBe(true);
   });
 
-  it('guards Hostinger mail webhook and auto-stages APR-... draft reply on real customer email', async () => {
+  it('guards Hostinger mail webhook, resolves UID/body, dedupes repeats, and alerts Telegram on every external mail', async () => {
     vi.stubEnv('HOSTINGER_WEBHOOK_SECRET', 'hostinger_hook_test');
     vi.stubEnv('GEMINI_API_KEY', '');
 
@@ -456,6 +474,33 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     );
     expect(unauth.status).toBe(401);
 
+    // 1. Payload omits uid + text and includes formatted display name -> resolves via Hostinger API
+    mockListHostingerInboxEmails.mockResolvedValueOnce({
+      ok: true,
+      emails: [
+        {
+          uid: 77,
+          folder: 'INBOX',
+          date: '2026-12-12T13:10:00Z',
+          unseen: true,
+          subject: 'Sizing question for Chrome Lotus',
+          fromName: 'Aarav',
+          fromAddress: 'aarav@example.com',
+          replyTo: 'aarav@example.com',
+        },
+      ],
+    });
+    mockReadHostingerEmail.mockResolvedValueOnce({
+      ok: true,
+      uid: 77,
+      folder: 'INBOX',
+      subject: 'Sizing question for Chrome Lotus',
+      fromName: 'Aarav',
+      fromAddress: 'aarav@example.com',
+      replyTo: 'aarav@example.com',
+      text: 'Does size L fit a 43 inch chest comfortably?',
+    });
+
     const valid = await hostingerWebhookPost(
       new NextRequest('https://www.rareember.shop/api/hostinger/mail-webhook', {
         method: 'POST',
@@ -466,11 +511,9 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
         body: JSON.stringify({
           event: 'message.received',
           message: {
-            uid: 42,
             path: 'INBOX',
-            from: { name: 'Aarav', address: 'aarav@example.com' },
+            from: 'Aarav <aarav@example.com>',
             subject: 'Sizing question for Chrome Lotus',
-            text: 'Does size L fit 43 inch chest?',
           },
         }),
       })
@@ -478,6 +521,84 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     expect(valid.status).toBe(200);
     const json = await valid.json();
     expect(json.ok).toBe(true);
+    expect(json.uid).toBe(77);
+    expect(json.fromAddress).toBe('aarav@example.com');
     expect(json.approvalId).toMatch(/^APR-[A-Z0-9]{6}$/);
+
+    // Expect BOTH direct mail alert (with resolved body excerpt) AND APR draft alert
+    const telegramMock = vi.mocked(sendFounderTelegramAlert);
+    expect(telegramMock.mock.calls.some(([msg]) => msg.includes('NEW CUSTOMER MAIL') && msg.includes('43 inch chest'))).toBe(true);
+    expect(telegramMock.mock.calls.some(([msg]) => msg.includes('APPROVAL NEEDED') && msg.includes(json.approvalId))).toBe(true);
+
+    // 2. Duplicate delivery for same UID within 3 minutes is deduplicated cleanly
+    telegramMock.mockClear();
+    const dupRes = await hostingerWebhookPost(
+      new NextRequest('https://www.rareember.shop/api/hostinger/mail-webhook', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: 'Bearer hostinger_hook_test',
+        },
+        body: JSON.stringify({
+          event: 'message.received',
+          message: {
+            uid: 77,
+            path: 'INBOX',
+            from: 'Aarav <aarav@example.com>',
+            subject: 'Sizing question for Chrome Lotus',
+            text: 'Does size L fit a 43 inch chest comfortably?',
+          },
+        }),
+      })
+    );
+    const dupJson = await dupRes.json();
+    expect(dupJson.deduplicated).toBe(true);
+    expect(telegramMock).not.toHaveBeenCalled();
+
+    // 3. Automated/no-reply email still alerts Telegram (notifiedOnly: true) without staging an APR reply
+    const autoRes = await hostingerWebhookPost(
+      new NextRequest('https://www.rareember.shop/api/hostinger/mail-webhook', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: 'Bearer hostinger_hook_test',
+        },
+        body: JSON.stringify({
+          event: 'message.received',
+          message: {
+            uid: 78,
+            path: 'INBOX',
+            from: 'Razorpay <noreply@razorpay.com>',
+            subject: 'Settlement UTR Processed',
+            text: 'Your payout of INR 1,329 has been processed.',
+          },
+        }),
+      })
+    );
+    const autoJson = await autoRes.json();
+    expect(autoJson.ok).toBe(true);
+    expect(autoJson.notifiedOnly).toBe(true);
+    expect(telegramMock).toHaveBeenCalledTimes(1);
+    expect(telegramMock.mock.calls[0][0]).toContain('NEW MAIL (Automated / Notification)');
+    expect(telegramMock.mock.calls[0][0]).toContain('Settlement UTR Processed');
+
+    // 4. Self-sent support@rareember.shop mail is skipped cleanly to avoid loops
+    telegramMock.mockClear();
+    const selfRes = await hostingerWebhookPost(
+      new NextRequest('https://www.rareember.shop/api/hostinger/mail-webhook', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          Authorization: 'Bearer hostinger_hook_test',
+        },
+        body: JSON.stringify({
+          event: 'message.received',
+          message: { uid: 79, from: 'support@rareember.shop', subject: 'Outbound test', text: 'Self loop check' },
+        }),
+      })
+    );
+    const selfJson = await selfRes.json();
+    expect(selfJson.skipped).toBe('self_or_invalid');
+    expect(telegramMock).not.toHaveBeenCalled();
   });
 });
