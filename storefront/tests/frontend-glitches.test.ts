@@ -5,6 +5,7 @@ import {
   sortSizes,
   formatSizeRange,
   getGarmentSpecBadge,
+  getGarmentFabricSpecs,
   enforcePriceFloor,
   isDisallowed180GsmOrThin,
   products,
@@ -481,6 +482,41 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
 
     const gallery = acidHoodie?.images || [];
     expect(gallery.length).toBeGreaterThan(0);
+  });
+
+  it('enforces all 34 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or heavyweight mislabeling)', () => {
+    expect(products.length).toBe(34);
+    expect(qp.length).toBe(34);
+
+    const newIds = new Set([
+      '32607990', '32608032', '32608129', '32608139', '32608150', '32608173',
+      '32608180', '32608189', '32608202', '32608216', '32608231', '32608402',
+      '32608409', '32611148', '32611173', '32611509', '32611552', '32611555',
+      '32611584', '32611621', '32611661', '32611694',
+    ]);
+
+    for (const p of products) {
+      expect(p.is_printed).toBe(true);
+      expect(Boolean(p.qikinkClientProductId)).toBe(true);
+      expect(isDisallowed180GsmOrThin(p)).toBe(false);
+      expect(getGarmentFabricSpecs(p).gsm).toBeGreaterThanOrEqual(240);
+      expect(p.title).not.toMatch(/\b(UJ31|UH62|UH26|UC61|UT27|UT58|UJ35|Blank)\b/i);
+
+      const copyBlock = `${p.title} ${p.badge || ''} ${p.short || ''}`;
+      expect(copyBlock).not.toMatch(/(240|260|300)\s*gsm\s*heavyweight/i);
+
+      if (newIds.has(String(p.qikinkClientProductId))) {
+        const rawEntry = (qp as any[]).find((x) => x.qikinkClientProductId === p.qikinkClientProductId);
+        expect(rawEntry).toBeDefined();
+        const maxCost = Math.max(...(rawEntry.variants || []).map((v: any) => Number(v.cost_price)));
+        const sell = Number(p.price_inr || p.price);
+        const netMargin = (sell - maxCost - 100 - sell * 0.024) / sell;
+        expect(netMargin).toBeGreaterThanOrEqual(0.3);
+      }
+    }
+
+    const owl = getProduct('32608150');
+    expect(owl?.sizes).toEqual(['XS', 'S', 'M', 'L', 'XL', '3XL']);
   });
 });
 

@@ -26,6 +26,7 @@ export const COPY = {
           { label: 'All Catalog', href: '/shop' },
           { label: 'Graphic Drops', href: '/shop?cat=mens-printed' },
           { label: 'Heavyweight Hoodies', href: '/shop?cat=hoodies' },
+          { label: 'Varsity & Sweatshirts', href: '/shop?cat=jackets' },
           { label: '240 GSM Oversized Tees', href: '/shop?cat=tees' },
         ],
       },

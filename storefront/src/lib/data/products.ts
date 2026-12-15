@@ -118,8 +118,9 @@ export function computeDiscount(rawPrice: number, rawCompare?: number, priceInr?
 }
 
 export const SHOP_CATEGORIES = [
-  { id: 'hoodies', label: 'Heavyweight Hoodies', count: 5, hint: '320–400 GSM Heavy Fleece' },
-  { id: 'tees', label: 'Oversized Tees & Jerseys', count: 7, hint: '240–260 GSM Structured Cotton' },
+  { id: 'hoodies', label: 'Heavyweight Hoodies', count: 9, hint: '320–400 GSM Heavy Fleece' },
+  { id: 'jackets', label: 'Varsity & Sweatshirts', count: 5, hint: '300 GSM Varsity Jackets & Sweatshirts' },
+  { id: 'tees', label: 'Oversized Tees & Jerseys', count: 20, hint: '240–260 GSM Structured Cotton' },
 ];
 
 export function isKidsProduct(p: { id?: string; title?: string; category?: string; gender?: string; sizes?: string[] } | null | undefined): boolean {
@@ -158,7 +159,7 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
 
   // 4. Raw Unprinted Factory Blanks & Non-Printed Products (Must have verified custom printing)
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493953|32493938|32493470|32585561|32585570|32585577|32585584|32476431|32476620|32476280|32476332|32476629/.test(str)) {
+    if (!/32493953|32493938|32493470|32585561|32585570|32585577|32585584|32476431|32476620|32476280|32476332|32476629|32607990|32608032|32608129|32608139|32608150|32608173|32608180|32608189|32608202|32608216|32608231|32608402|32608409|32611148|32611173|32611509|32611552|32611555|32611584|32611621|32611661|32611694/.test(str)) {
       return true;
     }
   }
@@ -394,6 +395,9 @@ export function getGarmentSpecBadge(p?: { title?: string; id?: string; tag?: str
   if (/mug|ceramic|drinkware|cup|sipper|bottle/i.test(str)) {
     return /bottle|sipper/i.test(str) ? 'Insulated Steel 750ml' : 'Gloss Ceramic 330ml';
   }
+  if (/32607990|32608032|32611661|32611694|architectural\s*varsity|streetwear\s*varsity|uj31|300\s*gsm\s*varsity/i.test(str)) {
+    return '300 GSM VARSITY FLEECE';
+  }
   if (/varsity|bomber/i.test(str)) {
     return '350 GSM Varsity';
   }
@@ -402,7 +406,7 @@ export function getGarmentSpecBadge(p?: { title?: string; id?: string; tag?: str
   if (/32585561|uoshd|cyber\s*ronin/i.test(str)) {
     return '400 GSM HEAVYWEIGHT FLEECE';
   }
-  if (/32493953|uh62|acid.*hoodie/i.test(str)) {
+  if (/32493953|32608129|32608139|32608150|32608173|uh62|uacho|acid.*hoodie/i.test(str)) {
     return '320 GSM ACID WASH FLEECE';
   }
   if (/32493938|32585570|uh32|uh24|unstoppable.*tiger|chrome\s*lotus/i.test(str)) {
@@ -414,21 +418,24 @@ export function getGarmentSpecBadge(p?: { title?: string; id?: string; tag?: str
   if (/hoodie/i.test(str)) {
     return '380 GSM BRUSHED FLEECE';
   }
+  if (/32611552|uh26|french\s*terry\s*sweatshirt/i.test(str)) {
+    return '300 GSM FRENCH TERRY';
+  }
   if (/sweatshirt|crewneck|jogger|sweatpant/i.test(str)) {
     return '320 GSM French Terry';
   }
 
   // Exact Qikink Tees & Specialties
-  if (/32476280|uj35|jersey/i.test(str)) {
+  if (/32476280|32611555|32611584|uj35|jersey/i.test(str)) {
     return '240 GSM AEROKNIT MESH';
   }
-  if (/32585577|32476620|ut27|apex\s*motorsport/i.test(str)) {
-    return '260 GSM French Terry';
+  if (/32585577|32476620|32608216|32608231|32608402|32608409|32611148|32611173|ut27|terry.*tee|apex\s*motorsport/i.test(str)) {
+    return '260 GSM FRENCH TERRY';
   }
-  if (/32476436|ut58|tie\s*dye/i.test(str)) {
-    return '260 GSM Tie-Dye';
+  if (/32476436|32611621|ut58|tie[- ]?dye/i.test(str)) {
+    return '260 GSM ARTISAN TIE-DYE';
   }
-  if (/32476438|uc61|acid.*tee/i.test(str)) {
+  if (/32476438|32608180|32608189|32608202|32611509|uc61|uact|acid.*tee/i.test(str)) {
     return '240 GSM ACID WASH COTTON';
   }
   if (/32585584|32476332|uc22|tokyo\s*street|monolith\s*wings/i.test(str)) {
@@ -466,11 +473,14 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
   if (/32493938|32585570|uh32|uh24|unstoppable.*tiger|chrome\s*lotus/i.test(str)) {
     return { gsm: 380, composition: '380 GSM Heavy Brushed Cotton-Poly Thermal Fleece', badge, category: 'Outerwear' };
   }
-  if (/32493953|uh62|acid.*hoodie/i.test(str)) {
+  if (/32493953|32608129|32608139|32608150|32608173|uh62|uacho|acid.*hoodie/i.test(str)) {
     return { gsm: 320, composition: '320 GSM 100% Super Combed Cotton French Terry Acid Wash Fleece', badge, category: 'Outerwear' };
   }
   if (/32493470|uh83|pullover.*hoodie/i.test(str)) {
     return { gsm: 320, composition: '320 GSM 100% Super Combed French Terry Cotton Fleece', badge, category: 'Outerwear' };
+  }
+  if (/32607990|32608032|32611661|32611694|architectural\s*varsity|streetwear\s*varsity|uj31|uvarjac/i.test(str)) {
+    return { gsm: 300, composition: '300 GSM Structured Combed Cotton Fleece Blend with Contrast Raglan Sleeves', badge, category: 'Outerwear' };
   }
   if (/varsity|bomber/i.test(str)) {
     return { gsm: 350, composition: '350 GSM Heavyweight Fleece with Contrast Sleeves', badge, category: 'Outerwear' };
@@ -478,22 +488,25 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
   if (/hoodie/i.test(str)) {
     return { gsm: 380, composition: '380 GSM Heavy Brushed Cotton-Poly Thermal Fleece', badge, category: 'Outerwear' };
   }
+  if (/32611552|uh26|french\s*terry\s*sweatshirt/i.test(str)) {
+    return { gsm: 300, composition: '300 GSM Super Combed Cotton-Poly French Terry Fleece', badge, category: 'Outerwear' };
+  }
   if (/sweatshirt|crewneck|jogger/i.test(str)) {
     return { gsm: 320, composition: '320 GSM Super Combed French Terry Cotton Fleece', badge, category: 'Streetwear' };
   }
-  if (/32585577|32476620|ut27|apex\s*motorsport/i.test(str)) {
+  if (/32585577|32476620|32608216|32608231|32608402|32608409|32611148|32611173|ut27|terry.*tee|apex\s*motorsport/i.test(str)) {
     return { gsm: 260, composition: '260 GSM 100% Cotton French Terry Loop-Back Fabric', badge, category: 'Oversized' };
   }
-  if (/32476436|ut58|tie\s*dye/i.test(str)) {
-    return { gsm: 260, composition: '260 GSM French Terry Loop-Back Cotton', badge, category: 'Oversized' };
+  if (/32476436|32611621|ut58|tie[- ]?dye/i.test(str)) {
+    return { gsm: 260, composition: '260 GSM Hand-Dyed French Terry Loop-Back Cotton', badge, category: 'Oversized' };
   }
-  if (/32476280|uj35/i.test(str)) {
+  if (/32476280|32611555|32611584|uj35|jersey/i.test(str)) {
     return { gsm: 240, composition: '240 GSM Double-Knit Aeroknit Performance Polyester Mesh', badge, category: 'Athletic' };
   }
   if (/32476629|uc28|oversized-shirt|button[- ]down/i.test(str)) {
     return { gsm: 240, composition: '240 GSM 100% Premium Woven Combed Cotton Canvas', badge, category: 'Shirts' };
   }
-  if (/32476438|uc61/i.test(str)) {
+  if (/32476438|32608180|32608189|32608202|32611509|uc61|uact|acid.*tee/i.test(str)) {
     return { gsm: 240, composition: '240 GSM 100% Super Combed Acid Wash Cotton', badge, category: 'Oversized' };
   }
   if (/32585584|32476332|uc22|tokyo\s*street|monolith\s*wings/i.test(str)) {

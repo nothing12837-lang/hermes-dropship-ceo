@@ -1101,7 +1101,7 @@ export function ProductClient({ product }: Props) {
 
   const displayTitle = (product.title || '')
     .replace(/\|\s*[A-Z0-9]{2,6}/gi, '')
-    .replace(/\b(qikink|ut58|cc32|ms65|fc38|fa30|uj31|fd16|ur50|ua22|ut27|mt45|ut68)\b/gi, '')
+    .replace(/\b(qikink|ut58|cc32|ms65|fc38|fa30|uj31|fd16|ur50|ua22|ut27|mt45|ut68|uh62|uh26|uc61|uj35|uvarjac|uacho|uact|uostiedy)\b/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -1150,29 +1150,31 @@ export function ProductClient({ product }: Props) {
       };
     }
     if (isVarsityJacket) {
+      const gsmVal = spec.gsm > 0 ? spec.gsm : 300;
       return {
-        tag: '350 GSM HEAVY BLEND FLEECE',
-        weight: '350 GSM',
-        silhouette: 'Vintage Boxy Varsity Bomber Silhouette',
-        weightPct: 90,
-        weightDesc: 'Fast-Fashion Mall Jacket: 240 GSM [Unstructured] vs Rare Ember: 350 GSM [Structured Heavyweight Drape, Zero See-Through]',
-        climatePct: 78,
-        climateDesc: '100% Super-Combed Bio-Washed Cotton & Poly-Fleece Blend — insulated yet breathable in Indian evening breezes',
+        tag: spec.badge || `${gsmVal} GSM VARSITY FLEECE`,
+        weight: `${gsmVal} GSM`,
+        silhouette: 'Vintage Boxy Varsity Contrast-Sleeve Silhouette',
+        weightPct: Math.min(100, Math.round((gsmVal / 400) * 100)),
+        weightDesc: `Fast-Fashion Mall Jacket: 220 GSM [Unstructured] vs Rare Ember: ${gsmVal} GSM [${spec.composition}]`,
+        climatePct: 80,
+        climateDesc: `${spec.composition} — insulated yet breathable in Indian evening breezes`,
         washPct: 99,
-        washDesc: 'Pre-shrunk compacted yarn (0% shrinkage) + Reinforced industrial ribbing and dual-layer embroidery that never shrinks or peels',
+        washDesc: 'Pre-shrunk compacted yarn (0% shrinkage) + Reinforced industrial striping ribbing and high-density archival print',
         colorPct: 100,
         colorDesc: 'Studio Color Guarantee: Photographed under 5500K natural daylight. Vat-dyed deep pigment that resists fading after 50+ cold washes.',
       };
     }
     if (isCrewneckSweatshirt) {
+      const gsmVal = spec.gsm > 0 ? spec.gsm : 300;
       return {
-        tag: '320 GSM MID-HEAVY FLEECE',
-        weight: '320 GSM',
+        tag: spec.badge || `${gsmVal} GSM FRENCH TERRY`,
+        weight: `${gsmVal} GSM`,
         silhouette: 'Relaxed Streetwear Crewneck Silhouette',
-        weightPct: 84,
-        weightDesc: 'Fast-Fashion Mall Sweatshirt: 200 GSM [Flawed Drape] vs Rare Ember: 320 GSM [Structured Heavyweight Drape, Zero See-Through]',
+        weightPct: Math.min(100, Math.round((gsmVal / 400) * 100)),
+        weightDesc: `Fast-Fashion Mall Sweatshirt: 200 GSM [Flawed Drape] vs Rare Ember: ${gsmVal} GSM [${spec.composition}]`,
         climatePct: 88,
-        climateDesc: '100% Super-Combed Bio-Washed Cotton — cool against skin in Indian air-conditioned workspaces, structured on the outside',
+        climateDesc: `${spec.composition} — cool against skin indoors, structured architectural silhouette outside`,
         washPct: 99,
         washDesc: 'Pre-shrunk compacted yarn (0% shrinkage) + Industrial heat-cured DTF print that stretches with the fabric without cracking or peeling.',
         colorPct: 100,

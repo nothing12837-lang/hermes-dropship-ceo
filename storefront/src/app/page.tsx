@@ -55,6 +55,7 @@ function toCard(rawP: Product, rank?: number) {
 const CATEGORY_TABS = [
   { id: 'all', label: 'All Catalog', href: '/shop' },
   { id: 'hoodies', label: 'Heavyweight Hoodies', href: '/shop?cat=hoodies' },
+  { id: 'jackets', label: 'Varsity & Sweatshirts', href: '/shop?cat=jackets' },
   { id: 'tees', label: 'Oversized Tees & Jerseys', href: '/shop?cat=tees' },
 ];
 
@@ -153,7 +154,7 @@ export default async function Home() {
                   href="/shop"
                   className="min-h-[44px] px-6 py-3 rounded-xl bg-[#FF4D24] hover:bg-[#e84018] text-white font-bold text-xs sm:text-sm tracking-wide no-underline inline-flex items-center justify-center transition-colors shadow-md"
                 >
-                  Shop All 12 Drops →
+                  Shop All {graphicDrops.length} Drops →
                 </Link>
                 <Link
                   href="/shop?cat=hoodies"

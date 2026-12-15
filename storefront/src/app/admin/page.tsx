@@ -84,6 +84,7 @@ interface QikinkVerificationResult {
 const CATEGORY_TABS = [
   { id: 'all', label: 'All Drops' },
   { id: 'hoodies', label: 'Heavyweight Hoodies' },
+  { id: 'jackets', label: 'Varsity & Sweatshirts' },
   { id: 'tees', label: 'Structured & Terry Tees' },
   { id: 'jerseys', label: 'Aeroknit Jerseys' },
   { id: 'shirts', label: 'Embroidered Shirts' },

@@ -33,6 +33,10 @@ export function matchesCategory(cat: string, p: any): boolean {
     const str = `${p.title || ''} ${p.id || ''}`.toLowerCase();
     return str.includes('hoodie');
   }
+  if (cat === 'jackets' || cat === 'outerwear') {
+    const str = `${p.title || ''} ${p.id || ''}`.toLowerCase();
+    return str.includes('varsity') || str.includes('jacket') || str.includes('sweatshirt');
+  }
   if (cat === 'tees') {
     const str = `${p.title || ''} ${p.id || ''}`.toLowerCase();
     return str.includes('tee') || str.includes('t-shirt') || str.includes('shirt') || str.includes('jersey');
@@ -43,9 +47,9 @@ export function matchesCategory(cat: string, p: any): boolean {
     const targetGsm = Number(cat.replace('gsm-', ''));
     const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''}`.toLowerCase();
     if (targetGsm === 380 || targetGsm === 400) return /32493938|32585561|32585570|uoshd|cyber\s*ronin|chrome\s*lotus|uh32|uh24/i.test(str);
-    if (targetGsm === 320 || targetGsm === 300) return /32493953|uh62|32493470|uh83/i.test(str);
-    if (targetGsm === 260) return /32476620|32585577|ut27|apex\s*motorsport/i.test(str);
-    if (targetGsm === 240) return /32476332|32585584|uc22|monolith\s*wings|32476431|us22|ua22|32476629|uc28|32476280|uj35/i.test(str);
+    if (targetGsm === 320 || targetGsm === 300) return /32493953|32493470|32607990|32608032|32608129|32608139|32608150|32608173|32611552|32611661|32611694|uh62|uh83|uh26|uj31|varsity|sweatshirt|acid.*hoodie|300\s*gsm|320\s*gsm/i.test(str);
+    if (targetGsm === 260) return /32476620|32585577|32608216|32608231|32608402|32608409|32611148|32611173|32611621|ut27|ut58|terry|tie[- ]?dye|apex\s*motorsport/i.test(str) && !/sweatshirt/i.test(str);
+    if (targetGsm === 240) return /32476332|32585584|uc22|monolith\s*wings|32476431|us22|ua22|32476629|uc28|32476280|32608180|32608189|32608202|32611509|32611555|32611584|uj35|uc61|acid\s*wash.*tee|jersey/i.test(str);
     return false;
   }
   return (p.category ?? 'mens') === cat;

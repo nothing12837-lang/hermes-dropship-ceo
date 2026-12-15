@@ -27,7 +27,7 @@ function getGoogleProductCategory(p: Product): string {
   if (title.includes('desk mat') || title.includes('mousepad') || id.includes('desk-mat')) {
     return 'Office Supplies > Desk Organizers & Accessories';
   }
-  if (title.includes('hoodie') || title.includes('sweatshirt')) {
+  if (title.includes('varsity') || title.includes('jacket') || title.includes('hoodie') || title.includes('sweatshirt')) {
     return 'Apparel & Accessories > Clothing > Outerwear > Coats & Jackets';
   }
   if (title.includes('jersey')) {
@@ -42,7 +42,11 @@ function getGoogleProductCategory(p: Product): string {
 
 function getProductType(p: Product): string {
   const title = (p.title || '').toLowerCase();
+  if (title.includes('varsity') || title.includes('jacket')) return 'Streetwear > Outerwear > Varsity Jackets';
+  if (title.includes('sweatshirt')) return 'Streetwear > Outerwear > Sweatshirts';
   if (title.includes('hoodie')) return 'Streetwear > Outerwear > Hoodies';
+  if (title.includes('tie-dye')) return 'Streetwear > Unisex > Artisan Tie-Dye Tees';
+  if (title.includes('terry')) return 'Streetwear > Unisex > French Terry Tees';
   if (title.includes('oversized')) return 'Streetwear > Unisex > Oversized Tees';
   if (title.includes('full sleeve')) return 'Streetwear > Men > Full Sleeve Tees';
   if (title.includes('crop') || title.includes("women's")) return 'Streetwear > Women > Tops & Tees';
@@ -75,15 +79,20 @@ function getMaterial(p: Product): string {
   const title = (p.title || '').toLowerCase();
   if (title.includes('mug')) return 'High-Density Stoneware Ceramic';
   if (title.includes('desk mat')) return 'Waterproof Micro-Weave Cloth & Rubber Base';
+  if (title.includes('varsity') || title.includes('jacket')) return '300 GSM Combed Cotton Fleece Blend';
+  if (title.includes('sweatshirt')) return '300 GSM French Terry Cotton Fleece';
   if (title.includes('cyber ronin') || title.includes('chrome lotus')) return '90% Super-Combed Cotton / 10% Polyester TriLayer Fleece (400 GSM Heavyweight)';
+  if (title.includes('acid washed hoodie')) return '320 GSM Enzyme Acid-Washed Cotton Fleece';
   if (title.includes('hoodie')) return '100% Super-Combed Bio-Washed Cotton French Terry (380 GSM)';
+  if (title.includes('tie-dye')) return '260 GSM Hand-Dyed French Terry Cotton';
   if (title.includes('terry')) return '260 GSM French Terry Cotton';
+  if (title.includes('jersey')) return '240 GSM Breathable Aeroknit Mesh';
   return '100% Super-Combed Bio-Washed Cotton (240 GSM Structured Cotton)';
 }
 
 function getShippingWeight(p: Product): string {
   const title = (p.title || '').toLowerCase();
-  if (title.includes('hoodie')) return '0.65 kg';
+  if (title.includes('hoodie') || title.includes('varsity') || title.includes('jacket') || title.includes('sweatshirt')) return '0.65 kg';
   if (title.includes('desk mat')) return '0.40 kg';
   if (title.includes('mug')) return '0.45 kg';
   return '0.30 kg';
@@ -108,10 +117,16 @@ export async function GET() {
           ? `${rawTitle} — 400 GSM Heavyweight Winter Hoodie (Men & Women)`
           : titleLower.includes('chrome lotus') || titleLower.includes('tiger')
           ? `${rawTitle} — 380 GSM Heavyweight Cotton Hoodie (Men & Women)`
+          : titleLower.includes('varsity') || titleLower.includes('jacket')
+          ? `${rawTitle} — 300 GSM Contrast Varsity Fleece Jacket (Men & Women)`
+          : titleLower.includes('sweatshirt')
+          ? `${rawTitle} — 300 GSM French Terry Sweatshirt (Men & Women)`
           : titleLower.includes('hoodie')
           ? `${rawTitle} — 320 GSM Heavyweight Streetwear Hoodie (Men & Women)`
+          : titleLower.includes('tie-dye')
+          ? `${rawTitle} — 260 GSM Artisan Tie-Dye Oversized T-Shirt`
           : titleLower.includes('terry')
-          ? `${rawTitle} — French Terry Oversized T-Shirt (Men & Women)`
+          ? `${rawTitle} — 260 GSM French Terry Oversized T-Shirt`
           : titleLower.includes('jersey')
           ? `${rawTitle} — 240 GSM Aeroknit Mesh Oversized Jersey`
           : titleLower.includes('shirt') && !titleLower.includes('t-shirt')

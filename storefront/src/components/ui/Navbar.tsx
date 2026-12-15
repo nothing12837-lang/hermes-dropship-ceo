@@ -22,6 +22,7 @@ const drawerLinks = [
   { href: '/shop', label: 'All Catalog' },
   { href: '/shop?cat=mens-printed', label: 'Graphic Streetwear' },
   { href: '/shop?cat=hoodies', label: 'Heavyweight Hoodies' },
+  { href: '/shop?cat=jackets', label: 'Varsity & Sweatshirts' },
   { href: '/shop?cat=tees', label: '240 GSM Oversized Tees' },
   { href: '/track', label: 'Track Order' },
   { href: '/returns', label: '7-Day Easy Returns' },
