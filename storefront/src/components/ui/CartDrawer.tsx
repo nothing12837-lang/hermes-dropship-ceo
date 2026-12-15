@@ -184,7 +184,7 @@ export default function CartDrawer() {
     '32493938': 2, // Unstoppable Tiger Hoodie
     '32585584': 3, // Monolith Wings Tee (high-margin add-on to cross ₹1,000)
     '32585577': 4, // Apex Motorsport 260 GSM Terry
-    '32493470': 5, // Cyber Designer Hoodie
+    '32611694': 5, // Lion Heraldry Varsity Jacket
   };
 
   const getRank = (p: Product) => {

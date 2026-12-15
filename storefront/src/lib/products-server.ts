@@ -191,6 +191,14 @@ export const DISALLOWED_KEYWORDS = [
   'gateway-test',
   'rare-ember-custom',
   'blank-',
+  '32493953',
+  '32493470',
+  '32608129',
+  '32608402',
+  '32608409',
+  '32611584',
+  '32611621',
+  '32611661',
 ];
 
 export function isDisallowedProduct(p: { id?: string; slug?: string; title?: string; category?: string; gender?: string; sizes?: string[]; isCustomBlank?: boolean }): boolean {
@@ -271,13 +279,8 @@ function sanitizeLocalProduct(p: Product): Product {
 }
 
 const PRODUCT_SLUG_ALIASES: Record<string, string> = {
-  'rare-ember-acid-wash-hoodie': 'unisex-acid-wash-hoodie-32493953',
-  'acid-wash-hoodie': 'unisex-acid-wash-hoodie-32493953',
-  'unisex-acid-wash-hoodie': 'unisex-acid-wash-hoodie-32493953',
   'rare-ember-heavyweight-hoodie': 'unisex-heavyweight-hoodie-32493938',
   'heavyweight-hoodie': 'unisex-heavyweight-hoodie-32493938',
-  'rare-ember-pullover-hoodie': 'unisex-pullover-hoodie-32493470',
-  'pullover-hoodie': 'unisex-pullover-hoodie-32493470',
   'rare-ember-acid-washed-oversized-tee': 'unisex-acid-washed-oversized-tee-32476438',
   'acid-washed-oversized-tee': 'unisex-acid-washed-oversized-tee-32476438',
 };

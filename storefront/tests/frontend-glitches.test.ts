@@ -451,10 +451,10 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(getProduct('rare-ember-gateway-test-pass')).toBeUndefined();
   });
 
-  it('correctly resolves the 3 new Qikink hoodies created on 2026-10-28', () => {
-    const acidHoodie = getProduct('32493953');
+  it('correctly resolves active Qikink hoodies & outerwear drops', () => {
+    const acidHoodie = getProduct('32608150');
     expect(acidHoodie).toBeDefined();
-    expect(acidHoodie?.title).toContain('Acid Washed Hoodie');
+    expect(acidHoodie?.title).toContain('Brutalist Owl');
     expect(acidHoodie?.price_inr).toBe(1699);
 
     const tigerHoodie = getProduct('32493938');
@@ -462,14 +462,14 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(tigerHoodie?.title).toContain('Tiger');
     expect(tigerHoodie?.price_inr).toBe(1349);
 
-    const pulloverHoodie = getProduct('32493470');
-    expect(pulloverHoodie).toBeDefined();
-    expect(pulloverHoodie?.title).toContain('Pullover Hoodie');
-    expect(pulloverHoodie?.price_inr).toBe(1329);
+    const varsityJacket = getProduct('32611694');
+    expect(varsityJacket).toBeDefined();
+    expect(varsityJacket?.title).toContain('Lion Heraldry');
+    expect(varsityJacket?.price_inr).toBe(1649);
   });
 
   it('ensures product gallery color images map accurately without spurious color changes on alternate angles', () => {
-    const acidHoodie = getProduct('32493953');
+    const acidHoodie = getProduct('32608150');
     expect(acidHoodie).toBeDefined();
     expect(acidHoodie?.colorImages).toBeDefined();
 
@@ -484,15 +484,23 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(gallery.length).toBeGreaterThan(0);
   });
 
-  it('enforces all 34 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or heavyweight mislabeling)', () => {
-    expect(products.length).toBe(34);
-    expect(qp.length).toBe(34);
+  it('enforces all 26 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
+    expect(products.length).toBe(26);
+    expect(qp.length).toBe(26);
+
+    const retiredIds = [
+      '32611621', '32608129', '32611661', '32608402',
+      '32611584', '32608409', '32493953', '32493470',
+    ];
+    for (const rid of retiredIds) {
+      expect(getProduct(rid)).toBeUndefined();
+      expect(isDisallowed180GsmOrThin({ id: rid, title: rid, slug: rid })).toBe(true);
+    }
 
     const newIds = new Set([
-      '32607990', '32608032', '32608129', '32608139', '32608150', '32608173',
-      '32608180', '32608189', '32608202', '32608216', '32608231', '32608402',
-      '32608409', '32611148', '32611173', '32611509', '32611552', '32611555',
-      '32611584', '32611621', '32611661', '32611694',
+      '32607990', '32608032', '32608139', '32608150', '32608173',
+      '32608180', '32608189', '32608202', '32608216', '32608231',
+      '32611148', '32611173', '32611509', '32611552', '32611555', '32611694',
     ]);
 
     for (const p of products) {

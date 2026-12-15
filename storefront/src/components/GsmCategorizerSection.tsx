@@ -89,8 +89,8 @@ const GSM_TIERS: GsmTier[] = [
 function getProductGsm(p: Product): number {
   const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''} ${p.qikinkSkuPrefix || ''} ${(p as any).blank_sku || ''}`.toLowerCase();
   if (/32585561|uoshd|cyber\s*ronin|32493938|32585570|uh32|uh24|chrome\s*lotus/i.test(str)) return 380;
-  if (/32493953|32493470|32607990|32608032|32608129|32608139|32608150|32608173|32611552|32611661|32611694|uh62|uh83|uh26|uj31|uvarjac|uacho|varsity|sweatshirt|acid.*hoodie/i.test(str)) return 320;
-  if (/32585577|32476620|32608216|32608231|32608402|32608409|32611148|32611173|32611621|ut27|ut58|uostiedy|terry|tie[- ]?dye|apex\s*motorsport/i.test(str)) return 260;
+  if (/32607990|32608032|32608139|32608150|32608173|32611552|32611694|uh62|uh83|uh26|uj31|uvarjac|uacho|varsity|sweatshirt|acid.*hoodie/i.test(str)) return 320;
+  if (/32585577|32476620|32608216|32608231|32611148|32611173|ut27|ut58|uostiedy|terry|tie[- ]?dye|apex\s*motorsport/i.test(str)) return 260;
   return 240;
 }
 

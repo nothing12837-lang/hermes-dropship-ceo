@@ -118,9 +118,9 @@ export function computeDiscount(rawPrice: number, rawCompare?: number, priceInr?
 }
 
 export const SHOP_CATEGORIES = [
-  { id: 'hoodies', label: 'Heavyweight Hoodies', count: 9, hint: '320–400 GSM Heavy Fleece' },
-  { id: 'jackets', label: 'Varsity & Sweatshirts', count: 5, hint: '300 GSM Varsity Jackets & Sweatshirts' },
-  { id: 'tees', label: 'Oversized Tees & Jerseys', count: 20, hint: '240–260 GSM Structured Cotton' },
+  { id: 'hoodies', label: 'Heavyweight Hoodies', count: 6, hint: '320–400 GSM Heavy Fleece' },
+  { id: 'jackets', label: 'Varsity & Sweatshirts', count: 4, hint: '300 GSM Varsity Jackets & Sweatshirts' },
+  { id: 'tees', label: 'Oversized Tees & Jerseys', count: 16, hint: '240–260 GSM Structured Cotton' },
 ];
 
 export function isKidsProduct(p: { id?: string; title?: string; category?: string; gender?: string; sizes?: string[] } | null | undefined): boolean {
@@ -157,9 +157,12 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
   if (/full[-_ ]?sleeve|dress|maternity|5474|180[-_ ]?gsm|mrnfs|mf31|fc43|fm44/i.test(str)) return true;
   if (/32477737|32476824|32476756|32476736|64953648/i.test(str)) return true;
 
-  // 4. Raw Unprinted Factory Blanks & Non-Printed Products (Must have verified custom printing)
+  // 4. Raw Unprinted Factory Blanks, Retired Drops & Non-Printed Products (Must have verified custom printing)
+  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661/i.test(str)) {
+    return true;
+  }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493953|32493938|32493470|32585561|32585570|32585577|32585584|32476431|32476620|32476280|32476332|32476629|32607990|32608032|32608129|32608139|32608150|32608173|32608180|32608189|32608202|32608216|32608231|32608402|32608409|32611148|32611173|32611509|32611552|32611555|32611584|32611621|32611661|32611694/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476431|32476620|32476280|32476332|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608202|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694/.test(str)) {
       return true;
     }
   }

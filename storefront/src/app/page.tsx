@@ -173,9 +173,9 @@ export default async function Home() {
                 <Image src="/images/lookbook/unstoppable-tiger-model.jpg" alt="Unstoppable Tiger 380 GSM Hoodie" fill sizes="(max-width: 1024px) 33vw, 18vw" className="object-cover group-hover:scale-105 transition-transform duration-500" priority />
                 <span className="absolute bottom-2 inset-x-2 text-[9px] font-bold bg-black/75 text-white px-2 py-0.5 rounded text-center truncate">Tiger 380 GSM</span>
               </Link>
-              <Link href="/product/unisex-acid-wash-hoodie-32493953" className="relative aspect-[3/4] rounded-xl overflow-hidden group border border-white/10">
-                <Image src="/images/lookbook/skull-dragon-model.jpg" alt="Stay True Acid Wash 320 GSM Hoodie" fill sizes="(max-width: 1024px) 33vw, 18vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                <span className="absolute bottom-2 inset-x-2 text-[9px] font-bold bg-black/75 text-white px-2 py-0.5 rounded text-center truncate">Acid Wash</span>
+              <Link href="/product/unisex-terry-oversized-tee-apex-motorsport-32585577" className="relative aspect-[3/4] rounded-xl overflow-hidden group border border-white/10">
+                <Image src="/images/lookbook/apex-motorsport-model.jpg" alt="Apex Motorsport 260 GSM French Terry Tee" fill sizes="(max-width: 1024px) 33vw, 18vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute bottom-2 inset-x-2 text-[9px] font-bold bg-black/75 text-white px-2 py-0.5 rounded text-center truncate">Apex 260 GSM</span>
               </Link>
             </div>
           </div>
