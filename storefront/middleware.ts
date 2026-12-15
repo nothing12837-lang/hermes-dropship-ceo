@@ -32,7 +32,16 @@ export function middleware(req: NextRequest) {
 
   // Strict edge block: return HTTP 404/410 immediately for blacklisted/medicinal/pet or purged blank URLs
   const pathname = req.nextUrl.pathname.toLowerCase();
-  const ACTIVE_PRODUCT_ID_RE = /(?:32585561|32585584|32585570|32493470|32476629|32585577|32493953|32493938|32476280|32476431|32476620|32476332)/;
+  const ACTIVE_PRODUCT_ID_RE = /(?:32585561|32585584|32585570|32476629|32585577|32493938|32476280|32476431|32476620|32476332|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608202|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694)/;
+  if (
+    pathname.startsWith('/product/') &&
+    /(?:32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661)/.test(pathname)
+  ) {
+    return new NextResponse('Drop Permanently Removed', {
+      status: 410,
+      headers: { 'Content-Type': 'text/plain' },
+    });
+  }
   if (
     /(calmcloud|lickmat|warm-paw|ember-glow|pawtrack|cozy-nest|aesthetic-scratch|smart-fetch|disinfectant|medicine|medicinal|pharma|pharmaceutical|drug|anti-anxiety|veterinary|antibacterial|sanitizer)/i.test(
       pathname
