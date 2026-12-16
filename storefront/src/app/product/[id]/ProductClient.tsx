@@ -1718,7 +1718,7 @@ export function ProductClient({ product }: Props) {
                 maxWidth: 'min(440px, 52vh)',
                 width: '100%',
                 margin: '0 auto',
-                background: product.gradient || '#f8fafc',
+                background: '#f5f5f5',
                 borderRadius: '1.25rem',
                 position: 'relative',
                 overflow: 'hidden',
@@ -2278,6 +2278,7 @@ export function ProductClient({ product }: Props) {
                       const isComboColor = colorName.includes('&') || colorName.includes(',') || colorName.includes('Trio') || colorName.includes('Duo');
 
                       if (isComboColor) {
+                        const comboImg = resolveColorImage(product, colorName) || galleryImages[idx];
                         return (
                           <button
                             key={colorName}
@@ -2291,9 +2292,9 @@ export function ProductClient({ product }: Props) {
                                 : 'border-black/10 bg-neutral-50 text-neutral-700 hover:border-black/20 hover:bg-neutral-100'
                             }`}
                           >
-                            {galleryImages[idx] && (
+                            {comboImg && (
                               <img
-                                src={galleryImages[idx]}
+                                src={comboImg}
                                 alt=""
                                 className="w-5 h-5 rounded object-cover border border-black/10 shrink-0"
                               />

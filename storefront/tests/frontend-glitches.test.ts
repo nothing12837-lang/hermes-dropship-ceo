@@ -617,14 +617,49 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     expect(pickAvailableSize('2XL', ['S', 'M', 'L', 'XL', 'XXL'])).toBe('XXL');
   });
 
-  it('keeps Grey Melange synced on 32493938 and ensures all 26 drops have populated variants', () => {
-    const tiger = getProduct('32493938');
-    expect(tiger?.colors).toContain('Grey Melange');
-    expect(tiger?.colorImages?.['Grey Melange']).toContain('Front_1_c_4.jpg');
+  it('excludes broken white/mismatched Qikink mockups and ensures every drop has synced colorImages and variants', () => {
+    const varsityImperial = getProduct('32607990');
+    expect(varsityImperial?.colorImages?.['Red']).toContain('Left_Pocket_1_c_10.jpg');
+    expect(varsityImperial?.images).not.toContain(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32607990/images/Back_3_c_10.jpg'
+    );
 
-    for (const item of qp as Array<{ id: string; variants?: unknown[] }>) {
+    const zenithPhoenix = getProduct('32608180');
+    expect(zenithPhoenix?.colors).toEqual(['Bottle Green', 'Black']);
+    expect(zenithPhoenix?.images).not.toContain(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32608180/images/Front_1_c_25.jpg'
+    );
+    expect(zenithPhoenix?.images).not.toContain(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32608180/images/Front_1_c_41.jpg'
+    );
+
+    const tiger = getProduct('32493938');
+    expect(tiger?.colors).not.toContain('Grey Melange');
+    expect(tiger?.colorImages?.['Grey Melange']).toBeUndefined();
+    expect(tiger?.colors?.length).toBe(14);
+
+    const rhino = getProduct('32611173');
+    expect(rhino?.images).not.toContain(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32611173/images/Back_2_c_49.jpg'
+    );
+    expect(rhino?.images).toContain(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32611173/images/Back_2_c_54.jpg'
+    );
+
+    for (const item of qp as Array<{
+      id: string;
+      colors?: string[];
+      colorImages?: Record<string, string>;
+      images?: string[];
+      variants?: Array<{ color?: string }>;
+    }>) {
       expect(Array.isArray(item.variants), `${item.id} variants must be an array`).toBe(true);
       expect((item.variants || []).length, `${item.id} has empty variants[]`).toBeGreaterThan(0);
+      for (const c of item.colors || []) {
+        const mapped = resolveColorImage(item, c);
+        expect(mapped, `${item.id} color ${c} missing colorImages mapping`).toBeTruthy();
+        expect(item.images, `${item.id} color ${c} URL missing from images[]`).toContain(mapped);
+      }
     }
   });
 });
