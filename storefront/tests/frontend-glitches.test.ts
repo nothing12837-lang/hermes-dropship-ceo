@@ -14,6 +14,7 @@ import {
   BUNDLE_FALLBACK_PRODUCTS,
 } from '@/lib/data/products';
 import { isAllowedBlog, deduplicatePosts } from '@/app/blog/page';
+import { generateMetadata as journalGenerateMetadata } from '@/app/journal/[slug]/page';
 import { blogPosts } from '@/lib/data/content';
 import { middleware as rootMiddleware } from '../middleware';
 import { middleware as srcMiddleware } from '@/middleware';
@@ -305,6 +306,7 @@ describe('Glitches Fix 4: Journal & Blog Filtering & Deduplication', () => {
     for (const post of blogPosts) {
       expect(isAllowedBlog(post)).toBe(true);
     }
+    expect(typeof journalGenerateMetadata).toBe('function');
   });
 
   it('deduplicates identical articles that share the same title or timestamped slug', () => {

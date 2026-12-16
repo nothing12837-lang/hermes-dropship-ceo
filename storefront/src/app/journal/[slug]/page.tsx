@@ -1,4 +1,1 @@
-import BlogPostPage, { generateStaticParams } from '@/app/blog/[slug]/page';
-
-export { generateStaticParams };
-export default BlogPostPage;
+export { default, generateMetadata, generateStaticParams } from '@/app/blog/[slug]/page';
