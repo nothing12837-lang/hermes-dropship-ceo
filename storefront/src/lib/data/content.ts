@@ -96,7 +96,7 @@ export const blogPosts: BlogPost[] = [
     body: [
       'When shopping for winter streetwear hoodies in India, GSM (grams per square meter) tells you immediately whether a hoodie has structure or feels like a thin cotton sweatshirt. True heavyweight winter hoodies start at 320 GSM and climb to 380–400 GSM brushed thermal fleece.',
       'For extreme winter warmth and structured drape, 380–400 GSM brushed fleece drops like Chrome Lotus, Unstoppable Tiger, and Cyber Ronin trap warmth cleanly with a deep double-lined hood that holds shape without flopping backwards.',
-      'For textured vintage character, 320 GSM enzyme acid-wash cotton (Skull & Dragon) and French terry loopback (Cyber Designer) pair breathable layering comfort with crisp print adhesion across Punjab, Delhi NCR, Bengaluru, and Mumbai evenings.',
+      'For textured vintage character, 320 GSM enzyme acid-wash cotton hoodies (Brutalist Owl & Crimson Oni) pair breathable layering comfort with crisp print adhesion across Punjab, Delhi NCR, Bengaluru, and Mumbai evenings.',
       'Browse the complete 320–400 GSM winter collection at https://www.rareember.shop/shop?cat=hoodies with ₹0 extra shipping and ₹100 COD advance booking available.',
     ],
   },
@@ -127,14 +127,14 @@ export const faqs = [
 
 export const lifestyleTips = [
   { emoji: '🔥', name: 'Kabir V., Streetwear Designer', tip: '“Invest in structured 240 GSM cotton. The boxy drop-shoulder cut flatters any frame without clinging.”' },
-  { emoji: '🪴', name: 'Tanvi Sharma, Lifestyle Curator', tip: '“An extended minimalist desk mat provides an ultra-clean foundation for any focused creative workstation.”' },
+  { emoji: '🧵', name: 'Tanvi Sharma, Apparel Archivist', tip: '“240 GSM super-combed cotton with a high 1-inch ribbed collar keeps an oversized silhouette crisp from morning to night.”' },
   { emoji: '⚡', name: 'Rohan Verma, Street Style Reviewer', tip: '“Always wash heavyweight streetwear inside-out in cold water. Preserves cotton fiber density and archival graphic saturation for years.”' },
 ];
 
 export const reviewsFull = [
-  { product: 'unisex-acid-wash-hoodie-32493953', name: 'Aarav M., Mumbai', verified: 'Verified Collector', stars: 5, text: 'The 380 GSM fabric weight and mineral acid wash are unreal. The double hood stands completely upright and the boxy drape easily rivals ₹6,000 designer imports.' },
+  { product: 'unisex-acid-wash-hoodie-brutalist-owl-32608150', name: 'Aarav M., Mumbai', verified: 'Verified Collector', stars: 5, text: 'The heavyweight acid-wash cotton fleece and brutalist print detail are unreal. The double hood stands completely upright and the boxy drape easily rivals ₹6,000 designer imports.' },
   { product: 'unisex-oversized-standard-t-shirt-32476431', name: 'Vikram S., Bengaluru', verified: 'Verified Collector', stars: 5, text: 'The 240 GSM bio-washed cotton drape is incredible. The liquid chrome graphics look high-end and the 1-inch collar has zero sag after washing. Express air delivered in 2 days.' },
   { product: 'unisex-oversized-classic-t-shirt-32476332', name: 'Ananya R., Delhi NCR', verified: 'Verified Collector', stars: 5, text: 'The Tokyo Street artwork is razor sharp. Substantial boxy streetwear cut that pairs perfectly with wide-leg denim. Best streetwear purchase of the year.' },
   { product: 'unisex-heavyweight-hoodie-32493938', name: 'Sneha P., Pune', verified: 'Verified Collector', stars: 5, text: 'Heavy 380 GSM fleece that keeps you warm in serious winter weather. The drop-shoulder cut looks effortlessly stylish.' },
-  { product: 'desk-mat-900x400-32476856', name: 'Rahul D., Hyderabad', verified: 'Verified Collector', stars: 5, text: 'Massive 900x400mm desk mat with water-resistant surface and anti-fray stitched perimeter. Upgraded my dual monitor setup instantly.' },
+  { product: 'unisex-oversized-jersey-four-horsemen-32611555', name: 'Rahul D., Hyderabad', verified: 'Verified Collector', stars: 5, text: 'The 240 GSM Aeroknit Mesh jersey feels structured yet completely breathable in peak humidity. The sublimation ink is razor-sharp with zero plastic feel.' },
 ];

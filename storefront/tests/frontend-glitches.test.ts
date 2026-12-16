@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NextRequest } from 'next/server';
 import { normalizeIndianState } from '@/app/checkout/page';
 import { getProductFromDB } from '@/lib/products-server';
 import {
@@ -13,6 +14,9 @@ import {
   BUNDLE_FALLBACK_PRODUCTS,
 } from '@/lib/data/products';
 import { isAllowedBlog, deduplicatePosts } from '@/app/blog/page';
+import { blogPosts } from '@/lib/data/content';
+import { middleware as rootMiddleware } from '../middleware';
+import { middleware as srcMiddleware } from '@/middleware';
 import { validateCouponCode } from '@/lib/festivals';
 import { ENABLE_CUSTOM_NECK_LABEL, expandBundleItems } from '@/lib/fulfillment/qikink';
 import qp from '@/lib/data/qikink-products.json';
@@ -297,6 +301,10 @@ describe('Glitches Fix 4: Journal & Blog Filtering & Deduplication', () => {
     expect(isAllowedBlog({ title: 'The Blueprint for High-End College Fest & Hackathon Merch', slug: 'hackathon-merch' })).toBe(true);
     expect(isAllowedBlog({ title: 'Inside the Loom: 380 GSM French Terry Fleece', slug: '380-gsm-fleece' })).toBe(true);
     expect(isAllowedBlog({ title: 'How to Build an Ultra-Clean Minimalist Desk Setup', slug: 'minimalist-desk-setup' })).toBe(true);
+    expect(isAllowedBlog({ title: 'The RareEmber Standard: Serialized Ownership', slug: 'rareember-standard-serialized-digital-ownership-pass', excerpt: 'Includes encrypted archival certificate and provenance.' })).toBe(true);
+    for (const post of blogPosts) {
+      expect(isAllowedBlog(post)).toBe(true);
+    }
   });
 
   it('deduplicates identical articles that share the same title or timestamped slug', () => {
@@ -527,4 +535,33 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(owl?.sizes).toEqual(['XS', 'S', 'M', 'L', 'XL', '3XL']);
   });
 });
+
+describe('GSC Indexing & Legacy 404/Soft-404 Redirect Rules', () => {
+  it('301-redirects GSC 404/Soft-404 URLs and category remnants cleanly in both middleware files', () => {
+    const cases: Array<[string, string]> = [
+      ['/product/rare-ember-button-badge', 'https://www.rareember.shop/shop'],
+      ['/product/crop-top-32476851', 'https://www.rareember.shop/shop'],
+      ['/product/rare-ember-acrylic-display-stand', 'https://www.rareember.shop/shop'],
+      ['/product/rare-ember-unisex-oversized-jersey-64950694', 'https://www.rareember.shop/shop?cat=tees'],
+      ['/product/qikink-64950694-oversized-jersey', 'https://www.rareember.shop/shop?cat=tees'],
+      ['/shop?cat=blanks', 'https://www.rareember.shop/shop'],
+      ['/shop?cat=general', 'https://www.rareember.shop/shop'],
+    ];
+
+    for (const mw of [rootMiddleware, srcMiddleware]) {
+      for (const [path, expectedLoc] of cases) {
+        const res = mw(new NextRequest(`https://www.rareember.shop${path}`));
+        expect(res.status).toBe(301);
+        expect(res.headers.get('location')).toBe(expectedLoc);
+      }
+
+      const goneRes = mw(new NextRequest('https://www.rareember.shop/product/unisex-acid-wash-hoodie-32493953'));
+      expect(goneRes.status).toBe(410);
+
+      const okRes = mw(new NextRequest('https://www.rareember.shop/product/unisex-acid-wash-hoodie-brutalist-owl-32608150'));
+      expect(okRes.status).toBe(200);
+    }
+  });
+});
+
 

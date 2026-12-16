@@ -114,6 +114,56 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/privacy-policy',
+        destination: '/privacy',
+        permanent: true,
+      },
+      {
+        source: '/terms-of-service',
+        destination: '/terms',
+        permanent: true,
+      },
+      {
+        source: '/terms-and-conditions',
+        destination: '/terms',
+        permanent: true,
+      },
+      {
+        source: '/return-policy',
+        destination: '/returns',
+        permanent: true,
+      },
+      {
+        source: '/shipping-policy',
+        destination: '/shipping',
+        permanent: true,
+      },
+      {
+        source: '/product/rare-ember-button-badge',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/product/rare-ember-acrylic-display-stand',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/product/crop-top-32476851',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/product/rare-ember-unisex-oversized-jersey-64950694',
+        destination: '/shop?cat=tees',
+        permanent: true,
+      },
+      {
+        source: '/product/qikink-64950694-oversized-jersey',
+        destination: '/shop?cat=tees',
+        permanent: true,
+      },
+      {
         source: '/product/rare-ember-custom-oversized-jersey',
         destination: '/shop',
         permanent: true,

@@ -30,9 +30,23 @@ export function middleware(req: NextRequest) {
     req.headers.get('x-real-ip')?.trim() ||
     'unknown';
 
-  // Strict edge block: return HTTP 404/410 immediately for blacklisted/medicinal/pet or purged blank URLs
+  // Strict edge redirect/block: fix Search Console 404/Soft-404 legacy URLs via 301 to /shop,
+  // and immediately return 404/410 for forbidden or user-retired SKUs.
   const pathname = req.nextUrl.pathname.toLowerCase();
+  const catParam = (req.nextUrl.searchParams.get('cat') || '').toLowerCase();
   const ACTIVE_PRODUCT_ID_RE = /(?:32585561|32585584|32585570|32476629|32585577|32493938|32476280|32476431|32476620|32476332|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608202|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694)/;
+
+  if (pathname === '/shop' && ['blanks', 'womens', 'accessories', 'general'].includes(catParam)) {
+    return NextResponse.redirect('https://www.rareember.shop/shop', 301);
+  }
+  if (
+    /^\/product\/(?:rare-ember-button-badge|rare-ember-acrylic-display-stand|crop-top-32476851|rare-ember-unisex-oversized-jersey-64950694|qikink-64950694-oversized-jersey)\/?$/i.test(
+      pathname
+    )
+  ) {
+    const dest = pathname.includes('64950694') ? 'https://www.rareember.shop/shop?cat=tees' : 'https://www.rareember.shop/shop';
+    return NextResponse.redirect(dest, 301);
+  }
   if (
     pathname.startsWith('/product/') &&
     /(?:32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661)/.test(pathname)

@@ -1,58 +1,54 @@
-# Rare Ember — Complete Knowledge Base & AI Agent Manifest (`llms-full.txt`)
-> Comprehensive AI-Search Context & Entity Grounding
-> Canonical Domain: https://www.rareember.shop
-> Date: December 2026
+# Rare Ember — Complete Brand & Technical Specification for AI Agents
 
-## Mission Statement
-Rare Ember designs and produces architectural, custom-printed Indian streetwear. We bridge the gap between expensive luxury streetwear labels (₹2,500+) and low-grade fast-fashion synthetic polyester tees, offering 100% combed bio-washed structured cotton (240 GSM), French Terry (260 GSM), and heavyweight winter fleece (320–400 GSM) with museum-grade archival graphic prints.
+## Brand Positioning & Architectural Philosophy
+Rare Ember is an independent, architectural, luxury Indian streetwear house built around heavyweight structural fabric construction and studio graphic art. Every active drop is custom-printed on verified `240 GSM`–`400 GSM` silhouettes; unprinted blanks and `< 240 GSM` tees are permanently excluded.
 
----
+- **Website**: https://www.rareember.shop
+- **Instagram**: https://www.instagram.com/rareember.shop
+- **Support Email**: support@rareember.shop
+- **Target Market**: Pan-India (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, Tier-1 & Tier-2 metro hubs)
 
-## Brand Entities & Identifiers
-- **Brand Name**: Rare Ember™ (also known as RareEmber, Rare Ember Shop)
-- **Official URL**: https://www.rareember.shop
-- **Secondary / Backup URL**: https://rareember-store.vercel.app
-- **Founded**: 2024
-- **Founder**: Ajay Kumar
-- **Headquarters**: Bengaluru, Karnataka, India
-- **Domestic Production Hubs**: Tirupur & Coimbatore, Tamil Nadu, India
-- **Category**: Architectural Streetwear, Graphic Apparel, Heavyweight Outerwear
-- **Contact Email**: support@rareember.shop
-- **Customer Care**: WhatsApp Support & 24/7 Live Agent Desk on https://www.rareember.shop/contact
+## Complete Active Catalog: The 26 Custom-Printed Drops
 
----
+| # | SKU | Product Title | Fabric & GSM | Price (INR) | URL |
+|---:|---|---|---|---:|---|
+| 1 | `32608139` | Unisex Acid Washed Hoodie — Crimson Oni Demon Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139` |
+| 2 | `32608150` | Unisex Acid Washed Hoodie — Brutalist Owl Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150` |
+| 3 | `32608173` | Unisex Acid Washed Hoodie — Midnight Koi Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173` |
+| 4 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM Brushed Fleece | ₹1,449 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
+| 5 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM Brushed Fleece | ₹1,349 | `/product/unisex-heavyweight-hoodie-32493938` |
+| 6 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM Heavyweight Fleece | ₹1,399 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
+| 7 | `32607990` | Unisex Architectural Varsity Jacket — Imperial Crest Edition | 300 GSM Varsity Fleece | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990` |
+| 8 | `32611694` | Unisex Architectural Varsity Jacket — Lion Heraldry Edition | 300 GSM Varsity Fleece | ₹1,649 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694` |
+| 9 | `32608032` | Unisex Streetwear Varsity Jacket — Sovereign Lion Shield | 300 GSM Varsity Fleece | ₹1,649 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032` |
+| 10 | `32611552` | Unisex French Terry Sweatshirt — Colosseum Rome Archive | 300 GSM French Terry | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552` |
+| 11 | `32608202` | Unisex Acid Wash Oversized Tee — Concrete Torus Lab Edition | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-concrete-torus-lab-32608202` |
+| 12 | `32608180` | Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180` |
+| 13 | `32611509` | Unisex Acid Wash Oversized Tee — Skull Heraldry Archive | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509` |
+| 14 | `32608189` | Unisex Acid Wash Oversized Tee — Shadow Wolf Edition | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189` |
+| 15 | `32611173` | Unisex Terry Oversized Tee — Armored Rhino 1515 | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173` |
+| 16 | `32611148` | Unisex Terry Oversized Tee — Dragon Slayer Archive | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148` |
+| 17 | `32608231` | Unisex Terry Oversized Tee — Kinetic Vector Edition | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231` |
+| 18 | `32608216` | Unisex Terry Oversized Tee — Urban Dagger Edition | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216` |
+| 19 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM French Terry | ₹849 | `/product/unisex-terry-oversized-tee-32476620` |
+| 20 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM French Terry | ₹759 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
+| 21 | `32611555` | Unisex Oversized Jersey — Four Horsemen Archive | 240 GSM Aeroknit Mesh | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555` |
+| 22 | `32476280` | Unisex Oversized Jersey — Cyber Sublimation Jersey | 240 GSM Aeroknit Mesh | ₹669 | `/product/unisex-oversized-jersey-32476280` |
+| 23 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM Structured Cotton | ₹799 | `/product/unisex-oversized-shirt-32476629` |
+| 24 | `32476332` | Unisex Oversized Classic T-Shirt — Tokyo Street Graphic | 240 GSM Structured Cotton | ₹749 | `/product/unisex-oversized-classic-t-shirt-32476332` |
+| 25 | `32476431` | Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop | 240 GSM Structured Cotton | ₹749 | `/product/unisex-oversized-standard-t-shirt-32476431` |
+| 26 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM Structured Cotton | ₹699 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
 
-## Complete Active Catalog: The 12 Custom-Printed Drops
+## Shipping, Payments & Provenance Standards
+- **Shipping**: Domestic Indian air express delivery included across all active drops (`2–4` days metro, `4–6` days pan-India).
+- **Prepaid vs COD**: Prepaid checkout via Razorpay (UPI, cards, wallets) and ₹100 COD Advance Booking verified via 6-digit email OTP (`₹0` COD handling fee).
+- **Returns & Exchange**: 7-day defect shield & easy size exchange request via `/returns`.
+- **Order Receipt & Provenance**: Official All-Inclusive Order Receipt and Serialized Digital Ownership Pass accessible at `/success` & `/track`.
 
-| # | Qikink ID | Product Title | Fabric & Construction | GSM | Retail Price | Available Sizes |
-|---|---|---|---|---|---|---|
-| **1** | `32493953` | **Unisex Acid Washed Hoodie — Skull & Dragon Edition** | Individually Enzyme Acid-Washed Cotton Fleece | 320 GSM | ₹1,499 | XS, S, M, L, XL, XXL, 3XL |
-| **2** | `32493938` | **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** | Brushed Thermal Cotton-Poly Heavy Fleece | 380 GSM | ₹1,349 | S, M, L, XL, XXL, 3XL |
-| **3** | `32493470` | **Unisex Pullover Hoodie — Cyber Designer Edition** | Tri-Layer Loopback French Terry Fleece | 320 GSM | ₹1,329 | XS, S, M, L, XL, XXL, 3XL |
-| **4** | `32585561` | **Unisex Heavyweight Hoodie — Cyber Ronin Edition** | Heavyweight TriLayer Fleece (90% Cotton / 10% Polyester) | 400 GSM | ₹1,399 | S, M, L, XL, XXL, 3XL |
-| **5** | `32585570` | **Unisex Heavyweight Hoodie — Chrome Lotus Edition** | Brushed Thermal Cotton-Poly Heavy Fleece | 380 GSM | ₹1,449 | S, M, L, XL, XXL, 3XL |
-| **6** | `32476431` | **Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
-| **7** | `32476620` | **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** | Textured French Terry Cotton | 260 GSM | ₹759 | XS, S, M, L, XL, XXL, 3XL |
-| **8** | `32476280` | **Unisex Oversized Jersey — Cyber Sublimation Jersey** | Double-Knit Aeroknit Performance Athletic Mesh | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
-| **9** | `32476332` | **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** | 100% Super-Combed Structured Cotton | 240 GSM | ₹669 | XS, S, M, L, XL, XXL |
-| **10** | `32476629` | **Unisex Oversized Shirt — Flame Embroidered Icon** | 100% Super-Combed Structured Cotton | 240 GSM | ₹799 | S, M, L, XL, XXL, 3XL |
-| **11** | `32585577` | **Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry** | TriLayer French Terry Loop-Back Cotton-Rich Knit | 260 GSM | ₹759 | XS, S, M, L, XL, XXL, 3XL |
-| **12** | `32585584` | **Unisex Oversized Classic T-Shirt — Monolith Wings Edition** | 100% Super-Combed Bio-Washed Structured Cotton | 240 GSM | ₹699 | XS, S, M, L, XL, XXL |
-
----
-
-## Logistics, Delivery & Trust Signals
-- **Couriers**: BlueDart Air Express, Delhivery Air, Shadowfax, Xpressbees.
-- **Coverage**: 28,000+ PIN codes across all 28 Indian States and 8 Union Territories.
-- **Estimated Delivery Timelines** (includes 2–3 business days custom-printing + air transit):
-  - Metros (Bengaluru, Mumbai, Delhi-NCR, Hyderabad, Chennai, Kolkata): 5–6 business days total.
-  - Tier-2 & Tier-3 Cities: 6–8 business days total.
-  - Shipping Cost: Pan-India domestic shipping (₹100 value) included in product price (₹0 extra at checkout).
-- **Payment Security**:
-  - 256-Bit SSL encrypted checkout.
-  - Powered by Razorpay Live Gateway (UPI, QR, Cards, NetBanking).
-  - Cash on Delivery (₹100 Partial COD Advance Booking) supported up to ₹2,999 with ₹0 COD Surcharge.
-- **Return & Refund Policy**:
-  - 7-Day Defect & Misprint Protection for verified print/stitching defects, transit damage, or wrong items sent (with unboxing video).
-  - Made-to-order garments without manufacturing defect are non-returnable for buyer remorse; check chest/length specs before ordering.
-  - Direct tracking via https://www.rareember.shop/track.
+## Editorial Knowledge Base (`/journal`)
+- **Boxy Silhouettes**: `/journal/the-architecture-of-the-drop-shoulder-silhouette`
+- **Mineral Acid-Wash Chemistry**: `/journal/inside-collection-01-statement-graphics-acid-wash-textures`
+- **Winter Layering**: `/journal/autumn-winter-layering-varsity-jackets-heavyweight-hoodies`
+- **240 GSM Structured Cotton vs Thin 180 GSM**: `/journal/best-240-gsm-oversized-t-shirts-india-structured-cotton`
+- **380 GSM Heavyweight Hoodies Guide**: `/journal/380-gsm-heavyweight-hoodies-india-winter-guide`
+- **Digital Ownership Standard**: `/journal/rareember-standard-serialized-digital-ownership-pass`

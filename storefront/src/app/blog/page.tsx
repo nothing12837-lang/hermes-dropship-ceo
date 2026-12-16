@@ -17,9 +17,14 @@ export const DISALLOWED_BLOG_TERMS = [
   'smart-kitchen', 'save-2-hours', 'bedroom-desk', 'cozy-bedroom', 'transform-sleep', 'wabi-sabi',
 ];
 
+const DISALLOWED_BLOG_REGEX = new RegExp(
+  `(?:^|[^a-z0-9])(?:${DISALLOWED_BLOG_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?:$|[^a-z0-9])`,
+  'i'
+);
+
 export function isAllowedBlog(p: { slug?: string; title?: string; category?: string; excerpt?: string }) {
-  const combined = `${p.slug || ''} ${p.title || ''} ${p.category || ''} ${p.excerpt || ''}`.toLowerCase();
-  return !DISALLOWED_BLOG_TERMS.some((term) => combined.includes(term));
+  const combined = `${p.slug || ''} ${p.title || ''} ${p.category || ''} ${p.excerpt || ''}`;
+  return !DISALLOWED_BLOG_REGEX.test(combined);
 }
 
 export function deduplicatePosts<T extends { title?: string; slug?: string }>(items: T[]): T[] {

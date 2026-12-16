@@ -4,6 +4,9 @@ import SupportClient from './SupportClient';
 export const metadata: Metadata = {
   title: 'Customer Support & Help Center — 12-Hour SLA Guarantee',
   description: 'Raise an official support ticket, request an instant callback, or contact Rare Ember founder operations. 12-hour reply guarantee for all orders & tracking inquiries.',
+  alternates: {
+    canonical: 'https://www.rareember.shop/support',
+  },
 };
 
 export default function SupportPage() {
