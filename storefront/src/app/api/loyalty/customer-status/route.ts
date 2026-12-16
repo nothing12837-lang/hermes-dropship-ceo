@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceSupabase } from '@/lib/supabase-server';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp, normalizeEmail } from '@/lib/security/validation';
+import { clientIp, escapePostgrestLike, isUuid, normalizeEmail } from '@/lib/security/validation';
 
 export const runtime = 'nodejs';
 
@@ -27,9 +27,10 @@ export async function POST(req: NextRequest) {
 
     const cleanEmail = normalizeEmail(body.email);
     const cleanPhone = String(body.phone || '').replace(/\D/g, '').slice(-10);
-    const cleanUserId = typeof body.userId === 'string' && body.userId.trim() ? body.userId.trim() : null;
+    const rawUserId = typeof body.userId === 'string' ? body.userId.trim() : '';
+    const cleanUserId = rawUserId && isUuid(rawUserId) ? rawUserId : null;
 
-    if (!cleanEmail && !cleanPhone && !cleanUserId) {
+    if (!cleanEmail && cleanPhone.length !== 10 && !cleanUserId) {
       return NextResponse.json({ isFirstOrder: true, orderCount: 0 });
     }
 
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
     }
 
     const conditions: string[] = [];
-    if (cleanEmail) conditions.push(`user_email.ilike.${cleanEmail}`);
+    if (cleanEmail) conditions.push(`user_email.ilike.${escapePostgrestLike(cleanEmail)}`);
     if (cleanPhone && cleanPhone.length === 10) conditions.push(`shipping_address->>phone.ilike.%${cleanPhone}%`);
     if (cleanUserId) conditions.push(`user_id.eq.${cleanUserId}`);
 

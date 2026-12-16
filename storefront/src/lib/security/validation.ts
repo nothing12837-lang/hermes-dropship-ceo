@@ -3,7 +3,23 @@
  * Keep limits tight: these run before any DB or upstream call.
  */
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[^\s@,()*%;"'<>\\]+@[^\s@,()*%;"'<>\\]+\.[^\s@,()*%;"'<>\\]{2,}$/;
+
+export function escapePostgrestLike(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}
+
+function isSafeImageRef(value: unknown, allowDataImage = false): value is string {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed.length <= 2000;
+  if (/^\/(?!\/)/.test(trimmed)) return trimmed.length <= 1000;
+  if (allowDataImage && /^data:image\/(?:png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+    return trimmed.length <= 2_000_000;
+  }
+  return false;
+}
 const ORDER_ID_RE = /^[a-zA-Z0-9_-]{4,64}$/;
 const SKU_RE = /^[a-zA-Z0-9_:-]{2,64}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -119,9 +135,9 @@ export function sanitizeCheckoutItems(v: unknown): CheckoutItemInput[] | null {
       customScale: typeof customScale === 'number' && Number.isFinite(customScale) && customScale >= 50 && customScale <= 200 ? Math.round(customScale) : undefined,
       customTextColor: typeof customTextColor === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(customTextColor) ? customTextColor : undefined,
       customFont: typeof customFont === 'string' && customFont.length <= 100 ? customFont.trim() : undefined,
-      customImage: typeof customImage === 'string' && (customImage.startsWith('http://') || customImage.startsWith('https://') || customImage.startsWith('/') || customImage.length <= 2_000_000) ? customImage : undefined,
+      customImage: isSafeImageRef(customImage, true) ? customImage.trim() : undefined,
       customImageName: typeof customImageName === 'string' && customImageName.length <= 100 ? customImageName.trim() : undefined,
-      imageUrl: typeof imageUrl === 'string' && imageUrl.length <= 1000 ? imageUrl.trim() : undefined,
+      imageUrl: isSafeImageRef(imageUrl, false) ? imageUrl.trim() : undefined,
       selectedStyle: typeof selectedStyle === 'string' && selectedStyle.length <= 50 ? selectedStyle.trim() : undefined,
     });
   }

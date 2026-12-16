@@ -34,11 +34,11 @@ interface JsonRpcRequest {
 const MCP_TOOLS = [
   {
     name: 'get_realtime_visitors',
-    description: 'Get live active storefront visitors right now (5-min & window unique sessions, active pages, products viewed, cities, devices, referrers). Safe read-only.',
+    description: 'Get live and 24-hour storefront visitors (5m, 30m, and full custom window up to 7 days / 10080 minutes — pass minutes: 1440 for complete 24-hour unique visitors, countries, cities, devices, referrers, active pages, and products). Safe read-only.',
     inputSchema: {
       type: 'object',
       properties: {
-        minutes: { type: 'number', description: 'Lookback window in minutes (5-180, default 30).' },
+        minutes: { type: 'number', description: 'Lookback window in minutes (5–10080, default 30; pass 1440 for full 24h data access).' },
       },
     },
   },
@@ -54,7 +54,7 @@ const MCP_TOOLS = [
   },
   {
     name: 'get_business_summary',
-    description: 'Full live Rare Ember business snapshot: orders, gross/net revenue, estimated Qikink landed costs, open support tickets, B2B leads, returns, pending approvals, and integration health.',
+    description: 'Full live Rare Ember business snapshot: 5m/30m/24h unique visitors, top countries/cities/sources, orders, gross/net revenue, estimated Qikink landed costs, open support tickets, B2B leads, returns, pending approvals, and integration health.',
     inputSchema: {
       type: 'object',
       properties: {

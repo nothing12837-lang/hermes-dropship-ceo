@@ -89,21 +89,54 @@ function getSessionKey(ev: { session_id?: string | null; path?: string | null; m
   return `anon:${String(meta.d || 'unk')}:${String(meta.city || '')}:${String(ev.path || '/')}`;
 }
 
+async function fetchAnalyticsWindow(
+  supabase: NonNullable<ReturnType<typeof getServiceSupabase>>,
+  cutoffIso: string,
+  maxRows = 10_000
+) {
+  const PAGE_SIZE = 1000;
+  const rows: any[] = [];
+  let offset = 0;
+
+  while (rows.length < maxRows) {
+    const query: any = supabase
+      .from('analytics_events')
+      .select('id,ts,type,session_id,path,referrer,product_id,meta')
+      .gte('ts', cutoffIso)
+      .order('ts', { ascending: false });
+
+    const { data, error } =
+      typeof query.range === 'function'
+        ? await query.range(offset, offset + PAGE_SIZE - 1)
+        : await query.limit(maxRows);
+
+    if (error) {
+      return { data: null, error };
+    }
+    const batch = Array.isArray(data) ? data : [];
+    rows.push(...batch);
+    if (typeof query.range !== 'function' || batch.length < PAGE_SIZE) {
+      break;
+    }
+    offset += PAGE_SIZE;
+  }
+
+  return { data: rows.slice(0, maxRows), error: null };
+}
+
 export async function getRealtimeVisitors(minutes = 30) {
   const supabase = getServiceSupabase();
   if (!supabase) return { ok: false, error: 'Database service unavailable' };
 
-  const clampedMinutes = Math.min(180, Math.max(5, Math.round(Number(minutes) || 30)));
+  // Support up to 7 days (10,080 minutes), including full 24h (1,440 minutes) access
+  const clampedMinutes = Math.min(10_080, Math.max(5, Math.round(Number(minutes) || 30)));
   const nowMs = Date.now();
   const cutoffIso = new Date(nowMs - clampedMinutes * 60_000).toISOString();
   const fiveMinCutoff = nowMs - 5 * 60_000;
+  const thirtyMinCutoff = nowMs - 30 * 60_000;
+  const dayCutoff = nowMs - 1440 * 60_000;
 
-  const { data, error } = await supabase
-    .from('analytics_events')
-    .select('id,ts,type,session_id,path,referrer,product_id,meta')
-    .gte('ts', cutoffIso)
-    .order('ts', { ascending: false })
-    .limit(500);
+  const { data, error } = await fetchAnalyticsWindow(supabase, cutoffIso, 10_000);
 
   if (error) {
     return { ok: false, error: `Analytics query failed: ${error.message}` };
@@ -111,6 +144,8 @@ export async function getRealtimeVisitors(minutes = 30) {
 
   const rows = data ?? [];
   const fiveMinSessions = new Set<string>();
+  const thirtyMinSessions = new Set<string>();
+  const daySessions = new Set<string>();
   const windowSessions = new Map<
     string,
     {
@@ -128,6 +163,10 @@ export async function getRealtimeVisitors(minutes = 30) {
   >();
   const pageCounts = new Map<string, number>();
   const productCounts = new Map<string, number>();
+  const countryCounts = new Map<string, number>();
+  const cityCounts = new Map<string, number>();
+  const sourceCounts = new Map<string, number>();
+  const deviceCounts: Record<string, number> = { mobile: 0, desktop: 0, unknown: 0 };
   const typeCounts: Record<string, number> = {};
 
   for (const row of rows) {
@@ -138,6 +177,8 @@ export async function getRealtimeVisitors(minutes = 30) {
     typeCounts[evType] = (typeCounts[evType] || 0) + 1;
 
     if (tsMs >= fiveMinCutoff) fiveMinSessions.add(sid);
+    if (tsMs >= thirtyMinCutoff) thirtyMinSessions.add(sid);
+    if (tsMs >= dayCutoff) daySessions.add(sid);
     if (row.path && evType !== 'session_ping') {
       pageCounts.set(row.path, (pageCounts.get(row.path) || 0) + 1);
     }
@@ -147,15 +188,28 @@ export async function getRealtimeVisitors(minutes = 30) {
 
     const existing = windowSessions.get(sid);
     if (!existing) {
+      const device = String(meta.d || 'unknown');
+      const city = typeof meta.city === 'string' && meta.city ? meta.city : null;
+      const country = typeof meta.country === 'string' && meta.country ? meta.country : null;
+      const referrerSource = normalizeReferrerSource(row.referrer);
+
+      const devKey = device === 'mobile' || device === 'desktop' ? device : 'unknown';
+      deviceCounts[devKey] += 1;
+      if (country) countryCounts.set(country, (countryCounts.get(country) || 0) + 1);
+      if (city) cityCounts.set(city, (cityCounts.get(city) || 0) + 1);
+      if (referrerSource && referrerSource !== 'Internal') {
+        sourceCounts.set(referrerSource, (sourceCounts.get(referrerSource) || 0) + 1);
+      }
+
       windowSessions.set(sid, {
         sessionId: sid,
         lastSeen: row.ts,
         lastPath: row.path || '/',
         productId: row.product_id || null,
-        device: String(meta.d || 'unknown'),
-        city: typeof meta.city === 'string' && meta.city ? meta.city : null,
-        country: typeof meta.country === 'string' && meta.country ? meta.country : null,
-        referrerSource: normalizeReferrerSource(row.referrer),
+        device,
+        city,
+        country,
+        referrerSource,
         eventCount: 1,
         events: [evType],
       });
@@ -169,13 +223,20 @@ export async function getRealtimeVisitors(minutes = 30) {
   return {
     ok: true,
     windowMinutes: clampedMinutes,
+    windowHours: Math.round((clampedMinutes / 60) * 10) / 10,
     activeVisitorsLast5m: fiveMinSessions.size,
+    activeVisitorsLast30m: thirtyMinSessions.size,
+    activeVisitorsLast24h: clampedMinutes >= 1440 ? daySessions.size : undefined,
     activeVisitorsInWindow: windowSessions.size,
     totalEventsInWindow: rows.length,
     eventsByType: typeCounts,
+    devices: deviceCounts,
+    topCountries: [...countryCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([country, visitors]) => ({ country, visitors })),
+    topCities: [...cityCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([city, visitors]) => ({ city, visitors })),
+    topSources: [...sourceCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([source, visitors]) => ({ source, visitors })),
     topActivePages: [...pageCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([path, views]) => ({ path, views })),
     topActiveProducts: [...productCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([productId, hits]) => ({ productId, hits })),
-    liveSessions: [...windowSessions.values()].slice(0, 15),
+    liveSessions: [...windowSessions.values()].slice(0, clampedMinutes >= 1440 ? 50 : 20),
     recentEvents: rows.slice(0, 15).map((r) => {
       const m = (r.meta && typeof r.meta === 'object' ? r.meta : {}) as Record<string, unknown>;
       return {
@@ -198,18 +259,11 @@ export async function getVisitorFunnel(days = 7) {
   const clampedDays = Math.min(90, Math.max(1, Math.round(Number(days) || 7)));
   const cutoffIso = new Date(Date.now() - clampedDays * 86_400_000).toISOString();
 
-  const [evRes, ordRes] = await Promise.all([
-    supabase
-      .from('analytics_events')
-      .select('ts,type,session_id,path,referrer,product_id,meta')
-      .gte('ts', cutoffIso)
-      .order('ts', { ascending: false })
-      .limit(2000),
-    supabase
-      .from('orders')
-      .select('id,total_amount,status,payment_method,created_at,user_email,shipping_name')
-      .gte('created_at', cutoffIso),
-  ]);
+  const evRes = await fetchAnalyticsWindow(supabase, cutoffIso, 10_000);
+  const ordRes = await supabase
+    .from('orders')
+    .select('id,total_amount,status,payment_method,created_at,user_email,shipping_name')
+    .gte('created_at', cutoffIso);
 
   if (evRes.error) {
     return { ok: false, error: `Funnel analytics query failed: ${evRes.error.message}` };
@@ -290,7 +344,7 @@ export async function getBusinessSummary(days = 30) {
       supabase.from('return_claims').select('claim_id,status,credit_amount').limit(50),
       supabase.from('returns').select('claim_id,status,credit_amount').limit(50),
       supabase.from('agent_reports').select('id,ts,summary,body').eq('kind', 'approval_pending').order('ts', { ascending: false }).limit(20),
-      getRealtimeVisitors(30),
+      getRealtimeVisitors(1440),
       verifyQikinkAuth(),
     ]);
 
@@ -322,8 +376,15 @@ export async function getBusinessSummary(days = 30) {
     liveTraffic: visitorRealtime.ok
       ? {
           activeVisitorsLast5m: visitorRealtime.activeVisitorsLast5m,
-          activeVisitorsLast30m: visitorRealtime.activeVisitorsInWindow,
+          activeVisitorsLast30m: visitorRealtime.activeVisitorsLast30m,
+          activeVisitorsLast24h: visitorRealtime.activeVisitorsLast24h ?? visitorRealtime.activeVisitorsInWindow,
+          totalEventsLast24h: visitorRealtime.totalEventsInWindow,
+          devices: visitorRealtime.devices,
+          topCountries: visitorRealtime.topCountries,
+          topCities: visitorRealtime.topCities,
+          topSources: visitorRealtime.topSources,
           topActivePages: visitorRealtime.topActivePages,
+          topActiveProducts: visitorRealtime.topActiveProducts,
         }
       : { error: visitorRealtime.error },
     commercials: {

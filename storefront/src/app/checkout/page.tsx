@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/lib/store/cart';
 import { formatPrice, products, cleanBrandTitle, getProduct, enforcePriceFloor } from '@/lib/data/products';
+import { getColorHex, resolveColorImage } from '@/lib/data/colors';
 import { resolveProductImage } from '@/lib/data/fallback-images';
 import { CURATED_PRODUCT_GALLERIES } from '@/lib/data/product-gallery';
 import { supabase } from '@/lib/supabase-client';
@@ -293,18 +294,9 @@ export default function CheckoutPage() {
           const found = getProduct(i.id) || getProduct(baseId) || products.find((p) => p.id === i.id || p.id === baseId);
           const resolvedColorImage = (() => {
             const itemColor = (i as any).color;
-            if (found && itemColor && found.colors) {
-              const colorIdx = found.colors.findIndex(
-                (c) => c.toLowerCase() === itemColor.toLowerCase()
-              );
-              if (colorIdx >= 0) {
-                if (Array.isArray(found.images) && found.images[colorIdx]) {
-                  return found.images[colorIdx];
-                }
-                if (CURATED_PRODUCT_GALLERIES[found.id]?.[colorIdx]) {
-                  return CURATED_PRODUCT_GALLERIES[found.id][colorIdx];
-                }
-              }
+            if (found && itemColor) {
+              const matchedColorImg = resolveColorImage(found, itemColor);
+              if (matchedColorImg) return matchedColorImg;
             }
             if (i.imageUrl) return i.imageUrl;
             return found ? resolveProductImage(found.id, found.image_url) : resolveProductImage(i.id, i.imageUrl);
@@ -1616,7 +1608,7 @@ export default function CheckoutPage() {
                         <div className="flex flex-wrap gap-1 mt-0.5 mb-0.5 text-[10px]">
                           {(d as any).color && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-neutral-200 border border-white/15 font-semibold">
-                              <span className="w-2 h-2 rounded-full border border-white/20" style={{ backgroundColor: (d as any).color.toLowerCase() === 'white' ? '#FFFFFF' : (d as any).color.toLowerCase() === 'black' ? '#111111' : (d as any).color.toLowerCase().includes('navy') ? '#1E293B' : (d as any).color.toLowerCase().includes('grey') ? '#9CA3AF' : (d as any).color.toLowerCase().includes('red') ? '#DC2626' : (d as any).color.toLowerCase().includes('blue') ? '#2563EB' : (d as any).color.toLowerCase().includes('green') ? '#15803D' : '#888888' }} />
+                              <span className="w-2 h-2 rounded-full border border-white/20" style={{ backgroundColor: getColorHex((d as any).color) }} />
                               Color: {(d as any).color}
                             </span>
                           )}

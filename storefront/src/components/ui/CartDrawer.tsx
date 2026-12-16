@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/lib/store/cart';
 import { formatPrice, products, cleanBrandTitle, getProduct, enforcePriceFloor, getGarmentSpecBadge, type Product } from '@/lib/data/products';
+import { getColorHex, pickAvailableSize, resolveColorImage } from '@/lib/data/colors';
 import { calculateTierAutoDiscount } from '@/lib/loyalty';
 import { COPY } from '@/lib/data/copy';
 import Image from 'next/image';
@@ -81,18 +82,9 @@ export default function CartDrawer() {
       const found = getProduct(i.id) || getProduct(baseId) || products.find((p) => p.id === i.id || p.id === baseId);
       const resolvedColorImage = (() => {
         const itemColor = (i as any).color;
-        if (found && itemColor && found.colors) {
-          const colorIdx = found.colors.findIndex(
-            (c) => c.toLowerCase() === itemColor.toLowerCase()
-          );
-          if (colorIdx >= 0) {
-            if (Array.isArray(found.images) && found.images[colorIdx]) {
-              return found.images[colorIdx];
-            }
-            if (CURATED_PRODUCT_GALLERIES[found.id]?.[colorIdx]) {
-              return CURATED_PRODUCT_GALLERIES[found.id][colorIdx];
-            }
-          }
+        if (found && itemColor) {
+          const matchedColorImg = resolveColorImage(found, itemColor);
+          if (matchedColorImg) return matchedColorImg;
         }
         if (i.imageUrl) return i.imageUrl;
         return found ? resolveProductImage(found.id, found.image_url) : resolveProductImage(i.id, i.imageUrl);
@@ -366,7 +358,7 @@ export default function CartDrawer() {
                             <div className="flex flex-wrap gap-1 mt-1 text-[11px]">
                               {d.color && (
                                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/5 text-neutral-900 border border-black/10 font-bold">
-                                  <span className="w-2 h-2 rounded-full border border-black/20" style={{ backgroundColor: d.color.toLowerCase() === 'white' ? '#FFFFFF' : d.color.toLowerCase() === 'black' ? '#111111' : d.color.toLowerCase().includes('navy') ? '#1E293B' : d.color.toLowerCase().includes('grey') ? '#9CA3AF' : d.color.toLowerCase().includes('red') ? '#DC2626' : d.color.toLowerCase().includes('blue') ? '#2563EB' : d.color.toLowerCase().includes('green') ? '#15803D' : '#888888' }} />
+                                  <span className="w-2 h-2 rounded-full border border-black/20" style={{ backgroundColor: getColorHex(d.color) }} />
                                   Color: {d.color}
                                 </span>
                               )}
@@ -481,18 +473,21 @@ export default function CartDrawer() {
                           </div>
                           <motion.button
                             whileTap={{ scale: 0.9 }}
-                            onClick={() =>
+                            onClick={() => {
+                              const targetColor = u.colors?.[0];
+                              const targetSize = pickAvailableSize(detailed[0]?.size, u.sizes, 'L');
+                              const targetImage = (targetColor && resolveColorImage(u, targetColor)) || u.image_url;
                               add(u.id, 1, {
                                 title: u.title,
                                 price: Number(((u.price_inr || u.price) / 85).toFixed(2)),
                                 price_inr: u.price_inr || u.price,
-                                size: detailed[0]?.size || 'M',
-                                color: u.colors?.[0] || detailed[0]?.color,
+                                size: targetSize,
+                                color: targetColor,
                                 emoji: u.emoji,
-                                imageUrl: u.image_url,
+                                imageUrl: targetImage,
                                 gradient: u.gradient,
-                              })
-                            }
+                              });
+                            }}
                             className="bg-[#1d1d1f] hover:bg-black text-white border-none rounded-full px-3.5 py-1.5 font-bold text-xs cursor-pointer whitespace-nowrap active:scale-95 transition-all shadow-xs"
                           >
                             + Add

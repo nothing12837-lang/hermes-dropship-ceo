@@ -6,22 +6,28 @@ import { clientIp, normalizeEmail } from '@/lib/security/validation';
 export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req.headers);
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = (await req.json()) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request payload.' }, { status: 400 });
+    }
 
     const email = normalizeEmail(body.email);
     const rawPhone = body.phone;
+    const cleanPhone = String(rawPhone || '').replace(/\D/g, '').slice(-10);
     const otp = String(body.otp || '').trim();
     const verificationHash = String(body.verificationHash || '').trim();
     const expiresAt = Number(body.expiresAt);
 
-    if (!email || !rawPhone || !otp || !verificationHash || !expiresAt) {
+    if (!email || !/^[6-9]\d{9}$/.test(cleanPhone) || !/^\d{6}$/.test(otp) || !verificationHash || !Number.isFinite(expiresAt)) {
       return NextResponse.json(
-        { error: 'Missing required verification parameters.' },
+        { error: 'Missing or invalid verification parameters (valid email, 10-digit Indian phone, and 6-digit OTP required).' },
         { status: 400 }
       );
     }
 
-    // Rate-limiting & Brute-Force Protection: Max 10 attempts per IP and max 6 per email/phone per 10 mins
+    // Rate-limiting & Brute-Force Protection: Max 12 attempts per IP and max 6 per email+phone per 10 mins
     const ipLimit = checkRateLimit(`cod-verify:ip:${ip}`, 12, 10 * 60 * 1000);
     if (!ipLimit.allowed) {
       return NextResponse.json(
@@ -30,7 +36,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const emailLimit = checkRateLimit(`cod-verify:target:${email}`, 6, 10 * 60 * 1000);
+    const emailLimit = checkRateLimit(`cod-verify:target:${email}:${cleanPhone}`, 6, 10 * 60 * 1000);
     if (!emailLimit.allowed) {
       return NextResponse.json(
         { error: 'Too many verification code attempts. Please request a fresh code.' },
@@ -45,7 +51,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const cleanPhone = String(rawPhone).replace(/\D/g, '').slice(-10);
     const secret = process.env.COD_OTP_SECRET || process.env.ADMIN_SECRET;
     if (!secret) {
       return NextResponse.json(

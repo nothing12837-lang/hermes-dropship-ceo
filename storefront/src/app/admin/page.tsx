@@ -176,6 +176,11 @@ export default function AdminProductsDashboard() {
     try {
       const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
       const urlKey = params?.get('key')?.trim();
+      if (urlKey && typeof window !== 'undefined' && window.history?.replaceState) {
+        params?.delete('key');
+        const nextQs = params?.toString();
+        window.history.replaceState({}, '', `${window.location.pathname}${nextQs ? `?${nextQs}` : ''}`);
+      }
       const saved = urlKey || sessionStorage.getItem(KEY_STORAGE) || localStorage.getItem(KEY_STORAGE);
       if (saved) {
         setKey(saved);

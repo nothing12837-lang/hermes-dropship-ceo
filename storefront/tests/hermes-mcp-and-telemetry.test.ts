@@ -601,4 +601,65 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     expect(selfJson.skipped).toBe('self_or_invalid');
     expect(telegramMock).not.toHaveBeenCalled();
   });
+
+  it('supports 24-hour (1440m) visitor queries without 180m cap and exposes 24h traffic in get_business_summary', async () => {
+    const now = Date.now();
+    insertedAnalytics.push(
+      {
+        type: 'page_view',
+        session_id: 're_24h_br',
+        path: '/',
+        referrer: 'https://www.instagram.com/',
+        product_id: null,
+        created_at: new Date(now - 2 * 60_000).toISOString(),
+        meta: { d: 'mobile', city: 'Sao Paulo', country: 'BR' },
+      },
+      {
+        type: 'page_view',
+        session_id: 're_24h_de',
+        path: '/shop',
+        referrer: 'https://www.google.com/',
+        product_id: null,
+        created_at: new Date(now - 10 * 60_000).toISOString(),
+        meta: { d: 'desktop', city: 'Berlin', country: 'DE' },
+      },
+      {
+        type: 'view_item',
+        session_id: 're_24h_in',
+        path: '/product/unisex-acid-wash-hoodie-brutalist-owl-32608150',
+        referrer: '',
+        product_id: '32608150',
+        created_at: new Date(now - 10 * 60 * 60 * 1000).toISOString(),
+        meta: { d: 'mobile', city: 'Mumbai', country: 'IN' },
+      }
+    );
+
+    const vis24hRes = await mcpPost(
+      new NextRequest('https://www.rareember.shop/api/mcp', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer hermes_test_secret_12345',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 21,
+          method: 'tools/call',
+          params: { name: 'get_realtime_visitors', arguments: { minutes: 1440 } },
+        }),
+      })
+    );
+    expect(vis24hRes.status).toBe(200);
+    const vis24h = JSON.parse((await vis24hRes.json()).result.content[0].text);
+    expect(vis24h.ok).toBe(true);
+    expect(vis24h.windowMinutes).toBe(1440);
+    expect(vis24h.activeVisitorsLast24h).toBe(3);
+    expect(vis24h.activeVisitorsInWindow).toBe(3);
+    expect(vis24h.topCountries.map((c: { country: string }) => c.country)).toEqual(
+      expect.arrayContaining(['BR', 'DE', 'IN'])
+    );
+    expect(vis24h.topCities.map((c: { city: string }) => c.city)).toEqual(
+      expect.arrayContaining(['Mumbai', 'Berlin', 'Sao Paulo'])
+    );
+  });
 });

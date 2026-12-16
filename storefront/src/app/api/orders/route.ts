@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp, isValidOrderId, normalizeEmail, sanitizeCheckoutItems, cleanOrderId, isUuid, isHexPrefix, isNumericTracking, isRazorpayOrderId } from '@/lib/security/validation';
+import { clientIp, escapePostgrestLike, isValidOrderId, normalizeEmail, sanitizeCheckoutItems, cleanOrderId, isUuid, isHexPrefix, isNumericTracking, isRazorpayOrderId } from '@/lib/security/validation';
 import { notifyTelegramOrder } from '@/lib/notifications/telegram';
 import { sendOrderConfirmationEmail, sendOrderDeliveredInvoiceEmail } from '@/lib/notifications/email';
 import { issueOrderLoyaltyVoucher, verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount, isPrepaidOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
@@ -555,15 +555,17 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // First-Order Privilege verification (strictly 0 previous confirmed/delivered orders across email, phone, or account)
+    const verifiedUserId = await getVerifiedUserId(req, sb);
+
+    // First-Order Privilege verification (strictly 0 previous confirmed/delivered orders across email, phone, or verified account)
     let isFirstOrder = true;
     try {
       const cleanEmail = normalizeEmail(body.email);
       const cleanPhone = String(body.phone || addr?.phone || '').replace(/\D/g, '').slice(-10);
-      const cleanUserId = typeof (body as any).user_id === 'string' && (body as any).user_id.trim() ? (body as any).user_id.trim() : null;
+      const cleanUserId = verifiedUserId && isUuid(verifiedUserId) ? verifiedUserId : null;
       if ((cleanEmail || cleanPhone || cleanUserId) && sb) {
         const conditions: string[] = [];
-        if (cleanEmail) conditions.push(`user_email.ilike.${cleanEmail}`);
+        if (cleanEmail) conditions.push(`user_email.ilike.${escapePostgrestLike(cleanEmail)}`);
         if (cleanPhone && cleanPhone.length === 10) conditions.push(`shipping_address->>phone.ilike.%${cleanPhone}%`);
         if (cleanUserId) conditions.push(`user_id.eq.${cleanUserId}`);
 
@@ -618,8 +620,9 @@ export async function POST(req: NextRequest) {
           couponSavings = voucherCheck.discountAmount;
           verifiedCoupon = normalizedCode;
         } else {
-          // Regular promotional coupon validation
-          const couponCheck = validateCouponCode(body.coupon_code, calculatedSubtotal);
+          // Regular promotional coupon validation (enforce first-order and quantity-gated rules)
+          const totalQty = validatedItems.reduce((sum, it) => sum + Math.max(1, Number(it.qty) || 1), 0);
+          const couponCheck = validateCouponCode(body.coupon_code, calculatedSubtotal, undefined, { isFirstOrder, totalQty });
           if (couponCheck.valid) {
             couponSavings = couponCheck.discountAmount;
             verifiedCoupon = normalizedCode;
@@ -682,8 +685,6 @@ export async function POST(req: NextRequest) {
 
     const orderId = crypto.randomUUID();
     const orderRef = idempotencyKey || `cod_${Date.now()}`;
-
-    const verifiedUserId = await getVerifiedUserId(req, sb);
 
     const advancePaid = isPartialCod ? 100 : (isCod ? 0 : chargedTotal);
     const codBalance = isPartialCod ? Math.max(0, chargedTotal - 100) : (isCod ? chargedTotal : 0);

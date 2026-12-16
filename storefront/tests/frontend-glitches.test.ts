@@ -20,6 +20,12 @@ import { middleware as rootMiddleware } from '../middleware';
 import { middleware as srcMiddleware } from '@/middleware';
 import { validateCouponCode } from '@/lib/festivals';
 import { ENABLE_CUSTOM_NECK_LABEL, expandBundleItems } from '@/lib/fulfillment/qikink';
+import {
+  getColorHex,
+  isColorLight,
+  resolveColorImage,
+  pickAvailableSize,
+} from '@/lib/data/colors';
 import qp from '@/lib/data/qikink-products.json';
 
 describe('normalizeIndianState', () => {
@@ -562,6 +568,63 @@ describe('GSC Indexing & Legacy 404/Soft-404 Redirect Rules', () => {
 
       const okRes = mw(new NextRequest('https://www.rareember.shop/product/unisex-acid-wash-hoodie-brutalist-owl-32608150'));
       expect(okRes.status).toBe(200);
+    }
+  });
+});
+
+describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () => {
+  it('resolves exact swatch hexes and computes WCAG luminance accurately', () => {
+    expect(getColorHex('Grey Melange')).toBe('#94A3B8');
+    expect(getColorHex('Obsidian Black')).toBe('#18181B');
+    expect(getColorHex('Flag Green')).toBe('#15803D');
+    expect(getColorHex('Mustard Yellow')).toBe('#D97706');
+    expect(getColorHex('Light Baby Pink')).toBe('#FBCFE8');
+
+    expect(isColorLight('#FFFFFF')).toBe(true);
+    expect(isColorLight('#FAF9F6')).toBe(true);
+    expect(isColorLight('#BAE6FD')).toBe(true);
+    expect(isColorLight('#18181B')).toBe(false);
+    expect(isColorLight('#1E293B')).toBe(false);
+    expect(isColorLight('#7F1D1D')).toBe(false);
+  });
+
+  it('uses product.colorImages instead of shifted images[colorIdx] offsets', () => {
+    const sample = {
+      image_url: 'https://cdn.example.com/black-front.jpg',
+      images: [
+        'https://cdn.example.com/black-front.jpg',
+        'https://cdn.example.com/black-back.jpg',
+        'https://cdn.example.com/white-front.jpg',
+      ],
+      colors: ['Black', 'White'],
+      colorImages: {
+        Black: 'https://cdn.example.com/black-front.jpg',
+        White: 'https://cdn.example.com/white-front.jpg',
+      },
+    };
+    expect(resolveColorImage(sample, 'White')).toBe('https://cdn.example.com/white-front.jpg');
+    expect(resolveColorImage(sample, 'white')).toBe('https://cdn.example.com/white-front.jpg');
+    expect(resolveColorImage(sample, 'Black')).toBe('https://cdn.example.com/black-front.jpg');
+  });
+
+  it('prevents selecting unavailable sizes like 2XL on 32608150 (XS-XL, 3XL)', () => {
+    const owl = getProduct('32608150');
+    expect(owl?.sizes).toEqual(['XS', 'S', 'M', 'L', 'XL', '3XL']);
+    expect(pickAvailableSize('2XL', owl?.sizes)).toBe('3XL');
+    expect(pickAvailableSize('XXL', owl?.sizes)).toBe('3XL');
+    expect(pickAvailableSize('L', owl?.sizes)).toBe('L');
+    expect(pickAvailableSize('XXL', ['S', 'M', 'L', 'XL', 'XXL'])).toBe('XXL');
+    expect(pickAvailableSize('2XL', ['S', 'M', 'L', 'XL', 'XXL'])).toBe('XXL');
+  });
+
+  it('keeps Grey Melange synced on 32493938 and ensures all 26 drops have populated variants', () => {
+    const tiger = getProduct('32493938');
+    expect(tiger?.colors).toContain('Grey Melange');
+    expect(tiger?.colorImages?.['Grey Melange']).toContain('Front_1_c_4.jpg');
+
+    for (const item of qp as Array<{ id: string; variants?: unknown[] }>) {
+      expect(Array.isArray(item.variants), `${item.id} variants must be an array`).toBe(true);
+      expect((item.variants || []).length, `${item.id} has empty variants[]`).toBeGreaterThan(0);
     }
   });
 });

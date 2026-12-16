@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import Razorpay from 'razorpay';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp, normalizeEmail, sanitizeCheckoutItems, sanitizeMessage } from '@/lib/security/validation';
+import { clientIp, escapePostgrestLike, isUuid, normalizeEmail, sanitizeCheckoutItems, sanitizeMessage } from '@/lib/security/validation';
 import { products as staticCatalog, getProduct, enforcePriceFloor } from '@/lib/data/products';
 import { validateCouponCode } from '@/lib/festivals';
 import { verifyStoreCreditCode, redeemStoreCredit } from '@/lib/store-credit';
@@ -197,15 +197,17 @@ export async function POST(req: NextRequest) {
     const isPartialCod = (body as any).payment_method === 'partial_cod';
     const codFee = 0; // ₹0 COD Fee
 
-    // First-Order Privilege verification (strictly 0 previous confirmed/delivered orders across email, phone, or account)
+    const verifiedUserId = await getVerifiedUserId(req, supabase);
+
+    // First-Order Privilege verification (strictly 0 previous confirmed/delivered orders across email, phone, or verified account)
     let isFirstOrder = true;
     try {
       const cleanEmail = normalizeEmail(body.email);
       const cleanPhone = String(body.phone || address?.phone || '').replace(/\D/g, '').slice(-10);
-      const cleanUserId = typeof body.user_id === 'string' && body.user_id.trim() ? body.user_id.trim() : null;
+      const cleanUserId = verifiedUserId && isUuid(verifiedUserId) ? verifiedUserId : null;
       if ((cleanEmail || cleanPhone || cleanUserId) && supabase) {
         const conditions: string[] = [];
-        if (cleanEmail) conditions.push(`user_email.ilike.${cleanEmail}`);
+        if (cleanEmail) conditions.push(`user_email.ilike.${escapePostgrestLike(cleanEmail)}`);
         if (cleanPhone && cleanPhone.length === 10) conditions.push(`shipping_address->>phone.ilike.%${cleanPhone}%`);
         if (cleanUserId) conditions.push(`user_id.eq.${cleanUserId}`);
 
@@ -330,8 +332,6 @@ export async function POST(req: NextRequest) {
       console.error('Order insert failed:', error.message);
       return false;
     }
-
-    const verifiedUserId = await getVerifiedUserId(req, supabase);
 
     if (!razorpay || !supabase) {
       if (process.env.NODE_ENV !== 'production' && process.env.ALLOW_MOCK_CHECKOUT === 'true') {

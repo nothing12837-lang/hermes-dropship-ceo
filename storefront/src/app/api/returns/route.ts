@@ -114,16 +114,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. The contact must belong to that order.
+    // 2. The contact must belong to that order (exact normalized email or exact 10-digit phone).
     const orderEmail = String(order.user_email || '').trim().toLowerCase();
     const orderPhone = String((order.shipping_address as any)?.phone || '').replace(/\D/g, '');
-    const contactLower = contact.toLowerCase();
+    const contactLower = contact.trim().toLowerCase();
     const contactDigits = contact.replace(/\D/g, '');
-    const emailMatches = orderEmail.length > 0 && contactLower.includes(orderEmail);
+    const emailMatches = orderEmail.length > 0 && contactLower === orderEmail;
     const phoneMatches =
-      contactDigits.length >= 6 &&
-      orderPhone.length >= 6 &&
-      (contactDigits.includes(orderPhone) || orderPhone.includes(contactDigits));
+      contactDigits.length >= 10 &&
+      orderPhone.length >= 10 &&
+      contactDigits.slice(-10) === orderPhone.slice(-10);
     if (!emailMatches && !phoneMatches) {
       return NextResponse.json(
         { error: 'The contact details do not match this order. Please use the email or phone number provided during checkout.' },

@@ -30,6 +30,8 @@ export function resolveSafeGaMeasurementId(raw?: string | null): string | null {
   return /^G-[A-Z0-9]{6,16}$/i.test(trimmed) ? trimmed : null;
 }
 
+let fallbackMemorySessionId: string | null = null;
+
 function getAnonymousSessionId(): string | null {
   if (typeof window === 'undefined') return null;
   try {
@@ -40,7 +42,10 @@ function getAnonymousSessionId(): string | null {
     window.sessionStorage?.setItem(key, created);
     return created;
   } catch {
-    return null;
+    if (!fallbackMemorySessionId) {
+      fallbackMemorySessionId = `re_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    }
+    return fallbackMemorySessionId;
   }
 }
 

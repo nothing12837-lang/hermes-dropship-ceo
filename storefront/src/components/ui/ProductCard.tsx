@@ -8,6 +8,7 @@ import { useCart } from '@/lib/store/cart';
 import { useWishlist } from '@/lib/store/wishlist';
 import { resolveProductImage } from '@/lib/data/fallback-images';
 import { cleanBrandTitle, sortSizes, formatSizeRange, getGarmentSpecBadge } from '@/lib/data/products';
+import { getColorHex } from '@/lib/data/colors';
 import PrebuiltMockupRenderer from '@/components/PrebuiltMockupRenderer';
 import { useGeo } from '@/context/GeoContext';
 
@@ -45,71 +46,8 @@ interface ProductCardProps {
   colors?: string[];
 }
 
-const CARD_COLOR_MAP: Record<string, string> = {
-  white: '#FFFFFF',
-  'off white': '#FAF9F6',
-  black: '#18181B',
-  'obsidian black': '#18181B',
-  'black melange': '#27272A',
-  'black charcoal melange': '#27272A',
-  'black white': '#2D3748',
-  'white black': '#E2E8F0',
-  navy: '#1E293B',
-  'navy blue': '#1E293B',
-  'navy melange': '#334155',
-  grey: '#94A3B8',
-  'grey melange': '#94A3B8',
-  gray: '#94A3B8',
-  'charcoal melange': '#4B5563',
-  charcoal: '#374151',
-  blue: '#3B82F6',
-  'royal blue': '#1D4ED8',
-  'baby blue': '#BAE6FD',
-  skyblue: '#38BDF8',
-  'petrol blue': '#0E4D64',
-  green: '#16A34A',
-  'bottle green': '#0F432A',
-  'olive green': '#4D5D3A',
-  olive: '#4D5D3A',
-  'olive green off white': '#556B2F',
-  'flag green': '#15803D',
-  'green black': '#14532D',
-  jade: '#059669',
-  mint: '#6EE7B7',
-  red: '#DC2626',
-  'brick red': '#991B1B',
-  maroon: '#7F1D1D',
-  'maroon off white': '#881337',
-  pink: '#F472B6',
-  'light baby pink': '#FBCFE8',
-  flamingo: '#FB7185',
-  coral: '#F87171',
-  peach: '#FDBA74',
-  yellow: '#FACC15',
-  'golden yellow': '#EAB308',
-  'new yellow': '#FDE047',
-  'mustard yellow': '#D97706',
-  'mustard yellow off white': '#CA8A04',
-  orange: '#F97316',
-  copper: '#B45309',
-  purple: '#7E22CE',
-  'purple melange': '#6B21A8',
-  lavender: '#C084FC',
-  'white lavender': '#EDE9FE',
-  beige: '#D4C5B9',
-  brown: '#78350F',
-  'coffee brown': '#4A2E1B',
-  'coffee brown off white': '#5C4033',
-  'brown black': '#3E2723',
-};
-
 function getCardColorHex(name: string): string {
-  const clean = name.toLowerCase().trim();
-  if (CARD_COLOR_MAP[clean]) return CARD_COLOR_MAP[clean];
-  for (const [k, v] of Object.entries(CARD_COLOR_MAP)) {
-    if (clean.includes(k) || k.includes(clean)) return v;
-  }
-  return '#94A3B8';
+  return getColorHex(name);
 }
 
 export default function ProductCard({
@@ -222,6 +160,8 @@ export default function ProductCard({
       title: cleanTitle,
       price: inr,
       price_inr: inr,
+      size: sizes?.[0] || 'L',
+      color: colors?.[0],
       imageUrl: (resolvedSrc as string) || imageUrl,
       gradient,
     });

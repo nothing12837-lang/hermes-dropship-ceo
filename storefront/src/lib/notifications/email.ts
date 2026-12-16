@@ -66,6 +66,15 @@ export interface OrderDeliveredInvoicePayload {
 
 const DEFAULT_RESEND_FROM_EMAIL = 'Rare Ember <support@rareember.shop>';
 
+function escapeEmailHtml(input: string): string {
+  return String(input || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function getResendConfig(): { apiKey: string; fromEmail: string } | null {
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
   if (!apiKey) return null;
@@ -89,6 +98,7 @@ async function sendEmailWithFallback({
   replyTo?: string;
 }): Promise<{ ok: boolean; error?: string }> {
   const postReq = async (sender: string, targetEmail: string, subject: string) => {
+    const cleanSubject = String(subject || '').replace(/[\r\n]+/g, ' ').trim();
     return await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -100,7 +110,7 @@ async function sendEmailWithFallback({
         from: sender,
         to: [targetEmail],
         reply_to: replyTo,
-        subject,
+        subject: cleanSubject,
         html,
       }),
     });
@@ -166,11 +176,11 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
       (it) => `
       <tr style="border-bottom: 1px solid #f0ede8;">
         <td style="padding: 12px 0; font-weight: bold; color: #161311;">
-          ${it.title || 'Curated Garment Drop'}
-          ${it.size || it.color ? `<br/><span style="font-size: 11px; color: #737373; font-weight: normal;">${[it.size ? `Size: ${it.size}` : '', it.color ? `Color: ${it.color}` : ''].filter(Boolean).join(' • ')}</span>` : ''}
+          ${escapeEmailHtml(it.title || 'Curated Garment Drop')}
+          ${it.size || it.color ? `<br/><span style="font-size: 11px; color: #737373; font-weight: normal;">${[it.size ? `Size: ${escapeEmailHtml(it.size)}` : '', it.color ? `Color: ${escapeEmailHtml(it.color)}` : ''].filter(Boolean).join(' • ')}</span>` : ''}
         </td>
-        <td style="padding: 12px 0; text-align: center; color: #737373;">${it.qty || 1}</td>
-        <td style="padding: 12px 0; text-align: right; font-weight: bold; color: #161311;">₹${it.price || ''}</td>
+        <td style="padding: 12px 0; text-align: center; color: #737373;">${Number(it.qty) || 1}</td>
+        <td style="padding: 12px 0; text-align: right; font-weight: bold; color: #161311;">₹${escapeEmailHtml(String(it.price || ''))}</td>
       </tr>
     `
     )
@@ -181,7 +191,7 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
     <html>
       <head>
         <meta charset="utf-8">
-        <title>Order Confirmed — Rare Ember #${shortOrderId}</title>
+        <title>Order Confirmed — Rare Ember #${escapeEmailHtml(shortOrderId)}</title>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FFFBF5; margin: 0; padding: 32px 16px; color: #161311;">
         <div style="max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
@@ -191,9 +201,9 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
           </div>
 
           <div style="padding: 24px 0 16px;">
-            <p style="font-size: 16px; font-weight: bold; margin: 0 0 8px; color: #161311;">Hi ${payload.name || 'Valued Customer'},</p>
+            <p style="font-size: 16px; font-weight: bold; margin: 0 0 8px; color: #161311;">Hi ${escapeEmailHtml(payload.name || 'Valued Customer')},</p>
             <p style="font-size: 13px; color: #525252; line-height: 1.6; margin: 0;">
-              Your order <strong>#${shortOrderId}</strong> has been confirmed and queued for production with our verified domestic maker.
+              Your order <strong>#${escapeEmailHtml(shortOrderId)}</strong> has been confirmed and queued for production with our verified domestic maker.
             </p>
           </div>
 
@@ -239,7 +249,7 @@ export async function sendOrderConfirmationEmail(payload: OrderEmailPayload): Pr
           </table>
 
           <div style="text-align: center; margin: 32px 0 16px;">
-            <a href="https://www.rareember.shop/track?orderId=${payload.orderId}&email=${encodeURIComponent(payload.email)}" style="display: inline-block; background: #161311; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 13px; padding: 14px 28px; border-radius: 9999px; letter-spacing: 0.5px;">
+            <a href="https://www.rareember.shop/track?orderId=${encodeURIComponent(payload.orderId)}&email=${encodeURIComponent(payload.email)}" style="display: inline-block; background: #161311; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 13px; padding: 14px 28px; border-radius: 9999px; letter-spacing: 0.5px;">
               📍 Track Live Order Milestones →
             </a>
           </div>
@@ -279,10 +289,10 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
   const totalAmount = Number(payload.total) || 0;
   const advancePaid = isPartialCod ? (payload.advancePaid || 100) : (isCod ? 0 : totalAmount);
   const codBalance = isCod ? (payload.codBalance != null ? payload.codBalance : Math.max(0, totalAmount - advancePaid)) : 0;
-  const shortOrderId = payload.orderId.slice(0, 8);
+  const shortOrderId = escapeEmailHtml(payload.orderId.slice(0, 8));
   const invoiceNumber = `INV-RE-${shortOrderId.toUpperCase()}`;
-  const deliveryDate = payload.deliveryDate || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-  const courierAwb = payload.trackingNumber || 'Pending Courier Assignment';
+  const deliveryDate = escapeEmailHtml(payload.deliveryDate || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }));
+  const courierAwb = escapeEmailHtml(payload.trackingNumber || 'Pending Courier Assignment');
 
   // Address formatting
   const addr = payload.address || {};
@@ -293,13 +303,13 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
     addr.city,
     addr.state ? `${addr.state} - ${addr.zip || ''}` : addr.zip,
     'India',
-  ].filter(Boolean).join(', ');
+  ].filter(Boolean).map((part) => escapeEmailHtml(part || '')).join(', ');
 
   // GST Breakdown (STRICT: only displayed when NEXT_PUBLIC_SELLER_GSTIN is configured per CGST Sec 32)
   const gstRegistered = isGstRegistered();
-  const sellerGstin = getSellerGstin();
-  const docTitle = getReceiptDocumentTitle();
-  const gstDeclaration = getGstDeclarationText();
+  const sellerGstin = escapeEmailHtml(getSellerGstin());
+  const docTitle = escapeEmailHtml(getReceiptDocumentTitle());
+  const gstDeclaration = escapeEmailHtml(getGstDeclarationText());
   const cgst = gstRegistered ? (totalAmount * 0.0238).toFixed(2) : '0.00';
   const sgst = gstRegistered ? (totalAmount * 0.0238).toFixed(2) : '0.00';
   const taxableValue = gstRegistered ? (totalAmount - Number(cgst) - Number(sgst)).toFixed(2) : totalAmount.toFixed(2);
@@ -307,11 +317,14 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
   const itemsHtml = (payload.items || []).map((it, idx) => {
     const unitPrice = it.price || Math.round(totalAmount / Math.max(1, payload.items.length));
     const itemTotal = unitPrice * (it.qty || 1);
+    const safeTitle = escapeEmailHtml(it.title || 'Curated Garment Drop');
+    const safeSize = it.size ? escapeEmailHtml(it.size) : '';
+    const safeColor = it.color ? escapeEmailHtml(it.color) : '';
     return `
       <tr style="border-bottom: 1px solid #f0ede8;">
         <td style="padding: 10px 8px; font-weight: bold; color: #161311; font-size: 13px;">
-          ${idx + 1}. ${it.title || 'Curated Garment Drop'}
-          ${it.size || it.color ? `<br/><span style="font-size: 11px; color: #737373; font-weight: normal;">${[it.size ? `Size: ${it.size}` : '', it.color ? `Color: ${it.color}` : ''].filter(Boolean).join(' • ')}</span>` : ''}
+          ${idx + 1}. ${safeTitle}
+          ${safeSize || safeColor ? `<br/><span style="font-size: 11px; color: #737373; font-weight: normal;">${[safeSize ? `Size: ${safeSize}` : '', safeColor ? `Color: ${safeColor}` : ''].filter(Boolean).join(' • ')}</span>` : ''}
         </td>
         ${gstRegistered ? `<td style="padding: 10px 8px; text-align: center; font-family: monospace; font-size: 12px; color: #525252;">6109</td>` : ''}
         <td style="padding: 10px 8px; text-align: center; color: #525252; font-size: 13px;">${it.qty || 1}</td>
@@ -391,11 +404,11 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                 <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #737373; letter-spacing: 1px; margin-bottom: 4px;">
                   Billed & Delivered To (Consignee)
                 </div>
-                <div style="font-weight: 800; font-size: 13px; color: #161311;">${payload.name || 'Valued Customer'}</div>
+                <div style="font-weight: 800; font-size: 13px; color: #161311;">${escapeEmailHtml(payload.name || 'Valued Customer')}</div>
                 <div style="color: #525252; margin-top: 4px; line-height: 1.5;">${formattedAddress || 'India'}</div>
-                ${payload.phone ? `<div style="color: #525252; margin-top: 4px;"><strong>Phone:</strong> +91 ${payload.phone}</div>` : ''}
-                <div style="color: #525252; margin-top: 2px;"><strong>Email:</strong> ${payload.email}</div>
-                ${gstRegistered ? `<div style="color: #525252; margin-top: 2px;"><strong>Place of Supply:</strong> ${addr.state || 'Karnataka'} (State Code: 29)</div>` : ''}
+                ${payload.phone ? `<div style="color: #525252; margin-top: 4px;"><strong>Phone:</strong> +91 ${escapeEmailHtml(payload.phone)}</div>` : ''}
+                <div style="color: #525252; margin-top: 2px;"><strong>Email:</strong> ${escapeEmailHtml(payload.email)}</div>
+                ${gstRegistered ? `<div style="color: #525252; margin-top: 2px;"><strong>Place of Supply:</strong> ${escapeEmailHtml(addr.state || 'Karnataka')} (State Code: 29)</div>` : ''}
               </td>
               <td style="width: 50%; vertical-align: top; padding-left: 12px; border-left: 1px solid #f0ede8;">
                 <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #737373; letter-spacing: 1px; margin-bottom: 4px;">
@@ -498,11 +511,11 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
             <div style="background: rgba(255, 255, 255, 0.05); border: 1.5px dashed #F59E0B; border-radius: 12px; padding: 14px 20px; display: inline-block; margin-bottom: 14px;">
               <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #F59E0B; font-weight: 800; margin-bottom: 4px;">Single-Use Voucher Code</div>
               <div style="font-size: 24px; font-weight: 900; letter-spacing: 0.2em; color: #FFFFFF; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
-                ${payload.voucher.code}
+                ${escapeEmailHtml(payload.voucher.code)}
               </div>
             </div>
             <div style="font-size: 11px; color: #9CA3AF; margin-bottom: 16px;">
-              Expires: <strong style="color: #F3F4F6;">${payload.voucher.expiresAt}</strong> • Minimum Order: ₹${payload.voucher.minOrderValue || 669}
+              Expires: <strong style="color: #F3F4F6;">${escapeEmailHtml(payload.voucher.expiresAt)}</strong> • Minimum Order: ₹${payload.voucher.minOrderValue || 669}
             </div>
             <div>
               <a href="https://www.rareember.shop/shop" style="display: inline-block; padding: 12px 28px; background: #FF4D24; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 12px; border-radius: 10px; letter-spacing: 0.05em; text-transform: uppercase;">
@@ -533,7 +546,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
             <p style="font-size: 12px; color: #78350F; line-height: 1.6; margin: 0 0 12px;">
               Submit a photo review wearing your garment or send it to us on WhatsApp (<strong>+91 91182 11860</strong>). Once approved, we will issue an authentic <strong>₹100 Store Credit Voucher</strong> directly to your email, valid on your next order of ₹999+.
             </p>
-            <a href="https://www.rareember.shop/track?orderId=${payload.orderId}&email=${encodeURIComponent(payload.email)}#review" style="display: inline-block; background: #0D0D0F; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 12px; padding: 10px 20px; border-radius: 10px;">
+            <a href="https://www.rareember.shop/track?orderId=${encodeURIComponent(payload.orderId)}&email=${encodeURIComponent(payload.email)}#review" style="display: inline-block; background: #0D0D0F; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 12px; padding: 10px 20px; border-radius: 10px;">
               Submit Photo Review &amp; Claim ₹100 Voucher →
             </a>
           </div>
@@ -552,7 +565,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
                   Merchant ID: 5885607413 • 100% Verified Buyer Protection
                 </div>
               </div>
-              <a href="https://www.rareember.shop/track?orderId=${payload.orderId}&email=${encodeURIComponent(payload.email)}#review" style="background: #0284C7; color: #ffffff; text-decoration: none; font-size: 11px; font-weight: 800; padding: 8px 14px; border-radius: 8px; white-space: nowrap;">
+              <a href="https://www.rareember.shop/track?orderId=${encodeURIComponent(payload.orderId)}&email=${encodeURIComponent(payload.email)}#review" style="background: #0284C7; color: #ffffff; text-decoration: none; font-size: 11px; font-weight: 800; padding: 8px 14px; border-radius: 8px; white-space: nowrap;">
                 Leave Verified Review ➔
               </a>
             </div>
@@ -560,7 +573,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
 
           <!-- Printable Invoice CTA -->
           <div style="text-align: center; margin: 28px 0 20px;">
-            <a href="https://www.rareember.shop/track?orderId=${payload.orderId}&email=${encodeURIComponent(payload.email)}" style="display: inline-block; background: #161311; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 13px; padding: 14px 28px; border-radius: 9999px; letter-spacing: 0.5px;">
+            <a href="https://www.rareember.shop/track?orderId=${encodeURIComponent(payload.orderId)}&email=${encodeURIComponent(payload.email)}" style="display: inline-block; background: #161311; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 13px; padding: 14px 28px; border-radius: 9999px; letter-spacing: 0.5px;">
               📄 View & Print Official A4 Invoice →
             </a>
           </div>
@@ -581,7 +594,7 @@ export async function sendOrderDeliveredInvoiceEmail(payload: OrderDeliveredInvo
     apiKey,
     fromEmail,
     toEmail: payload.email,
-    subjectLine: `${docTitle}: #${shortOrderId} — Rare Ember`,
+    subjectLine: `${getReceiptDocumentTitle().replace(/[\r\n]+/g, ' ')}: #${payload.orderId.slice(0, 8).replace(/[\r\n]+/g, '')} — Rare Ember`,
     html,
   });
 }
@@ -619,9 +632,9 @@ export async function sendSupportTicketConfirmationEmail(payload: SupportTicketE
           </div>
 
           <div style="padding: 24px 0 16px;">
-            <p style="font-size: 16px; font-weight: bold; margin: 0 0 8px; color: #161311;">Hi ${payload.name},</p>
+            <p style="font-size: 16px; font-weight: bold; margin: 0 0 8px; color: #161311;">Hi ${escapeEmailHtml(payload.name)},</p>
             <p style="font-size: 13px; color: #525252; line-height: 1.6; margin: 0;">
-              Your priority support request has been logged on our founder desk under Ticket ID <strong>${payload.ticketId}</strong>.
+              Your priority support request has been logged on our founder desk under Ticket ID <strong>${escapeEmailHtml(payload.ticketId)}</strong>.
             </p>
           </div>
 
@@ -630,16 +643,16 @@ export async function sendSupportTicketConfirmationEmail(payload: SupportTicketE
               ⚡ Guaranteed 12-Hour SLA
             </div>
             <div style="font-size: 14px; font-weight: 800; color: #161311; margin-top: 4px;">
-              Subject: ${payload.subject}
+              Subject: ${escapeEmailHtml(payload.subject)}
             </div>
             <div style="font-size: 12px; color: #737373; margin-top: 4px;">
-              Category: <strong>${payload.category}</strong>${payload.orderId ? ` • Order Ref: <strong>#${payload.orderId}</strong>` : ''}
+              Category: <strong>${escapeEmailHtml(payload.category)}</strong>${payload.orderId ? ` • Order Ref: <strong>#${escapeEmailHtml(payload.orderId)}</strong>` : ''}
             </div>
           </div>
 
           <div style="background: #F9FAFB; border-radius: 12px; padding: 16px; margin-bottom: 24px; font-size: 12px; color: #525252; line-height: 1.6;">
             <strong>Your Message:</strong><br/>
-            &ldquo;${payload.message.replace(/</g, '&lt;').replace(/>/g, '&gt;')}&rdquo;
+            &ldquo;${escapeEmailHtml(payload.message)}&rdquo;
           </div>
 
           <div style="border-top: 1px solid #f0ede8; padding-top: 20px; text-align: center; font-size: 11px; color: #a3a3a3; line-height: 1.6;">
@@ -699,7 +712,7 @@ export async function sendCodOtpEmail(payload: {
               Confirm Cash on Delivery Order
             </h1>
             <p style="font-size: 13px; color: #52525B; line-height: 1.5; margin: 0;">
-              Hello ${payload.name || 'there'}, please use this one-time security code to verify your delivery details for your Cash on Delivery request.
+              Hello ${escapeEmailHtml(payload.name || 'there')}, please use this one-time security code to verify your delivery details for your Cash on Delivery request.
             </p>
           </div>
 
@@ -791,10 +804,10 @@ export async function sendReturnClaimConfirmationEmail(payload: {
             <p style="font-size: 13px; color: #52525B; line-height: 1.5; margin: 0;">
               ${
                 isCreditActive
-                  ? `Hello ${payload.name || 'there'}, your 100% store credit voucher is now active! Use your single-use code below on any drop.`
+                  ? `Hello ${escapeEmailHtml(payload.name || 'there')}, your 100% store credit voucher is now active! Use your single-use code below on any drop.`
                   : isCreditPending
-                  ? `Hello ${payload.name || 'there'}, your ₹${payload.storeCreditAmount} Store Credit (100% Order Value) is reserved for Claim #${payload.claimId}. Please share your 360° unboxing video/photos on WhatsApp (+91 91182 11860) or support@rareember.shop so our team can verify and activate your voucher.`
-                  : `Hello ${payload.name || 'there'}, your claim for Order <strong>#${payload.orderId}</strong> has been logged. Please share a quick unboxing video/photo on WhatsApp (+91 91182 11860) or reply here for priority resolution within 24 hours.`
+                  ? `Hello ${escapeEmailHtml(payload.name || 'there')}, your ₹${payload.storeCreditAmount} Store Credit (100% Order Value) is reserved for Claim #${escapeEmailHtml(payload.claimId)}. Please share your 360° unboxing video/photos on WhatsApp (+91 91182 11860) or support@rareember.shop so our team can verify and activate your voucher.`
+                  : `Hello ${escapeEmailHtml(payload.name || 'there')}, your claim for Order <strong>#${escapeEmailHtml(payload.orderId)}</strong> has been logged. Please share a quick unboxing video/photo on WhatsApp (+91 91182 11860) or reply here for priority resolution within 24 hours.`
               }
             </p>
           </div>
@@ -826,19 +839,19 @@ export async function sendReturnClaimConfirmationEmail(payload: {
           <div style="background: #F4F4F5; border-radius: 14px; padding: 18px 20px; margin-bottom: 24px; font-size: 13px; line-height: 1.8;">
             <div>
               <span style="color: #71717A;">Ticket ID:</span>
-              <strong style="color: #0D0D0F; font-family: ui-monospace, SFMono-Regular, monospace; margin-left: 8px;">${payload.claimId}</strong>
+              <strong style="color: #0D0D0F; font-family: ui-monospace, SFMono-Regular, monospace; margin-left: 8px;">${escapeEmailHtml(payload.claimId)}</strong>
             </div>
             <div>
               <span style="color: #71717A;">Order Ref:</span>
-              <strong style="color: #0D0D0F; margin-left: 8px;">#${payload.orderId}</strong>
+              <strong style="color: #0D0D0F; margin-left: 8px;">#${escapeEmailHtml(payload.orderId)}</strong>
             </div>
             <div>
               <span style="color: #71717A;">Reason:</span>
-              <strong style="color: #0D0D0F; margin-left: 8px;">${payload.reason}</strong>
+              <strong style="color: #0D0D0F; margin-left: 8px;">${escapeEmailHtml(payload.reason)}</strong>
             </div>
             <div>
               <span style="color: #71717A;">Preferred Resolution:</span>
-              <strong style="color: #E04F33; margin-left: 8px;">${payload.preference}</strong>
+              <strong style="color: #E04F33; margin-left: 8px;">${escapeEmailHtml(payload.preference)}</strong>
             </div>
           </div>
 
@@ -911,11 +924,13 @@ export async function sendVoucherReminderEmail(
     return { ok: false, error: 'RESEND_API_KEY not configured' };
   }
   const { apiKey, fromEmail } = cfg;
-  const name = payload.customerName || 'Collector';
-  const garment = payload.purchasedItemTitle || 'Rare Ember Garment';
-  const amount = payload.amount || 50;
-  const code = payload.voucherCode;
-  const expiry = payload.expiresAt;
+  const nameRaw = (payload.customerName || 'Collector').replace(/[\r\n]+/g, ' ');
+  const garmentRaw = (payload.purchasedItemTitle || 'Rare Ember Garment').replace(/[\r\n]+/g, ' ');
+  const name = escapeEmailHtml(nameRaw);
+  const garment = escapeEmailHtml(garmentRaw);
+  const amount = Number(payload.amount) || 50;
+  const code = escapeEmailHtml(payload.voucherCode);
+  const expiry = escapeEmailHtml(payload.expiresAt);
 
   let subject = '';
   let badgeText = '';
@@ -924,7 +939,7 @@ export async function sendVoucherReminderEmail(
   let ctaText = 'Explore The Catalog →';
 
   if (payload.stage === 'day20' || payload.stage === 'day15') {
-    subject = `How is your ${garment} settling in? (+ ₹${amount} Wardrobe Voucher) — Rare Ember`;
+    subject = `How is your ${garmentRaw} settling in? (+ ₹${amount} Wardrobe Voucher) — Rare Ember`;
     badgeText = 'Day 15 • Wardrobe Check-In';
     headline = 'Fabric drape & fit check.';
     messageBody = `
@@ -934,7 +949,7 @@ export async function sendVoucherReminderEmail(
     `;
     ctaText = `Claim ₹${amount} OFF on New Drops →`;
   } else if (payload.stage === 'day45' || payload.stage === 'day35') {
-    subject = `Mid-Season Drop: Your ₹${amount} Voucher (${code}) is halfway to expiry — Rare Ember`;
+    subject = `Mid-Season Drop: Your ₹${amount} Voucher (${payload.voucherCode.replace(/[\r\n]+/g, '')}) is halfway to expiry — Rare Ember`;
     badgeText = 'Day 35 • Mid-Season Update';
     headline = 'Halfway mark. Fresh drops unlocked.';
     messageBody = `
@@ -944,7 +959,7 @@ export async function sendVoucherReminderEmail(
     `;
     ctaText = `Browse New Drops with ₹${amount} Credit →`;
   } else {
-    subject = `[Final 72 Hours] Your ₹${amount} Voucher (${code}) expires on ${expiry} — Rare Ember`;
+    subject = `[Final 72 Hours] Your ₹${amount} Voucher (${payload.voucherCode.replace(/[\r\n]+/g, '')}) expires on ${String(payload.expiresAt || '').replace(/[\r\n]+/g, '')} — Rare Ember`;
     badgeText = 'Final 72 Hours • Expiry Alert';
     headline = 'Last chance to redeem your credit.';
     messageBody = `
@@ -961,7 +976,7 @@ export async function sendVoucherReminderEmail(
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${subject}</title>
+        <title>${escapeEmailHtml(subject)}</title>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0D0D0F; margin: 0; padding: 36px 16px; color: #FFFFFF;">
         <div style="max-width: 560px; margin: 0 auto; background: #16161A; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); padding: 40px 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
@@ -1004,7 +1019,7 @@ export async function sendVoucherReminderEmail(
           </div>
 
           <div style="text-align: center; margin-bottom: 28px;">
-            <a href="https://www.rareember.shop/shop?voucher=${code}" style="display: inline-block; padding: 14px 32px; background: #FF4D24; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 13px; border-radius: 12px; letter-spacing: 0.05em; text-transform: uppercase; box-shadow: 0 4px 15px rgba(255, 77, 36, 0.4);">
+            <a href="https://www.rareember.shop/shop?voucher=${encodeURIComponent(payload.voucherCode)}" style="display: inline-block; padding: 14px 32px; background: #FF4D24; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 13px; border-radius: 12px; letter-spacing: 0.05em; text-transform: uppercase; box-shadow: 0 4px 15px rgba(255, 77, 36, 0.4);">
               ${ctaText}
             </a>
           </div>
@@ -1028,14 +1043,7 @@ export async function sendVoucherReminderEmail(
   });
 }
 
-function escapeEmailHtml(input: string): string {
-  return String(input || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+// escapeEmailHtml moved to top of file
 
 /**
  * 5. Support Ticket Founder / Hermes Agent Reply Email (Resend)

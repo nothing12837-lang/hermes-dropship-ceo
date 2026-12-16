@@ -143,9 +143,13 @@ export async function POST(req: NextRequest) {
     const res = await rejectPendingAction({ approvalId: aprId, reason: 'Rejected via Telegram command' });
     replyHtml = res.ok ? `❌ Rejected <code>${escapeHtml(aprId)}</code>.` : `⚠️ ${escapeHtml(String((res as any).error || 'Not found'))}`;
   } else if (cmd.startsWith('/visitors')) {
-    const vis = await getRealtimeVisitors(30);
+    const vis = await getRealtimeVisitors(1440);
+    const countriesLine =
+      vis.ok && Array.isArray((vis as any).topCountries) && (vis as any).topCountries.length > 0
+        ? `\n• Top Countries (24h): ${(vis as any).topCountries.slice(0, 4).map((c: any) => `${escapeHtml(c.country)}(${c.visitors})`).join(', ')}`
+        : '';
     replyHtml = vis.ok
-      ? `👀 <b>Live Visitors</b>\n• Last 5m: <b>${vis.activeVisitorsLast5m}</b>\n• Last 30m: <b>${vis.activeVisitorsInWindow}</b>\n• Events: <b>${vis.totalEventsInWindow}</b>`
+      ? `👀 <b>Live &amp; 24h Visitors</b>\n• Last 5m: <b>${vis.activeVisitorsLast5m}</b>\n• Last 30m: <b>${(vis as any).activeVisitorsLast30m ?? vis.activeVisitorsInWindow}</b>\n• Last 24h: <b>${(vis as any).activeVisitorsLast24h ?? vis.activeVisitorsInWindow}</b> (${vis.totalEventsInWindow} events)${countriesLine}`
       : `⚠️ ${escapeHtml(String(vis.error || 'Error'))}`;
   } else if (cmd.startsWith('/tickets')) {
     const sup = await listSupportOps();
@@ -168,7 +172,7 @@ export async function POST(req: NextRequest) {
     replyHtml = sum.ok
       ? [
           `🏛️ <b>RARE EMBER LIVE STATUS</b>`,
-          `• Live 5m / 30m Visitors: <b>${(sum.liveTraffic as any)?.activeVisitorsLast5m ?? 0} / ${(sum.liveTraffic as any)?.activeVisitorsLast30m ?? 0}</b>`,
+          `• Live 5m / 30m / 24h Visitors: <b>${(sum.liveTraffic as any)?.activeVisitorsLast5m ?? 0} / ${(sum.liveTraffic as any)?.activeVisitorsLast30m ?? 0} / ${(sum.liveTraffic as any)?.activeVisitorsLast24h ?? 0}</b>`,
           `• 30d Paid Orders: <b>${sum.commercials?.realOrdersInWindow ?? 0}</b> (₹${sum.commercials?.grossRevenueInr ?? 0})`,
           `• Open Tickets / Returns: <b>${sum.operationsQueue?.openSupportTickets ?? 0} / ${sum.operationsQueue?.pendingReturnClaims ?? 0}</b>`,
           `• Pending Approvals: <b>${sum.operationsQueue?.pendingFounderApprovals ?? 0}</b>`,

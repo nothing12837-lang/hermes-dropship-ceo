@@ -9,6 +9,7 @@ import { useCart } from '@/lib/store/cart';
 import { useWishlist } from '@/lib/store/wishlist';
 import { formatPrice, computeDiscount, PET_META, bundles, getProduct, products, sortSizes, getGarmentFabricSpecs } from '@/lib/data/products';
 import type { Product } from '@/lib/data/products';
+import { getColorHex, isColorLight, pickAvailableSize, resolveColorImage } from '@/lib/data/colors';
 import { resolveProductImage } from '@/lib/data/fallback-images';
 import { resolveProductImages } from '@/lib/data/product-gallery';
 import ProductCard from '@/components/ui/ProductCard';
@@ -567,94 +568,6 @@ interface Props {
   product: Product;
 }
 
-const COLOR_HEX_MAP: Record<string, string> = {
-  white: '#FFFFFF',
-  'off white': '#FAF9F6',
-  black: '#18181B',
-  'obsidian black': '#18181B',
-  'black melange': '#27272A',
-  'black charcoal melange': '#27272A',
-  'black white': '#2D3748',
-  'white black': '#E2E8F0',
-  navy: '#1E293B',
-  'navy blue': '#1E293B',
-  'navy melange': '#334155',
-  grey: '#94A3B8',
-  'grey melange': '#94A3B8',
-  gray: '#94A3B8',
-  'charcoal melange': '#4B5563',
-  charcoal: '#374151',
-  blue: '#3B82F6',
-  'royal blue': '#1D4ED8',
-  'baby blue': '#BAE6FD',
-  skyblue: '#38BDF8',
-  'petrol blue': '#0E4D64',
-  green: '#16A34A',
-  'bottle green': '#0F432A',
-  'olive green': '#4D5D3A',
-  olive: '#4D5D3A',
-  'olive green off white': '#556B2F',
-  'flag green': '#15803D',
-  'green black': '#14532D',
-  jade: '#059669',
-  mint: '#6EE7B7',
-  red: '#DC2626',
-  'brick red': '#991B1B',
-  maroon: '#7F1D1D',
-  'maroon off white': '#881337',
-  pink: '#F472B6',
-  'light baby pink': '#FBCFE8',
-  flamingo: '#FB7185',
-  coral: '#F87171',
-  peach: '#FDBA74',
-  yellow: '#FACC15',
-  'golden yellow': '#EAB308',
-  'new yellow': '#FDE047',
-  'mustard yellow': '#D97706',
-  'mustard yellow off white': '#CA8A04',
-  orange: '#F97316',
-  copper: '#B45309',
-  purple: '#7E22CE',
-  'purple melange': '#6B21A8',
-  lavender: '#C084FC',
-  'white lavender': '#EDE9FE',
-  beige: '#D4C5B9',
-  brown: '#78350F',
-  'coffee brown': '#4A2E1B',
-  'coffee brown off white': '#5C4033',
-  'brown black': '#3E2723',
-};
-
-function getColorHex(colorName?: string): string {
-  if (!colorName) return '#18181B';
-  const clean = colorName.toLowerCase().trim();
-  if (COLOR_HEX_MAP[clean]) return COLOR_HEX_MAP[clean];
-  for (const [k, v] of Object.entries(COLOR_HEX_MAP)) {
-    if (clean.includes(k) || k.includes(clean)) return v;
-  }
-  return '#64748B';
-}
-
-function isColorLight(hex: string): boolean {
-  const clean = hex.toLowerCase().trim();
-  return (
-    clean === '#ffffff' ||
-    clean === '#fff' ||
-    clean === '#faf9f6' ||
-    clean === '#e2e8f0' ||
-    clean === '#fde047' ||
-    clean === '#facc15' ||
-    clean === '#fbceb5' ||
-    clean === '#fdba74' ||
-    clean === '#fbcfe8' ||
-    clean === '#bae6fd' ||
-    clean === '#6ee7b7' ||
-    clean === '#ede9fe' ||
-    clean === '#d4c5b9' ||
-    clean === '#f472b6'
-  );
-}
-
 export function ProductClient({ product }: Props) {
   const router = useRouter();
   const { add } = useCart();
@@ -757,25 +670,34 @@ export function ProductClient({ product }: Props) {
       else { rec = '2XL'; tighter = 'XL'; }
     }
 
-    const chest = GARMENT_EXACT_SPECS[rec]?.chest || '42"';
+    const resolvedSize = isKidsApparel
+      ? (product.sizes?.[0] || '0-12M')
+      : pickAvailableSize(rec, product.sizes, initialSingleSize);
+    const chest = GARMENT_EXACT_SPECS[resolvedSize]?.chest || GARMENT_EXACT_SPECS[rec]?.chest || '42"';
+    const noteSuffix = resolvedSize !== rec && !(resolvedSize === 'XXL' && rec === '2XL')
+      ? ` (Closest available size on this drop: ${resolvedSize})`
+      : '';
     return {
       size: rec,
+      resolvedSize,
       chest,
       tighter,
-      note: `✨ Recommended for You: Size ${rec} (${chest} Chest) — Gives the signature relaxed drop-shoulder streetwear fit without feeling baggy. (Want a tighter classic fit? Pick ${tighter}).`,
+      note: `✨ Recommended for You: Size ${resolvedSize} (${chest} Chest) — Gives the signature relaxed drop-shoulder streetwear fit without feeling baggy. (Want a tighter classic fit? Pick ${tighter}).${noteSuffix}`,
     };
-  }, [sizeCalcHeight, sizeCalcWeight]);
+  }, [sizeCalcHeight, sizeCalcWeight, product.sizes, isKidsApparel, initialSingleSize]);
 
   useEffect(() => {
-    if (recommendedFit?.size && !isKidsApparel) {
-      const rec = recommendedFit.size;
-      if (product.sizes?.includes('XXL') && !product.sizes?.includes('2XL') && rec === '2XL') {
-        setSelectedSize('XXL');
-      } else if (product.sizes?.includes(rec)) {
-        setSelectedSize(rec);
-      }
+    if (recommendedFit?.resolvedSize && !isKidsApparel) {
+      setSelectedSize(recommendedFit.resolvedSize);
     }
-  }, [recommendedFit?.size, product.sizes, isKidsApparel]);
+  }, [recommendedFit?.resolvedSize, isKidsApparel]);
+
+  useEffect(() => {
+    setSelectedColor(availableColors[0] || '');
+    setSelectedSize(initialSingleSize);
+    setSelectedImgIndex(0);
+    lastSyncedColorRef.current = availableColors[0] || '';
+  }, [product.id]);
   const [selectedPhoneModel, setSelectedPhoneModel] = useState<string>(PHONE_MODELS[0]);
   const isComboProduct = Boolean(BUNDLE_SUB_ITEMS[product.id]);
 
@@ -1016,26 +938,16 @@ export function ProductClient({ product }: Props) {
     }
   }, [selectedImgIndex]);
 
-  const handleSelectColor = (colorName: string, index?: number) => {
+  const handleSelectColor = (colorName: string) => {
     setSelectedColor(colorName);
     lastSyncedColorRef.current = colorName;
-    let targetUrl: string | undefined = undefined;
-    if (product.colorImages) {
-      const match = Object.entries(product.colorImages).find(
-        ([c]) => c.toLowerCase().trim() === colorName.toLowerCase().trim()
-      );
-      if (match) targetUrl = match[1];
-    }
+    const targetUrl = resolveColorImage(product, colorName);
     if (targetUrl) {
       const galleryIdx = galleryImages.indexOf(targetUrl);
       if (galleryIdx >= 0) {
         setSelectedImgIndex(galleryIdx);
         return;
       }
-    }
-    const colorIndex = index !== undefined ? index : availableColors.findIndex((c) => c.toLowerCase() === colorName.toLowerCase());
-    if (colorIndex >= 0 && galleryImages[colorIndex]) {
-      setSelectedImgIndex(colorIndex);
     }
   };
 
@@ -1046,26 +958,14 @@ export function ProductClient({ product }: Props) {
     if (lastSyncedColorRef.current && lastSyncedColorRef.current.toLowerCase().trim() === selectedColor.toLowerCase().trim()) return;
     lastSyncedColorRef.current = selectedColor;
 
-    if (product.colorImages) {
-      const match = Object.entries(product.colorImages).find(
-        ([c]) => c.toLowerCase().trim() === selectedColor.toLowerCase().trim()
-      );
-      if (match && match[1]) {
-        const idx = galleryImages.indexOf(match[1]);
-        if (idx >= 0) {
-          setSelectedImgIndex(idx);
-          return;
-        }
+    const targetUrl = resolveColorImage(product, selectedColor);
+    if (targetUrl) {
+      const idx = galleryImages.indexOf(targetUrl);
+      if (idx >= 0) {
+        setSelectedImgIndex(idx);
       }
     }
-    // Fallback: check if availableColors aligns by index with galleryImages
-    const colorIndex = availableColors.findIndex(
-      (c) => c.toLowerCase().trim() === selectedColor.toLowerCase().trim()
-    );
-    if (colorIndex >= 0 && galleryImages[colorIndex]) {
-      setSelectedImgIndex(colorIndex);
-    }
-  }, [selectedColor, galleryImages, product.colorImages, availableColors]);
+  }, [selectedColor, galleryImages, product]);
 
   // Keep selectedColor in sync if user navigates to an image specifically belonging to another colorway
   useEffect(() => {
@@ -1726,19 +1626,11 @@ export function ProductClient({ product }: Props) {
   const colorMockupUrl = useMemo(() => {
     const activeColor = selectedColor || (hasColors ? availableColors[0] : undefined);
     if (activeColor) {
-      if (product.colorImages) {
-        const match = Object.entries(product.colorImages).find(
-          ([c]) => c.toLowerCase().trim() === activeColor.toLowerCase().trim()
-        );
-        if (match && match[1]) return match[1];
-      }
-      if (availableColors.length > 0) {
-        const idx = availableColors.findIndex((c) => c.toLowerCase() === activeColor.toLowerCase());
-        if (idx >= 0 && galleryImages[idx]) return galleryImages[idx];
-      }
+      const resolved = resolveColorImage(product, activeColor);
+      if (resolved) return resolved;
     }
     return currentSrc || product.image_url;
-  }, [selectedColor, hasColors, availableColors, product.colorImages, galleryImages, currentSrc, product.image_url]);
+  }, [selectedColor, hasColors, availableColors, product, currentSrc]);
 
   const getItemMeta = () => ({
     title: displayTitle,
@@ -2380,7 +2272,7 @@ export function ProductClient({ product }: Props) {
                 </div>
 
                 {availableColors.length > 1 ? (
-                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
+                  <div role="radiogroup" aria-label="Select colorway" className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
                     {availableColors.map((colorName, idx) => {
                       const isSelected = (selectedColor || availableColors[0]).toLowerCase() === colorName.toLowerCase();
                       const isComboColor = colorName.includes('&') || colorName.includes(',') || colorName.includes('Trio') || colorName.includes('Duo');
@@ -2390,8 +2282,10 @@ export function ProductClient({ product }: Props) {
                           <button
                             key={colorName}
                             type="button"
-                            onClick={() => handleSelectColor(colorName, idx)}
-                            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() => handleSelectColor(colorName)}
+                            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
                               isSelected
                                 ? 'border-[#FF4D24] bg-[#FF4D24]/10 text-[#FF4D24] ring-2 ring-[#FF4D24]/30 shadow-xs font-black'
                                 : 'border-black/10 bg-neutral-50 text-neutral-700 hover:border-black/20 hover:bg-neutral-100'
@@ -2416,21 +2310,24 @@ export function ProductClient({ product }: Props) {
                         <button
                           key={colorName}
                           type="button"
-                          onClick={() => handleSelectColor(colorName, idx)}
+                          role="radio"
+                          aria-checked={isSelected}
+                          onClick={() => handleSelectColor(colorName)}
                           title={colorName}
                           aria-label={`Select ${colorName}`}
-                          className={`group relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer p-0 shrink-0 ${
+                          className={`group relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer p-0 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
                             isSelected
                               ? 'ring-2 ring-[#FF4D24] ring-offset-2 scale-105 shadow-sm'
                               : 'ring-1 ring-black/20 hover:scale-105 hover:ring-black/40'
                           }`}
                         >
                           <span
-                            className="w-full h-full rounded-full flex items-center justify-center border border-black/10 shadow-xs"
-                            style={{ backgroundColor: hex }}
+                            className="w-full h-full rounded-full flex items-center justify-center border border-black/15 shadow-xs"
+                            style={{ backgroundColor: hex, forcedColorAdjust: 'none' }}
                           >
                             {isSelected && (
                               <svg
+                                aria-hidden="true"
                                 className={`w-3.5 h-3.5 ${isLight ? 'text-neutral-900' : 'text-white'}`}
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -2565,7 +2462,7 @@ export function ProductClient({ product }: Props) {
                                   </div>
                                   <span className="shrink-0 px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px] font-black uppercase tracking-wider shadow-xs flex items-center gap-1">
                                     <span>✓</span>
-                                    <span>Size {recommendedFit.size} Selected</span>
+                                    <span>Size {recommendedFit.resolvedSize} Selected</span>
                                   </span>
                                 </div>
                               ) : (
@@ -2604,20 +2501,22 @@ export function ProductClient({ product }: Props) {
                                 True Oversized Drop-Shoulder Cut — Select your regular size.
                               </p>
                             </div>
-                            <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2">
+                            <div role="radiogroup" aria-label="Select size" className="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2">
                               {currentSizeList.map((s) => {
                                 const isSelected = selectedSize === s || (selectedSize === '2XL' && s === 'XXL') || (selectedSize === 'XXL' && s === '2XL');
                                 return (
                                   <button
                                     key={s}
                                     type="button"
+                                    role="radio"
+                                    aria-checked={isSelected}
                                     onClick={() => {
                                       setSelectedSize(s);
                                       if (isComboProduct) {
                                         setBundleItemSizes((prev) => ({ ...prev, [selectedComboItemIndex]: s }));
                                       }
                                     }}
-                                    className={`py-1 sm:py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[36px] sm:min-h-[40px] ${
+                                    className={`py-1 sm:py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[36px] sm:min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
                                       isSelected
                                         ? 'bg-neutral-900 text-white border-2 border-[#FF4D24] shadow-sm'
                                         : 'bg-white text-neutral-800 border border-black/15 hover:border-black/30'
@@ -3926,12 +3825,20 @@ export function ProductClient({ product }: Props) {
                     </tr>
                   </thead>
                   <tbody>
-                    {(activeItemIsKids ? KIDS_SIZE_GUIDE_ROWS : SIZE_GUIDE_ROWS).map((row) => {
-                      const isRowSelected = selectedSize === row.size || (selectedSize === '2XL' && row.size === 'XXL') || (selectedSize === 'XXL' && row.size === '2XL');
+                    {(activeItemIsKids
+                      ? KIDS_SIZE_GUIDE_ROWS
+                      : SIZE_GUIDE_ROWS.filter((row) => {
+                          const avail = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
+                          return avail.some((a) => a === row.size || (a === '2XL' && row.size === 'XXL') || (a === 'XXL' && row.size === '2XL'));
+                        })
+                    ).map((row) => {
+                      const avail = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : [];
+                      const matchedTargetSize = avail.find((a) => a === row.size || (a === '2XL' && row.size === 'XXL') || (a === 'XXL' && row.size === '2XL')) || row.size;
+                      const isRowSelected = selectedSize === matchedTargetSize || (selectedSize === '2XL' && row.size === 'XXL') || (selectedSize === 'XXL' && row.size === '2XL');
                       return (
                         <tr
                           key={row.size}
-                          onClick={() => setSelectedSize(row.size)}
+                          onClick={() => setSelectedSize(matchedTargetSize)}
                           style={{
                             borderTop: '1px solid rgba(0,0,0,0.06)',
                             background: isRowSelected ? 'rgba(255, 77, 36, 0.08)' : 'transparent',
