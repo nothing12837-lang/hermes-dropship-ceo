@@ -66,23 +66,23 @@ describe('Product Catalog Resolution (Zero 404 Glitches)', () => {
 
 describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
   it('enforces updated price floors for key drops and bundles', () => {
-    // Unisex Oversized Jersey (Both Sides): ₹669 (M.R.P. ₹1,299)
+    // Unisex Oversized Jersey (Both Sides): ₹799 (M.R.P. ₹1,399)
     const jersey = enforcePriceFloor({
       id: 'qikink-32476280-unisex-oversized-jersey',
       title: 'Unisex Oversized Jersey — Creator Edition',
       price: 489,
     } as any);
-    expect(jersey.price).toBe(669);
-    expect(jersey.compareAtPrice).toBe(1299);
+    expect(jersey.price).toBe(799);
+    expect(jersey.compareAtPrice).toBe(1399);
 
-    // 240 GSM Unisex Oversized Standard T-Shirt (Chrome Bengaluru 32476431): ₹749 (M.R.P. ₹1,399)
+    // 240 GSM Unisex Oversized Standard T-Shirt (Chrome Bengaluru 32476431): ₹899 (M.R.P. ₹1,599)
     const tee = enforcePriceFloor({
       id: 'qikink-32476431-unisex-oversized-standard-t-shirt',
       title: 'Rare Ember Unisex Oversized Standard T-Shirt',
       price: 499,
     } as any);
-    expect(tee.price).toBe(749);
-    expect(tee.compareAtPrice).toBe(1399);
+    expect(tee.price).toBe(899);
+    expect(tee.compareAtPrice).toBe(1599);
 
     // Gaming Pad / Desk Mat: ₹699 (M.R.P. ₹1,299)
     const pad = enforcePriceFloor({
@@ -159,14 +159,14 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(fullSleeve.price).toBe(799);
     expect(fullSleeve.compareAtPrice).toBe(1499);
 
-    // 260 GSM Oversized Terry Tee (Not Today 32476620): min ₹849 (M.R.P. ₹1,499)
+    // 260 GSM Oversized Terry Tee (Not Today 32476620): min ₹999 (M.R.P. ₹1,799)
     const acidWash = enforcePriceFloor({
       id: 'qikink-32476620-acid-wash-tee',
       title: "Vintage Acid-Wash Oversized Heavyweight Tee",
       price: 699,
     } as any);
-    expect(acidWash.price).toBe(849);
-    expect(acidWash.compareAtPrice).toBe(1499);
+    expect(acidWash.price).toBe(999);
+    expect(acidWash.compareAtPrice).toBe(1799);
 
     // 320 GSM Crewneck Sweatshirt & Heavyweight Joggers (Both Sides): min ₹1,299 (M.R.P. ₹2,299)
     const sweatshirt = enforcePriceFloor({
@@ -185,14 +185,14 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(joggers.price).toBe(1299);
     expect(joggers.compareAtPrice).toBe(2299);
 
-    // 380 GSM Heavyweight Winter Hoodie (Both Sides): min ₹1,349 (M.R.P. ₹2,299)
+    // 380 GSM Heavyweight Winter Hoodie (Both Sides): min ₹1,499 (M.R.P. ₹2,499)
     const hoodie = enforcePriceFloor({
       id: 'qikink-heavyweight-hoodie',
       title: "380 GSM Heavyweight Winter Hoodie",
       price: 999,
     } as any);
-    expect(hoodie.price).toBe(1349);
-    expect(hoodie.compareAtPrice).toBe(2299);
+    expect(hoodie.price).toBe(1499);
+    expect(hoodie.compareAtPrice).toBe(2499);
 
     // 350 GSM Contrast-Sleeve Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,649 (M.R.P. ₹2,699)
     const varsityJacket = enforcePriceFloor({
@@ -476,7 +476,11 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     const tigerHoodie = getProduct('32493938');
     expect(tigerHoodie).toBeDefined();
     expect(tigerHoodie?.title).toContain('Tiger');
-    expect(tigerHoodie?.price_inr).toBe(1349);
+    expect(tigerHoodie?.price_inr).toBe(1499);
+
+    const roninHoodie = getProduct('32585561');
+    expect(roninHoodie).toBeDefined();
+    expect(roninHoodie?.price_inr).toBe(1599);
 
     const varsityJacket = getProduct('32611694');
     expect(varsityJacket).toBeDefined();
@@ -529,14 +533,12 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
       const copyBlock = `${p.title} ${p.badge || ''} ${p.short || ''}`;
       expect(copyBlock).not.toMatch(/(240|260|300)\s*gsm\s*heavyweight/i);
 
-      if (newIds.has(String(p.qikinkClientProductId))) {
-        const rawEntry = (qp as any[]).find((x) => x.qikinkClientProductId === p.qikinkClientProductId);
-        expect(rawEntry).toBeDefined();
-        const maxCost = Math.max(...(rawEntry.variants || []).map((v: any) => Number(v.cost_price)));
-        const sell = Number(p.price_inr || p.price);
-        const netMargin = (sell - maxCost - 100 - sell * 0.024) / sell;
-        expect(netMargin).toBeGreaterThanOrEqual(0.3);
-      }
+      const rawEntry = (qp as any[]).find((x) => x.qikinkClientProductId === p.qikinkClientProductId);
+      expect(rawEntry).toBeDefined();
+      const maxCost = Math.max(...(rawEntry.variants || []).map((v: any) => Number(v.cost_price)));
+      const sell = Number(p.price_inr || p.price);
+      const netMargin = (sell - maxCost - 100 - sell * 0.024) / sell;
+      expect(netMargin, `${p.qikinkClientProductId} margin dropped below 34% (${(netMargin * 100).toFixed(1)}%)`).toBeGreaterThanOrEqual(0.34);
     }
 
     const owl = getProduct('32608150');

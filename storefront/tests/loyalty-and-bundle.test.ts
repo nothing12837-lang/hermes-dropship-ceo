@@ -21,7 +21,8 @@ describe('Loyalty Voucher, Tier Auto-Discounts & 240 GSM Bundle Engine', () => {
   });
 
   it('correctly identifies eligible 240 GSM Structured Cotton tees and jerseys', () => {
-    expect(isEligible240Tee({ price_inr: 799, title: 'Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop' })).toBe(true);
+    expect(isEligible240Tee({ price_inr: 899, title: 'Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop' })).toBe(true);
+    expect(isEligible240Tee({ id: '32585584', price_inr: 849, title: 'Monolith Wings Edition' })).toBe(true);
     expect(isEligible240Tee({ id: '32476280', title: 'Unisex Oversized Jersey' })).toBe(true);
     expect(isEligible240Tee({ id: '32476332', title: 'Tokyo Street Graphic' })).toBe(true);
     expect(isEligible240Tee({ id: '32476629', title: 'Flame Embroidered Icon' })).toBe(true);

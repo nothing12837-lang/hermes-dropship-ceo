@@ -37,11 +37,24 @@ function ipHash(headers: Headers): string {
   return createHash('sha256').update(clientIp(headers)).digest('hex').slice(0, 24);
 }
 
+const BOT_USER_AGENT_RE =
+  /(bot|crawler|spider|headless|playwright|puppeteer|selenium|phantomjs|lighthouse|pagespeed|gtmetrix|bingpreview|slurp|duckduckbot|yandex|baiduspider|bytespider|petalbot|ahrefs|semrush|mj12bot|dotbot|curl|wget|python-requests|python-urllib|axios|node-fetch|go-http-client|facebookexternalhit|whatsapp|telegrambot|twitterbot|discordbot|slackbot|linkedinbot|applebot|gptbot|claudebot|anthropic|perplexity|monitoring|uptime)/i;
+
+function isAutomatedTraffic(ua: string): boolean {
+  const clean = ua.trim();
+  return !clean || BOT_USER_AGENT_RE.test(clean);
+}
+
 /**
  * Privacy-first real-time visitor & e-commerce funnel beacon for Hermes live analytics.
  * Stores strictly anonymized event + geo headers into public.analytics_events. Never stores IPs or PII.
  */
 export async function POST(req: NextRequest) {
+  const ua = req.headers.get('user-agent') || '';
+  if (isAutomatedTraffic(ua)) {
+    return new NextResponse(null, { status: 204 });
+  }
+
   const hash = ipHash(req.headers);
   const rl = checkRateLimit(`telemetry:${hash}`, 120, 60_000);
   if (!rl.allowed) {
@@ -66,7 +79,6 @@ export async function POST(req: NextRequest) {
       return new NextResponse(null, { status: 204 });
     }
 
-    const ua = req.headers.get('user-agent') || '';
     const device = /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'desktop';
     const rawMeta = body.meta && typeof body.meta === 'object' ? (body.meta as Record<string, unknown>) : {};
     const numValue = typeof rawMeta.value === 'number' && Number.isFinite(rawMeta.value) && rawMeta.value >= 0

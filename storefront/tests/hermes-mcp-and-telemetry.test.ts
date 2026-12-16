@@ -230,11 +230,30 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
 
     const reqBad = new NextRequest('https://www.rareember.shop/api/telemetry/collect', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        'user-agent': 'Mozilla/5.0 (Linux; Android 14)',
+      },
       body: JSON.stringify({ type: 'drop_database' }),
     });
     const resBad = await telemetryPost(reqBad);
     expect(resBad.status).toBe(204);
+    expect(insertedAnalytics).toHaveLength(1);
+
+    const reqBot = new NextRequest('https://www.rareember.shop/api/telemetry/collect', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/125.0.0.0 Safari/537.36',
+      },
+      body: JSON.stringify({
+        type: 'page_view',
+        sessionId: 're_bot_sid',
+        path: '/',
+      }),
+    });
+    const resBot = await telemetryPost(reqBot);
+    expect(resBot.status).toBe(204);
     expect(insertedAnalytics).toHaveLength(1);
   });
 

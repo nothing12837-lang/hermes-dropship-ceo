@@ -141,7 +141,7 @@ export default async function Home() {
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-amber-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D24] pulse-live-dot" />
-                <span>Collection 01 • ₹669–₹1,699</span>
+                <span>Collection 01 • ₹799–₹1,699</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08]">
                 Architectural Streetwear Built Above Fast Fashion

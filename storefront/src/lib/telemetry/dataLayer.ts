@@ -49,6 +49,13 @@ function getAnonymousSessionId(): string | null {
   }
 }
 
+function isAutomatedClient(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  if (navigator.webdriver === true) return true;
+  const ua = navigator.userAgent || '';
+  return /(bot|crawler|spider|headless|playwright|puppeteer|selenium|phantomjs|lighthouse|pagespeed)/i.test(ua);
+}
+
 export function sendFirstPartyTelemetry(event: {
   type: 'page_view' | 'view_item' | 'add_to_cart' | 'begin_checkout' | 'add_shipping_info' | 'purchase' | 'session_ping';
   path?: string;
@@ -56,7 +63,7 @@ export function sendFirstPartyTelemetry(event: {
   title?: string;
   value?: number;
 }) {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (typeof window === 'undefined' || typeof document === 'undefined' || isAutomatedClient()) return;
   try {
     const path = event.path || window.location?.pathname || '/';
     if (path.startsWith('/admin')) return;
@@ -95,7 +102,7 @@ export function trackSessionPing(pathname: string) {
 }
 
 function sendGtagEvent(eventName: string, params: Record<string, unknown>) {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isAutomatedClient()) return;
   // Let GTM route dataLayer events when a GTM container is explicitly configured
   if (process.env.NEXT_PUBLIC_GTM_ID) return;
   const gaId = resolveSafeGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
@@ -122,7 +129,7 @@ function trackMetaPixel(
   params: Record<string, unknown>,
   eventID: string
 ) {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isAutomatedClient()) return;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   if (!window.fbq && pixelId) {
     // Queue early events before afterInteractive fbevents.js loads so cold-load PageView/Purchase aren't dropped

@@ -104,7 +104,7 @@ export const ACTIVE_OFFERS = [
     code: 'FIRST50',
     badge: 'FIRST ORDER',
     title: 'Flat ₹50 OFF ₹669+',
-    detail: 'Drops 240 GSM tees from ₹699 to ₹649 and jerseys from ₹669 to ₹619. Tap at checkout.',
+    detail: 'Drops 240 GSM tees from ₹849 to ₹799 and jerseys from ₹799 to ₹749. Tap at checkout.',
     minOrderInr: 669,
   },
   {

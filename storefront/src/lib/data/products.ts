@@ -225,14 +225,18 @@ export function enforcePriceFloor(p: Product): Product {
     if (price === 1789 || price < 1699) price = 1699;
     if (compare < 2699) compare = 2699;
   }
-  // 4. Heavy Fleece Hoodies: Cyber Designer (₹1,329) & Heavyweight Tiger (₹1,349)
+  // 4. Heavyweight Fleece Hoodies: 400 GSM Cyber Ronin (₹1,599) & 380 GSM Heavyweight Hoodies (₹1,499)
+  else if (pid.includes('32585561') || title.includes('cyber ronin')) {
+    if (price < 1599) price = 1599;
+    if (compare < 2699) compare = 2699;
+  }
   else if (pid.includes('32493470') || title.includes('pullover')) {
     if (price < 1329) price = 1329;
     if (compare < 2199) compare = 2199;
   }
   else if (pid.includes('hoodie') || title.includes('hoodie') || pid.includes('uhd') || pid.includes('uzhd') || pid.includes('blank-hoodie')) {
-    if (price < 1349) price = 1349;
-    if (compare < 2299) compare = 2299;
+    if (price < 1499) price = 1499;
+    if (compare < 2499) compare = 2499;
   }
   // 5. 320 GSM Crewneck Sweatshirts & 320 GSM Heavyweight Joggers: min ₹1,299 (M.R.P. ₹2,299)
   else if (
@@ -243,37 +247,41 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1299) price = 1299;
     if (compare < 2299) compare = 2299;
   }
-  // 6a. High-print-cost 260 GSM French Terry Oversized Tee (Not Today 32476620): min ₹849 (M.R.P. ₹1,499)
+  // 6a. High-print-cost 260 GSM French Terry Oversized Tee (Not Today 32476620): min ₹999 (M.R.P. ₹1,799)
   else if (pid.includes('32476620') || title.includes('not today')) {
-    if (price < 849) price = 849;
-    if (compare < 1499) compare = 1499;
+    if (price < 999) price = 999;
+    if (compare < 1799) compare = 1799;
   }
-  // 6b. 260 GSM French Terry Cotton Oversized Tee (Apex Motorsport & other terry): min ₹759 (M.R.P. ₹1,399)
+  // 6b. 260 GSM French Terry Cotton Oversized Tee (Apex Motorsport & other terry): min ₹949 (M.R.P. ₹1,699)
   else if (
     pid.includes('64953544') || title.includes('terry') || pid.includes('ut27') ||
     pid.includes('32476438') || pid.includes('blank-acid-tee') || title.includes('acid') ||
     pid.includes('32476436') || pid.includes('ut58') || title.includes('tie dye') || title.includes('tie-dye')
   ) {
-    if (price < 759) price = 759;
-    if (compare < 1399) compare = 1399;
+    if (price < 949) price = 949;
+    if (compare < 1699) compare = 1699;
   }
-  // 6c. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹799 (M.R.P. ₹1,499)
-  // Higher Qikink multi-stitch embroidery cost (₹472.50-514.50) + ₹100 shipping requires ₹799+ floor.
+  // 6c. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹999 (M.R.P. ₹1,799)
   else if (
     pid.includes('32476629') || title.includes('flame embroidered') || pid.includes('uc28')
   ) {
-    if (price < 799) price = 799;
-    if (compare < 1499) compare = 1499;
+    if (price < 999) price = 999;
+    if (compare < 1799) compare = 1799;
   }
-  // 7a. Heavy-print 240 GSM Oversized Tees (Chrome Bengaluru 32476431 & Tokyo Street 32476332): min ₹749 (M.R.P. ₹1,399)
+  // 7a. Heavy-print 240 GSM Oversized Tees (Chrome Bengaluru 32476431 & Tokyo Street 32476332): min ₹899 (M.R.P. ₹1,599)
   else if (
     pid.includes('32476431') || title.includes('chrome bengaluru') ||
     pid.includes('32476332') || title.includes('tokyo street')
   ) {
-    if (price < 749) price = 749;
-    if (compare < 1399) compare = 1399;
+    if (price < 899) price = 899;
+    if (compare < 1599) compare = 1599;
   }
-  // 7b. Remaining 240 GSM Structured Cotton Drop-Shoulder Tees & Performance Mesh Jersey: min ₹669 (M.R.P. ₹1,299)
+  // 7b. 240 GSM Structured Cotton Signature Drop (Monolith Wings 32585584): min ₹849 (M.R.P. ₹1,499)
+  else if (pid.includes('32585584') || title.includes('monolith wings')) {
+    if (price < 849) price = 849;
+    if (compare < 1499) compare = 1499;
+  }
+  // 7c. Remaining 240 GSM Structured Cotton Drop-Shoulder Tees & Performance Mesh Jersey: min ₹799 (M.R.P. ₹1,399)
   else if (
     pid.includes('64950694') || pid.includes('32476280') || pid.includes('uj35') ||
     title.includes('cyber sublimation') || title.includes('matrix') ||
@@ -281,8 +289,8 @@ export function enforcePriceFloor(p: Product): Product {
     pid.includes('blank-oversized-tee') ||
     pid.includes('us22') || pid.includes('ua22')
   ) {
-    if (price < 669) price = 669;
-    if (compare < 1299) compare = 1299;
+    if (price < 799) price = 799;
+    if (compare < 1399) compare = 1399;
   }
   // 8. Desk Mats & Mousepads are strictly inactive
   else if (

@@ -49,6 +49,15 @@ export const metadata: Metadata = {
   publisher: "Rare Ember",
   alternates: {
     canonical: 'https://www.rareember.shop',
+    languages: {
+      'en-IN': 'https://www.rareember.shop',
+      'x-default': 'https://www.rareember.shop',
+    },
+  },
+  other: {
+    'geo.region': 'IN',
+    'geo.placename': 'Bangalore, India',
+    ICBM: '12.9716, 77.5946',
   },
   verification: {
     google: ['iLDXfXOQJgdWVHjp6RKhahF3-lbLS_frVYkqxeXsA44', 'Iv2WSIz7SyvJ2zs7ZqGrhyQC8-d5CSY8qjTBlgiQTOg'],
@@ -107,7 +116,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en-IN" className={inter.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -161,8 +170,12 @@ export default function RootLayout({
               image: `${siteUrl}/icon-512.png`,
               description:
                 'Rare Ember is an Indian direct-to-consumer streetwear brand specializing in 240 GSM bio-washed oversized graphic tees, 380 GSM acid wash hoodies, and heavyweight streetwear drops with express Pan-India delivery and Cash on Delivery.',
-              priceRange: '₹699 - ₹1,899',
+              priceRange: '₹799 - ₹1,699',
               currenciesAccepted: 'INR',
+              areaServed: {
+                '@type': 'Country',
+                name: 'India',
+              },
               paymentAccepted: 'Cash on Delivery, UPI, Credit Card, Debit Card, NetBanking',
               founder: {
                 '@type': 'Person',

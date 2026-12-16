@@ -407,9 +407,9 @@ export function isEligible240Tee(item: { id?: string; title?: string; price?: nu
   const id = (item.id || '').toLowerCase();
   const title = (item.title || '').toLowerCase();
   const p = Number(item.price_inr || item.price || 0);
-  if (p === 669 || p === 799) return true;
-  if (id.includes('32476431') || id.includes('32476280') || id.includes('32476332') || id.includes('32476629')) return true;
-  if (/240 gsm|standard-t-shirt|classic-t-shirt|oversized-shirt|oversized-jersey/i.test(`${title} ${id}`)) return true;
+  if (p === 669 || p === 799 || p === 849 || p === 899) return true;
+  if (id.includes('32476431') || id.includes('32476280') || id.includes('32476332') || id.includes('32476629') || id.includes('32585584')) return true;
+  if (/240 gsm|standard-t-shirt|classic-t-shirt|oversized-shirt|oversized-jersey|monolith-wings/i.test(`${title} ${id}`)) return true;
   return false;
 }
 
