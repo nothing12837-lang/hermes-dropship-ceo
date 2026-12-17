@@ -638,7 +638,11 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     const tiger = getProduct('32493938');
     expect(tiger?.colors).not.toContain('Grey Melange');
     expect(tiger?.colorImages?.['Grey Melange']).toBeUndefined();
-    expect(tiger?.colors?.length).toBe(14);
+    expect(tiger?.colors?.length).toBe(5);
+    expect(tiger?.image_url).toBe('/images/lookbook/unstoppable-tiger-model.jpg');
+
+    const lotus = getProduct('32585570');
+    expect(lotus?.image_url).toBe('/images/lookbook/chrome-lotus-model.jpg');
 
     const rhino = getProduct('32611173');
     expect(rhino?.images).not.toContain(
@@ -657,6 +661,7 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     }>) {
       expect(Array.isArray(item.variants), `${item.id} variants must be an array`).toBe(true);
       expect((item.variants || []).length, `${item.id} has empty variants[]`).toBeGreaterThan(0);
+      expect((item.colors || []).length, `${item.id} exceeds curated 5-colorway luxury limit`).toBeLessThanOrEqual(5);
       for (const c of item.colors || []) {
         const mapped = resolveColorImage(item, c);
         expect(mapped, `${item.id} color ${c} missing colorImages mapping`).toBeTruthy();

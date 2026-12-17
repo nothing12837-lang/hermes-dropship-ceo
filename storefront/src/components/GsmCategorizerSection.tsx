@@ -240,7 +240,7 @@ export default function GsmCategorizerSection({ products }: Props) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           {filteredProducts.map((p, i) => (
             <ScrollReveal key={p.id} delay={Math.min(i * 25, 200)}>
               <ProductCard {...toCard(p)} priority={i < 4} />

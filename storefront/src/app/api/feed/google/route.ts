@@ -141,7 +141,10 @@ export async function GET() {
         )
       );
       const link = `${siteUrl}/product/${cleanSlug}`;
-      const imageLink = escapeXml(String(p.image_url || `${siteUrl}/flame-icon.png`));
+      const rawImage = String(p.image_url || `${siteUrl}/flame-icon.png`);
+      const imageLink = escapeXml(
+        rawImage.startsWith('http') ? rawImage : `${siteUrl}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`
+      );
 
       const priceVal = Number(p.price || p.price_inr || 599);
       const googleCategory = escapeXml(getGoogleProductCategory(p));

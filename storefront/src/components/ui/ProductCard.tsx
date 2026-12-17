@@ -3,11 +3,9 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useCart } from '@/lib/store/cart';
 import { useWishlist } from '@/lib/store/wishlist';
 import { resolveProductImage } from '@/lib/data/fallback-images';
-import { cleanBrandTitle, sortSizes, formatSizeRange, getGarmentSpecBadge } from '@/lib/data/products';
+import { cleanBrandTitle, formatSizeRange, getGarmentSpecBadge } from '@/lib/data/products';
 import { getColorHex } from '@/lib/data/colors';
 import PrebuiltMockupRenderer from '@/components/PrebuiltMockupRenderer';
 import { useGeo } from '@/context/GeoContext';
@@ -46,10 +44,6 @@ interface ProductCardProps {
   colors?: string[];
 }
 
-function getCardColorHex(name: string): string {
-  return getColorHex(name);
-}
-
 export default function ProductCard({
   id,
   slug,
@@ -57,11 +51,8 @@ export default function ProductCard({
   title,
   price,
   rawPrice,
-  rawComparePrice,
-  gradient = '#F4EFEA',
   imageUrl,
   chapter,
-  discount,
   rank,
   inStock = true,
   stock,
@@ -75,8 +66,6 @@ export default function ProductCard({
   sizes,
   colors,
 }: ProductCardProps) {
-  const router = useRouter();
-  const { add } = useCart();
   const { has, toggle } = useWishlist();
   const { formatPrice: geoFormatPrice } = useGeo();
   const wished = has(id);
@@ -87,7 +76,6 @@ export default function ProductCard({
     if (!Array.isArray(images) || images.length === 0) return null;
     return images.find((u) => u && u !== resolvedSrc && !/Back_/i.test(u)) || null;
   })();
-  const hasAltHover = Boolean(hoverSrc);
   const [hoverImgFailed, setHoverImgFailed] = useState(false);
   const isInStock = inStock !== false && (stock == null || stock > 0);
 
@@ -97,12 +85,10 @@ export default function ProductCard({
     .replace(/^meesho-/, '');
   const productHref = `/product/${cleanSlug}`;
   const cleanTitle = cleanBrandTitle(title);
-  const isBundle = id.startsWith('bundle-');
 
-  const inr = rawPrice ?? (parseFloat(price.replace(/[^0-9.]/g, '')) || 549);
+  const inr = rawPrice ?? (parseFloat(price.replace(/[^0-9.]/g, '')) || 799);
   const displayPrice = rawPrice ? geoFormatPrice(rawPrice) : (price.startsWith('₹') ? price : geoFormatPrice(inr));
 
-  // Technical Streetwear Tag (Clean, concise fabric & cut descriptor bound directly to product)
   const itemSearch = `${cleanTitle} ${id} ${tag || ''}`.toLowerCase();
   const fabricTag = getGarmentSpecBadge({ title: cleanTitle, id, tag });
   const compactFabricTag = fabricTag
@@ -110,38 +96,20 @@ export default function ProductCard({
     .replace('400 GSM HEAVYWEIGHT FLEECE', '400 GSM FLEECE')
     .replace('320 GSM ACID WASH FLEECE', '320 GSM ACID FLEECE')
     .replace('320 GSM FRENCH TERRY', '320 GSM TERRY')
+    .replace('300 GSM FRENCH TERRY', '300 GSM TERRY')
+    .replace('300 GSM VARSITY FLEECE', '300 GSM VARSITY')
+    .replace('240 GSM ACID WASH COTTON', '240 GSM ACID WASH')
     .replace('240 GSM STRUCTURED COTTON', '240 GSM COTTON')
     .replace('240 GSM AEROKNIT MESH', '240 GSM MESH');
 
   const quickViewText = (() => {
     const isApparelCard = /jersey|tee|shirt|hoodie|dress|crop|jogger|polo|sweatshirt|jacket|skirt|vest/i.test(itemSearch);
-    if (!isApparelCard && (/\b(mat|pad|desk\s*mat|mouse\s*pad)\b|desk-mat/i.test(itemSearch))) return 'Quick View • 900×400mm Extended Surface';
-    if (!isApparelCard && (/\b(mug|cup|drinkware)\b/i.test(itemSearch))) return 'Quick View • 330ml / 11 Oz Ceramic';
-    if (!isApparelCard && (/\b(case|phone|iphone|samsung)\b/i.test(itemSearch))) return 'Quick View • Precision Drop Protection';
-    if (hasAltHover) return `Alternate Colorway • ${sizes?.length ? formatSizeRange(sizes) : 'Sizes XS–3XL'}`;
-    if (sizes && sizes.length > 0) {
-      return `Quick View • ${formatSizeRange(sizes)}`;
-    }
-    return 'Quick View • Sizes XS–3XL • Express Air Dispatch';
+    if (!isApparelCard && (/\b(mat|pad|desk\s*mat|mouse\s*pad)\b|desk-mat/i.test(itemSearch))) return '900×400mm Surface';
+    if (!isApparelCard && (/\b(mug|cup|drinkware)\b/i.test(itemSearch))) return '330ml Ceramic';
+    if (!isApparelCard && (/\b(case|phone|iphone|samsung)\b/i.test(itemSearch))) return 'Drop Protection';
+    if (sizes && sizes.length > 0) return formatSizeRange(sizes);
+    return 'Sizes XS–3XL';
   })();
-
-  // Server-authoritative M.R.P. markup
-  const calculatedCompareInr = (() => {
-    if (rawComparePrice != null && rawComparePrice > 0) {
-      const cmp = rawComparePrice >= 80 ? rawComparePrice : Math.round(rawComparePrice * 85);
-      if (cmp > inr) return cmp;
-    }
-    return Math.round(inr / 0.56);
-  })();
-
-  const displayOldPrice = geoFormatPrice(calculatedCompareInr);
-  const calculatedDiscount = Math.max(5, Math.min(80, discount ?? Math.round((1 - inr / calculatedCompareInr) * 100)));
-
-  const needsVariantChoice =
-    (Array.isArray(sizes) && sizes.length > 1) ||
-    (Array.isArray(colors) && colors.length > 1);
-
-  const ctaLabel = 'Order Now';
 
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -149,196 +117,125 @@ export default function ProductCard({
     toggle(id);
   };
 
-  const handleOrderNow = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (isBundle || needsVariantChoice) {
-      router.push(productHref);
-      return;
-    }
-    add(id, 1, {
-      title: cleanTitle,
-      price: inr,
-      price_inr: inr,
-      size: sizes?.[0] || 'L',
-      color: colors?.[0],
-      imageUrl: (resolvedSrc as string) || imageUrl,
-      gradient,
-    });
-    router.push('/checkout');
-  };
-
   const isLcpCandidate = priority || (typeof rank === 'number' && rank <= 2);
 
   return (
-    <div className="group flex flex-col h-full rounded-2xl bg-white border border-black/[0.08] hover:border-[#E04F33]/40 shadow-xs card-luxury-hover overflow-hidden relative">
-      <Link href={productHref} className="no-underline flex flex-col flex-1">
-        {/* Garment Image Container (Consistent 4:5 Aspect Ratio for Streetwear drapes) */}
-        <div className="relative aspect-[4/5] bg-[#F7F4EF] overflow-hidden">
-          {(isPrebuilt || id.startsWith('re-prebuilt-')) ? (
-            <PrebuiltMockupRenderer
-              id={id}
-              title={cleanTitle}
-              collection={chapter}
-              subCategory={tag}
-              qikinkSkuPrefix={id}
-              accentHex={lockedAccentHex}
-              svgMotif={lockedSvgMotif}
-              placement={lockedGraphicPlacement}
-              className="w-full h-full"
+    <article className="group relative flex flex-col h-full rounded-2xl bg-white border border-black/[0.08] hover:border-neutral-900/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#FF4D24] shadow-xs card-luxury-hover overflow-hidden transition-colors">
+      {/* Garment Image Region (Consistent 4:5 Aspect Ratio) */}
+      <div className="relative aspect-[4/5] bg-[#F7F4EF] overflow-hidden">
+        {(isPrebuilt || id.startsWith('re-prebuilt-')) ? (
+          <PrebuiltMockupRenderer
+            id={id}
+            title={cleanTitle}
+            collection={chapter}
+            subCategory={tag}
+            qikinkSkuPrefix={id}
+            accentHex={lockedAccentHex}
+            svgMotif={lockedSvgMotif}
+            placement={lockedGraphicPlacement}
+            className="w-full h-full"
+          />
+        ) : showImage ? (
+          <>
+            <Image
+              src={resolvedSrc as string}
+              alt={cleanTitle}
+              fill
+              priority={isLcpCandidate}
+              loading={isLcpCandidate ? undefined : 'lazy'}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              quality={85}
+              className={`block object-cover object-center transition-all duration-500 ease-out ${
+                hoverSrc && !hoverImgFailed
+                  ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
+                  : 'group-hover:scale-[1.04]'
+              }`}
+              onError={() => setImgFailed(true)}
             />
-          ) : showImage ? (
-            <>
+            {hoverSrc && !hoverImgFailed && (
               <Image
-                src={resolvedSrc as string}
-                alt={cleanTitle}
+                src={hoverSrc}
+                alt={`${cleanTitle} alternate view`}
                 fill
-                priority={isLcpCandidate}
-                loading={isLcpCandidate ? undefined : 'lazy'}
+                loading="lazy"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                quality={80}
-                className={`object-cover object-center transition-all duration-500 ease-out ${
-                  hoverSrc && !hoverImgFailed
-                    ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
-                    : 'group-hover:scale-[1.04]'
-                }`}
-                onError={() => setImgFailed(true)}
+                quality={85}
+                className="block object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500 ease-out"
+                onError={() => setHoverImgFailed(true)}
               />
-              {hoverSrc && !hoverImgFailed && (
-                <Image
-                  src={hoverSrc}
-                  alt={`${cleanTitle} alternate view`}
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  quality={80}
-                  className="object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500 ease-out"
-                  onError={() => setHoverImgFailed(true)}
-                />
-              )}
-            </>
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#F7F4EF] text-neutral-400">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">Rare Ember</span>
-              <span className="text-[11px] text-neutral-400 mt-1">{cleanTitle}</span>
-            </div>
-          )}
-
-          {/* Top Overlay Row: Non-overlapping Fabric Pill & Wishlist Button */}
-          <div className="absolute top-2.5 inset-x-2.5 z-10 flex items-start justify-between gap-2 pointer-events-none">
-            <span className="min-w-0 truncate text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded bg-black/85 text-white tracking-wide uppercase backdrop-blur-xs leading-none">
-              <span className="sm:hidden">{compactFabricTag}</span>
-              <span className="hidden sm:inline">{fabricTag}</span>
-            </span>
-
-            <button
-              onClick={handleWishlist}
-              aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-              className="pointer-events-auto shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/90 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all"
-              style={{ color: wished ? '#E04F33' : '#0D0D0F' }}
-            >
-              <span className="text-sm font-bold">{wished ? '♥' : '♡'}</span>
-            </button>
-          </div>
-
-          {/* Desktop Slide-Up Quick View Bar */}
-          <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out glass px-3 py-2 flex items-center justify-center text-[10px] font-bold text-neutral-800 tracking-wide pointer-events-none hidden sm:flex">
-            <span>{quickViewText}</span>
-          </div>
-
-          {/* Out of stock badge */}
-          {!isInStock && (
-            <div className="absolute inset-0 bg-white/75 backdrop-blur-xs flex items-center justify-center z-20">
-              <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 bg-[#0D0D0F] text-white rounded">
-                Restocking Soon
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Product Details */}
-        <div className="p-3 sm:p-4 flex flex-col flex-1">
-          <h3 className="text-sm sm:text-[15px] font-bold text-[#0D0D0F] line-clamp-2 min-h-[2.5rem] leading-snug group-hover:text-[#E04F33] transition-colors">
-            {cleanTitle}
-          </h3>
-
-            <div className="flex flex-col mt-auto pt-2">
-            <div className="flex items-start justify-between gap-2 flex-wrap">
-              <div className="flex flex-col">
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-base sm:text-lg font-black text-[#0D0D0F] tracking-tight">
-                    {displayPrice}
-                  </span>
-                  {displayOldPrice && (
-                    <span className="text-xs text-neutral-400 line-through font-medium">
-                      {displayOldPrice}
-                    </span>
-                  )}
-                  {calculatedDiscount > 0 && (
-                    <span className="text-[10px] font-black text-[#E04F33] bg-[#E04F33]/10 px-1.5 py-0.5 rounded">
-                      -{calculatedDiscount}%
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Color preview dots */}
-              {colors && colors.length > 0 && (
-                <div className="flex items-center gap-1 shrink-0 mt-0.5" title={`Available in: ${colors.join(', ')}`}>
-                  {colors.slice(0, 4).map((c, idx) => {
-                    const bg = getCardColorHex(c);
-                    return (
-                      <span
-                        key={idx}
-                        title={c}
-                        className="w-2.5 h-2.5 rounded-full border border-black/20 inline-block shadow-xs"
-                        style={{ backgroundColor: bg }}
-                      />
-                    );
-                  })}
-                  {colors.length > 4 && (
-                    <span className="text-[9px] font-bold text-neutral-500 font-mono">
-                      +{colors.length - 4}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Clean Luxury COD Booking Badge */}
-            <div className="mt-2 flex items-center gap-1.5 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-800 border border-black/10 tracking-wide">
-                <span>⚡</span>
-                <span>₹100 COD Advance Booking</span>
-              </span>
-            </div>
-
-            <div className="text-[10px] sm:text-[11px] text-neutral-500 font-medium mt-1.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#059669] pulse-live-dot" />
-              <span>Verified Architectural Drop • Shipping Included</span>
-            </div>
-          </div>
-        </div>
-      </Link>
-
-      {/* Action Button */}
-      <div className="px-3 pb-3 sm:px-4 sm:pb-4 pt-0">
-        {isInStock ? (
-          <button
-            onClick={handleOrderNow}
-            className="w-full min-h-[44px] py-3 rounded-lg font-bold text-xs sm:text-sm tracking-wide cursor-pointer btn-ember shine-hover animate-shimmer-sweep active:scale-[0.98]"
-          >
-            {ctaLabel}
-          </button>
+            )}
+          </>
         ) : (
-          <Link
-            href={productHref}
-            className="w-full py-2 sm:py-2.5 rounded-lg font-bold text-xs tracking-wide border border-neutral-300 bg-neutral-100 text-neutral-600 flex items-center justify-center no-underline hover:bg-neutral-200"
+          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#F7F4EF] text-neutral-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">Rare Ember</span>
+            <span className="text-[11px] text-neutral-400 mt-1">{cleanTitle}</span>
+          </div>
+        )}
+
+        {/* Minimalist Top Bar: Concise GSM Pill & Independent Wishlist Toggle */}
+        <div className="absolute top-2.5 inset-x-2.5 flex items-start justify-between gap-2 pointer-events-none">
+          <span className="text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded-md bg-black/80 text-white tracking-wider uppercase backdrop-blur-xs leading-none">
+            {compactFabricTag}
+          </span>
+
+          <button
+            type="button"
+            onClick={handleWishlist}
+            aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
+            className="relative z-10 pointer-events-auto shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/90 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all"
+            style={{ color: wished ? '#E04F33' : '#0D0D0F' }}
           >
-            View Details
-          </Link>
+            <span className="text-sm font-bold leading-none">{wished ? '♥' : '♡'}</span>
+          </button>
+        </div>
+
+        {/* Desktop Slide-Up Fit Indicator */}
+        <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-white/90 backdrop-blur-sm px-3 py-1.5 flex items-center justify-center text-[10px] font-semibold tracking-wider uppercase text-neutral-800 pointer-events-none hidden sm:flex border-t border-black/[0.06]">
+          <span>{quickViewText}</span>
+        </div>
+
+        {!isInStock && (
+          <div className="absolute inset-0 bg-white/75 backdrop-blur-xs flex items-center justify-center z-20">
+            <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 bg-[#0D0D0F] text-white rounded">
+              Restocking Soon
+            </span>
+          </div>
         )}
       </div>
-    </div>
+
+      {/* Minimal Luxury Details: Stretched Title Link, Clean Price & Swatch Dots */}
+      <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-2.5">
+        <h3 className="text-xs sm:text-sm font-semibold text-[#0D0D0F] line-clamp-2 min-h-[2.25rem] leading-snug tracking-tight">
+          <Link
+            href={productHref}
+            className="no-underline text-inherit group-hover:text-[#E04F33] transition-colors focus-visible:outline-none after:content-[''] after:absolute after:inset-0"
+          >
+            {cleanTitle}
+          </Link>
+        </h3>
+
+        <div className="mt-auto flex items-center justify-between gap-2 pt-0.5">
+          <span className="text-sm sm:text-base font-black text-[#0D0D0F] tracking-tight">
+            {displayPrice}
+          </span>
+
+          {colors && colors.length > 0 && (
+            <div
+              className="relative z-10 flex items-center gap-1 shrink-0"
+              title={`Available in: ${colors.join(', ')}`}
+            >
+              {colors.slice(0, 5).map((c) => (
+                <span
+                  key={c}
+                  title={c}
+                  className="w-2.5 h-2.5 rounded-full border border-black/20 inline-block"
+                  style={{ backgroundColor: getColorHex(c), forcedColorAdjust: 'none' }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

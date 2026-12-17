@@ -2129,15 +2129,12 @@ export function ProductClient({ product }: Props) {
               {cleanSubtitle}
             </p>
 
-            <div className="flex items-baseline gap-2 sm:gap-2.5 mt-2 flex-wrap">
+            <div className="flex items-baseline gap-2.5 mt-2 flex-wrap">
               <span className="text-2xl sm:text-3xl font-black text-neutral-900 tracking-tight">
                 {geoFormatPrice(effectivePriceUsd, effectiveInr)}
               </span>
-              <span className="text-xs text-neutral-400 line-through font-medium">
-                M.R.P.: {geoFormatPrice(mrpUsd, mrpInr)}
-              </span>
-              <span className="text-[10px] font-bold text-[#FF4D24] bg-[#FF4D24]/10 px-1.5 py-0.5 rounded border border-[#FF4D24]/20">
-                {discountPercent}% OFF
+              <span className="text-xs font-medium text-neutral-500">
+                Inclusive of all taxes
               </span>
               {(() => {
                 const isOutOfStock = (product as any).active === false || ((product as any).stock != null && Number((product as any).stock) <= 0);
@@ -3399,12 +3396,12 @@ export function ProductClient({ product }: Props) {
                     <span className="text-[10px] text-neutral-500">Zero thin blanks</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
-                    <span className="block font-black text-neutral-950">🖨️ 2–3 Day Print</span>
-                    <span className="text-[10px] text-neutral-500">5–8d India delivery</span>
+                    <span className="block font-black text-neutral-950">✂️ Batch Crafted</span>
+                    <span className="text-[10px] text-neutral-500">Dispatched in 48–72h</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
                     <span className="block font-black text-neutral-950">🛡️ 7-Day Shield</span>
-                    <span className="text-[10px] text-neutral-500">Free defect reprint</span>
+                    <span className="text-[10px] text-neutral-500">Free instant replacement</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
                     <span className="block font-black text-neutral-950">💳 Code FIRST50</span>
@@ -3510,7 +3507,7 @@ export function ProductClient({ product }: Props) {
                 {openAccordion === 'shipping' && (
                   <div className="px-3.5 pb-3.5 text-neutral-600 space-y-2 border-t border-black/[0.06] pt-2.5 leading-relaxed">
                     <p>
-                      📦 <strong>Made-to-Order Pan-India Delivery (Shipping Included):</strong> Every piece is custom-printed to order within 2–3 business days and dispatched via BlueDart Air &amp; Delhivery Express (3–5 business days transit — estimated 5–8 business days total). ₹0 extra courier fee at checkout.
+                      📦 <strong>Small-Batch Pan-India Delivery (Shipping Included):</strong> Each piece is finished in small studio batches within 2–3 business days and dispatched via BlueDart Air &amp; Delhivery Express (3–5 business days transit — estimated 5–8 business days total). ₹0 extra courier fee at checkout.
                     </p>
                     <p>
                       📦 <strong>Damage-Proof Packaging:</strong>

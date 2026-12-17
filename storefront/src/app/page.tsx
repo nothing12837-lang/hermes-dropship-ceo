@@ -63,12 +63,12 @@ const ASSURANCES = [
   {
     icon: Truck,
     title: 'Air Delivery Included',
-    desc: 'Printed in 2–3 days, delivered Pan-India in 5–8 business days. ₹0 extra.',
+    desc: 'Small-batch crafted in 2–3 days, delivered Pan-India in 5–8 business days. ₹0 extra.',
   },
   {
     icon: ShieldCheck,
     title: '7-Day Defect Shield',
-    desc: 'Free reprint or refund for print/stitching defects with unboxing video.',
+    desc: 'Free replacement or refund for craft/stitching defects with unboxing video.',
   },
   {
     icon: Banknote,
@@ -201,7 +201,7 @@ export default async function Home() {
             <div className="w-full h-px bg-zinc-200/80 mb-5" />
 
             {/* Product Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
               {graphicDrops.map((p, i) => (
                 <ScrollReveal key={p.id} delay={Math.min(i * 30, 240)}>
                   <ProductCard {...toCard(p)} priority={i < 6} />
@@ -289,7 +289,7 @@ export default async function Home() {
                 <span className="text-neutral-400 group-open:rotate-45 transition-transform text-sm">+</span>
               </summary>
               <p className="faq-answer text-neutral-700 mt-2 leading-relaxed">
-                Custom-printed in 2–3 business days and shipped via BlueDart/Delhivery Air (5–8 business days total).
+                Small-batch crafted in 2–3 business days and dispatched via BlueDart/Delhivery Air (5–8 business days total).
               </p>
             </details>
 

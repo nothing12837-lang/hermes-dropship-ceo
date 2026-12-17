@@ -301,7 +301,7 @@ function ShopInner() {
           </span>
         </div>
 
-        <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
+        <motion.div layout className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           <AnimatePresence mode="popLayout">
             {list.map((rawP, i) => {
               const p = enforcePriceFloor(rawP as any);
