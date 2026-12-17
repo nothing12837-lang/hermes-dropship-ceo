@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useWishlist } from '@/lib/store/wishlist';
@@ -76,6 +76,12 @@ export default function ProductCard({
     return images.find((u) => u && u !== resolvedSrc && !/Back_/i.test(u)) || null;
   })();
   const [hoverImgFailed, setHoverImgFailed] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+  useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      setCanHover(window.matchMedia('(hover: hover) and (min-width: 768px)').matches);
+    }
+  }, []);
   const isInStock = inStock !== false && (stock == null || stock > 0);
 
   const cleanSlug = (slug || id)
@@ -133,19 +139,19 @@ export default function ProductCard({
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               quality={85}
               className={`block object-cover object-center transition-all duration-500 ease-out ${
-                hoverSrc && !hoverImgFailed
+                canHover && hoverSrc && !hoverImgFailed
                   ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
                   : 'group-hover:scale-[1.04]'
               }`}
               onError={() => setImgFailed(true)}
             />
-            {hoverSrc && !hoverImgFailed && (
+            {canHover && hoverSrc && hoverSrc.trim().length > 0 && !hoverImgFailed && (
               <Image
                 src={hoverSrc}
                 alt={`${cleanTitle} alternate view`}
                 fill
                 loading="lazy"
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                sizes="(max-width: 1024px) 33vw, 25vw"
                 quality={85}
                 className="block object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500 ease-out"
                 onError={() => setHoverImgFailed(true)}
@@ -160,8 +166,8 @@ export default function ProductCard({
         )}
 
         {/* Minimalist Top Bar: Concise GSM Pill & Independent Wishlist Toggle */}
-        <div className="absolute top-2.5 inset-x-2.5 flex items-start justify-between gap-2 pointer-events-none">
-          <span className="text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded-md bg-black/80 text-white tracking-wider uppercase backdrop-blur-xs leading-none">
+        <div className="absolute top-2 inset-x-2 sm:top-2.5 sm:inset-x-2.5 flex items-start justify-between gap-1.5 pointer-events-none">
+          <span className="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-1 rounded-md bg-black/80 text-white tracking-wider uppercase backdrop-blur-xs leading-none">
             {compactFabricTag}
           </span>
 
@@ -169,10 +175,10 @@ export default function ProductCard({
             type="button"
             onClick={handleWishlist}
             aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="relative z-10 pointer-events-auto shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/90 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all"
+            className="relative z-10 pointer-events-auto shrink-0 w-8 h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/95 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all after:content-[''] after:absolute after:-inset-1.5"
             style={{ color: wished ? '#E04F33' : '#0D0D0F' }}
           >
-            <span className="text-sm font-bold leading-none">{wished ? '♥' : '♡'}</span>
+            <span className="text-sm font-bold leading-none" aria-hidden="true">{wished ? '♥' : '♡'}</span>
           </button>
         </div>
 
@@ -191,8 +197,8 @@ export default function ProductCard({
       </div>
 
       {/* Minimal Luxury Details: Stretched Title Link, Clean Price & Swatch Dots */}
-      <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-2.5">
-        <h3 className="text-xs sm:text-sm font-semibold text-[#0D0D0F] line-clamp-2 min-h-[2.25rem] leading-snug tracking-tight">
+      <div className="p-2.5 sm:p-4 flex flex-col flex-1 gap-1.5 sm:gap-2.5">
+        <h3 className="text-[13px] sm:text-sm font-semibold text-[#0D0D0F] line-clamp-2 min-h-[2.25rem] leading-snug tracking-tight">
           <Link
             href={productHref}
             className="no-underline text-inherit group-hover:text-[#E04F33] transition-colors focus-visible:outline-none after:content-[''] after:absolute after:inset-0"

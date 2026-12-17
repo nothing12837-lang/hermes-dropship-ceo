@@ -50,6 +50,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -360,12 +361,12 @@
 
   /* ── Header spacing ── */
   .page-top {
-    padding-top: 108px;
+    padding-top: 86px;
   }
 
   @media (min-width: 1024px) {
     .page-top {
-      padding-top: 114px;
+      padding-top: 96px;
     }
   }
 

@@ -102,11 +102,11 @@ export default function Navbar() {
             boxShadow: scrolled ? '0 4px 20px rgba(18,16,14,0.06)' : 'none',
           }}
         >
-          <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-12 flex items-center justify-between gap-6">
+          <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex items-center justify-between gap-3 xl:gap-5">
             {/* Brand Logo & Name */}
             <Link
               href="/"
-              className="no-underline shrink-0 flex items-center gap-2.5 transition-transform active:scale-95 whitespace-nowrap group"
+              className="no-underline shrink-0 flex items-center gap-2 transition-transform active:scale-95 whitespace-nowrap group"
             >
               <Image
                 src="/flame-icon.png"
@@ -116,23 +116,23 @@ export default function Navbar() {
                 className="object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
                 priority
               />
-              <span className="whitespace-nowrap font-black text-lg text-[#0D0D0F] tracking-tight leading-tight">
+              <span className="whitespace-nowrap font-black text-base xl:text-lg text-[#0D0D0F] tracking-tight leading-tight">
                 Rare Ember
               </span>
             </Link>
 
             {/* Desktop Search */}
-            <div className="flex flex-1 max-w-[340px]">
+            <div className="flex flex-1 min-w-[180px] max-w-[230px] xl:max-w-[300px]">
               <SmartSearch />
             </div>
 
-            {/* Desktop Navigation Links */}
-            <nav className="flex gap-7 text-sm font-bold text-neutral-800">
+            {/* Desktop Navigation Links (Single-line from lg/1024px up) */}
+            <nav className="flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-bold text-neutral-800 shrink-0">
               {links.map((l) => (
                 <Link
                   key={l.href + l.label}
                   href={l.href}
-                  className="text-[#0D0D0F]/80 no-underline hover:text-[#E04F33] transition-colors py-1 link-underline"
+                  className="text-[#0D0D0F]/85 no-underline hover:text-[#E04F33] transition-colors py-1 link-underline whitespace-nowrap shrink-0"
                 >
                   {l.label}
                 </Link>
@@ -192,19 +192,19 @@ export default function Navbar() {
         </div>
 
         {/* Sleek 3-Zone Mobile Header (< lg) */}
-        <div className="lg:hidden h-14 px-3 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-zinc-200/80 flex items-center justify-between gap-2">
-          {/* Zone 1 (Left): Hamburger (40x40) + Search Lens */}
-          <div className="flex items-center gap-1.5 shrink-0">
+        <div className="lg:hidden h-14 px-2.5 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-zinc-200/80 flex items-center justify-between gap-2">
+          {/* Zone 1 (Left): Hamburger (44x44 touch target) + Search Lens */}
+          <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => setMenuOpen(true)}
-              className="w-10 h-10 rounded-xl bg-white/90 border border-zinc-200/80 flex items-center justify-center text-base text-zinc-900 active:scale-95 transition-all shadow-xs cursor-pointer"
+              className="w-11 h-11 rounded-xl bg-white/90 border border-zinc-200/80 flex items-center justify-center text-base text-zinc-900 active:scale-95 transition-all shadow-xs cursor-pointer"
               aria-label="Open navigation menu"
             >
               ☰
             </button>
             <button
               onClick={() => setMobileSearchOpen((prev) => !prev)}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm transition-all border shadow-xs cursor-pointer ${
+              className={`w-11 h-11 rounded-xl flex items-center justify-center text-sm transition-all border shadow-xs cursor-pointer ${
                 mobileSearchOpen
                   ? 'bg-zinc-900 text-white border-zinc-900'
                   : 'bg-white/90 text-zinc-800 border-zinc-200/80 active:scale-95'
@@ -216,8 +216,8 @@ export default function Navbar() {
           </div>
 
           {/* Zone 2 (Center): Wordmark */}
-          <Link href="/" className="no-underline flex items-center justify-center text-center shrink-0">
-            <span className="font-black text-sm tracking-[0.22em] text-[#0D0D0F] uppercase whitespace-nowrap">
+          <Link href="/" className="no-underline flex items-center justify-center text-center shrink-0 min-h-[44px] px-1">
+            <span className="font-black text-sm tracking-[0.2em] text-[#0D0D0F] uppercase whitespace-nowrap">
               RARE EMBER
             </span>
           </Link>
@@ -226,7 +226,7 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5 shrink-0">
             <Link
               href="/track"
-              className="w-9 h-9 rounded-xl bg-white/90 border border-zinc-200/80 flex items-center justify-center text-sm text-zinc-800 no-underline shadow-xs hover:border-black/30 transition-all"
+              className="w-11 h-11 rounded-xl bg-white/90 border border-zinc-200/80 flex items-center justify-center text-sm text-zinc-800 no-underline shadow-xs hover:border-black/30 transition-all"
               aria-label="Track order"
               title="Track order"
             >
@@ -234,7 +234,7 @@ export default function Navbar() {
             </Link>
             <button
               onClick={openCart}
-              className="bg-zinc-950 text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all shadow-sm cursor-pointer border-none"
+              className="min-h-[44px] bg-zinc-950 text-white px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all shadow-sm cursor-pointer border-none"
               aria-label="Open shopping bag"
             >
               <span>Bag</span>

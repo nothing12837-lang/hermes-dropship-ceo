@@ -1610,21 +1610,8 @@ export function ProductClient({ product }: Props) {
           {/* Multi-Image Interactive Gallery (Sticky on Desktop Scroll) */}
           <div className="lg:sticky lg:top-20 lg:self-start lg:col-span-6 2xl:col-span-6" style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             <div
+              className="w-full max-w-[440px] sm:max-w-[480px] aspect-square mx-auto bg-[#f5f5f5] rounded-2xl relative overflow-hidden flex items-center justify-center shadow-[0_16px_36px_-12px_rgba(0,0,0,0.07)] border border-black/[0.06]"
               style={{
-                aspectRatio: '1',
-                maxHeight: 'min(440px, 52vh)',
-                maxWidth: 'min(440px, 52vh)',
-                width: '100%',
-                margin: '0 auto',
-                background: '#f5f5f5',
-                borderRadius: '1.25rem',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 16px 36px -12px rgba(0,0,0,0.07)',
-                border: '1px solid rgba(0,0,0,0.06)',
                 touchAction: 'pan-y',
               }}
               onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
@@ -2386,7 +2373,7 @@ export function ProductClient({ product }: Props) {
                                         setBundleItemSizes((prev) => ({ ...prev, [selectedComboItemIndex]: s }));
                                       }
                                     }}
-                                    className={`py-1 sm:py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[36px] sm:min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
+                                    className={`py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
                                       isSelected
                                         ? 'bg-neutral-900 text-white border-2 border-[#FF4D24] shadow-sm'
                                         : 'bg-white text-neutral-800 border border-black/15 hover:border-black/30'
@@ -2808,7 +2795,7 @@ export function ProductClient({ product }: Props) {
                   <div className="flex items-start gap-2.5 text-neutral-900">
                     <span className="text-emerald-600 font-bold shrink-0">✓</span>
                     <div>
-                      <strong className="text-neutral-950">RareEmber Studio ({geoFormatPrice(effectivePriceUsd, effectiveInr)}):</strong> True {getGarmentFabricSpecs(product).badge} + Archival HD Direct-to-Film Prints + Tailored Architectural Drape.
+                      <strong className="text-neutral-950">RareEmber Studio ({geoFormatPrice(effectivePriceUsd, effectiveInr)}):</strong> True {getGarmentFabricSpecs(product).badge} + {/embroider|32476629/i.test(`${product.id} ${product.title}`) ? 'High-Density Studio Embroidery' : isJerseyOrDryFit ? 'Fade-Proof Sublimation Print' : 'Archival HD Direct-to-Film Prints'} + Tailored Architectural Drape.
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5 text-neutral-900 pt-2 border-t border-black/[0.06]">
@@ -3336,8 +3323,8 @@ export function ProductClient({ product }: Props) {
 
       {/* MOBILE STICKY FLOATING BUY BAR */}
       {((product as any).active !== false && ((product as any).stock == null || Number((product as any).stock) > 0)) && (
-        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-black/10 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] px-4 py-2.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-black/10 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] px-3.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))] flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             {/* Live Mini Preview Icon */}
             <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-neutral-100 border border-black/10 shrink-0">
               {currentSrc ? (
@@ -3365,12 +3352,12 @@ export function ProductClient({ product }: Props) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <span className="text-sm font-black text-[#161311]">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="text-sm font-black text-[#161311] shrink-0">
                   {geoFormatPrice(effectivePriceUsd * qty, effectiveInr * qty)}
                 </span>
                 {isApparel && (
-                  <span className="text-[10px] font-black uppercase bg-[#161311] text-white px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-black uppercase bg-[#161311] text-white px-2 py-0.5 rounded-md truncate max-w-[120px]">
                     {selectedColor ? `${selectedColor} • ` : ''}{selectedSize}
                   </span>
                 )}

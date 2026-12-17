@@ -194,13 +194,13 @@ export default async function Home() {
 
       
 
-      <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-5 sm:pt-7 flex flex-col gap-10 sm:gap-14">
+      <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 pt-3.5 sm:pt-7 flex flex-col gap-7 sm:gap-14">
 
         {/* 0. EDITORIAL LOOKBOOK HERO BANNER */}
-        <section className="rounded-3xl bg-[#12100E] text-white overflow-hidden border border-black/15 shadow-lg">
+        <section className="rounded-2xl sm:rounded-3xl bg-[#12100E] text-white overflow-hidden border border-black/15 shadow-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-amber-300">
+            <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 space-y-3.5 sm:space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-amber-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D24] pulse-live-dot" />
                 <span>Independent Indian Streetwear</span>
               </div>
@@ -210,7 +210,7 @@ export default async function Home() {
               <p className="text-xs sm:text-sm md:text-base text-neutral-300 max-w-[54ch] leading-relaxed text-pretty">
                 Heavyweight essentials and original graphic culture engineered across <strong>240–260 GSM structured cotton</strong> &amp; <strong>320–400 GSM heavyweight fleece</strong>. Crafted in small Indian batches with tracked air delivery included.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                 <Link
                   href="/shop"
                   className="min-h-[44px] px-6 py-3 rounded-xl bg-[#FF4D24] hover:bg-[#e84018] text-white font-bold text-xs sm:text-sm tracking-wide no-underline inline-flex items-center justify-center transition-colors shadow-md"
@@ -225,7 +225,7 @@ export default async function Home() {
                 </Link>
               </div>
             </div>
-            <div className="lg:col-span-5 grid grid-cols-3 gap-2 p-4 sm:p-5 lg:p-6 bg-black/25">
+            <div className="lg:col-span-5 grid grid-cols-3 gap-2 p-3 sm:p-5 lg:p-6 bg-black/25">
               <Link href="/product/unisex-heavyweight-hoodie-chrome-lotus-32585570" className="relative aspect-[3/4] rounded-xl overflow-hidden group border border-white/10">
                 <Image src="/images/lookbook/chrome-lotus-model.jpg" alt="Chrome Lotus 380 GSM Hoodie" fill sizes="(max-width: 1024px) 33vw, 18vw" className="object-cover group-hover:scale-105 transition-transform duration-500" priority />
                 <span className="absolute bottom-2 inset-x-2 text-[9px] font-bold bg-black/75 text-white px-2 py-0.5 rounded text-center truncate">Chrome Lotus</span>
@@ -306,7 +306,7 @@ export default async function Home() {
             <div className="w-full h-px bg-zinc-200/80 mb-5" />
 
             {/* Focused 8-Drop Product Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
               {flagshipDrops.map((p, i) => (
                 <ScrollReveal key={p.id} delay={Math.min(i * 30, 240)}>
                   <ProductCard {...toCard(p)} priority={i < 4} />

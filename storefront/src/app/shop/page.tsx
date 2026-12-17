@@ -196,28 +196,28 @@ function ShopInner() {
   return (
     <main className="page-top min-h-screen text-[#0D0D0F] pb-20">
       {/* Editorial Catalog Header */}
-      <section className="bg-[#F3F0EA] border-b border-black/[0.08] py-8 sm:py-12">
-        <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 text-center">
-          <span className="text-xs sm:text-sm font-mono font-bold text-[#E04F33] uppercase tracking-wider block mb-2">
+      <section className="bg-[#F3F0EA] border-b border-black/[0.08] py-5 sm:py-10">
+        <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 text-center">
+          <span className="text-xs sm:text-sm font-mono font-bold text-[#E04F33] uppercase tracking-wider block mb-1.5">
             Independent Streetwear Catalog
           </span>
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0D0D0F] tracking-tight text-balance">
             Shop Rare Ember Drops
           </h1>
-          <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-2 font-medium text-pretty">
+          <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-1.5 sm:mt-2 font-medium text-pretty">
             Built for your own lane. 240–260 GSM structured cotton, embroidered shirts, acid-wash knits, and 320–400 GSM outerwear with express Pan-India shipping included.
           </p>
 
           
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2 px-1 max-w-full justify-start sm:justify-center mt-6">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2 px-0.5 max-w-full justify-start sm:justify-center mt-4 sm:mt-6">
             {TABS.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setCat(c.id)}
-                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-all shrink-0 ${
+                className={`min-h-[44px] sm:min-h-[38px] px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-all shrink-0 ${
                   cat === c.id
                     ? 'bg-[#12100E] text-white shadow-xs'
                     : 'bg-white text-neutral-700 border border-black/10 hover:border-black/30'
@@ -229,42 +229,45 @@ function ShopInner() {
           </div>
 
           {/* Search, Sort & Availability */}
-          <div className="flex gap-2.5 sm:gap-3 flex-wrap justify-center items-center mt-5 max-w-xl mx-auto">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 sm:gap-3 justify-center items-center mt-3 sm:mt-5 max-w-xl mx-auto">
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search drops, fabric, colors..."
-              className="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg border border-black/15 bg-white text-[#12100E] text-xs sm:text-sm outline-none placeholder:text-neutral-400 focus:border-[#12100E] transition-colors"
+              className="w-full sm:flex-1 sm:min-w-[200px] min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-lg border border-black/15 bg-white text-[#12100E] text-xs sm:text-sm outline-none placeholder:text-neutral-400 focus:border-[#12100E] transition-colors"
             />
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-black/15 bg-white text-[#12100E] text-xs sm:text-sm font-bold outline-none cursor-pointer"
-            >
-              <option value="featured">Featured First</option>
-              <option value="low">Price: Low → High</option>
-              <option value="high">Price: High → Low</option>
-            </select>
-            <div className="flex rounded-lg border border-black/15 bg-white overflow-hidden p-0.5">
-              <button
-                type="button"
-                onClick={() => setStockFilter('all')}
-                className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold cursor-pointer transition-all ${
-                  stockFilter === 'all' ? 'bg-[#12100E] text-white' : 'text-neutral-600'
-                }`}
+            <div className="grid grid-cols-2 sm:flex gap-2 items-center w-full sm:w-auto">
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                aria-label="Sort products"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-lg border border-black/15 bg-white text-[#12100E] text-xs sm:text-sm font-bold outline-none cursor-pointer"
               >
-                All ({products.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setStockFilter('in_stock')}
-                className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold cursor-pointer transition-all flex items-center gap-1.5 ${
-                  stockFilter === 'in_stock' ? 'bg-[#12100E] text-white' : 'text-neutral-600'
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#059669] pulse-live-dot" />
-                <span>In Stock ({inStockCount})</span>
-              </button>
+                <option value="featured">Featured First</option>
+                <option value="low">Price: Low → High</option>
+                <option value="high">Price: High → Low</option>
+              </select>
+              <div className="grid grid-cols-2 sm:flex rounded-lg border border-black/15 bg-white overflow-hidden p-0.5 min-h-[44px] sm:min-h-[38px]">
+                <button
+                  type="button"
+                  onClick={() => setStockFilter('all')}
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-sm font-bold cursor-pointer transition-all whitespace-nowrap ${
+                    stockFilter === 'all' ? 'bg-[#12100E] text-white' : 'text-neutral-600'
+                  }`}
+                >
+                  All ({products.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStockFilter('in_stock')}
+                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-sm font-bold cursor-pointer transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
+                    stockFilter === 'in_stock' ? 'bg-[#12100E] text-white' : 'text-neutral-600'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669] pulse-live-dot shrink-0" />
+                  <span>In Stock ({inStockCount})</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -276,7 +279,7 @@ function ShopInner() {
                 key={sz}
                 type="button"
                 onClick={() => setSizeFilter(sz)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-all shrink-0 ${
+                className={`min-h-[38px] px-3 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-all shrink-0 ${
                   sizeFilter === sz
                     ? 'bg-[#FF4D24] text-white shadow-xs'
                     : 'bg-white text-neutral-700 border border-black/10 hover:border-black/30'
@@ -290,8 +293,8 @@ function ShopInner() {
       </section>
 
       {/* Catalog Grid */}
-      <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-8 overflow-x-hidden">
-        <div className="flex items-center justify-between pb-3 mb-5 border-b border-zinc-200/80">
+      <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 pt-5 sm:pt-8 overflow-x-hidden">
+        <div className="flex items-center justify-between pb-3 mb-4 sm:mb-5 border-b border-zinc-200/80">
           <div>
             <div className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#E04F33] font-bold mb-0.5">
               Store Catalog
@@ -300,12 +303,12 @@ function ShopInner() {
               {active.label}
             </h2>
           </div>
-          <span className="text-xs sm:text-sm font-semibold text-neutral-500 bg-white px-3 py-1 rounded-full border border-black/10">
+          <span className="text-xs sm:text-sm font-semibold text-neutral-500 bg-white px-3 py-1 rounded-full border border-black/10 shrink-0">
             {list.length} {list.length === 1 ? 'drop' : 'drops'}
           </span>
         </div>
 
-        <motion.div layout className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+        <motion.div layout className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           <AnimatePresence mode="popLayout">
             {list.map((rawP, i) => {
               const p = enforcePriceFloor(rawP as any);

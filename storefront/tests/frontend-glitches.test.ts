@@ -727,6 +727,15 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     for (const s of [checkoutSrc, apiCheckoutSrc, apiOrdersSrc, shippingSrc]) {
       expect(s).not.toMatch(/Partial COD \(Capped at ₹2,999\)|High-Value Order Protection|isAboveCodThreshold|finalTotal\s*>=\s*3000|up to ₹2,999/i);
     }
+
+    // Desktop single-line nav + mobile 44px controls + accurate PDP embroidery/sublimation copy
+    expect(navbarSrc).toContain('whitespace-nowrap shrink-0');
+    expect(navbarSrc).toContain('w-11 h-11');
+    const cardSrc = readAppFile('components/ui/ProductCard.tsx');
+    expect(cardSrc).toContain('canHover && hoverSrc');
+    const pdpSrc = readAppFile('app/product/[id]/ProductClient.tsx');
+    expect(pdpSrc).toContain('High-Density Studio Embroidery');
+    expect(pdpSrc).toContain('Fade-Proof Sublimation Print');
   });
 });
 
