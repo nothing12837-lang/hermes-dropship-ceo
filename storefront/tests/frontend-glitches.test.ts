@@ -30,6 +30,7 @@ import {
   pickAvailableSize,
 } from '@/lib/data/colors';
 import { COPY } from '@/lib/data/copy';
+import { matchesRackFilter } from '@/components/boutique/TheRackCarousel';
 import qp from '@/lib/data/qikink-products.json';
 
 describe('normalizeIndianState', () => {
@@ -686,6 +687,12 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     const returnsSrc = readAppFile('app/returns/ReturnsClient.tsx');
     const navbarSrc = readAppFile('components/ui/Navbar.tsx');
     const homeSrc = readAppFile('app/page.tsx');
+    const heroSrc = readAppFile('components/boutique/HeroLookbookSwitcher.tsx');
+    const rackSrc = readAppFile('components/boutique/TheRackCarousel.tsx');
+    const collSrc = readAppFile('components/boutique/EditorialCollections.tsx');
+    const bottomNavSrc = readAppFile('components/boutique/MobileBottomNav.tsx');
+    const themeSrc = readAppFile('context/ThemeContext.tsx');
+    const cssSrc = readAppFile('app/globals.css');
 
     for (const [name, src] of [
       ['about', aboutSrc],
@@ -694,6 +701,8 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
       ['returns', returnsSrc],
       ['navbar', navbarSrc],
       ['home', homeSrc],
+      ['hero', heroSrc],
+      ['rack', rackSrc],
       ['copy', JSON.stringify(COPY)],
     ] as const) {
       expect(src, `${name} must not mention drinkware/desk gear/wholesale blanks`).not.toMatch(
@@ -713,12 +722,32 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(returnsSrc).toContain('within <b>2 hours of placement</b>');
     expect(navbarSrc).not.toContain('FOR ₹50 OFF (₹669+)');
 
-    // Architectural collections + focused homepage editorial curation
+    // Boutique Dark-First Architecture + Hero Lookbook + The Rack + Editorial Collections + Mobile Bottom Nav
     expect(SHOP_CATEGORIES.map((c) => c.id)).toEqual(['tees', 'premium', 'hoodies', 'jackets']);
-    expect(homeSrc).toContain('NOT MADE TO BLEND IN.');
-    expect(homeSrc).toContain('Shop by Collection');
-    expect(homeSrc).toContain('FLAGSHIP_HERO_ORDER');
-    expect(homeSrc).toContain('Explore All {graphicDrops.length} Drops');
+    expect(cssSrc).toContain('--re-bg: #0A0A0A');
+    expect(cssSrc).toContain('--re-accent: #FACC15');
+    expect(themeSrc).toContain("useState<ThemeMode>('dark')");
+    expect(navbarSrc).toContain('FREE EXPRESS AIR DELIVERY');
+    expect(navbarSrc).toContain('PREPAID50');
+    expect(navbarSrc).toContain('toggleTheme');
+    expect(homeSrc).toContain('StreetwearBoutiqueClient');
+    expect(heroSrc).toContain('STREETWEAR / LOOKBOOK');
+    expect(heroSrc).toContain('240 GSM Oversized');
+    expect(heroSrc).toContain('260 GSM Terry');
+    expect(rackSrc).toContain('bg-[#111111]');
+    expect(rackSrc).toContain('THE RACK');
+    expect(rackSrc).toContain('scale(0.88)');
+    expect(collSrc).toContain('Track-spec archive.');
+    expect(collSrc).toContain('APEX MOTORSPORT');
+    expect(collSrc).toContain('Heavyweight mythology.');
+    expect(collSrc).toContain('MONOLITH & EMBER');
+    expect(bottomNavSrc).toContain('md:hidden');
+    expect(bottomNavSrc).toContain('Track Order');
+
+    // All 4 Rack filters return real active drops without empty categories
+    for (const f of ['all', '240', '260', 'hoodies'] as const) {
+      expect(products.filter((p) => matchesRackFilter(f, p)).length, `Rack filter ${f} must not be empty`).toBeGreaterThan(0);
+    }
 
     // No ₹2,999 / ₹3,000 COD cart value ceiling on Partial COD checkout
     const checkoutSrc = readAppFile('app/checkout/page.tsx');

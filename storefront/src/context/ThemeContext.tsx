@@ -1,0 +1,83 @@
+'use client';
+
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+
+export type ThemeMode = 'dark' | 'light';
+
+const STORAGE_KEY = 'rareember-theme';
+
+interface ThemeContextValue {
+  theme: ThemeMode;
+  setTheme: (next: ThemeMode) => void;
+  toggleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue>({
+  theme: 'dark',
+  setTheme: () => {},
+  toggleTheme: () => {},
+});
+
+function applyThemeToDocument(mode: ThemeMode) {
+  if (typeof document === 'undefined') return;
+  document.documentElement.dataset.theme = mode;
+  document.documentElement.style.colorScheme = mode;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) {
+    meta.setAttribute('content', mode);
+  }
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<ThemeMode>('dark');
+
+  useEffect(() => {
+    let initial: ThemeMode = 'dark';
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') {
+        initial = saved;
+      }
+    } catch {}
+    setThemeState(initial);
+    applyThemeToDocument(initial);
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && (e.newValue === 'light' || e.newValue === 'dark')) {
+        setThemeState(e.newValue);
+        applyThemeToDocument(e.newValue);
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const setTheme = useCallback((next: ThemeMode) => {
+    setThemeState(next);
+    applyThemeToDocument(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {}
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      applyThemeToDocument(next);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useTheme() {
+  return useContext(ThemeContext);
+}

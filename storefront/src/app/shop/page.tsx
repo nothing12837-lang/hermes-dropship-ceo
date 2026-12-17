@@ -194,7 +194,7 @@ function ShopInner() {
   const active = TABS.find((c) => c.id === cat) ?? { id: cat, label: cat === 'accessories' || cat === 'womens' || cat === 'blanks' ? 'Archived Category' : 'All Drops' };
 
   return (
-    <main className="page-top min-h-screen text-[#0D0D0F] pb-20">
+    <main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-24 md:pb-20">
       {/* Editorial Catalog Header */}
       <section className="bg-[#F3F0EA] border-b border-black/[0.08] py-5 sm:py-10">
         <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 text-center">

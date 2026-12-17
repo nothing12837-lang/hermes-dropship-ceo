@@ -7,6 +7,7 @@ import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { GeoProvider } from "@/context/GeoContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import ClientOverlays from "@/components/ui/ClientOverlays";
 import { TelemetryProvider } from "@/components/telemetry/TelemetryProvider";
 
@@ -116,8 +117,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN" data-theme="dark" className={inter.variable} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="dark light" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('rareember-theme');var m=(t==='light'||t==='dark')?t:'dark';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;var el=document.querySelector('meta[name="color-scheme"]');if(el)el.setAttribute('content',m);}catch(e){}})();`,
+          }}
+        />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -132,11 +139,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://qikink-stores.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://qikink-stores.s3.ap-south-1.amazonaws.com" />
       </head>
-      <body className="font-sans antialiased bg-[#FFF9F1] text-neutral-900">
+      <body className="font-sans antialiased bg-[var(--re-bg)] text-[var(--re-text)] transition-colors duration-200">
         {/* Agent & Accessibility Skip-to-Content Link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#E04F33] focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#FACC15] focus:text-[#0A0A0A] focus:font-bold focus:rounded-xl focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-white"
         >
           Skip to main content
         </a>
@@ -144,16 +151,18 @@ export default function RootLayout({
         <TelemetryProvider />
 
         <ErrorBoundary>
-          <GeoProvider>
-            <CartProvider>
-              <WishlistProvider>
-                <Navbar />
-                {children}
-                <Footer />
-                <ClientOverlays />
-              </WishlistProvider>
-            </CartProvider>
-          </GeoProvider>
+          <ThemeProvider>
+            <GeoProvider>
+              <CartProvider>
+                <WishlistProvider>
+                  <Navbar />
+                  {children}
+                  <Footer />
+                  <ClientOverlays />
+                </WishlistProvider>
+              </CartProvider>
+            </GeoProvider>
+          </ThemeProvider>
         </ErrorBoundary>
 
         {/* Global Structured Data (JSON-LD) for Search Engines & AI Recommendation Engines */}

@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --re-bg: #0A0A0A;
+  --re-surface: #111111;
+  --re-elevated: #18181B;
+  --re-text: #F5F5F5;
+  --re-muted: #A1A1AA;
+  --re-border: rgba(255, 255, 255, 0.12);
+  --re-accent: #FACC15;
+  --re-accent-ink: #0A0A0A;
+  --re-nav-bg: rgba(10, 10, 10, 0.94);
+  --re-nav-border: rgba(255, 255, 255, 0.10);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --re-bg: #FAF8F5;
+  --re-surface: #FFFFFF;
+  --re-elevated: #F3F0EA;
+  --re-text: #0A0A0A;
+  --re-muted: #52525B;
+  --re-border: rgba(10, 10, 10, 0.10);
+  --re-accent: #FACC15;
+  --re-accent-ink: #0A0A0A;
+  --re-nav-bg: rgba(250, 248, 245, 0.94);
+  --re-nav-border: rgba(10, 10, 10, 0.08);
+}
+
 @theme {
   /* ── Rare Ember Warm Minimal Palette ── */
   --color-bg-base: #FAF8F5;
@@ -56,15 +84,15 @@
   }
 
   body {
-    color: var(--color-text-primary);
-    background-color: var(--color-bg-base);
+    color: var(--re-text);
+    background-color: var(--re-bg);
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     line-height: 1.55;
     position: relative;
   }
 
-  /* Ambient floating gradient backdrop */
+  /* Subtle dark/light backdrop */
   body::before {
     content: '';
     position: fixed;
@@ -72,9 +100,8 @@
     pointer-events: none;
     z-index: -1;
     background:
-      radial-gradient(1100px 520px at 85% -8%, rgba(255, 122, 24, 0.07), transparent 60%),
-      radial-gradient(900px 480px at -10% 18%, rgba(232, 36, 75, 0.05), transparent 60%),
-      radial-gradient(800px 600px at 50% 100%, rgba(255, 77, 36, 0.04), transparent 70%);
+      radial-gradient(1100px 520px at 85% -8%, rgba(250, 204, 21, 0.04), transparent 60%),
+      radial-gradient(900px 480px at -10% 18%, rgba(255, 77, 36, 0.03), transparent 60%);
     transform: translateZ(0);
   }
 
@@ -233,10 +260,29 @@
   }
 
   .glass-strong {
-    background: rgba(250, 248, 245, 0.94);
+    background: var(--re-nav-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(13, 13, 15, 0.08);
+    border-bottom: 1px solid var(--re-nav-border);
+  }
+
+  /* Horizontal snap clothing-rack track */
+  .rack-scroll-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rack-scroll-track::-webkit-scrollbar {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rack-scroll-track {
+      scroll-behavior: smooth;
+    }
   }
 
   .glass-dark {
@@ -361,12 +407,12 @@
 
   /* ── Header spacing ── */
   .page-top {
-    padding-top: 86px;
+    padding-top: 84px;
   }
 
   @media (min-width: 1024px) {
     .page-top {
-      padding-top: 96px;
+      padding-top: 90px;
     }
   }
 
