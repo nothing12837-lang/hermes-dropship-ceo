@@ -412,15 +412,6 @@ export default function CheckoutPage() {
   const autoTierSavings = isIndia && isFirstOrder ? calculateTierAutoDiscount(subtotal) : 0;
   const totalDiscount = applyMarginSafeDiscountCap(subtotal, autoTierSavings, discount, appliedCouponCode);
   const effectiveCouponDiscount = Math.max(0, totalDiscount - autoTierSavings);
-  const postDiscountSubtotal = Math.max(0, subtotal - totalDiscount);
-  const isAboveCodThreshold = isIndia && postDiscountSubtotal >= 3000;
-
-  // Auto-switch away from COD if cart crosses ₹3,000 threshold
-  useEffect(() => {
-    if (isAboveCodThreshold && paymentMethod === 'cod') {
-      setPaymentMethod('online');
-    }
-  }, [isAboveCodThreshold, paymentMethod]);
 
   const codFee = 0; // ₹0 COD Handling Fee across all payment rails (Waived 100%)
   const rawTotal = subtotal + codFee - totalDiscount;
@@ -614,9 +605,6 @@ export default function CheckoutPage() {
     if (detailed.length === 0) return setError('Your cart is empty. Add a product first.');
     if (loading || processing) return;
     if (paymentMethod === 'cod') {
-      if (isAboveCodThreshold) {
-        return setError('Cash on Delivery is limited to orders up to ₹2,999. Please select Instant Online Payment (UPI / Cards) for priority doorstep dispatch.');
-      }
       const rto = scoreRtoRisk({ phone, pincode: resolvedZip, totalInr: 0 });
       if (rto.recommendation === 'PREPAID_ONLY') {
         return setError(`Cash on Delivery is currently unavailable for PIN code ${resolvedZip}. Please select Instant Online Payment (UPI / Cards) for priority doorstep delivery.`);
@@ -1468,26 +1456,7 @@ export default function CheckoutPage() {
                 </label>
 
                 {/* Option 2: ₹100 Partial COD (Advance Booking) */}
-                {isAboveCodThreshold ? (
-                  <div className="p-4 rounded-xl border border-dashed border-amber-300 bg-amber-500/[0.04]">
-                    <div className="flex items-start gap-3">
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-neutral-800">
-                            Partial COD (Capped at ₹2,999)
-                          </span>
-                          <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-500/30">
-                            High-Value Order Protection
-                          </span>
-                        </div>
-                        <p className="text-xs text-neutral-600 mt-1.5 leading-relaxed">
-                          To protect against courier transit damages and guarantee insured air delivery, orders of <b>₹3,000 and above</b> require Instant Online Payment (UPI / Cards). Enjoy <b>zero COD fees</b>, <b>shipping included</b>, and priority domestic tracking.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <label
+                <label
                     onClick={() => handleSelectPaymentMethod('cod')}
                     className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-all ${
                       paymentMethod === 'cod'
@@ -1547,7 +1516,6 @@ export default function CheckoutPage() {
                       </div>
                     </div>
                   </label>
-                )}
               </div>
 
               {/* Error box */}
@@ -1557,7 +1525,7 @@ export default function CheckoutPage() {
                     <span>⚠️</span>
                     <span>{error}</span>
                   </div>
-                  {paymentMethod === 'online' && !isAboveCodThreshold && /payment|gateway|declined|cancelled|failed|unsuccessful/i.test(error) && !/verification code|cod|address|phone|email|pin|name|empty/i.test(error) && (
+                  {paymentMethod === 'online' && /payment|gateway|declined|cancelled|failed|unsuccessful/i.test(error) && !/verification code|cod|address|phone|email|pin|name|empty/i.test(error) && (
                     <button
                       type="button"
                       onClick={() => handleSelectPaymentMethod('cod')}
@@ -1818,7 +1786,7 @@ export default function CheckoutPage() {
                     <span>⚠️</span>
                     <span>{error}</span>
                   </div>
-                  {paymentMethod === 'online' && !isAboveCodThreshold && /payment|gateway|declined|cancelled|failed|unsuccessful/i.test(error) && !/verification code|cod|address|phone|email|pin|name|empty/i.test(error) && (
+                  {paymentMethod === 'online' && /payment|gateway|declined|cancelled|failed|unsuccessful/i.test(error) && !/verification code|cod|address|phone|email|pin|name|empty/i.test(error) && (
                     <button
                       type="button"
                       onClick={() => handleSelectPaymentMethod('cod')}

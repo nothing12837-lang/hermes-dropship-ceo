@@ -105,7 +105,7 @@ export default function ShippingPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs text-neutral-600">
               <li><strong>Prepaid Orders:</strong> Processed securely via Razorpay (UPI: Google Pay, PhonePe, Paytm, BHIM; Cards: Visa, MasterCard, RuPay; NetBanking: All major Indian banks). Prepaid orders enter priority small-batch print queuing with ₹0 hidden fees.</li>
-              <li><strong>Cash on Delivery (COD):</strong> Available across eligible PIN codes up to ₹2,999 with ₹0 extra COD surcharge. To verify delivery intent and confirm custom printing, an advance of ₹100 is paid online via UPI and deducted directly from your total bill.</li>
+              <li><strong>Cash on Delivery (COD):</strong> Available across eligible Pan-India PIN codes with ₹0 extra COD surcharge. To verify delivery intent and confirm custom printing, an advance of ₹100 is paid online via UPI and deducted directly from your total bill.</li>
             </ul>
           </section>
 

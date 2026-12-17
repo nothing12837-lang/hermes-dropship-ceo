@@ -719,6 +719,14 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(homeSrc).toContain('Shop by Collection');
     expect(homeSrc).toContain('FLAGSHIP_HERO_ORDER');
     expect(homeSrc).toContain('Explore All {graphicDrops.length} Drops');
+
+    // No ₹2,999 / ₹3,000 COD cart value ceiling on Partial COD checkout
+    const checkoutSrc = readAppFile('app/checkout/page.tsx');
+    const apiCheckoutSrc = readAppFile('app/api/checkout/route.ts');
+    const apiOrdersSrc = readAppFile('app/api/orders/route.ts');
+    for (const s of [checkoutSrc, apiCheckoutSrc, apiOrdersSrc, shippingSrc]) {
+      expect(s).not.toMatch(/Partial COD \(Capped at ₹2,999\)|High-Value Order Protection|isAboveCodThreshold|finalTotal\s*>=\s*3000|up to ₹2,999/i);
+    }
   });
 });
 

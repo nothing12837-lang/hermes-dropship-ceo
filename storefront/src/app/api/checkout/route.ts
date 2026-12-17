@@ -279,16 +279,6 @@ export async function POST(req: NextRequest) {
     const discountAmount = applyMarginSafeDiscountCap(subtotal, autoTierSavings, couponSavings, verifiedCoupon);
     const finalTotal = Math.max(1, subtotal - discountAmount + codFee);
 
-    if (isPartialCod && finalTotal >= 3000) {
-      return NextResponse.json(
-        {
-          error:
-            'Cash on Delivery is limited to orders up to ₹2,999. For orders of ₹3,000 and above, please pay online via UPI or Cards.',
-        },
-        { status: 400 }
-      );
-    }
-
     // Insert helper: tries the full schema.sql shape first, then falls back
     // to the minimal live-safe columns if migration 0002 hasn't run yet.
     async function insertOrder(row: Record<string, unknown>): Promise<boolean> {
