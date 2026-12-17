@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About Rare Ember — Independent Indian Streetwear',
-  description: 'Learn about Rare Ember craftsmanship, 240 GSM bio-washed cotton, and our mission to create luxury streetwear in India.',
+  description:
+    'Learn why Rare Ember exists: independent Indian streetwear crafted on 240–260 GSM structured cotton and 320–400 GSM heavyweight fleece, dispatched Pan-India in 5–8 business days.',
   alternates: {
     canonical: 'https://www.rareember.shop/about',
   },

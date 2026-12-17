@@ -21,7 +21,7 @@ export default function ShippingPage() {
           Shipping &amp; Delivery Policy
         </h1>
         <p className="text-xs text-neutral-400 mb-8 font-mono">
-          Last Updated: October 2026 • Compliant with Indian Consumer Protection (E-Commerce) Rules
+          Last Updated: December 2026 • Compliant with Indian Consumer Protection (E-Commerce) Rules
         </p>
 
         <div className="space-y-8 text-sm leading-relaxed text-neutral-700">
@@ -48,7 +48,7 @@ export default function ShippingPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">1. Order Processing &amp; Handling Times</h2>
             <p>
-              Every Rare Ember piece is tailored on verified heavyweight blanks with museum-grade high-density prints.
+              Every Rare Ember piece is custom-printed in small batches across 240 GSM structured cotton, 240 GSM Aeroknit mesh, 260 GSM French Terry, and 320–400 GSM heavyweight fleece.
             </p>
             <ul className="list-disc pl-5 mt-2 space-y-1.5 text-xs text-neutral-600">
               <li><strong>Order Cut-Off Time:</strong> 5:00 PM IST (Monday through Saturday). Orders received after 5:00 PM are queued the following business day.</li>
@@ -61,7 +61,7 @@ export default function ShippingPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">2. Pan-India Delivery Timelines &amp; Rates</h2>
             <p className="mb-3">
-              We ship across 28,000+ PIN codes across India using tracked air and surface couriers (₹100 courier cost is baked directly into product pricing — zero surprise shipping fee at checkout):
+              We ship across 28,000+ PIN codes across India using tracked air and surface couriers (express Pan-India courier delivery is included in the listed price — ₹0 extra shipping at checkout):
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border border-black/[0.08] rounded-xl overflow-hidden">
@@ -104,7 +104,7 @@ export default function ShippingPage() {
               We support transparent payment options with zero hidden checkout fees:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs text-neutral-600">
-              <li><strong>Prepaid Orders:</strong> Processed securely via Razorpay (UPI: Google Pay, PhonePe, Paytm, BHIM; Cards: Visa, MasterCard, RuPay; NetBanking: All major Indian banks). Eligible prepaid promos and First-Order volume savings apply transparently at checkout.</li>
+              <li><strong>Prepaid Orders:</strong> Processed securely via Razorpay (UPI: Google Pay, PhonePe, Paytm, BHIM; Cards: Visa, MasterCard, RuPay; NetBanking: All major Indian banks). Prepaid orders enter priority small-batch print queuing with ₹0 hidden fees.</li>
               <li><strong>Cash on Delivery (COD):</strong> Available across eligible PIN codes up to ₹2,999 with ₹0 extra COD surcharge. To verify delivery intent and confirm custom printing, an advance of ₹100 is paid online via UPI and deducted directly from your total bill.</li>
             </ul>
           </section>

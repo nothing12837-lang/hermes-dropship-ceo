@@ -12,7 +12,7 @@ import { resolveProductImage } from '@/lib/data/fallback-images';
 import { type ProductRow } from '@/lib/supabase';
 
 const TABS = [
-  { id: 'all', label: 'All Catalog', count: localProducts.length, hint: 'Archival Streetwear Drops' },
+  { id: 'all', label: 'All Drops', count: localProducts.length, hint: 'Archival Streetwear Drops' },
   ...SHOP_CATEGORIES,
 ];
 
@@ -40,6 +40,10 @@ export function matchesCategory(cat: string, p: any): boolean {
   if (cat === 'tees') {
     const str = `${p.title || ''} ${p.id || ''}`.toLowerCase();
     return str.includes('tee') || str.includes('t-shirt') || str.includes('shirt') || str.includes('jersey');
+  }
+  if (cat === 'premium') {
+    const str = `${p.title || ''} ${p.id || ''}`.toLowerCase();
+    return /acid|embroidered|varsity|terry|tie[- ]?dye|32476629|32607990|32608032|32611694/.test(str);
   }
   if (cat === 'womens') return false;
   if (cat === 'blanks') return false;
@@ -195,13 +199,13 @@ function ShopInner() {
       <section className="bg-[#F3F0EA] border-b border-black/[0.08] py-8 sm:py-12">
         <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 text-center">
           <span className="text-xs sm:text-sm font-mono font-bold text-[#E04F33] uppercase tracking-wider block mb-2">
-            Catalog &amp; Drops
+            Independent Streetwear Catalog
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0D0D0F] tracking-tight">
-            All Garments &amp; Graphic Drops
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0D0D0F] tracking-tight text-balance">
+            Shop Rare Ember Drops
           </h1>
-          <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-2 font-medium">
-            Crafted for the rare, never the crowd. 240 to 400 GSM architectural silhouettes with high-density archival prints and Pan-India shipping included.
+          <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-2 font-medium text-pretty">
+            Built for your own lane. 240–260 GSM structured cotton, embroidered shirts, acid-wash knits, and 320–400 GSM outerwear with express Pan-India shipping included.
           </p>
 
           

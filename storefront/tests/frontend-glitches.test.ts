@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 import { normalizeIndianState } from '@/app/checkout/page';
@@ -11,6 +13,7 @@ import {
   isDisallowed180GsmOrThin,
   products,
   getProduct,
+  SHOP_CATEGORIES,
   BUNDLE_FALLBACK_PRODUCTS,
 } from '@/lib/data/products';
 import { isAllowedBlog, deduplicatePosts } from '@/app/blog/page';
@@ -26,6 +29,7 @@ import {
   resolveColorImage,
   pickAvailableSize,
 } from '@/lib/data/colors';
+import { COPY } from '@/lib/data/copy';
 import qp from '@/lib/data/qikink-products.json';
 
 describe('normalizeIndianState', () => {
@@ -670,5 +674,53 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     }
   });
 });
+
+describe('Brand Positioning, Policy Consistency & Editorial Homepage Architecture', () => {
+  it('enforces pure streetwear identity, uniform delivery/support promises, and zero banned blank/drinkware copy across customer pages', () => {
+    const readAppFile = (rel: string) =>
+      fs.readFileSync(path.join(process.cwd(), 'src', rel), 'utf8');
+
+    const aboutSrc = readAppFile('app/about/page.tsx');
+    const shippingSrc = readAppFile('app/shipping/page.tsx');
+    const termsSrc = readAppFile('app/terms/page.tsx');
+    const returnsSrc = readAppFile('app/returns/ReturnsClient.tsx');
+    const navbarSrc = readAppFile('components/ui/Navbar.tsx');
+    const homeSrc = readAppFile('app/page.tsx');
+
+    for (const [name, src] of [
+      ['about', aboutSrc],
+      ['shipping', shippingSrc],
+      ['terms', termsSrc],
+      ['returns', returnsSrc],
+      ['navbar', navbarSrc],
+      ['home', homeSrc],
+      ['copy', JSON.stringify(COPY)],
+    ] as const) {
+      expect(src, `${name} must not mention drinkware/desk gear/wholesale blanks`).not.toMatch(
+        /artisan\s+drinkware|creator\s+desk\s+gear|heavyweight\s+blanks|factory\s+blanks|enter(?:s|ed)\s+the\s+blank|zero\s+thin\s+blanks/i
+      );
+    }
+
+    // Unified support & delivery constants
+    for (const src of [aboutSrc, shippingSrc, termsSrc, returnsSrc]) {
+      expect(src).toContain('support@rareember.shop');
+      expect(src).toContain('91182 11860');
+      expect(src).toMatch(/Mon(?:day)?\s*[–-]\s*Sat(?:urday)?[^0-9]*9(?::00)?\s*AM\s*[–-]\s*8(?::00)?\s*PM\s*IST/i);
+    }
+    for (const src of [aboutSrc, shippingSrc, termsSrc]) {
+      expect(src).toMatch(/5[–-]8\s*business\s*days/i);
+    }
+    expect(returnsSrc).toContain('within <b>2 hours of placement</b>');
+    expect(navbarSrc).not.toContain('FOR ₹50 OFF (₹669+)');
+
+    // Architectural collections + focused homepage editorial curation
+    expect(SHOP_CATEGORIES.map((c) => c.id)).toEqual(['tees', 'premium', 'hoodies', 'jackets']);
+    expect(homeSrc).toContain('NOT MADE TO BLEND IN.');
+    expect(homeSrc).toContain('Shop by Collection');
+    expect(homeSrc).toContain('FLAGSHIP_HERO_ORDER');
+    expect(homeSrc).toContain('Explore All {graphicDrops.length} Drops');
+  });
+});
+
 
 

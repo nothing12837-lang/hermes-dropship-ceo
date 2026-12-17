@@ -12,21 +12,24 @@ import { supabase } from '@/lib/supabase-client';
 import { useGeo } from '@/context/GeoContext';
 
 const links = [
-  { href: '/shop', label: 'Catalog' },
-  { href: '/shop?cat=mens-printed', label: 'Graphic Drops' },
-  { href: '/track', label: 'Tracking' },
+  { href: '/shop', label: 'Shop All' },
+  { href: '/shop?cat=tees', label: 'Rare Graphics' },
+  { href: '/shop?cat=premium', label: 'Rare Premium' },
+  { href: '/shop?cat=hoodies', label: 'Hoodies & Varsity' },
+  { href: '/about', label: 'Brand Story' },
 ];
 
 const drawerLinks = [
   { href: '/', label: 'Home' },
-  { href: '/shop', label: 'All Catalog' },
-  { href: '/shop?cat=mens-printed', label: 'Graphic Streetwear' },
+  { href: '/shop', label: 'All Drops' },
+  { href: '/shop?cat=tees', label: 'Rare Graphics (Tees & Jerseys)' },
+  { href: '/shop?cat=premium', label: 'Rare Premium (Acid Wash & Embroidered)' },
   { href: '/shop?cat=hoodies', label: 'Heavyweight Hoodies' },
-  { href: '/shop?cat=jackets', label: 'Varsity & Sweatshirts' },
-  { href: '/shop?cat=tees', label: '240 GSM Oversized Tees' },
+  { href: '/shop?cat=jackets', label: 'Varsity & Crewnecks' },
+  { href: '/about', label: 'Brand Story' },
   { href: '/track', label: 'Track Order' },
-  { href: '/returns', label: '7-Day Easy Returns' },
-  { href: '/support', label: 'Customer Support' },
+  { href: '/returns', label: '7-Day Defect Shield' },
+  { href: '/support', label: 'Customer Care Desk' },
   { href: '/wishlist', label: 'Saved Items' },
 ];
 
@@ -88,8 +91,8 @@ export default function Navbar() {
       <header className="fixed top-0 left-0 right-0 z-[100]">
         {/* Top Announcement Bar */}
         <div className="bg-zinc-950 text-[#FAF8F5] text-[10px] sm:text-[11px] py-1.5 px-3 text-center tracking-wide font-medium flex items-center justify-center gap-1.5 border-b border-white/5 whitespace-nowrap overflow-hidden">
-          <span className="sm:hidden">CODE <strong className="text-[#FF4D24]">FIRST50</strong>: ₹50 OFF • ₹0 SHIPPING • COD</span>
-          <span className="hidden sm:inline">FIRST ORDER: USE CODE <strong className="text-[#FF4D24]">FIRST50</strong> FOR ₹50 OFF (₹669+) • ₹0 SHIPPING PAN-INDIA • COD BOOKING AVAILABLE</span>
+          <span className="sm:hidden">NEW DROP LIVE • FREE PAN-INDIA SHIPPING • 7-DAY SHIELD</span>
+          <span className="hidden sm:inline">NEW ARCHIVAL DROPS LIVE • FREE PAN-INDIA EXPRESS AIR SHIPPING (5–8 BUSINESS DAYS) • UPI &amp; COD AVAILABLE</span>
         </div>
 
         {/* Desktop Navbar (>= lg) */}

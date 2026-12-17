@@ -1288,10 +1288,10 @@ export function ProductClient({ product }: Props) {
         return 'Crafted with 320 GSM super combed cotton French Terry fleece. Zero hood for a clean boxy drape with durable derby ribbed collar, cuffs, and hem.';
       }
       if (isHoodie) {
-        return 'Crafted with premium 380 GSM combed cotton fleece, double-lined structured hood with matching drawcords, and archival DTF print execution.';
+        return 'Crafted with 380 GSM super-combed cotton winter fleece, a double-lined structured hood, resilient ribbed cuffs, and high-density archival DTF artwork cured for lasting wash durability.';
       }
       if (isHoodieOrSweatshirt) {
-        return 'Crafted with premium 380 GSM combed cotton fleece and archival DTF print execution. Dispatched via tier-1 domestic express couriers (BlueDart & Delhivery) with comprehensive 7-day returns guarantee.';
+        return 'Crafted with heavyweight brushed fleece, dropped shoulders, and high-density archival print execution built for cold-weather streetwear rotation.';
       }
       if (isCropTopOrPolySpandex) {
         return 'Crafted in small batches for everyday comfort and durability. Featuring 220 GSM 4-way stretch poly-spandex with vibrant, fade-proof all-over print artwork and tailored athletic stitching.';
@@ -1309,7 +1309,7 @@ export function ProductClient({ product }: Props) {
         return 'Crafted with soft 180 GSM bio-washed combed cotton, gentle on young skin with hypoallergenic water-based inks and reinforced double-stitched hems. Dispatched via tier-1 domestic express couriers with 7-day returns.';
       }
       if (isCottonTee || isApparel) {
-        return 'Crafted with premium 240 GSM super combed cotton and archival DTF print execution. Dispatched via tier-1 domestic express couriers (BlueDart & Delhivery) with comprehensive 7-day returns guarantee.';
+        return 'Engineered with 240+ GSM super-combed bio-washed cotton, architectural dropped shoulders, a resilient ribbed neckline, and cured studio graphics built to hold structure wash after wash.';
       }
       return 'Crafted with premium materials and archival finishing. Dispatched via tier-1 domestic express couriers (BlueDart & Delhivery) with comprehensive 7-day returns guarantee.';
     })();
@@ -3379,7 +3379,7 @@ export function ProductClient({ product }: Props) {
                   </button>
                   <a
                     href={`https://wa.me/919118211860?text=${encodeURIComponent(
-                      `Hi Rare Ember! Interested in ${displayTitle} (Size: ${selectedSize || 'M'}, Color: ${selectedColor || 'Default'}, ₹${effectiveInr}). Help me confirm fit / place order with FIRST50.`
+                      `Hi Rare Ember! I am interested in ${displayTitle} (Size: ${selectedSize || 'M'}, Color: ${selectedColor || 'Default'}, ₹${effectiveInr}). Could you confirm sizing & fit before I order?`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -3393,19 +3393,19 @@ export function ProductClient({ product }: Props) {
                 <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
                     <span className="block font-black text-neutral-950">🧵 {getGarmentFabricSpecs(product).gsm || 240} GSM Spec</span>
-                    <span className="text-[10px] text-neutral-500">Zero thin blanks</span>
+                    <span className="text-[10px] text-neutral-500">Structured combed build</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
-                    <span className="block font-black text-neutral-950">✂️ Batch Crafted</span>
-                    <span className="text-[10px] text-neutral-500">Dispatched in 48–72h</span>
+                    <span className="block font-black text-neutral-950">✂️ Small-Batch Craft</span>
+                    <span className="text-[10px] text-neutral-500">2–3 business days craft</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
                     <span className="block font-black text-neutral-950">🛡️ 7-Day Shield</span>
-                    <span className="text-[10px] text-neutral-500">Free instant replacement</span>
+                    <span className="text-[10px] text-neutral-500">Free defect replacement</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white border border-black/[0.08]">
-                    <span className="block font-black text-neutral-950">💳 Code FIRST50</span>
-                    <span className="text-[10px] text-neutral-500">₹50 OFF at checkout</span>
+                    <span className="block font-black text-neutral-950">✈️ Pan-India Air</span>
+                    <span className="text-[10px] text-neutral-500">5–8 days • ₹0 shipping</span>
                   </div>
                 </div>
 
@@ -3486,6 +3486,62 @@ export function ProductClient({ product }: Props) {
                 <span className="text-[9px] text-neutral-500 hidden sm:block">Bank encrypted</span>
               </div>
             </div>
+
+            {/* Structured Product Narrative & Verified Garment Spec Card */}
+            {isApparel && (
+              <div className="mt-4 p-4 rounded-2xl bg-white border border-black/[0.08] shadow-xs space-y-3 text-xs">
+                <div className="space-y-1">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E04F33] block">
+                    {(getGarmentFabricSpecs(product).gsm || 240) >= 320
+                      ? 'Heavyweight. Structured. Unapologetically Rare.'
+                      : 'Architectural. Oversized. Unapologetically Rare.'}
+                  </span>
+                  <p className="text-neutral-700 leading-relaxed text-pretty">{cleanStory}</p>
+                </div>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 pt-2.5 border-t border-black/[0.06] text-[11px]">
+                  <div>
+                    <dt className="font-bold text-neutral-900 inline">Fabric: </dt>
+                    <dd className="text-neutral-600 inline">{getGarmentFabricSpecs(product).composition}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-neutral-900 inline">Weight: </dt>
+                    <dd className="text-neutral-600 inline">{getGarmentFabricSpecs(product).gsm || 240} GSM Verified</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-neutral-900 inline">Fit: </dt>
+                    <dd className="text-neutral-600 inline">
+                      {isVarsityJacket
+                        ? 'Relaxed Varsity Drop-Shoulder'
+                        : isHoodieOrSweatshirt
+                          ? 'Boxy Heavyweight Oversized'
+                          : 'Oversized Architectural Drop-Shoulder'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-neutral-900 inline">Execution: </dt>
+                    <dd className="text-neutral-600 inline">
+                      {/embroider|32476629/i.test(`${product.id} ${product.title}`)
+                        ? 'High-Density Studio Embroidery'
+                        : isJerseyOrDryFit
+                          ? 'Thermal Dye-Sublimation (Zero Peel)'
+                          : '1200 DPI Archival DTF Cured Print'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-neutral-900 inline">Care: </dt>
+                    <dd className="text-neutral-600 inline">Wash inside-out cold (30°C), shade line dry</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-neutral-900 inline">Policies: </dt>
+                    <dd className="text-neutral-600 inline">
+                      <Link href="/shipping" className="text-[#E04F33] font-bold hover:underline">Shipping</Link>
+                      {' · '}
+                      <Link href="/returns" className="text-[#E04F33] font-bold hover:underline">7-Day Shield &amp; Cancel</Link>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
 
             {/* Collapsible Accordions: Shipping & Packaging / Fabric & Wash Care */}
             <div className="mt-4 space-y-2 text-xs">

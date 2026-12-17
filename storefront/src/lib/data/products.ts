@@ -118,9 +118,10 @@ export function computeDiscount(rawPrice: number, rawCompare?: number, priceInr?
 }
 
 export const SHOP_CATEGORIES = [
+  { id: 'tees', label: 'Rare Graphics', count: 16, hint: '240–260 GSM Structured Tees & Jerseys' },
+  { id: 'premium', label: 'Rare Premium', count: 11, hint: 'Acid Wash, Embroidered & French Terry' },
   { id: 'hoodies', label: 'Heavyweight Hoodies', count: 6, hint: '320–400 GSM Heavy Fleece' },
-  { id: 'jackets', label: 'Varsity & Sweatshirts', count: 4, hint: '300 GSM Varsity Jackets & Sweatshirts' },
-  { id: 'tees', label: 'Oversized Tees & Jerseys', count: 16, hint: '240–260 GSM Structured Cotton' },
+  { id: 'jackets', label: 'Varsity & Crewnecks', count: 4, hint: '300–350 GSM Outerwear' },
 ];
 
 export function isKidsProduct(p: { id?: string; title?: string; category?: string; gender?: string; sizes?: string[] } | null | undefined): boolean {

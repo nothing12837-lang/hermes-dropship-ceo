@@ -392,7 +392,7 @@ export function ReturnsClient() {
             Order Cancellations
           </h2>
           <p className="text-xs text-neutral-600 leading-relaxed">
-            Orders can be modified or cancelled within <b>12 hours of placement</b> before the blank enters the automated DTF print and silicone wash queue.
+            Orders can be modified or cancelled within <b>2 hours of placement</b> via WhatsApp (+91 91182 11860) or support@rareember.shop before your custom garment enters small-batch print production.
           </p>
         </div>
 

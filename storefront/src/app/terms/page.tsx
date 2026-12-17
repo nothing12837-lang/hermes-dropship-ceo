@@ -19,7 +19,7 @@ export default function TermsPage() {
         <h1 className="font-display text-3xl md:text-5xl font-black tracking-tight text-neutral-950 mb-4">
           Terms of Service
         </h1>
-        <p className="text-xs text-neutral-400 mb-8 font-mono">Last Updated: October 2026</p>
+        <p className="text-xs text-neutral-400 mb-8 font-mono">Last Updated: December 2026</p>
 
         <div className="space-y-8 text-sm leading-relaxed text-neutral-700">
           <section>
@@ -32,7 +32,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">2. Products &amp; Pricing</h2>
             <p>
-              All product descriptions, textile weights (GSM), specifications, and prices displayed on RareEmber are accurate and verified from factory blanks. All domestic transactions are processed in Indian Rupees (INR ₹). All prices include applicable taxes. We reserve the right to adjust catalog pricing and promotional discounts at any time prior to order confirmation.
+              All product descriptions, textile weights (GSM), specifications, and prices displayed on RareEmber are verified across every small-batch garment run. All domestic transactions are processed in Indian Rupees (INR ₹) with all-inclusive pricing and ₹0 hidden checkout fees. We reserve the right to adjust catalog pricing and promotional privileges at any time prior to order confirmation.
             </p>
           </section>
 
@@ -46,7 +46,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">4. Shipping &amp; Delivery Policy</h2>
             <p>
-              • <b>Pan-India Delivery:</b> Est. 5 to 8 business days total via BlueDart Air and Delhivery Express (includes 2–3 business days made-to-order atelier printing + 3–5 business days air transit). Domestic shipping (₹100 logistics cost) is included in pricing.<br />
+              • <b>Pan-India Delivery:</b> Est. 5–8 business days total via BlueDart Air and Delhivery Express (includes 2–3 business days small-batch studio printing + 3–5 business days air transit). Express domestic shipping is included in pricing.<br />
               • <b>Custom Crafting &amp; Dispatch:</b> Every graphic piece is custom-printed to order at our domestic print hubs (Tirupur / Bengaluru) within 2–3 business days.<br />
               • Real-time tracking links are dispatched via email immediately upon carrier AWB generation.<br />
               • Review our complete <Link href="/shipping" className="text-[#E04F33] font-bold underline">Official Shipping Policy</Link> for detailed transit matrices across India.
