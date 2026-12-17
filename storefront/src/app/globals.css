@@ -161,6 +161,7 @@
     font-family: var(--font-inter), system-ui, sans-serif;
     font-weight: 900;
     letter-spacing: -0.04em;
+    line-height: 1;
   }
 
   .font-editorial {
@@ -189,8 +190,6 @@
     details.re-disclosure::details-content {
       transition: block-size 0.25s ease-in-out, content-visibility 0.25s allow-discrete;
     }
-  }
-    line-height: 1;
   }
 
   /* ── Animated gradient text ── */
