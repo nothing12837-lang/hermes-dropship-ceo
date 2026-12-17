@@ -77,6 +77,7 @@ export default function ProductCard({
   })();
   const [hoverImgFailed, setHoverImgFailed] = useState(false);
   const [canHover, setCanHover] = useState(false);
+  const [hovered, setHovered] = useState(false);
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       setCanHover(window.matchMedia('(hover: hover) and (min-width: 768px)').matches);
@@ -125,7 +126,11 @@ export default function ProductCard({
   const isLcpCandidate = priority || (typeof rank === 'number' && rank <= 2);
 
   return (
-    <article className="group relative flex flex-col h-full rounded-2xl bg-white border border-black/[0.08] hover:border-neutral-900/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#FF4D24] shadow-xs card-luxury-hover overflow-hidden transition-colors">
+    <article
+      onMouseEnter={() => canHover && setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="group relative flex flex-col h-full rounded-2xl bg-white border border-black/[0.08] hover:border-neutral-900/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#FF4D24] shadow-xs card-luxury-hover overflow-hidden transition-colors"
+    >
       {/* Garment Image Region (Consistent 4:5 Aspect Ratio) */}
       <div className="relative aspect-[4/5] bg-[#F7F4EF] overflow-hidden">
         {showImage ? (
@@ -139,21 +144,20 @@ export default function ProductCard({
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               quality={85}
               className={`block object-cover object-center transition-all duration-500 ease-out ${
-                canHover && hoverSrc && !hoverImgFailed
-                  ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
+                canHover && hovered && hoverSrc && !hoverImgFailed
+                  ? 'opacity-0 scale-[1.03]'
                   : 'group-hover:scale-[1.04]'
               }`}
               onError={() => setImgFailed(true)}
             />
-            {canHover && hoverSrc && hoverSrc.trim().length > 0 && !hoverImgFailed && (
+            {canHover && hovered && hoverSrc && hoverSrc.trim().length > 0 && !hoverImgFailed && (
               <Image
                 src={hoverSrc}
                 alt={`${cleanTitle} alternate view`}
                 fill
-                loading="lazy"
                 sizes="(max-width: 1024px) 33vw, 25vw"
                 quality={85}
-                className="block object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500 ease-out"
+                className="block object-cover object-center scale-[1.04] transition-all duration-500 ease-out"
                 onError={() => setHoverImgFailed(true)}
               />
             )}

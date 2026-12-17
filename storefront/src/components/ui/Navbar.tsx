@@ -122,12 +122,12 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Search */}
-            <div className="flex flex-1 min-w-[180px] max-w-[230px] xl:max-w-[300px]">
+            <div className="flex flex-1 min-w-0 max-w-[200px] xl:max-w-[260px]">
               <SmartSearch />
             </div>
 
             {/* Desktop Navigation Links (Single-line from lg/1024px up) */}
-            <nav className="flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-bold text-neutral-800 shrink-0">
+            <nav className="flex items-center gap-3.5 xl:gap-5 text-xs xl:text-[13px] font-bold text-neutral-800 shrink-0">
               {links.map((l) => (
                 <Link
                   key={l.href + l.label}

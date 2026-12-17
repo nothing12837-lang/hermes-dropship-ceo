@@ -19,7 +19,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://qikink-stores.s3.ap-south-1.amazonaws.com https://*.amazonaws.com https://*.supabase.co https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com https://www.gstatic.com https://*.googleusercontent.com",
-      "connect-src 'self' https://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://api.postalpincode.in https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://connect.facebook.net https://graph.facebook.com https://www.facebook.com https://apis.google.com",
+      "connect-src 'self' https://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://api.postalpincode.in https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.google.com https://*.google.co.in https://connect.facebook.net https://graph.facebook.com https://www.facebook.com https://apis.google.com",
       "frame-src https://api.razorpay.com https://cdn.razorpay.com https://checkout.razorpay.com https://www.googletagmanager.com https://www.facebook.com https://apis.google.com https://www.google.com",
       "media-src 'self' https://videos.pexels.com",
       "object-src 'none'",

@@ -71,8 +71,10 @@ export default function SmartSearch() {
         style={{
           position: 'relative',
           zIndex: focused ? 151 : 1,
-          flex: 1,
-          maxWidth: focused ? '580px' : '420px',
+          flex: '1 1 0%',
+          width: '100%',
+          minWidth: 0,
+          maxWidth: focused ? '580px' : '100%',
           transition: 'max-width 0.35s cubic-bezier(0.16,1,0.3,1)',
         }}
       >
@@ -80,25 +82,26 @@ export default function SmartSearch() {
           animate={{ scale: focused ? 1.02 : 1 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
           style={{
-            display: 'flex', alignItems: 'center', gap: '0.6rem',
+            display: 'flex', alignItems: 'center', gap: '0.5rem',
+            width: '100%', minWidth: 0, overflow: 'hidden',
             background: focused ? 'rgba(255,255,255,0.98)' : 'rgba(0,0,0,0.05)',
             border: focused ? '2px solid #FF4D24' : '1px solid rgba(0,0,0,0.08)',
             borderRadius: focused ? '1.2rem' : '9999px',
-            padding: focused ? '1rem 1.2rem' : '0.6rem 1.1rem',
+            padding: focused ? '1rem 1.2rem' : '0.5rem 0.9rem',
           }}
         >
-          <span style={{ fontSize: '1rem' }}>🔍</span>
+          <span style={{ fontSize: '0.95rem', flexShrink: 0 }} aria-hidden="true">🔍</span>
           <input
             name="q"
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onFocus={() => setFocused(true)}
             onKeyDown={(e) => e.key === 'Enter' && go(value)}
-            placeholder="Search 240 GSM tees, heavyweight hoodies…"
+            placeholder="Search tees, hoodies…"
             aria-label="Search products"
             style={{
-              flex: 1, border: 'none', outline: 'none', background: 'transparent',
-              fontSize: '0.92rem', fontWeight: 600, color: '#1a1412', minWidth: 0,
+              flex: 1, width: '100%', minWidth: 0, border: 'none', outline: 'none', background: 'transparent',
+              fontSize: '0.85rem', fontWeight: 600, color: '#1a1412',
             }}
           />
           {focused && value && (

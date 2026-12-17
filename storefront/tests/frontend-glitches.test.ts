@@ -732,7 +732,9 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(navbarSrc).toContain('whitespace-nowrap shrink-0');
     expect(navbarSrc).toContain('w-11 h-11');
     const cardSrc = readAppFile('components/ui/ProductCard.tsx');
-    expect(cardSrc).toContain('canHover && hoverSrc');
+    expect(cardSrc).toContain('canHover && hovered && hoverSrc');
+    const searchSrc = readAppFile('components/ui/SmartSearch.tsx');
+    expect(searchSrc).toContain('minWidth: 0');
     const pdpSrc = readAppFile('app/product/[id]/ProductClient.tsx');
     expect(pdpSrc).toContain('High-Density Studio Embroidery');
     expect(pdpSrc).toContain('Fade-Proof Sublimation Print');
