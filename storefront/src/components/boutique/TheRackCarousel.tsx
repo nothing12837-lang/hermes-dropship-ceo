@@ -173,13 +173,19 @@ export default function TheRackCarousel({
               id="rack-jump-select"
               value={safeIdx}
               onChange={(e) => scrollToSlide(Number(e.target.value))}
-              className="min-h-[44px] px-3 py-2 rounded-xl bg-[#18181B] border border-white/20 text-[#F5F5F5] font-mono text-xs font-bold outline-none focus:border-[#FACC15] cursor-pointer max-w-[200px] sm:max-w-[240px]"
+              className="h-[44px] px-3 rounded-xl bg-[#18181B] border border-white/20 text-[#F5F5F5] font-mono text-xs font-bold outline-none focus:border-[#FACC15] cursor-pointer w-[200px] sm:w-[250px] truncate"
             >
-              {filtered.map((item, idx) => (
-                <option key={item.id} value={idx}>
-                  {idx + 1} / {filtered.length} — {cleanBrandTitle(item.title)}
-                </option>
-              ))}
+              {filtered.map((item, idx) => {
+                const clean = cleanBrandTitle(item.title);
+                const shortName = clean.includes('—')
+                  ? clean.split('—').slice(1).join('—').trim()
+                  : clean;
+                return (
+                  <option key={item.id} value={idx}>
+                    {idx + 1} / {filtered.length} — {shortName}
+                  </option>
+                );
+              })}
             </select>
           </div>
         </div>

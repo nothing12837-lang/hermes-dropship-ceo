@@ -91,7 +91,7 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-[100]">
         {/* Slim High-Contrast Announcement Bar */}
-        <div className="bg-[#050505] text-[#F5F5F5] text-[10px] sm:text-[11px] py-1.5 px-3 text-center tracking-[0.12em] uppercase font-bold border-b border-white/10 truncate">
+        <div className="bg-[#050505] text-[#F5F5F5] text-[8.5px] sm:text-[11px] py-1.5 px-2 sm:px-3 text-center tracking-[0.03em] sm:tracking-[0.12em] uppercase font-bold border-b border-white/10 truncate whitespace-nowrap">
           FREE EXPRESS AIR DELIVERY • EXTRA ₹50 OFF PREPAID{' '}
           <span className="text-[#FACC15]">(CODE: PREPAID50)</span>
         </div>

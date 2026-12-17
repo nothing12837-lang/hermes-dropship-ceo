@@ -236,7 +236,7 @@ function ShopInner() {
               placeholder="Search drops, fabric, colors..."
               className="w-full sm:flex-1 sm:min-w-[200px] min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-lg border border-black/15 bg-white text-[#12100E] text-xs sm:text-sm outline-none placeholder:text-neutral-400 focus:border-[#12100E] transition-colors"
             />
-            <div className="grid grid-cols-2 sm:flex gap-2 items-center w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center w-full sm:w-auto">
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
@@ -251,7 +251,7 @@ function ShopInner() {
                 <button
                   type="button"
                   onClick={() => setStockFilter('all')}
-                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-sm font-bold cursor-pointer transition-all whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold cursor-pointer transition-all whitespace-nowrap ${
                     stockFilter === 'all' ? 'bg-[#12100E] text-white' : 'text-neutral-600'
                   }`}
                 >
@@ -260,7 +260,7 @@ function ShopInner() {
                 <button
                   type="button"
                   onClick={() => setStockFilter('in_stock')}
-                  className={`px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-sm font-bold cursor-pointer transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold cursor-pointer transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     stockFilter === 'in_stock' ? 'bg-[#12100E] text-white' : 'text-neutral-600'
                   }`}
                 >
@@ -390,7 +390,7 @@ export default function ShopPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(shopFaqSchema) }}
       />
-      <Suspense>
+      <Suspense fallback={<main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-24 md:pb-20" />}>
         <ShopInner />
       </Suspense>
     </>
