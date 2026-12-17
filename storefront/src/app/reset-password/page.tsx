@@ -48,7 +48,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-4 sm:p-6">
+    <main className="re-theme-page min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-4 sm:p-6 transition-colors duration-200">
       {/* Brand Header */}
       <div className="mb-6 text-center">
         <Link href="/" className="inline-flex flex-col items-center no-underline mb-1">

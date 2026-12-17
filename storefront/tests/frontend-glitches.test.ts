@@ -731,10 +731,13 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(cssSrc).toContain('--re-bg: #0A0A0A');
     expect(cssSrc).toContain('--re-accent: #FACC15');
     expect(cssSrc).toContain('color-scheme: only dark');
+    expect(cssSrc).toContain('.re-theme-page');
     expect(themeSrc).toContain("useState<ThemeMode>('light')");
+    expect(themeSrc).toContain('rareember-theme-v2');
     expect(navbarSrc).toContain('FREE EXPRESS AIR DELIVERY');
     expect(navbarSrc).toContain('PREPAID50');
     expect(navbarSrc).toContain('toggleTheme');
+    expect(navbarSrc).toContain('/flame-icon.png');
     expect(navbarSrc).not.toContain('/#collections');
     expect(homeSrc).toContain('StreetwearBoutiqueClient');
     expect(homeSrc).toContain('signatureOriginals');

@@ -955,7 +955,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="page-top min-h-screen bg-[#FFFBF5] text-[#161311] pt-20 sm:pt-24 md:pt-28 pb-20">
+    <main className="page-top re-theme-page min-h-screen bg-[#FFFBF5] text-[#161311] pt-20 sm:pt-24 md:pt-28 pb-20 transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         {/* Mobile Sticky Order Summary Accordion */}
         {detailed.length > 0 && (

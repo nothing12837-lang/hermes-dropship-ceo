@@ -10,7 +10,7 @@ export const metadata  = {
 
 export default function PrivacyPage() {
   return (
-      <main className="min-h-screen bg-[#FFF9F1] pt-32 pb-24 px-6 md:px-12">
+      <main className="re-theme-page min-h-screen bg-[#FFF9F1] pt-32 pb-24 px-6 md:px-12 transition-colors duration-200">
         <div className="max-w-4xl mx-auto bg-white/90 backdrop-blur-2xl rounded-3xl p-8 md:p-12 border border-black/[0.06] shadow-xl text-neutral-900">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="inline-block px-3 py-1 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] text-xs font-bold uppercase tracking-wider">

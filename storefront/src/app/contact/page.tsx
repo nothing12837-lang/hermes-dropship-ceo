@@ -11,7 +11,7 @@ export const metadata: Metadata  = {
 
 export default function ContactPage() {
   return (
-    <main className="page-top min-h-screen bg-[#FFF9F1] text-neutral-900 pb-20 px-4 sm:px-6 lg:px-8">
+    <main className="page-top re-theme-page min-h-screen bg-[#FFF9F1] text-neutral-900 pb-20 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <SupportClient />
     </main>
   );

@@ -87,7 +87,7 @@ export default async function BlogPage() {
   posts = deduplicatePosts(posts.filter(isAllowedBlog));
 
   return (
-    <main className="page-top" style={{ background: '#fffbf5', minHeight: '100vh' }}>
+    <main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] transition-colors duration-200">
       <div style={{ maxWidth: '76rem', margin: '0 auto', padding: '2rem' }}>
         <ChapterHeading index="⚡" label="RareEmber™ Editorial Archive" title="Modern Streetwear &" accent="Architectural Cuts." />
         <p style={{ color: '#52453e', marginTop: '-1.5rem', marginBottom: '2.5rem', maxWidth: '640px', fontSize: '0.95rem', lineHeight: 1.6 }}>

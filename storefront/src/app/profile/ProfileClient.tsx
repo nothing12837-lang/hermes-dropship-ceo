@@ -102,7 +102,7 @@ export function ProfileClient() {
 
   if (loading) {
     return (
-      <main className="page-top min-h-screen bg-[#FFF9F1] flex items-center justify-center p-6">
+      <main className="page-top re-theme-page min-h-screen bg-[#FFF9F1] flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 rounded-full border-2 border-neutral-300 border-t-neutral-900 animate-spin" />
           <p className="font-semibold text-neutral-600 text-sm">Loading your account...</p>
@@ -116,7 +116,7 @@ export function ProfileClient() {
   ).length;
 
   return (
-    <main className="page-top min-h-screen bg-[#FFF9F1] pb-20">
+    <main className="page-top re-theme-page min-h-screen bg-[#FFF9F1] pb-20 transition-colors duration-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Apple-grade Header Card */}
         <div className="bg-white/80 backdrop-blur-xl border border-black/[0.06] rounded-3xl p-6 sm:p-8 shadow-xs mb-8">

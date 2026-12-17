@@ -84,7 +84,7 @@ export default function WishlistPage() {
   const list = [...localList.map(toCard), ...dbCards];
 
   return (
-    <main className="page-top min-h-screen bg-[#FBF8F3] text-[#12100E] py-12 md:py-20">
+    <main className="page-top re-theme-page min-h-screen bg-[#FBF8F3] text-[#12100E] py-12 md:py-20 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="mb-10">
           <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D24] block mb-2">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -123,6 +124,14 @@ export default function Navbar() {
                 href="/"
                 className="no-underline flex items-center gap-2 shrink-0 whitespace-nowrap group min-h-[44px]"
               >
+                <Image
+                  src="/flame-icon.png"
+                  alt="Rare Ember"
+                  width={26}
+                  height={26}
+                  className="object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+                  priority
+                />
                 <span
                   className={`font-black text-base sm:text-xl tracking-[0.2em] uppercase transition-colors ${
                     isDark ? 'text-[#F5F5F5]' : 'text-[#0A0A0A]'
@@ -267,16 +276,35 @@ export default function Navbar() {
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
               aria-label="Mobile menu"
-              className="fixed top-0 left-0 bottom-0 w-[min(320px,85vw)] z-[200] shadow-2xl flex flex-col bg-[#0A0A0A] text-[#F5F5F5] border-r border-white/10"
+              className={`fixed top-0 left-0 bottom-0 w-[min(320px,85vw)] z-[200] shadow-2xl flex flex-col border-r ${
+                isDark
+                  ? 'bg-[#0A0A0A] text-[#F5F5F5] border-white/10'
+                  : 'bg-[#FFFFFF] text-[#0D0D0F] border-black/10'
+              }`}
             >
-              <div className="p-4 flex justify-between items-center border-b border-white/10">
-                <span className="font-black text-base tracking-[0.2em] uppercase text-[#F5F5F5]">
-                  RARE EMBER
+              <div
+                className={`p-4 flex justify-between items-center border-b ${
+                  isDark ? 'border-white/10' : 'border-black/10'
+                }`}
+              >
+                <span className="font-black text-base tracking-[0.2em] uppercase flex items-center gap-2">
+                  <Image
+                    src="/flame-icon.png"
+                    alt="Rare Ember"
+                    width={22}
+                    height={22}
+                    className="object-contain shrink-0"
+                  />
+                  <span>RARE EMBER</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="w-11 h-11 rounded-xl border border-white/15 bg-white/5 text-white cursor-pointer flex items-center justify-center"
+                  className={`w-11 h-11 rounded-xl border cursor-pointer flex items-center justify-center ${
+                    isDark
+                      ? 'border-white/15 bg-white/5 text-white'
+                      : 'border-black/15 bg-black/[0.04] text-[#0D0D0F]'
+                  }`}
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -289,23 +317,35 @@ export default function Navbar() {
                     key={item.href + item.label}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="min-h-[44px] flex items-center text-white/85 no-underline px-3 rounded-xl text-sm font-bold hover:text-[#FACC15] hover:bg-white/5 transition-colors"
+                    className={`min-h-[44px] flex items-center no-underline px-3 rounded-xl text-sm font-bold transition-colors ${
+                      isDark
+                        ? 'text-white/85 hover:text-[#FACC15] hover:bg-white/5'
+                        : 'text-[#0D0D0F]/85 hover:text-[#0D0D0F] hover:bg-black/[0.04]'
+                    }`}
                   >
                     {item.label}
                     {item.href === '/wishlist' && wishCount > 0 ? ` (${wishCount})` : ''}
                   </Link>
                 ))}
-                <div className="my-2 border-t border-white/10" />
+                <div className={`my-2 border-t ${isDark ? 'border-white/10' : 'border-black/10'}`} />
                 <Link
                   href={accountLink}
                   onClick={() => setMenuOpen(false)}
-                  className="min-h-[44px] flex items-center text-[#FACC15] no-underline px-3 rounded-xl text-sm font-black hover:bg-white/5 transition-colors"
+                  className={`min-h-[44px] flex items-center no-underline px-3 rounded-xl text-sm font-black transition-colors ${
+                    isDark
+                      ? 'text-[#FACC15] hover:bg-white/5'
+                      : 'text-[#0D0D0F] hover:bg-black/[0.04]'
+                  }`}
                 >
                   {session ? 'My Account' : 'Sign In / Join'}
                 </Link>
               </nav>
 
-              <div className="p-4 border-t border-white/10 text-[11px] font-mono text-neutral-400">
+              <div
+                className={`p-4 border-t text-[11px] font-mono ${
+                  isDark ? 'border-white/10 text-neutral-400' : 'border-black/10 text-neutral-500'
+                }`}
+              >
                 240–400 GSM Streetwear • Pan-India Express
               </div>
             </motion.aside>

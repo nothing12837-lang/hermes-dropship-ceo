@@ -293,7 +293,7 @@ export function TrackClient() {
   };
 
   return (
-    <main className="page-top min-h-screen bg-[#FFFBF5] text-[#161311] py-8 md:py-12">
+    <main className="page-top re-theme-page min-h-screen bg-[#FFFBF5] text-[#161311] py-8 md:py-12 transition-colors duration-200">
       {/* Print-only stylesheet */}
       <style jsx global>{`
         @media print {

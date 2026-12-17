@@ -5,7 +5,7 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 export default function AboutPage() {
   return (
-    <main className="page-top min-h-screen bg-[#FBF8F3] text-[#12100E] py-16 md:py-24">
+    <main className="page-top re-theme-page min-h-screen bg-[#FBF8F3] text-[#12100E] py-16 md:py-24 transition-colors duration-200">
       <div className="max-w-5xl mx-auto px-4 md:px-8 flex flex-col gap-16 md:gap-20">
         {/* HERO BRAND STORY SECTION */}
         <section className="max-w-3xl">

@@ -52,7 +52,7 @@ export default async function GsmPage() {
   );
 
   return (
-    <main id="main-content" className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-20">
+    <main id="main-content" className="page-top re-theme-page min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-20 transition-colors duration-200">
       <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-8 sm:pt-12">
         <div className="max-w-3xl space-y-3 mb-10">
           <div className="text-[11px] font-black uppercase tracking-widest text-[#FF4D24]">

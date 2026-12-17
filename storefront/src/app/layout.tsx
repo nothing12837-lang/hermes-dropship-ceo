@@ -130,7 +130,7 @@ export default function RootLayout({
         <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('rareember-theme');var m=(t==='light'||t==='dark')?t:'light';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;var el=document.querySelector('meta[name="color-scheme"]');if(el)el.setAttribute('content',m);}catch(e){}})();`,
+            __html: `(function(){try{localStorage.removeItem('rareember-theme');var t=localStorage.getItem('rareember-theme-v2');var m=(t==='light'||t==='dark')?t:'light';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;var el=document.querySelector('meta[name="color-scheme"]');if(el)el.setAttribute('content',m);}catch(e){}})();`,
           }}
         />
         <link rel="icon" href="/favicon.ico" sizes="any" />

@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post || !isAllowedBlog(post)) return notFound();
 
   return (
-    <main className="page-top" style={{ background: '#fffbf5', minHeight: '100vh' }}>
+    <main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] transition-colors duration-200">
       <div style={{ maxWidth: '680px', margin: '0 auto', padding: '2rem' }}>
         <Link href="/journal" style={{ color: '#8a7b6b', fontWeight: 700, textDecoration: 'none' }}>
           ← Back to Journal Archive

@@ -669,3 +669,62 @@
 .text-balance {
   text-wrap: balance;
 }
+
+/* Full-website adaptive Dark Mode surface coverage (.re-theme-page) while preserving printable sheets & studio blocks */
+:root[data-theme="dark"] .re-theme-page {
+  background-color: var(--re-bg) !important;
+  color: var(--re-text) !important;
+}
+
+:root[data-theme="dark"] .re-theme-page :is(section, article, div, aside, form, header, table, footer, tr, li):is(
+  .bg-white,
+  [class*="bg-white/8"],
+  [class*="bg-white/9"],
+  [class*="bg-[#FAF8F5]"],
+  [class*="bg-[#FBF8F3]"],
+  [class*="bg-[#FFF9F1]"],
+  [class*="bg-[#FFFBF5]"],
+  [class*="bg-[#fffbf5]"],
+  [class*="bg-[#F3F0EA]"],
+  [class*="bg-[#F4F1EA]"],
+  [class*="bg-[#F4EFEA]"],
+  [class*="bg-neutral-50"],
+  [class*="bg-neutral-100"]
+):not(.re-preserve-light):not(.tax-invoice-sheet):not(.tax-invoice-printable-sheet):not(.invoice-sheet):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]) {
+  background-color: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+:root[data-theme="dark"] .re-theme-page :is(input, select, textarea):not(.re-preserve-light) {
+  background-color: #1C1C20 !important;
+  color: #F5F5F5 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+:root[data-theme="dark"] .re-theme-page :is(button, a):is(.bg-white, [class*="bg-neutral-50"], [class*="bg-neutral-100"], [class*="bg-[#F4F1EA]"]):not(.re-preserve-light):not(.dark-studio-surface) {
+  background-color: #1D1D20 !important;
+  color: #F5F5F5 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+:root[data-theme="dark"] .re-theme-page :is(
+  [class*="text-[#0D0D0F]"],
+  [class*="text-[#12100E]"],
+  [class*="text-[#161311]"],
+  [class*="text-[#18181B]"],
+  [class*="text-[#1d1d1f]"],
+  .text-zinc-950,
+  .text-neutral-950,
+  .text-neutral-900,
+  .text-neutral-800
+):not(.re-preserve-light):not(.re-preserve-light *):not([class*="bg-[#FACC15]"]):not([class*="bg-[#FACC15]"] *):not([class*="bg-emerald-"] *):not([class*="bg-amber-"] *):not([class*="bg-rose-"] *) {
+  color: #F5F5F5 !important;
+}
+
+:root[data-theme="dark"] .re-theme-page :is(.text-neutral-700, .text-neutral-600, .text-neutral-500, .text-zinc-600):not(.re-preserve-light):not(.re-preserve-light *):not([class*="bg-emerald-"] *):not([class*="bg-amber-"] *):not([class*="bg-rose-"] *) {
+  color: #A1A1AA !important;
+}
+
+:root[data-theme="dark"] .re-theme-page [class*="border-black/"] {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}

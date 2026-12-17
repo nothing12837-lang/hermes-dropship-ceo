@@ -194,7 +194,7 @@ function ShopInner() {
   const active = TABS.find((c) => c.id === cat) ?? { id: cat, label: cat === 'accessories' || cat === 'womens' || cat === 'blanks' ? 'Archived Category' : 'All Drops' };
 
   return (
-    <main className="page-top min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20 transition-colors duration-200">
+    <main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20 transition-colors duration-200">
       {/* Editorial Catalog Header */}
       <section className="bg-[var(--re-elevated)] border-b border-[var(--re-border)] py-5 sm:py-10">
         <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 text-center">
@@ -390,7 +390,7 @@ export default function ShopPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(shopFaqSchema) }}
       />
-      <Suspense fallback={<main className="page-top min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20" />}>
+      <Suspense fallback={<main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20" />}>
         <ShopInner />
       </Suspense>
     </>

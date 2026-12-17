@@ -163,7 +163,7 @@ function SuccessInner() {
   const taxableValue = gstRegistered ? (orderTotal - Number(cgst) - Number(sgst)).toFixed(2) : orderTotal.toFixed(2);
 
   return (
-    <main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] py-10 px-4">
+    <main className="page-top re-theme-page min-h-screen bg-[#FAF8F5] text-[#0D0D0F] py-10 px-4 transition-colors duration-200">
       {/* Clean @media print stylesheet: prints ONLY structured tax invoice and hides navigation/buttons */}
       <style jsx global>{`
         @media print {

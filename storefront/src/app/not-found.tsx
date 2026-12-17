@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#FBF8F3] text-[#12100E] px-6 py-20">
+    <main className="re-theme-page min-h-screen flex items-center justify-center bg-[#FBF8F3] text-[#12100E] px-6 py-20 transition-colors duration-200">
       <div className="max-w-md w-full text-center">
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4D24] block mb-3">
           404 — Not Found

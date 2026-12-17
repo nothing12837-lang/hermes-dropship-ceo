@@ -4,7 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 
 export type ThemeMode = 'dark' | 'light';
 
-const STORAGE_KEY = 'rareember-theme';
+const STORAGE_KEY = 'rareember-theme-v2';
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -26,6 +26,10 @@ function applyThemeToDocument(mode: ThemeMode) {
   if (meta) {
     meta.setAttribute('content', mode);
   }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', mode === 'dark' ? '#0A0A0A' : '#FAF8F5');
+  }
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -34,6 +38,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let initial: ThemeMode = 'light';
     try {
+      window.localStorage.removeItem('rareember-theme');
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') {
         initial = saved;

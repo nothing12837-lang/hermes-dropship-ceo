@@ -251,7 +251,7 @@ export default function InvoiceClient() {
   ].filter(Boolean).join(', ') : 'Bangalore, Karnataka, 562107, India';
 
   return (
-    <main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-12 px-4 sm:px-6 print:p-0 print:bg-white print:text-black">
+    <main className="page-top re-theme-page min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-12 px-4 sm:px-6 print:p-0 print:bg-white print:text-black transition-colors duration-200">
       {/* Print-specific style rules */}
       <style jsx global>{`
         @media print {

@@ -12,7 +12,7 @@ export const metadata: Metadata  = {
 
 export default function ReturnsPage() {
   return (
-    <main className="page-top min-h-screen bg-[#FFF9F1] pb-24">
+    <main className="page-top re-theme-page min-h-screen bg-[#FFF9F1] pb-24 transition-colors duration-200">
       <Suspense fallback={<div className="text-center py-24 text-neutral-400 text-xs">Loading returns portal…</div>}>
         <ReturnsClient />
       </Suspense>

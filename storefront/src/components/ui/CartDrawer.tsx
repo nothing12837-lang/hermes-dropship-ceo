@@ -258,7 +258,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 280, damping: 30 }}
-            className="fixed top-0 right-0 bottom-0 w-[min(460px,100vw)] z-[150] bg-white text-[#18181B] border-l border-neutral-200 shadow-2xl flex flex-col"
+            className="re-theme-page fixed top-0 right-0 bottom-0 w-[min(460px,100vw)] z-[150] bg-white text-[#18181B] border-l border-neutral-200 shadow-2xl flex flex-col"
           >
             <motion.div
               initial={{ opacity: 0, x: 20 }}
