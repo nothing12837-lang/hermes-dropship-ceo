@@ -6,23 +6,14 @@ export const revalidate = 60; // 60s ISR: Edge cached in Mumbai (bom1)
 
 export const metadata = {
   title: {
-    absolute: 'Rare Ember — Streetwear Lookbook, 240 GSM Structured Cotton & 380 GSM Hoodies',
+    absolute: 'Rare Ember — 240 GSM Structured Cotton Tees, Heavyweight Hoodies & The Rack',
   },
   description:
-    'Independent Indian streetwear boutique. Explore the Lookbook, Signature Originals, Fresh Arrivals & The Rack: 240–260 GSM structured cotton tees and 320–400 GSM winter fleece hoodies with free Pan-India air delivery.',
+    'Independent Indian streetwear boutique. Shop Signature Originals, Fresh Arrivals & The Rack: 240–260 GSM structured cotton tees and 320–400 GSM winter fleece hoodies with free Pan-India air delivery.',
   alternates: {
     canonical: 'https://www.rareember.shop',
   },
 };
-
-const HERO_LOOKBOOK_ORDER = [
-  '32585584', // Monolith Wings Edition (Look 01)
-  '32585577', // Apex Motorsport 260 GSM Terry (Look 02)
-  '32493938', // Unstoppable Tiger Edition (Look 03)
-  '32585570', // Chrome Lotus Edition (Look 04)
-  '32611148', // Dragon Slayer Archive (Look 05)
-  '32476431', // Chrome Bengaluru Cyber Drop (Look 06)
-];
 
 const SIGNATURE_ORIGINALS_ORDER = [
   '32585584', // Monolith Wings 240 GSM
@@ -71,7 +62,6 @@ export default async function Home() {
     )
     .map(enforcePriceFloor);
 
-  const heroLooks = pickOrderedDrops(activeDrops, HERO_LOOKBOOK_ORDER, 6);
   const signatureOriginals = pickOrderedDrops(activeDrops, SIGNATURE_ORIGINALS_ORDER, 4);
   const sigIds = new Set(signatureOriginals.map((p) => p.id));
   const freshDrops = pickOrderedDrops(activeDrops, FRESH_DROPS_ORDER, 4, sigIds);
@@ -79,7 +69,6 @@ export default async function Home() {
   return (
     <main id="main-content" className="page-top min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] transition-colors duration-200">
       <StreetwearBoutiqueClient
-        heroLooks={heroLooks}
         signatureOriginals={signatureOriginals}
         freshDrops={freshDrops}
         rackProducts={activeDrops}

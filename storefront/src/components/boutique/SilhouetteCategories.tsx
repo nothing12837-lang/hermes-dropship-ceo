@@ -50,7 +50,7 @@ export default function SilhouetteCategories({ products }: Props) {
   ];
 
   return (
-    <section aria-labelledby="silhouettes-heading" className="space-y-4">
+    <section id="silhouettes" aria-labelledby="silhouettes-heading" className="scroll-mt-24 space-y-4">
       <div className="flex items-end justify-between gap-4">
         <div>
           <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[var(--re-muted)] font-bold block mb-1">

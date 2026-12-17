@@ -25,7 +25,7 @@ function toProductHref(p: Product): string {
   return `/product/${cleanSlug}`;
 }
 
-function StudioPickCard({ product }: { product: Product }) {
+function StudioPickCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const item = enforcePriceFloor(product);
   const title = cleanBrandTitle(item.title);
   const price = item.price_inr || item.price;
@@ -56,12 +56,13 @@ function StudioPickCard({ product }: { product: Product }) {
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--re-studio-well)] border border-[var(--re-border)] shadow-xs transition-all duration-300 group-hover:shadow-lg group-hover:border-[#FACC15]/60">
         {img && (
-          <Image
-            src={img}
-            alt={title}
-            fill
-            loading="lazy"
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 360px"
+            <Image
+              src={img}
+              alt={title}
+              fill
+              priority={priority}
+              loading={priority ? undefined : 'lazy'}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 360px"
             className={`object-cover object-center transition-all duration-500 ease-out ${
               hovered && hoverImg ? 'opacity-0 scale-[1.03]' : 'group-hover:scale-[1.04]'
             }`}
@@ -115,6 +116,7 @@ interface PickGridSectionProps {
   ctaLabel: string;
   ctaHref: string;
   items: Product[];
+  asHeading?: 'h1' | 'h2';
 }
 
 export function MinimalPickGridSection({
@@ -123,8 +125,11 @@ export function MinimalPickGridSection({
   ctaLabel,
   ctaHref,
   items,
+  asHeading = 'h2',
 }: PickGridSectionProps) {
   if (!items || items.length === 0) return null;
+
+  const HeadingTag = asHeading;
 
   return (
     <section aria-label={heading} className="space-y-4">
@@ -133,9 +138,13 @@ export function MinimalPickGridSection({
           <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[var(--re-muted)] font-bold block mb-1">
             {eyebrow}
           </span>
-          <h2 className="text-xl sm:text-3xl font-black tracking-tight text-[var(--re-text)]">
+          <HeadingTag
+            className={`${
+              asHeading === 'h1' ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'
+            } font-black tracking-tight text-[var(--re-text)]`}
+          >
             {heading}
-          </h2>
+          </HeadingTag>
         </div>
         <Link
           href={ctaHref}
@@ -147,8 +156,8 @@ export function MinimalPickGridSection({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-        {items.slice(0, 4).map((item) => (
-          <StudioPickCard key={item.id} product={item} />
+        {items.slice(0, 4).map((item, idx) => (
+          <StudioPickCard key={item.id} product={item} priority={asHeading === 'h1' && idx < 2} />
         ))}
       </div>
     </section>

@@ -2,64 +2,42 @@
 
 import { useState } from 'react';
 import type { Product } from '@/lib/data/products';
-import HeroLookbookSwitcher from './HeroLookbookSwitcher';
 import {
   EditorialSplitShowcase,
   MinimalPickGridSection,
 } from './EditorialPickGrids';
 import SilhouetteCategories from './SilhouetteCategories';
-import EditorialCollections from './EditorialCollections';
 import TheRackCarousel, { type RackFilterKey } from './TheRackCarousel';
 
 interface Props {
-  heroLooks: Product[];
   signatureOriginals: Product[];
   freshDrops: Product[];
   rackProducts: Product[];
 }
 
 export default function StreetwearBoutiqueClient({
-  heroLooks,
   signatureOriginals,
   freshDrops,
   rackProducts,
 }: Props) {
-  const [heroIndex, setHeroIndex] = useState(0);
   const [rackFilter, setRackFilter] = useState<RackFilterKey>('all');
 
-  const handleQuickFilter = (target: RackFilterKey | 'collections' | 'rack') => {
-    if (target === 'collections') {
-      document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    if (target === 'rack') {
-      document.getElementById('the-rack')?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    setRackFilter(target);
-    document.getElementById('the-rack')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   const teesLead =
-    heroLooks.find((p) => /motorsport|monolith|tee|t-shirt/i.test(p.title)) || heroLooks[0];
+    signatureOriginals.find((p) => /motorsport|monolith|tee|t-shirt/i.test(p.title)) ||
+    signatureOriginals[0] ||
+    rackProducts[0];
   const hoodiesLead =
-    rackProducts.find((p) => /hoodie/i.test(p.title)) || heroLooks[2];
+    rackProducts.find((p) => /hoodie/i.test(p.title)) || signatureOriginals[2] || rackProducts[0];
 
   return (
-    <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 lg:px-10 pt-3 sm:pt-5 pb-24 md:pb-16 flex flex-col gap-10 sm:gap-16">
-      <HeroLookbookSwitcher
-        looks={heroLooks}
-        activeIndex={heroIndex}
-        onSelectLook={setHeroIndex}
-        onQuickFilter={handleQuickFilter}
-      />
-
+    <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 lg:px-10 pt-5 sm:pt-8 pb-24 md:pb-16 flex flex-col gap-10 sm:gap-16">
       <MinimalPickGridSection
         eyebrow="CURATED ARCHIVE"
         heading="Signature Originals"
         ctaLabel="Explore All"
         ctaHref="/shop"
         items={signatureOriginals}
+        asHeading="h1"
       />
 
       <EditorialSplitShowcase teesLead={teesLead} hoodiesLead={hoodiesLead} />
@@ -73,8 +51,6 @@ export default function StreetwearBoutiqueClient({
       />
 
       <SilhouetteCategories products={rackProducts} />
-
-      <EditorialCollections />
 
       <TheRackCarousel
         products={rackProducts}

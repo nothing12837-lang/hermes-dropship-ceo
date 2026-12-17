@@ -687,9 +687,10 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     const returnsSrc = readAppFile('app/returns/ReturnsClient.tsx');
     const navbarSrc = readAppFile('components/ui/Navbar.tsx');
     const homeSrc = readAppFile('app/page.tsx');
-    const heroSrc = readAppFile('components/boutique/HeroLookbookSwitcher.tsx');
+    const gridsSrc = readAppFile('components/boutique/EditorialPickGrids.tsx');
+    const silhouettesSrc = readAppFile('components/boutique/SilhouetteCategories.tsx');
+    const boutiqueSrc = readAppFile('components/boutique/StreetwearBoutiqueClient.tsx');
     const rackSrc = readAppFile('components/boutique/TheRackCarousel.tsx');
-    const collSrc = readAppFile('components/boutique/EditorialCollections.tsx');
     const bottomNavSrc = readAppFile('components/boutique/MobileBottomNav.tsx');
     const themeSrc = readAppFile('context/ThemeContext.tsx');
     const cssSrc = readAppFile('app/globals.css');
@@ -701,7 +702,9 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
       ['returns', returnsSrc],
       ['navbar', navbarSrc],
       ['home', homeSrc],
-      ['hero', heroSrc],
+      ['grids', gridsSrc],
+      ['silhouettes', silhouettesSrc],
+      ['boutique', boutiqueSrc],
       ['rack', rackSrc],
       ['copy', JSON.stringify(COPY)],
     ] as const) {
@@ -722,7 +725,7 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(returnsSrc).toContain('within <b>2 hours of placement</b>');
     expect(navbarSrc).not.toContain('FOR ₹50 OFF (₹669+)');
 
-    // Contrast Gallery Default + Dark-Studio Hero Lookbook + Minimal Grids + Silhouettes + Chrome Rack + Collections + Mobile Nav
+    // Contrast Gallery Default + Minimal Grids + Silhouettes + Chrome Rack + Mobile Nav (Lookbook Hero & Collections removed per request)
     expect(SHOP_CATEGORIES.map((c) => c.id)).toEqual(['tees', 'premium', 'hoodies', 'jackets']);
     expect(cssSrc).toContain('--re-bg: #FAF8F5');
     expect(cssSrc).toContain('--re-bg: #0A0A0A');
@@ -732,29 +735,21 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(navbarSrc).toContain('FREE EXPRESS AIR DELIVERY');
     expect(navbarSrc).toContain('PREPAID50');
     expect(navbarSrc).toContain('toggleTheme');
+    expect(navbarSrc).not.toContain('/#collections');
     expect(homeSrc).toContain('StreetwearBoutiqueClient');
     expect(homeSrc).toContain('signatureOriginals');
     expect(homeSrc).toContain('freshDrops');
-    const gridsSrc = readAppFile('components/boutique/EditorialPickGrids.tsx');
-    const silhouettesSrc = readAppFile('components/boutique/SilhouetteCategories.tsx');
-    const boutiqueSrc = readAppFile('components/boutique/StreetwearBoutiqueClient.tsx');
+    expect(boutiqueSrc).not.toContain('HeroLookbookSwitcher');
+    expect(boutiqueSrc).not.toContain('EditorialCollections');
     expect(gridsSrc).toContain('MinimalPickGridSection');
     expect(gridsSrc).toContain('EditorialSplitShowcase');
     expect(silhouettesSrc).toContain('Shop by Silhouette');
     expect(boutiqueSrc).toContain('Signature Originals');
     expect(boutiqueSrc).toContain('Fresh Arrivals');
-    expect(heroSrc).toContain('STREETWEAR / LOOKBOOK');
-    expect(heroSrc).toContain('dark-studio-surface');
-    expect(heroSrc).toContain('240 GSM Oversized');
-    expect(heroSrc).toContain('260 GSM Terry');
     expect(rackSrc).toContain('bg-[#111111]');
     expect(rackSrc).toContain('dark-studio-surface');
     expect(rackSrc).toContain('THE RACK');
     expect(rackSrc).toContain('scale(0.88)');
-    expect(collSrc).toContain('Track-spec archive.');
-    expect(collSrc).toContain('APEX MOTORSPORT');
-    expect(collSrc).toContain('Heavyweight mythology.');
-    expect(collSrc).toContain('MONOLITH & EMBER');
     expect(bottomNavSrc).toContain('md:hidden');
     expect(bottomNavSrc).toContain('Track Order');
 
