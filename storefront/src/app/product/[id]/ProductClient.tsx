@@ -4,10 +4,9 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import PrebuiltMockupRenderer from '@/components/PrebuiltMockupRenderer';
 import { useCart } from '@/lib/store/cart';
 import { useWishlist } from '@/lib/store/wishlist';
-import { formatPrice, computeDiscount, PET_META, bundles, getProduct, products, sortSizes, getGarmentFabricSpecs } from '@/lib/data/products';
+import { formatPrice, computeDiscount, bundles, getProduct, products, sortSizes, getGarmentFabricSpecs } from '@/lib/data/products';
 import type { Product } from '@/lib/data/products';
 import { getColorHex, isColorLight, pickAvailableSize, resolveColorImage } from '@/lib/data/colors';
 import { resolveProductImage } from '@/lib/data/fallback-images';
@@ -155,66 +154,6 @@ const PLACEMENT_OPTIONS = [
   { id: 'Front Print', label: 'Front Print', sub: 'Classic Chest / Center' },
   { id: 'Back Print', label: 'Back Print', sub: 'Oversized Streetwear Back' },
   { id: 'Both Sides (+₹149)', label: 'Both Sides (+₹149)', sub: 'Dual Placement (Front & Back)' },
-];
-
-export interface TrendingGraphic {
-  id: string;
-  title: string;
-  tag: string;
-  style: string;
-  emoji: string;
-  mockUrl: string;
-}
-
-export const TRENDING_GRAPHICS_VAULT: TrendingGraphic[] = [
-  {
-    id: 'cyber-kanji',
-    title: 'Tokyo Cyber Mecha',
-    tag: 'NEO-TOKYO',
-    style: 'Cyberpunk Kanji & Mecha Core',
-    emoji: '⚡',
-    mockUrl: '/designs/tokyo-mecha.svg',
-  },
-  {
-    id: 'acid-vintage-flame',
-    title: 'Vintage Acid Flame',
-    tag: 'HEAVY METAL',
-    style: 'Washed Gothic Typography',
-    emoji: '🔥',
-    mockUrl: '/designs/acid-flame.svg',
-  },
-  {
-    id: 'late-night-builder',
-    title: 'Git Commit Dreams',
-    tag: 'DEV MODE',
-    style: 'Minimal Terminal Code Aesthetic',
-    emoji: '💻',
-    mockUrl: '/designs/git-commit.svg',
-  },
-  {
-    id: 'y2k-dark-angel',
-    title: 'Y2K Dark Angel',
-    tag: 'STREET NOSTALGIA',
-    style: 'Liquid Metal Grunge Aesthetic',
-    emoji: '✨',
-    mockUrl: '/designs/y2k-angel.svg',
-  },
-  {
-    id: 'ink-samurai-splash',
-    title: 'Monochrome Ronin',
-    tag: 'JAPANESE INK',
-    style: 'Ukiyo-e Brush Splatter',
-    emoji: '⚔️',
-    mockUrl: '/designs/ronin-ink.svg',
-  },
-  {
-    id: 'minimal-creator-wave',
-    title: 'The Great Ember Wave',
-    tag: 'CREATOR DESK',
-    style: 'Geometric Waveform Art',
-    emoji: '🌊',
-    mockUrl: '/designs/ember-wave.svg',
-  },
 ];
 
 export interface BundleSubItem {
@@ -705,9 +644,7 @@ export function ProductClient({ product }: Props) {
 
   const searchParams = useSearchParams();
   const isCustomizeMode = false;
-  const isPrebuilt = Boolean(((product as any).isPrebuilt === true || (product as any).id?.startsWith('re-prebuilt-')) && !isCustomizeMode);
-  // Hide Step 2: Artwork & Personalization on all pre-designed drops unless ?customize=1 is present (Directive 4)
-  const shouldShowArtworkStep = false;
+  const isPrebuilt = false;
 
   const isMultiBundle = isComboProduct && comboItems.length > 1;
   const colorStepNum = 1;
@@ -833,45 +770,6 @@ export function ProductClient({ product }: Props) {
     } catch {
       setNotifyStatus('error');
     }
-  };
-
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 15 * 1024 * 1024) {
-      setUploadError('Please upload an image smaller than 15MB.');
-      setTimeout(() => setUploadError(null), 5000);
-      return;
-    }
-    setCustomImageName(file.name);
-
-    // Instant local preview for zero UI latency
-    const reader = new FileReader();
-    reader.onload = () => {
-      setCustomImage(reader.result as string);
-    };
-    reader.readAsDataURL(file);
-
-    // Upload to Supabase Storage in background for direct cloud URL in Qikink orders
-    try {
-      setUploadingArtwork(true);
-      const fd = new FormData();
-      fd.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (data?.ok && data?.url) {
-        setCustomImage(data.url);
-      }
-    } catch (err) {
-      console.warn('[Artwork Upload] Local preview retained, background upload failed:', err);
-    } finally {
-      setUploadingArtwork(false);
-    }
-  };
-
-  const handleRemoveImage = () => {
-    setCustomImage(null);
-    setCustomImageName('');
   };
   const [addedAlert, setAddedAlert] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
@@ -1742,19 +1640,7 @@ export function ProductClient({ product }: Props) {
                 setTouchStartX(null);
               }}
             >
-              {(isPrebuilt || (product as any).id?.startsWith('re-prebuilt-')) && selectedImgIndex === 0 && !isCustomizing ? (
-                <PrebuiltMockupRenderer
-                  id={product.id}
-                  title={displayTitle}
-                  collection={(product as any).collection}
-                  subCategory={(product as any).subCategory}
-                  qikinkSkuPrefix={(product as any).qikinkSkuPrefix || product.id}
-                  accentHex={(product as any).lockedAccentHex}
-                  svgMotif={(product as any).lockedSvgMotif}
-                  placement={(product as any).lockedGraphicPlacement}
-                  className="w-full h-full"
-                />
-              ) : showImage && currentSrc ? (
+              {showImage && currentSrc ? (
                 <Image
                   src={isCustomizing && activeStudioImage ? activeStudioImage : currentSrc}
                   alt={`${product.title} - Photo ${selectedImgIndex + 1}`}
@@ -2056,20 +1942,7 @@ export function ProductClient({ product }: Props) {
                           transition: 'all 0.18s ease',
                         }}
                       >
-                        {(isPrebuilt || (product as any).id?.startsWith('re-prebuilt-')) && idx === 0 ? (
-                          <PrebuiltMockupRenderer
-                            id={product.id}
-                            title={displayTitle}
-                            collection={(product as any).collection}
-                            subCategory={(product as any).subCategory}
-                            qikinkSkuPrefix={(product as any).qikinkSkuPrefix || product.id}
-                            accentHex={(product as any).lockedAccentHex}
-                            svgMotif={(product as any).lockedSvgMotif}
-                            placement={(product as any).lockedGraphicPlacement}
-                            className="w-full h-full"
-                          />
-                        ) : (
-                          <Image
+                        <Image
                             src={imgUrl}
                             alt={`${product.title} thumbnail ${idx + 1}`}
                             fill
@@ -2077,7 +1950,6 @@ export function ProductClient({ product }: Props) {
                             style={{ objectFit: 'cover' }}
                             onError={() => setFailedImages((prev) => ({ ...prev, [idx]: true }))}
                           />
-                        )}
                       </button>
                       
                     </div>
@@ -2732,490 +2604,6 @@ export function ProductClient({ product }: Props) {
                     </div>
                   )}
                 </div>
-
-            {/* DYNAMIC STEP 3/2: TWO-MODE ARTWORK SELECTOR (PROGRESSIVE DISCLOSURE - ONLY IF CUSTOMIZING VIA ?customize=1) */}
-            {shouldShowArtworkStep && (
-            <div className="mt-5">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
-                  <span>🎨</span> Step {artStepNum}: Artwork &amp; Personalization
-                </span>
-                {isCustomizing && (
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#FF4D24] bg-[#FF4D24]/10 px-2.5 py-0.5 rounded-full border border-[#FF4D24]/30">
-                    RareEmber™ Lab Active
-                  </span>
-                )}
-              </div>
-
-              {/* 2-Pill Progressive Disclosure Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1 bg-neutral-100 rounded-2xl border border-black/5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsCustomizing(false);
-                    setCustomImage(null);
-                    setCustomImageName('');
-                    setCustomText('');
-                    if (isComboProduct) {
-                      setBundleItemGraphics((prev) => ({
-                        ...prev,
-                        [selectedComboItemIndex]: { title: 'Original Drop', image: null },
-                      }));
-                    }
-                  }}
-                  className={`py-3 px-3 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                    !isCustomizing
-                      ? 'bg-neutral-900 text-white shadow-md'
-                      : 'text-neutral-600 hover:text-neutral-900 bg-transparent'
-                  }`}
-                >
-                  <span className={`w-2 h-2 rounded-full ${!isCustomizing ? 'bg-emerald-400' : 'bg-neutral-400'}`} />
-                  <span>Keep Original Drop</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsCustomizing(true);
-                    if (!customImage && !customText.trim() && TRENDING_GRAPHICS_VAULT[0]) {
-                      setCustomImage(TRENDING_GRAPHICS_VAULT[0].mockUrl);
-                      setCustomImageName(TRENDING_GRAPHICS_VAULT[0].title);
-                      if (isComboProduct) {
-                        setBundleItemGraphics((prev) => ({
-                          ...prev,
-                          [selectedComboItemIndex]: { title: TRENDING_GRAPHICS_VAULT[0].title, image: TRENDING_GRAPHICS_VAULT[0].mockUrl },
-                        }));
-                      }
-                    }
-                  }}
-                  className={`py-3 px-3 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                    isCustomizing
-                      ? 'bg-gradient-to-r from-[#FF4D24] to-[#E8244B] text-white shadow-md'
-                      : 'text-neutral-600 hover:text-neutral-900 bg-transparent'
-                  }`}
-                >
-                  <span>🎨</span>
-                  <span>Customize Print / Logo</span>
-                </button>
-              </div>
-
-              {/* RARE EMBER™ CUSTOM LAB (REVEALED WHEN CUSTOMIZE IS TAPPED) */}
-              {isCustomizing && (
-                <div className="mt-3 p-4 md:p-5 rounded-3xl bg-[#0c0b0a] text-white border-2 border-[#FF4D24] shadow-[0_20px_50px_rgba(255,77,36,0.18)] space-y-4">
-                  {/* Studio Header Bar */}
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10 flex-wrap">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span className="text-xs font-black uppercase tracking-wider text-white">
-                        RareEmber™ Custom Lab
-                      </span>
-                      <span className="text-[10px] font-bold text-[#FF9A3D] bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
-                        {activeComboItem ? activeComboItem.name : displayTitle}
-                      </span>
-                    </div>
-
-                    {/* View Angle Switcher for Apparel */}
-                    {((!activeComboItem && supportsPrintPlacement) || (activeComboItem && activeComboItem.backImage)) && (
-                      <div className="flex items-center gap-1 bg-white/10 p-1 rounded-xl border border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCustomView('front');
-                            if (customPlacement === 'Oversized Back') setCustomPlacement('Center Chest');
-                          }}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                            customView === 'front' ? 'bg-[#FF4D24] text-white' : 'text-neutral-300 hover:text-white'
-                          }`}
-                        >
-                          Front
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCustomView('back');
-                            setCustomPlacement('Oversized Back');
-                          }}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                            customView === 'back' ? 'bg-[#FF4D24] text-white' : 'text-neutral-300 hover:text-white'
-                          }`}
-                        >
-                          Back
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* 3D Garment Viewport with Authentic Blank Garment Mockup & Safe Print Zone */}
-                  <div className="relative aspect-square w-full max-w-[320px] md:max-w-[360px] mx-auto rounded-2xl overflow-hidden bg-neutral-900 border border-white/10 flex items-center justify-center shadow-inner select-none">
-                    <Image
-                      src={activeStudioImage}
-                      alt={activeComboItem ? activeComboItem.name : displayTitle}
-                      fill
-                      sizes="360px"
-                      className="object-cover pointer-events-none"
-                    />
-
-                    {/* RareEmber Safe Print Zone (Dashed Boundary) */}
-                    <div
-                      className="absolute pointer-events-none z-10 transition-all duration-200"
-                      style={{
-                        top: activePrintZone.top,
-                        left: activePrintZone.left,
-                        width: activePrintZone.width,
-                        height: activePrintZone.height,
-                      }}
-                    >
-                      <div className="absolute inset-0 border-2 border-dashed border-[#FF4D24]/80 rounded-xl pointer-events-none bg-[#FF4D24]/[0.03]">
-                        <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#FF4D24] text-[8px] font-black uppercase text-white tracking-wider whitespace-nowrap shadow-sm">
-                          {activePrintZone.safeZoneLabel}
-                        </span>
-                      </div>
-
-                      {/* Render Active Graphic or Text in Validated Preset Position */}
-                      {(customImage || (customMode === 'text' && customText.trim())) && (
-                        <div
-                          className="absolute inset-0 flex items-center justify-center pointer-events-none"
-                          style={{
-                            transform: `translate(${customPosX}%, ${customPosY}%) scale(${customScale / 100})`,
-                            transition: 'transform 0.2s ease',
-                          }}
-                        >
-                          {customMode === 'text' && customText.trim() ? (
-                            <div
-                              className={`${customFont} select-none text-center p-1 pointer-events-none`}
-                              style={{
-                                color: customTextColor,
-                                fontSize: 'clamp(14px, 4vw, 24px)',
-                                lineHeight: 1.15,
-                                textShadow: '0 2px 6px rgba(0,0,0,0.9)',
-                              }}
-                            >
-                              {customText}
-                            </div>
-                          ) : customImage ? (
-                            <img
-                              src={customImage}
-                              alt="Active Print Design"
-                              className="max-w-[140px] md:max-w-[160px] max-h-[140px] md:max-h-[160px] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.7)] pointer-events-none"
-                            />
-                          ) : null}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Viewport Status Pill */}
-                    <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] text-white/90 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 z-20 pointer-events-none">
-                      <span className="font-bold truncate max-w-[190px]">
-                        🎨 {customImageName || (customText ? `"${customText}"` : 'Clean Blank')}
-                      </span>
-                      <span className="font-mono text-[#FF9A3D] font-black">
-                        {customPlacement}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* QIKINK-STYLE 6 PLACEMENT TABS (APPAREL ONLY) */}
-                  {activeItemIsApparel ? (
-                    <div>
-                      <span className="text-[11px] font-black uppercase tracking-wider text-neutral-400 block mb-1.5">
-                        Choose Placement (Studio Print Zones):
-                      </span>
-                      <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                        {[
-                          { id: 'front-center', label: 'Front', sub: 'Center 10"×12"', placement: 'Center Chest', view: 'front', x: 0, y: -10, scale: 100 },
-                          { id: 'back-oversized', label: 'Back', sub: 'Back 12"×14"', placement: 'Oversized Back', view: 'back', x: 0, y: 0, scale: 125 },
-                          { id: 'pocket-left', label: 'Left Pocket', sub: 'Left 3.5"×3.5"', placement: 'Left Pocket', view: 'front', x: -24, y: -20, scale: 65 },
-                          { id: 'pocket-right', label: 'Right Pocket', sub: 'Right 3.5"×3.5"', placement: 'Right Pocket', view: 'front', x: 24, y: -20, scale: 65 },
-                          { id: 'sleeve-left', label: 'Left Sleeve', sub: 'Left 3"×5"', placement: 'Left Sleeve', view: 'front', x: -42, y: -8, scale: 75 },
-                          { id: 'sleeve-right', label: 'Right Sleeve', sub: 'Right 3"×5"', placement: 'Right Sleeve', view: 'front', x: 42, y: -8, scale: 75 },
-                        ].map((preset) => {
-                          const isPresetActive = customPlacement === preset.placement && (customImage || customText.trim());
-
-                          return (
-                            <button
-                              key={preset.id}
-                              type="button"
-                              onClick={() => {
-                                setCustomPlacement(preset.placement);
-                                setCustomView(preset.view as 'front' | 'back');
-                                setCustomPosX(preset.x);
-                                setCustomPosY(preset.y);
-                                setCustomScale(preset.scale);
-                                setCustomRotation(0);
-                                setCustomFlip(false);
-                                if (!customImage && !customText.trim() && TRENDING_GRAPHICS_VAULT[0]) {
-                                  setCustomImage(TRENDING_GRAPHICS_VAULT[0].mockUrl);
-                                  setCustomImageName(TRENDING_GRAPHICS_VAULT[0].title);
-                                  if (isComboProduct) {
-                                    setBundleItemGraphics((prev) => ({
-                                      ...prev,
-                                      [selectedComboItemIndex]: { title: TRENDING_GRAPHICS_VAULT[0].title, image: TRENDING_GRAPHICS_VAULT[0].mockUrl },
-                                    }));
-                                  }
-                                }
-                              }}
-                              className={`py-2 px-1 rounded-xl border text-center transition-all cursor-pointer ${
-                                isPresetActive
-                                  ? 'border-[#FF4D24] bg-[#FF4D24] text-white font-black shadow-md'
-                                  : 'border-white/10 bg-white/5 hover:bg-white/10 text-neutral-300'
-                              }`}
-                            >
-                              <div className="text-xs font-black">{preset.label}</div>
-                              <div className="text-[9px] text-neutral-400 font-bold mt-0.5">{preset.sub}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : activeItemIsDeskMat ? (
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-neutral-300 flex items-center justify-between">
-                      <span className="font-bold">Print Placement:</span>
-                      <span className="font-black text-[#FF9A3D]">Full Surface Precision Print (900 × 400 mm)</span>
-                    </div>
-                  ) : (
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-neutral-300 flex items-center justify-between">
-                      <span className="font-bold">Print Placement:</span>
-                      <span className="font-black text-[#FF9A3D]">Panoramic 360° Wrap Print (8.5" × 3.5")</span>
-                    </div>
-                  )}
-
-                  {/* ARTWORK PICKER (HORIZONTAL THUMBNAIL CAROUSEL) */}
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold text-neutral-400 mb-2">
-                      <span>Choose Archival Streetwear Graphic:</span>
-                      <span className="text-[#FF9A3D] text-[11px] font-black">1200 DPI Vector HD</span>
-                    </div>
-
-                    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x">
-                      {/* Clean Blank Option */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCustomImage(null);
-                          setCustomImageName('Clean Blank Drop');
-                          setCustomText('');
-                          setCustomPlacement('Minimal Clean');
-                          if (isComboProduct) {
-                            setBundleItemGraphics((prev) => ({
-                              ...prev,
-                              [selectedComboItemIndex]: { title: 'Original Drop', image: null },
-                            }));
-                          }
-                        }}
-                        className={`snap-start shrink-0 p-2.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-2 min-w-[135px] ${
-                          !customImage && !customText.trim()
-                            ? 'border-[#FF4D24] bg-[#FF4D24]/15 ring-2 ring-[#FF4D24]/40'
-                            : 'border-white/10 bg-white/5 hover:bg-white/10'
-                        }`}
-                      >
-                        <div className="w-9 h-9 rounded-xl bg-neutral-800 border border-white/10 flex items-center justify-center shrink-0 text-base">
-                          🚫
-                        </div>
-                        <div className="min-w-0">
-                          <span className="text-[9px] font-bold text-neutral-400 block uppercase">Clean</span>
-                          <span className="text-xs font-black text-white block truncate">Original Drop</span>
-                        </div>
-                      </button>
-
-                      {/* 6 Curated Streetwear Graphics */}
-                      {TRENDING_GRAPHICS_VAULT.map((g) => {
-                        const isSelected = customImageName === g.title;
-                        return (
-                          <button
-                            key={g.id}
-                            type="button"
-                            onClick={() => {
-                              setCustomImage(g.mockUrl);
-                              setCustomImageName(g.title);
-                              if (customPlacement === 'Minimal Clean') {
-                                setCustomPlacement('Center Chest');
-                              }
-                              if (isComboProduct) {
-                                setBundleItemGraphics((prev) => ({
-                                  ...prev,
-                                  [selectedComboItemIndex]: { title: g.title, image: g.mockUrl },
-                                }));
-                              }
-                            }}
-                            className={`snap-start shrink-0 p-2.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-2 min-w-[190px] ${
-                              isSelected
-                                ? 'border-[#FF4D24] bg-[#FF4D24]/15 ring-2 ring-[#FF4D24]/40 shadow-sm'
-                                : 'border-white/10 bg-white/5 hover:bg-white/10'
-                            }`}
-                          >
-                            <div className="w-9 h-9 rounded-xl bg-[#09090b] border border-white/15 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
-                              <img src={g.mockUrl} alt={g.title} className="w-full h-full object-contain" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <span className="text-[9px] font-black text-[#FF9A3D] uppercase tracking-wider block truncate">
-                                {g.emoji} {g.tag}
-                              </span>
-                              <span className="text-xs font-black text-white block truncate">
-                                {g.title}
-                              </span>
-                            </div>
-                            {isSelected && <span className="text-xs font-black text-[#FF4D24] shrink-0">✓</span>}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* PRO UPLOAD & CUSTOM TEXT DRAWER */}
-                  <div className="pt-2 border-t border-white/10">
-                    <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <button
-                        type="button"
-                        onClick={() => setCustomMode(customMode === 'image' ? 'trending' : 'image')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                          customMode === 'image'
-                            ? 'bg-[#FF4D24] text-white border-transparent'
-                            : 'bg-white/5 text-neutral-300 border-white/10 hover:bg-white/10'
-                        }`}
-                      >
-                        <span>🖼️</span>
-                        <span>Upload Your Logo (PNG/SVG)</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setCustomMode(customMode === 'text' ? 'trending' : 'text')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                          customMode === 'text'
-                            ? 'bg-[#FF4D24] text-white border-transparent'
-                            : 'bg-white/5 text-neutral-300 border-white/10 hover:bg-white/10'
-                        }`}
-                      >
-                        <span>✏️</span>
-                        <span>Add Custom Text</span>
-                      </button>
-                    </div>
-
-                    {customMode === 'image' && (
-                      <div className="space-y-2 mt-2">
-                        {!customImage ? (
-                          <label className="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-[#FF4D24]/40 bg-white/5 hover:bg-white/10 cursor-pointer text-center transition-all">
-                            <span className="text-2xl mb-1">📁</span>
-                            <span className="text-xs font-black text-white">
-                              {uploadingArtwork ? 'Uploading to Archival Vault...' : 'Click to Upload High-Res Logo (PNG, SVG, WEBP)'}
-                            </span>
-                            <span className="text-[10px] text-neutral-400 mt-0.5">
-                              Direct cloud upload to factory print queue • Up to 15MB
-                            </span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              onChange={handleImageUpload}
-                              className="hidden"
-                            />
-                          </label>
-                        ) : (
-                          <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <img src={customImage} alt="Uploaded Logo" className="w-10 h-10 object-contain rounded-lg bg-neutral-900 p-1 shrink-0" />
-                              <div className="min-w-0">
-                                <span className="text-xs font-black text-white block truncate">{customImageName}</span>
-                                <span className="text-[10px] font-bold text-emerald-400 block">✓ Cloud Stored for Factory DTF Print</span>
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={handleRemoveImage}
-                              className="text-xs font-bold text-red-400 bg-red-500/10 px-2.5 py-1.5 rounded-lg border border-red-500/20 cursor-pointer"
-                            >
-                              Remove ✕
-                            </button>
-                          </div>
-                        )}
-                        {uploadError && (
-                          <div className="mt-2 p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs text-center font-bold">
-                            {uploadError}
-                          </div>
-                        )}
-
-                        <p className="text-[11px] text-neutral-400 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/10">
-                          💬 <strong>Prefer to WhatsApp or email your vector file later?</strong> Place order normally, then WhatsApp or email artwork to{' '}
-                          <a href="mailto:support@rareember.shop" className="text-[#FF9A3D] font-bold underline">
-                            support@rareember.shop
-                          </a>{' '}
-                          with your Order ID!
-                        </p>
-                      </div>
-                    )}
-
-                    {customMode === 'text' && (
-                      <div className="space-y-3 mt-2">
-                        <input
-                          type="text"
-                          value={customText}
-                          onChange={(e) => setCustomText(e.target.value.slice(0, 30))}
-                          placeholder="Enter Text, Name or Monogram (e.g. EMBER, SPEED, 2026)"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white font-bold text-sm focus:outline-none focus:border-[#FF4D24]"
-                        />
-
-                        {/* Font Style */}
-                        <div>
-                          <span className="text-[11px] font-black uppercase text-neutral-400 block mb-1">
-                            Typography Style
-                          </span>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                            {[
-                              { label: 'Streetwear', font: 'font-sans font-black tracking-wider uppercase' },
-                              { label: 'Cyber Mono', font: 'font-mono font-bold tracking-widest uppercase' },
-                              { label: 'Athletic Block', font: 'font-sans font-extrabold tracking-normal uppercase' },
-                              { label: 'Vintage Serif', font: 'font-serif font-bold italic tracking-wide' },
-                            ].map((f) => (
-                              <button
-                                key={f.label}
-                                type="button"
-                                onClick={() => setCustomFont(f.font)}
-                                className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-all ${
-                                  customFont === f.font
-                                    ? 'border-[#FF4D24] bg-[#FF4D24]/15 text-[#FF9A3D]'
-                                    : 'border-white/10 bg-white/5 text-neutral-300'
-                                }`}
-                              >
-                                {f.label}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Ink Color */}
-                        <div>
-                          <span className="text-[11px] font-black uppercase text-neutral-400 block mb-1">
-                            Print Ink Color
-                          </span>
-                          <div className="flex items-center gap-2">
-                            {[
-                              { color: '#ffffff', name: 'Crisp White', border: 'border-neutral-300' },
-                              { color: '#FF4D24', name: 'Ember Orange', border: 'border-[#FF4D24]' },
-                              { color: '#00F0FF', name: 'Cyber Cyan', border: 'border-cyan-400' },
-                              { color: '#F59E0B', name: 'Gold', border: 'border-amber-400' },
-                              { color: '#18181B', name: 'Stealth Black', border: 'border-neutral-600' },
-                              { color: '#DC2626', name: 'Crimson', border: 'border-red-500' },
-                            ].map((c) => (
-                              <button
-                                key={c.color}
-                                type="button"
-                                onClick={() => setCustomTextColor(c.color)}
-                                className={`w-7 h-7 rounded-full transition-all cursor-pointer border-2 ${c.border} ${
-                                  customTextColor === c.color
-                                    ? 'ring-2 ring-[#FF4D24] ring-offset-2 ring-offset-black scale-110'
-                                    : 'opacity-70 hover:opacity-100'
-                                }`}
-                                style={{ backgroundColor: c.color }}
-                                title={c.name}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-            )}
 
             {/* Added to Bag Toast Alert */}
             {addedAlert && (
@@ -3952,19 +3340,7 @@ export function ProductClient({ product }: Props) {
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {/* Live Mini Preview Icon */}
             <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-neutral-100 border border-black/10 shrink-0">
-              {(isPrebuilt || (product as any).id?.startsWith('re-prebuilt-')) ? (
-                <PrebuiltMockupRenderer
-                  id={product.id}
-                  title={displayTitle}
-                  collection={(product as any).collection}
-                  subCategory={(product as any).subCategory}
-                  qikinkSkuPrefix={(product as any).qikinkSkuPrefix || product.id}
-                  accentHex={(product as any).lockedAccentHex}
-                  svgMotif={(product as any).lockedSvgMotif}
-                  placement={(product as any).lockedGraphicPlacement}
-                  className="w-full h-full"
-                />
-              ) : currentSrc ? (
+              {currentSrc ? (
                 <Image
                   src={currentSrc}
                   alt={product.title}

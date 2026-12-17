@@ -15,9 +15,9 @@ Rare Ember is an independent, architectural, luxury Indian streetwear house buil
 | 1 | `32608139` | Unisex Acid Washed Hoodie — Crimson Oni Demon Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139` |
 | 2 | `32608150` | Unisex Acid Washed Hoodie — Brutalist Owl Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150` |
 | 3 | `32608173` | Unisex Acid Washed Hoodie — Midnight Koi Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173` |
-| 4 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM Brushed Fleece | ₹1,449 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
-| 5 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM Brushed Fleece | ₹1,349 | `/product/unisex-heavyweight-hoodie-32493938` |
-| 6 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM Heavyweight Fleece | ₹1,399 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
+| 4 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM Brushed Fleece | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
+| 5 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM Brushed Fleece | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938` |
+| 6 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM Heavyweight Fleece | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
 | 7 | `32607990` | Unisex Architectural Varsity Jacket — Imperial Crest Edition | 300 GSM Varsity Fleece | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990` |
 | 8 | `32611694` | Unisex Architectural Varsity Jacket — Lion Heraldry Edition | 300 GSM Varsity Fleece | ₹1,649 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694` |
 | 9 | `32608032` | Unisex Streetwear Varsity Jacket — Sovereign Lion Shield | 300 GSM Varsity Fleece | ₹1,649 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032` |
@@ -30,17 +30,17 @@ Rare Ember is an independent, architectural, luxury Indian streetwear house buil
 | 16 | `32611148` | Unisex Terry Oversized Tee — Dragon Slayer Archive | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148` |
 | 17 | `32608231` | Unisex Terry Oversized Tee — Kinetic Vector Edition | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231` |
 | 18 | `32608216` | Unisex Terry Oversized Tee — Urban Dagger Edition | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216` |
-| 19 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM French Terry | ₹849 | `/product/unisex-terry-oversized-tee-32476620` |
-| 20 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM French Terry | ₹759 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
+| 19 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-32476620` |
+| 20 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM French Terry | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
 | 21 | `32611555` | Unisex Oversized Jersey — Four Horsemen Archive | 240 GSM Aeroknit Mesh | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555` |
-| 22 | `32476280` | Unisex Oversized Jersey — Cyber Sublimation Jersey | 240 GSM Aeroknit Mesh | ₹669 | `/product/unisex-oversized-jersey-32476280` |
-| 23 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM Structured Cotton | ₹799 | `/product/unisex-oversized-shirt-32476629` |
-| 24 | `32476332` | Unisex Oversized Classic T-Shirt — Tokyo Street Graphic | 240 GSM Structured Cotton | ₹749 | `/product/unisex-oversized-classic-t-shirt-32476332` |
-| 25 | `32476431` | Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop | 240 GSM Structured Cotton | ₹749 | `/product/unisex-oversized-standard-t-shirt-32476431` |
-| 26 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM Structured Cotton | ₹699 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
+| 22 | `32476280` | Unisex Oversized Jersey — Cyber Sublimation Jersey | 240 GSM Aeroknit Mesh | ₹799 | `/product/unisex-oversized-jersey-32476280` |
+| 23 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM Structured Cotton | ₹999 | `/product/unisex-oversized-shirt-32476629` |
+| 24 | `32476332` | Unisex Oversized Classic T-Shirt — Tokyo Street Graphic | 240 GSM Structured Cotton | ₹899 | `/product/unisex-oversized-classic-t-shirt-32476332` |
+| 25 | `32476431` | Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop | 240 GSM Structured Cotton | ₹899 | `/product/unisex-oversized-standard-t-shirt-32476431` |
+| 26 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM Structured Cotton | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
 
 ## Shipping, Payments & Provenance Standards
-- **Shipping**: Domestic Indian air express delivery included across all active drops (`2–4` days metro, `4–6` days pan-India).
+- **Shipping**: Pan-India tracked air express included (`2–3` business days custom print craft + `3–5` business days transit; `5–8` business days total).
 - **Prepaid vs COD**: Prepaid checkout via Razorpay (UPI, cards, wallets) and ₹100 COD Advance Booking verified via 6-digit email OTP (`₹0` COD handling fee).
 - **Returns & Exchange**: 7-day defect shield & easy size exchange request via `/returns`.
 - **Order Receipt & Provenance**: Official All-Inclusive Order Receipt and Serialized Digital Ownership Pass accessible at `/success` & `/track`.

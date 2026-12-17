@@ -7,7 +7,6 @@ import { useWishlist } from '@/lib/store/wishlist';
 import { resolveProductImage } from '@/lib/data/fallback-images';
 import { cleanBrandTitle, formatSizeRange, getGarmentSpecBadge } from '@/lib/data/products';
 import { getColorHex } from '@/lib/data/colors';
-import PrebuiltMockupRenderer from '@/components/PrebuiltMockupRenderer';
 import { useGeo } from '@/context/GeoContext';
 
 interface ProductCardProps {
@@ -123,19 +122,7 @@ export default function ProductCard({
     <article className="group relative flex flex-col h-full rounded-2xl bg-white border border-black/[0.08] hover:border-neutral-900/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#FF4D24] shadow-xs card-luxury-hover overflow-hidden transition-colors">
       {/* Garment Image Region (Consistent 4:5 Aspect Ratio) */}
       <div className="relative aspect-[4/5] bg-[#F7F4EF] overflow-hidden">
-        {(isPrebuilt || id.startsWith('re-prebuilt-')) ? (
-          <PrebuiltMockupRenderer
-            id={id}
-            title={cleanTitle}
-            collection={chapter}
-            subCategory={tag}
-            qikinkSkuPrefix={id}
-            accentHex={lockedAccentHex}
-            svgMotif={lockedSvgMotif}
-            placement={lockedGraphicPlacement}
-            className="w-full h-full"
-          />
-        ) : showImage ? (
+        {showImage ? (
           <>
             <Image
               src={resolvedSrc as string}

@@ -114,6 +114,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/quiz',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/cart',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
         source: '/privacy-policy',
         destination: '/privacy',
         permanent: true,

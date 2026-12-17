@@ -9,7 +9,6 @@ export default function robots(): MetadataRoute.Robots {
     '/product/',
     '/journal',
     '/blog/',
-    '/quiz',
     '/about',
     '/contact',
     '/returns',

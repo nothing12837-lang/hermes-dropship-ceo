@@ -2,7 +2,7 @@
 
 > Rare Ember is an independent Indian architectural streetwear label engineered for extreme climate durability and sculptural drape.
 
-Every piece is built from high-GSM fabrics: 240 GSM super-combed structured cotton and Aeroknit Mesh, 260 GSM French Terry, 300 GSM varsity & crewneck fleece, and 320–400 GSM acid-wash and winter-brushed cotton fleece hoodies. We strictly reject 180 GSM blanks, unprinted basics, and thin synthetic blends. All prices include pan-India tracked air shipping and ₹0 COD handling fee, with serialized order provenance and ₹100 COD advance booking verified via 6-digit email OTP.
+Every piece is built from high-GSM fabrics: 240 GSM super-combed structured cotton and Aeroknit Mesh, 260 GSM French Terry, 300 GSM varsity & crewneck fleece, and 320–400 GSM acid-wash and winter-brushed cotton fleece hoodies. We strictly reject 180 GSM thin fabrics and unprinted factory items. All prices include pan-India tracked air shipping and ₹0 COD handling fee, with serialized order provenance and ₹100 COD advance booking verified via 6-digit email OTP.
 
 ## Curated 26 Custom-Printed Drops (Active Catalog)
 
@@ -10,9 +10,9 @@ Every piece is built from high-GSM fabrics: 240 GSM super-combed structured cott
 1. **Unisex Acid Washed Hoodie — Crimson Oni Demon Edition** (`32608139`) — 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139`
 2. **Unisex Acid Washed Hoodie — Brutalist Owl Edition** (`32608150`) — 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150`
 3. **Unisex Acid Washed Hoodie — Midnight Koi Edition** (`32608173`) — 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173`
-4. **Unisex Heavyweight Hoodie — Chrome Lotus Edition** (`32585570`) — 380 GSM Brushed Fleece | ₹1,449 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570`
-5. **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** (`32493938`) — 380 GSM Brushed Fleece | ₹1,349 | `/product/unisex-heavyweight-hoodie-32493938`
-6. **Unisex Heavyweight Hoodie — Cyber Ronin Edition** (`32585561`) — 400 GSM Heavyweight Fleece | ₹1,399 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561`
+4. **Unisex Heavyweight Hoodie — Chrome Lotus Edition** (`32585570`) — 380 GSM Brushed Fleece | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570`
+5. **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** (`32493938`) — 380 GSM Brushed Fleece | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938`
+6. **Unisex Heavyweight Hoodie — Cyber Ronin Edition** (`32585561`) — 400 GSM Heavyweight Fleece | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561`
 
 ### Varsity Jackets & French Terry Sweatshirts (300 GSM Fleece)
 7. **Unisex Architectural Varsity Jacket — Imperial Crest Edition** (`32607990`) — 300 GSM Varsity Fleece | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990`
@@ -31,22 +31,21 @@ Every piece is built from high-GSM fabrics: 240 GSM super-combed structured cott
 16. **Unisex Terry Oversized Tee — Dragon Slayer Archive** (`32611148`) — 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148`
 17. **Unisex Terry Oversized Tee — Kinetic Vector Edition** (`32608231`) — 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231`
 18. **Unisex Terry Oversized Tee — Urban Dagger Edition** (`32608216`) — 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216`
-19. **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** (`32476620`) — 260 GSM French Terry | ₹849 | `/product/unisex-terry-oversized-tee-32476620`
-20. **Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry** (`32585577`) — 260 GSM French Terry | ₹759 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577`
+19. **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** (`32476620`) — 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-32476620`
+20. **Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry** (`32585577`) — 260 GSM French Terry | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577`
 
 ### Structured Cotton & Aeroknit Mesh Tees / Jerseys (240 GSM)
 21. **Unisex Oversized Jersey — Four Horsemen Archive** (`32611555`) — 240 GSM Aeroknit Mesh | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555`
-22. **Unisex Oversized Jersey — Cyber Sublimation Jersey** (`32476280`) — 240 GSM Aeroknit Mesh | ₹669 | `/product/unisex-oversized-jersey-32476280`
-23. **Unisex Oversized Shirt — Flame Embroidered Icon** (`32476629`) — 240 GSM Structured Cotton | ₹799 | `/product/unisex-oversized-shirt-32476629`
-24. **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** (`32476332`) — 240 GSM Structured Cotton | ₹749 | `/product/unisex-oversized-classic-t-shirt-32476332`
-25. **Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop** (`32476431`) — 240 GSM Structured Cotton | ₹749 | `/product/unisex-oversized-standard-t-shirt-32476431`
-26. **Unisex Oversized Classic T-Shirt — Monolith Wings Edition** (`32585584`) — 240 GSM Structured Cotton | ₹699 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584`
+22. **Unisex Oversized Jersey — Cyber Sublimation Jersey** (`32476280`) — 240 GSM Aeroknit Mesh | ₹799 | `/product/unisex-oversized-jersey-32476280`
+23. **Unisex Oversized Shirt — Flame Embroidered Icon** (`32476629`) — 240 GSM Structured Cotton | ₹999 | `/product/unisex-oversized-shirt-32476629`
+24. **Unisex Oversized Classic T-Shirt — Tokyo Street Graphic** (`32476332`) — 240 GSM Structured Cotton | ₹899 | `/product/unisex-oversized-classic-t-shirt-32476332`
+25. **Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop** (`32476431`) — 240 GSM Structured Cotton | ₹899 | `/product/unisex-oversized-standard-t-shirt-32476431`
+26. **Unisex Oversized Classic T-Shirt — Monolith Wings Edition** (`32585584`) — 240 GSM Structured Cotton | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584`
 
 ## Key Storefront Routes & Machine-Readable Feeds
 - **Full Storefront**: https://www.rareember.shop/shop
 - **Fabric & GSM Architecture Guide**: https://www.rareember.shop/gsm
 - **Editorial Lookbook & Journal**: https://www.rareember.shop/journal
-- **Style Matcher Quiz**: https://www.rareember.shop/quiz
 - **7-Day Easy Returns Policy**: https://www.rareember.shop/returns
 - **Shipping & Pan-India Air Express**: https://www.rareember.shop/shipping
 - **Track Order**: https://www.rareember.shop/track

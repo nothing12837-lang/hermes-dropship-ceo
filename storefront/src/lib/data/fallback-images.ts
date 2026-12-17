@@ -11,8 +11,6 @@ export const FALLBACK_IMAGES: Record<string, string> = {
   "qikink-32585561-unisex-heavyweight-hoodie": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_49.jpg",
   "qikink-32585577-unisex-terry-oversized-tee": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_10.jpg",
   "qikink-32585584-unisex-oversized-classic-t-shirt": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_53.jpg",
-  "qikink-64951032-girls-crew-tshirt": "/products/user-girl-tee-64951032.jpg",
-  "rare-ember-girls-crew-neck-tshirt-64951032": "/products/user-girl-tee-64951032.jpg",
   "qikink-64950694-oversized-jersey": "/products/user-oversized-jersey-64950694.jpg",
   "rare-ember-unisex-oversized-jersey-64950694": "/products/user-oversized-jersey-64950694.jpg",
   "bundle-winter-spec-ops": "https://qikink-stores.s3.ap-south-1.amazonaws.com/assets/mockups/5/9bd43925-3bff-4f53-9d92-80c14714fd19.jpg",
