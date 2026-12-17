@@ -364,7 +364,7 @@ export default function CartDrawer() {
                                 </span>
                               )}
                               {d.customText && (
-                                <span className="px-1.5 py-0.5 rounded bg-[#ff4d24]/10 text-[#ff4d24] border border-[#ff4d24]/20 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-[#0D0D0F]/5 text-[#0D0D0F] border border-[#0D0D0F]/15 font-bold">
                                   Custom: &quot;{d.customText}&quot; {d.customPlacement ? `(${d.customPlacement})` : ''}
                                 </span>
                               )}
@@ -374,7 +374,7 @@ export default function CartDrawer() {
                                 </span>
                               )}
                               {(d as any).customBackText && (
-                                <span className="px-1.5 py-0.5 rounded bg-[#ff4d24]/10 text-[#ff4d24] border border-[#ff4d24]/20 font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-[#0D0D0F]/5 text-[#0D0D0F] border border-[#0D0D0F]/15 font-bold">
                                   Back Text: &quot;{(d as any).customBackText}&quot; (Oversized Back)
                                 </span>
                               )}
@@ -525,8 +525,8 @@ export default function CartDrawer() {
                     <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-black/[0.08] space-y-2">
                       <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-neutral-800">
                         <span className="flex items-center gap-1.5">
-                          <span className="text-[#FF4D24]">🔥</span>
-                          <span>Reward Milestones</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15] border border-[#0D0D0F]/40 shrink-0" />
+                          <span>Privilege Tiers</span>
                         </span>
                         <span className="text-[10px] font-mono text-emerald-700 font-bold">
                           {subtotal >= 2000 ? 'VIP TIER (₹149 OFF)' : subtotal >= 1000 ? 'TIER 1 (₹69 OFF)' : 'STARTER'}
@@ -535,7 +535,7 @@ export default function CartDrawer() {
 
                       <div className="w-full bg-neutral-200 h-2 rounded-full overflow-hidden">
                         <div
-                          className="bg-[#FF4D24] h-full transition-all duration-300 rounded-full"
+                          className="bg-[#0D0D0F] h-full transition-all duration-300 rounded-full"
                           style={{ width: `${Math.min(100, Math.round((subtotal / 2000) * 100))}%` }}
                         />
                       </div>
@@ -592,7 +592,7 @@ export default function CartDrawer() {
               >
                 <div className="flex justify-between font-black text-lg text-[#12100E] mb-2">
                   <span>Total</span>
-                  <span className="text-[#FF4D24] font-black">{formatCartPrice(netCartTotal)}</span>
+                  <span className="text-[#0D0D0F] font-black">{formatCartPrice(netCartTotal)}</span>
                 </div>
 
                 <div className="text-[11px] text-emerald-800 font-bold bg-emerald-50/90 px-2.5 py-1.5 rounded-xl border border-emerald-200/80 mb-3 text-center">

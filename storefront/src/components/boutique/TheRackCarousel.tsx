@@ -150,7 +150,7 @@ export default function TheRackCarousel({
       id="the-rack"
       aria-roledescription="carousel"
       aria-label="THE RACK Clothing Carousel"
-      className="scroll-mt-24 rounded-2xl sm:rounded-3xl bg-[#111111] text-[#F5F5F5] border border-white/10 overflow-hidden py-6 sm:py-8 shadow-2xl"
+      className="dark-studio-surface scroll-mt-24 rounded-2xl sm:rounded-3xl bg-[#111111] text-[#F5F5F5] border border-white/10 overflow-hidden py-6 sm:py-8 shadow-2xl"
     >
       {/* Rack Header Controls */}
       <div className="px-4 sm:px-6 lg:px-8 space-y-4">
@@ -218,7 +218,12 @@ export default function TheRackCarousel({
       </div>
 
       {/* Physical Clothing Rack Horizontal Snap Stage */}
-      <div className="relative mt-5">
+      <div className="relative mt-6 pt-3">
+        {/* Sleek Brushed-Chrome Clothing Rail */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-neutral-400/50 to-transparent"
+        />
         {/* Desktop Previous / Next Stepper Buttons */}
         {filtered.length > 1 && (
           <div className="hidden sm:flex pointer-events-none absolute inset-y-0 inset-x-3 z-20 items-center justify-between">
@@ -291,20 +296,29 @@ export default function TheRackCarousel({
                     />
                   )}
 
+                  {/* Top-center subtle hanger hook notch */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-2.5 left-1/2 -translate-x-1/2 w-5 h-1.5 rounded-full z-10 ${
+                      isActive ? 'bg-[#FACC15]' : 'bg-white/25'
+                    }`}
+                  />
+
                   {/* Top-left concise GSM badge */}
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 text-[10px] font-mono font-bold uppercase tracking-wider text-[#F5F5F5] border border-white/15">
                     {specBadge}
                   </span>
 
-                  {/* Active card: sharp yellow price badge anchored at bottom-right; inactive card: click to focus */}
+                  {/* Active card: sharp studio hang-tag yellow price badge anchored at bottom-right; inactive card: click to focus */}
                   {isActive ? (
                     <Link
                       href={href}
                       aria-label={`View ${title} for ${formatPrice(itemPrice)}`}
                       className="absolute inset-0 z-10 no-underline"
                     >
-                      <span className="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-lg bg-[#FACC15] text-[#0A0A0A] font-black text-sm tracking-tight shadow-lg">
-                        {formatPrice(itemPrice)}
+                      <span className="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-lg bg-[#FACC15] text-[#0A0A0A] font-mono font-black text-sm tracking-tight shadow-lg inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A]/45" aria-hidden="true" />
+                        <span>{formatPrice(itemPrice)}</span>
                       </span>
                     </Link>
                   ) : (

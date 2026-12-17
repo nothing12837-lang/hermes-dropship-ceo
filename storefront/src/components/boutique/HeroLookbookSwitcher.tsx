@@ -59,8 +59,8 @@ export default function HeroLookbookSwitcher({
       aria-label="Streetwear Lookbook Hero"
       className="w-full"
     >
-      {/* Full-Bleed Boutique Hero Frame */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0F0F10] border border-[var(--re-border)] shadow-2xl">
+      {/* Full-Bleed Dark Studio Boutique Hero Frame (Always-Dark Contrast Stage) */}
+      <div className="dark-studio-surface relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B0B0D] text-[#F5F5F5] border border-white/10 shadow-2xl">
         {/* Faint Oversized RARE EMBER Background Watermark */}
         <div
           aria-hidden="true"

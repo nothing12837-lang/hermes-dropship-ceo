@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/store/cart";
 import { WishlistProvider } from "@/lib/store/wishlist";
@@ -15,6 +15,14 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-serif",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rareember.shop';
@@ -117,12 +125,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" data-theme="dark" className={inter.variable} suppressHydrationWarning>
+    <html lang="en-IN" data-theme="light" className={`${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="color-scheme" content="dark light" />
+        <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('rareember-theme');var m=(t==='light'||t==='dark')?t:'dark';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;var el=document.querySelector('meta[name="color-scheme"]');if(el)el.setAttribute('content',m);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('rareember-theme');var m=(t==='light'||t==='dark')?t:'light';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;var el=document.querySelector('meta[name="color-scheme"]');if(el)el.setAttribute('content',m);}catch(e){}})();`,
           }}
         />
         <link rel="icon" href="/favicon.ico" sizes="any" />

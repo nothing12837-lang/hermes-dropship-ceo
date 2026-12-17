@@ -1,10 +1,27 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
+  color-scheme: light;
+  --re-bg: #FAF8F5;
+  --re-surface: #FFFFFF;
+  --re-elevated: #F3F0EA;
+  --re-studio-well: #F4F1EA;
+  --re-text: #0D0D0F;
+  --re-muted: #52525B;
+  --re-border: rgba(13, 13, 15, 0.10);
+  --re-accent: #FACC15;
+  --re-accent-ink: #0A0A0A;
+  --re-nav-bg: rgba(250, 248, 245, 0.94);
+  --re-nav-border: rgba(13, 13, 15, 0.08);
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
   --re-bg: #0A0A0A;
   --re-surface: #111111;
   --re-elevated: #18181B;
+  --re-studio-well: #161619;
   --re-text: #F5F5F5;
   --re-muted: #A1A1AA;
   --re-border: rgba(255, 255, 255, 0.12);
@@ -12,20 +29,6 @@
   --re-accent-ink: #0A0A0A;
   --re-nav-bg: rgba(10, 10, 10, 0.94);
   --re-nav-border: rgba(255, 255, 255, 0.10);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --re-bg: #FAF8F5;
-  --re-surface: #FFFFFF;
-  --re-elevated: #F3F0EA;
-  --re-text: #0A0A0A;
-  --re-muted: #52525B;
-  --re-border: rgba(10, 10, 10, 0.10);
-  --re-accent: #FACC15;
-  --re-accent-ink: #0A0A0A;
-  --re-nav-bg: rgba(250, 248, 245, 0.94);
-  --re-nav-border: rgba(10, 10, 10, 0.08);
 }
 
 @theme {
@@ -158,6 +161,35 @@
     font-family: var(--font-inter), system-ui, sans-serif;
     font-weight: 900;
     letter-spacing: -0.04em;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Component-specific always-dark studio showcase block inside Contrast Gallery mode */
+  .dark-studio-surface {
+    color-scheme: only dark;
+    background-color: #0E0E10;
+    color: #F5F5F5;
+  }
+
+  /* Native accessible animated accordion disclosure (<details>) */
+  details.re-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  details.re-disclosure:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details.re-disclosure::details-content {
+      transition: block-size 0.25s ease-in-out, content-visibility 0.25s allow-discrete;
+    }
+  }
     line-height: 1;
   }
 
@@ -339,20 +371,21 @@
     pointer-events: none;
   }
 
-  /* ── Tactile Streetwear Buttons with Interactive Animations ── */
+  /* ── Luxury Architectural Streetwear Buttons ── */
   .btn-ember {
-    background: linear-gradient(135deg, #FF7A18 0%, #FF4D24 55%, #E8244B 100%);
+    background: linear-gradient(135deg, #18181B 0%, #0A0A0A 100%);
     color: #FFFFFF;
     font-weight: 800;
-    transition: transform 180ms ease, box-shadow 200ms ease, filter 200ms ease;
-    box-shadow: 0 4px 14px rgba(255, 77, 36, 0.3);
+    transition: transform 180ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    box-shadow: 0 6px 20px rgba(10, 10, 10, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.35);
   }
 
   .btn-ember:hover {
-    background: linear-gradient(135deg, #FF9A3D 0%, #FF4D24 50%, #E8244B 100%);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 8px 24px rgba(255, 77, 36, 0.45);
-    filter: brightness(1.05);
+    background: linear-gradient(135deg, #27272A 0%, #111111 100%);
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 28px rgba(10, 10, 10, 0.32);
+    border-color: #FACC15;
   }
 
   .btn-ember:active {
@@ -629,7 +662,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ember);
+  outline: 2px solid var(--re-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }

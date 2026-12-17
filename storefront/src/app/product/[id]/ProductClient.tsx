@@ -1669,8 +1669,8 @@ export function ProductClient({ product }: Props) {
                         inset: 0,
                         border: '1.5px dashed rgba(255, 77, 36, 0.8)',
                         borderRadius: '0.75rem',
-                        background: 'rgba(255, 77, 36, 0.05)',
-                        boxShadow: '0 0 16px rgba(255, 77, 36, 0.2)',
+                        background: 'rgba(13, 13, 15, 0.04)',
+                        boxShadow: '0 0 16px rgba(13, 13, 15, 0.14)',
                       }}
                     >
                       <span
@@ -1679,8 +1679,8 @@ export function ProductClient({ product }: Props) {
                           top: '-0.75rem',
                           left: '50%',
                           transform: 'translateX(-50%)',
-                          background: '#FF4D24',
-                          color: '#ffffff',
+                          background: '#0D0D0F',
+                          color: '#FACC15',
                           fontSize: '9px',
                           fontWeight: 900,
                           padding: '2px 8px',
@@ -2085,7 +2085,7 @@ export function ProductClient({ product }: Props) {
                         }}
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                           isCurrent
-                            ? 'border-[#FF4D24] bg-[#FF4D24]/15 ring-2 ring-[#FF4D24]/60 text-white shadow-md'
+                            ? 'border-[#FACC15] bg-[#0D0D0F] ring-2 ring-[#FACC15]/50 text-white shadow-md'
                             : 'border-white/10 bg-white/5 hover:bg-white/10 text-neutral-300'
                         }`}
                       >
@@ -2094,12 +2094,12 @@ export function ProductClient({ product }: Props) {
                             <span>{item.emoji}</span>
                             <span className="truncate">{idx + 1}. {item.name}</span>
                           </div>
-                          <span className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase ${isCurrent ? 'bg-[#FF4D24] text-white' : 'bg-white/10 text-neutral-400'}`}>
+                          <span className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase ${isCurrent ? 'bg-[#FACC15] text-[#0A0A0A]' : 'bg-white/10 text-neutral-400'}`}>
                             {isCurrent ? '● ACTIVE' : 'EDIT'}
                           </span>
                         </div>
                         <div className="text-[11px] font-bold mt-1.5 text-neutral-300 flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[#FF9A3D] font-extrabold">{itemSpecLabel}</span>
+                          <span className="text-[#FACC15] font-extrabold">{itemSpecLabel}</span>
                           <span className="text-neutral-500">•</span>
                           <span className="truncate max-w-[150px] text-neutral-300">{itemGraphicTitle}</span>
                         </div>
@@ -2115,7 +2115,6 @@ export function ProductClient({ product }: Props) {
               <div className="mt-2.5 p-2.5 sm:p-3 rounded-xl bg-white border border-black/10 shadow-xs">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-black uppercase tracking-wider text-neutral-600 flex items-center gap-1.5">
-                    <span>🎨</span>
                     <span>{availableColors.length > 1 ? `Step ${colorStepNum}: Select Color` : 'Colorway'}</span>
                   </span>
                   <span className="text-[11px] font-black text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded-full border border-black/10 flex items-center gap-1.5 shadow-xs">
@@ -2142,10 +2141,10 @@ export function ProductClient({ product }: Props) {
                             role="radio"
                             aria-checked={isSelected}
                             onClick={() => handleSelectColor(colorName)}
-                            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
+                            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D0D0F] ${
                               isSelected
-                                ? 'border-[#FF4D24] bg-[#FF4D24]/10 text-[#FF4D24] ring-2 ring-[#FF4D24]/30 shadow-xs font-black'
-                                : 'border-black/10 bg-neutral-50 text-neutral-700 hover:border-black/20 hover:bg-neutral-100'
+                                ? 'border-[#0D0D0F] bg-[#0D0D0F] text-white ring-2 ring-[#FACC15]/50 shadow-xs font-black'
+                                : 'border-black/10 bg-neutral-50 text-neutral-700 hover:border-black/25 hover:bg-neutral-100'
                             }`}
                           >
                             {comboImg && (
@@ -2172,9 +2171,9 @@ export function ProductClient({ product }: Props) {
                           onClick={() => handleSelectColor(colorName)}
                           title={colorName}
                           aria-label={`Select ${colorName}`}
-                          className={`group relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer p-0 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
+                          className={`group relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer p-0 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D0D0F] ${
                             isSelected
-                              ? 'ring-2 ring-[#FF4D24] ring-offset-2 scale-105 shadow-sm'
+                              ? 'ring-2 ring-[#0D0D0F] ring-offset-2 scale-105 shadow-sm'
                               : 'ring-1 ring-black/20 hover:scale-105 hover:ring-black/40'
                           }`}
                         >
@@ -2228,7 +2227,7 @@ export function ProductClient({ product }: Props) {
                                 onClick={() => setShowGsmGuide(true)}
                                 className="text-[11px] font-bold text-neutral-600 hover:text-black hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                               >
-                                <span>🧵 GSM Guide ↗</span>
+                                <span>GSM Guide ↗</span>
                               </button>
                               <span className="text-neutral-300">•</span>
                             </>
@@ -2236,7 +2235,7 @@ export function ProductClient({ product }: Props) {
                           <button
                             type="button"
                             onClick={() => setShowSizeGuide(true)}
-                            className="text-[11px] font-bold text-[#FF4D24] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                            className="text-[11px] font-bold text-[#0D0D0F] underline underline-offset-2 hover:opacity-70 flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                           >
                             <span>Size Guide ↗</span>
                           </button>
@@ -2249,14 +2248,11 @@ export function ProductClient({ product }: Props) {
                           <button
                             type="button"
                             onClick={() => setShowSizeCalc((prev) => !prev)}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/20 text-amber-950 text-[11px] font-bold flex items-center justify-between transition-colors cursor-pointer"
+                            className="w-full px-3 py-2 rounded-lg bg-[#F4F1EA] hover:bg-[#ECE7DD] border border-black/10 text-[#0D0D0F] text-[11px] font-bold flex items-center justify-between transition-colors cursor-pointer"
                           >
-                            <span className="flex items-center gap-1.5">
-                              <span>📏</span>
-                              <span>Confused About Size? Tap Height &amp; Weight</span>
-                            </span>
-                            <span className="text-[10px] font-black text-[#E04F33]">
-                              {showSizeCalc ? 'Hide ▲' : 'Find Size in 5s ▼'}
+                            <span>Confused About Size? Tap Height &amp; Weight</span>
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-700">
+                              {showSizeCalc ? 'Hide ▲' : 'Find Size ▼'}
                             </span>
                           </button>
 
@@ -2344,9 +2340,9 @@ export function ProductClient({ product }: Props) {
                         return (
                           <>
                             {/* Anti-Return Size Helper */}
-                            <div className="mb-2 p-2 rounded-lg bg-amber-500/[0.08] border border-amber-500/25 text-[11px]">
+                            <div className="mb-2 p-2.5 rounded-lg bg-[#FAF8F5] border border-black/10 text-[11px]">
                               <div className="flex items-center justify-between font-bold text-neutral-800 flex-wrap gap-1">
-                                <span className="text-[#FF4D24] font-black uppercase tracking-wider text-[10px]">Exact Chest:</span>
+                                <span className="text-[#0D0D0F] font-black uppercase tracking-wider text-[10px]">Exact Chest:</span>
                                 <span className="font-mono text-neutral-900 font-bold text-[11px]">
                                   {currentSizeList
                                     .filter((sz) => currentSpecs[sz]?.chest)
@@ -2373,14 +2369,14 @@ export function ProductClient({ product }: Props) {
                                         setBundleItemSizes((prev) => ({ ...prev, [selectedComboItemIndex]: s }));
                                       }
                                     }}
-                                    className={`py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D24] ${
+                                    className={`py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D0D0F] ${
                                       isSelected
-                                        ? 'bg-neutral-900 text-white border-2 border-[#FF4D24] shadow-sm'
-                                        : 'bg-white text-neutral-800 border border-black/15 hover:border-black/30'
+                                        ? 'bg-[#0D0D0F] text-white border-2 border-[#0D0D0F] ring-2 ring-[#FACC15]/70 shadow-sm'
+                                        : 'bg-white text-neutral-800 border border-black/15 hover:border-black/40'
                                     }`}
                                   >
                                     <span className="text-xs font-black leading-none">{s}</span>
-                                    <span className={`text-[8px] font-bold mt-0.5 leading-none ${isSelected ? 'text-[#FF9A3D]' : 'text-neutral-500'}`}>
+                                    <span className={`text-[8px] font-bold mt-0.5 leading-none ${isSelected ? 'text-[#FACC15]' : 'text-neutral-500'}`}>
                                       {currentSpecs[s]?.chest || ''}
                                     </span>
                                   </button>
@@ -2628,9 +2624,9 @@ export function ProductClient({ product }: Props) {
                   </button>
                   <button
                     onClick={() => setShowNotifyInput((prev) => !prev)}
-                    style={{ ...wishBtn, width: 'auto', padding: '0 1.25rem', borderRadius: '9999px', border: '1.5px solid #FF4D24', color: '#FF4D24', fontWeight: 800, fontSize: '0.85rem' }}
+                    style={{ ...wishBtn, width: 'auto', padding: '0 1.25rem', borderRadius: '9999px', border: '1.5px solid #0D0D0F', color: '#0D0D0F', fontWeight: 800, fontSize: '0.85rem' }}
                   >
-                    🔔 Notify Me When Back in Stock
+                    Notify Me When Back in Stock
                   </button>
                 </div>
 
@@ -2647,13 +2643,13 @@ export function ProductClient({ product }: Props) {
                           value={notifyContact}
                           onChange={(e) => setNotifyContact(e.target.value)}
                           placeholder="Enter your email or WhatsApp number"
-                          className="flex-1 w-full px-3.5 py-2.5 rounded-lg border border-black/15 bg-white text-xs text-neutral-900 outline-none focus:border-[#FF4D24]"
+                          className="flex-1 w-full px-3.5 py-2.5 rounded-lg border border-black/15 bg-white text-xs text-neutral-900 outline-none focus:border-[#0D0D0F]"
                         />
                         <button
                           type="button"
                           onClick={handleNotifySubmit}
                           disabled={notifyStatus === 'sending' || !notifyContact.trim()}
-                          className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#FF4D24] text-white text-xs font-bold hover:bg-[#E04F33] cursor-pointer disabled:opacity-50 transition-all shrink-0"
+                          className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#0D0D0F] text-white text-xs font-bold hover:bg-black cursor-pointer disabled:opacity-50 transition-all shrink-0"
                         >
                           {notifyStatus === 'sending' ? 'Saving...' : 'Activate Alert'}
                         </button>
@@ -2678,8 +2674,9 @@ export function ProductClient({ product }: Props) {
                     fontWeight: 900,
                     letterSpacing: '0.02em',
                     borderRadius: '0.75rem',
-                    background: '#FF4D24',
-                    boxShadow: '0 6px 20px rgba(255, 77, 36, 0.3)',
+                    background: '#0D0D0F',
+                    color: '#FACC15',
+                    boxShadow: '0 10px 28px rgba(13, 13, 15, 0.24)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -2826,7 +2823,7 @@ export function ProductClient({ product }: Props) {
                   <button
                     type="button"
                     onClick={() => setShowGsmGuide(true)}
-                    className="text-[11px] font-bold text-[#FF4D24] hover:underline flex items-center gap-1 cursor-pointer bg-amber-500/10 hover:bg-amber-500/15 px-2.5 py-1 rounded-lg border border-amber-500/20"
+                    className="text-[11px] font-bold text-[#0D0D0F] hover:underline flex items-center gap-1 cursor-pointer bg-[#F4F1EA] hover:bg-[#ECE7DD] px-2.5 py-1 rounded-lg border border-black/10"
                   >
                     <span>Fabric &amp; GSM Guide ↗</span>
                   </button>
@@ -2841,23 +2838,23 @@ export function ProductClient({ product }: Props) {
             {/* Sleek Compact Trust & Guarantee Strip */}
             <div className="mt-4 p-3 rounded-2xl bg-white border border-black/[0.08] shadow-xs grid grid-cols-4 gap-2 text-center">
               <Link href="/returns" className="flex flex-col items-center justify-center p-1 no-underline text-inherit group">
-                <span className="text-base sm:text-lg">🔄</span>
-                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight group-hover:text-[#FF4D24]">7-Day Shield</span>
+                <span className="font-mono text-[10px] font-bold text-[#B45309] uppercase">01</span>
+                <span className="text-[11px] font-bold text-neutral-900 mt-0.5 leading-tight group-hover:underline">7-Day Shield</span>
                 <span className="text-[9px] text-neutral-500 hidden sm:block">Defect replacement</span>
               </Link>
               <div className="flex flex-col items-center justify-center p-1">
-                <span className="text-base sm:text-lg">⚡</span>
-                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight">Air Tracked</span>
+                <span className="font-mono text-[10px] font-bold text-[#B45309] uppercase">02</span>
+                <span className="text-[11px] font-bold text-neutral-900 mt-0.5 leading-tight">Air Tracked</span>
                 <span className="text-[9px] text-neutral-500 hidden sm:block">5–8 business days</span>
               </div>
               <div className="flex flex-col items-center justify-center p-1">
-                <span className="text-base sm:text-lg">💵</span>
-                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight">COD Available</span>
+                <span className="font-mono text-[10px] font-bold text-[#B45309] uppercase">03</span>
+                <span className="text-[11px] font-bold text-neutral-900 mt-0.5 leading-tight">COD Available</span>
                 <span className="text-[9px] text-neutral-500 hidden sm:block">₹100 advance UPI</span>
               </div>
               <div className="flex flex-col items-center justify-center p-1">
-                <span className="text-base sm:text-lg">🔒</span>
-                <span className="text-[11px] font-bold text-neutral-900 mt-1 leading-tight">100% Secure</span>
+                <span className="font-mono text-[10px] font-bold text-[#B45309] uppercase">04</span>
+                <span className="text-[11px] font-bold text-neutral-900 mt-0.5 leading-tight">100% Secure</span>
                 <span className="text-[9px] text-neutral-500 hidden sm:block">Bank encrypted</span>
               </div>
             </div>
@@ -2866,7 +2863,7 @@ export function ProductClient({ product }: Props) {
             {isApparel && (
               <div className="mt-4 p-4 rounded-2xl bg-white border border-black/[0.08] shadow-xs space-y-3 text-xs">
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E04F33] block">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#B45309] block">
                     {(getGarmentFabricSpecs(product).gsm || 240) >= 320
                       ? 'Heavyweight. Structured. Unapologetically Rare.'
                       : 'Architectural. Oversized. Unapologetically Rare.'}
@@ -2909,9 +2906,9 @@ export function ProductClient({ product }: Props) {
                   <div>
                     <dt className="font-bold text-neutral-900 inline">Policies: </dt>
                     <dd className="text-neutral-600 inline">
-                      <Link href="/shipping" className="text-[#E04F33] font-bold hover:underline">Shipping</Link>
+                      <Link href="/shipping" className="text-[#0D0D0F] font-bold underline underline-offset-2">Shipping</Link>
                       {' · '}
-                      <Link href="/returns" className="text-[#E04F33] font-bold hover:underline">7-Day Shield &amp; Cancel</Link>
+                      <Link href="/returns" className="text-[#0D0D0F] font-bold underline underline-offset-2">7-Day Shield &amp; Cancel</Link>
                     </dd>
                   </div>
                 </dl>
@@ -2978,7 +2975,7 @@ export function ProductClient({ product }: Props) {
                             <button
                               type="button"
                               onClick={() => setShowGsmGuide(true)}
-                              className="text-[11px] font-bold text-[#FF4D24] hover:underline cursor-pointer bg-transparent border-none p-0"
+                              className="text-[11px] font-bold text-[#0D0D0F] underline underline-offset-2 cursor-pointer bg-transparent border-none p-0"
                             >
                               Compare All GSM Weights ↗
                             </button>
@@ -3082,7 +3079,7 @@ export function ProductClient({ product }: Props) {
         {related.length > 0 && (
           <section style={{ marginTop: 'clamp(2rem, 5vw, 3.5rem)' }}>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
+              <span className="w-2 h-2 rounded-full bg-[#FACC15] border border-black/20" />
               <h2 style={{ fontWeight: 900, fontSize: '1.6rem', margin: 0 }}>
                 Recommended Drops • Complete Your Fit
               </h2>
@@ -3270,12 +3267,12 @@ export function ProductClient({ product }: Props) {
                           onClick={() => setSelectedSize(matchedTargetSize)}
                           style={{
                             borderTop: '1px solid rgba(0,0,0,0.06)',
-                            background: isRowSelected ? 'rgba(255, 77, 36, 0.08)' : 'transparent',
+                            background: isRowSelected ? 'rgba(250, 204, 21, 0.16)' : 'transparent',
                             cursor: 'pointer',
                             fontWeight: isRowSelected ? 800 : 500,
                           }}
                         >
-                          <td style={{ padding: '0.65rem 0.85rem', fontWeight: 900, color: isRowSelected ? '#FF4D24' : '#161311' }}>
+                          <td style={{ padding: '0.65rem 0.85rem', fontWeight: 900, color: '#0D0D0F' }}>
                             {row.size} {isRowSelected ? '✓' : ''}
                           </td>
                           <td style={{ padding: '0.65rem 0.85rem' }}>
@@ -3372,13 +3369,13 @@ export function ProductClient({ product }: Props) {
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={handleAddToCart}
-              className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161311] text-white font-bold text-xs uppercase tracking-wider active:scale-95 transition-all flex items-center justify-center cursor-pointer border-none whitespace-nowrap"
+              className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white text-[#0D0D0F] border border-black/20 font-bold text-xs uppercase tracking-wider active:scale-95 transition-all flex items-center justify-center cursor-pointer whitespace-nowrap"
             >
               <span>+ Bag</span>
             </button>
             <button
               onClick={handleOrderNow}
-              className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FF4D24] text-white font-bold text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer border-none whitespace-nowrap"
+              className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#0D0D0F] text-[#FACC15] font-black text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center cursor-pointer border-none whitespace-nowrap"
             >
               <span>ORDER NOW</span>
             </button>
@@ -3428,15 +3425,15 @@ const addBtn: React.CSSProperties = {
   flex: 1.3,
   minWidth: '190px',
   padding: '1.05rem 1.6rem',
-  background: 'linear-gradient(135deg, #FF4D24 0%, #E63900 100%)',
-  color: 'white',
-  border: 'none',
+  background: 'linear-gradient(135deg, #18181B 0%, #0D0D0F 100%)',
+  color: '#FACC15',
+  border: '1px solid rgba(250, 204, 21, 0.35)',
   borderRadius: '9999px',
   fontWeight: 900,
   fontSize: '0.98rem',
   letterSpacing: '-0.01em',
   cursor: 'pointer',
-  boxShadow: '0 10px 24px rgba(255, 77, 36, 0.32)',
+  boxShadow: '0 10px 24px rgba(13, 13, 15, 0.24)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',

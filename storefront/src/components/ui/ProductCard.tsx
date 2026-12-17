@@ -129,10 +129,10 @@ export default function ProductCard({
     <article
       onMouseEnter={() => canHover && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative flex flex-col h-full rounded-2xl bg-white border border-black/[0.08] hover:border-neutral-900/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#FF4D24] shadow-xs card-luxury-hover overflow-hidden transition-colors"
+      className="group relative flex flex-col h-full rounded-2xl bg-[var(--re-surface)] text-[var(--re-text)] border border-[var(--re-border)] hover:border-[#FACC15]/70 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#0D0D0F] dark:has-[a:focus-visible]:outline-[#FACC15] shadow-xs card-luxury-hover overflow-hidden transition-colors"
     >
       {/* Garment Image Region (Consistent 4:5 Aspect Ratio) */}
-      <div className="relative aspect-[4/5] bg-[#F7F4EF] overflow-hidden">
+      <div className="relative aspect-[4/5] bg-[var(--re-studio-well)] overflow-hidden">
         {showImage ? (
           <>
             <Image
@@ -179,8 +179,8 @@ export default function ProductCard({
             type="button"
             onClick={handleWishlist}
             aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="relative z-10 pointer-events-auto shrink-0 w-8 h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/95 shadow-xs hover:border-[#E04F33] active:scale-95 transition-all after:content-[''] after:absolute after:-inset-1.5"
-            style={{ color: wished ? '#E04F33' : '#0D0D0F' }}
+            className="relative z-10 pointer-events-auto shrink-0 w-8 h-8 rounded-full border border-black/10 cursor-pointer flex items-center justify-center bg-white/95 shadow-xs hover:border-[#0D0D0F] active:scale-95 transition-all after:content-[''] after:absolute after:-inset-1.5"
+            style={{ color: wished ? '#B91C1C' : '#0D0D0F' }}
           >
             <span className="text-sm font-bold leading-none" aria-hidden="true">{wished ? '♥' : '♡'}</span>
           </button>
@@ -202,17 +202,17 @@ export default function ProductCard({
 
       {/* Minimal Luxury Details: Stretched Title Link, Clean Price & Swatch Dots */}
       <div className="p-2.5 sm:p-4 flex flex-col flex-1 gap-1.5 sm:gap-2.5">
-        <h3 className="text-[13px] sm:text-sm font-semibold text-[#0D0D0F] line-clamp-2 min-h-[2.25rem] leading-snug tracking-tight">
+        <h3 className="text-[13px] sm:text-sm font-semibold text-[var(--re-text)] line-clamp-2 min-h-[2.25rem] leading-snug tracking-tight">
           <Link
             href={productHref}
-            className="no-underline text-inherit group-hover:text-[#E04F33] transition-colors focus-visible:outline-none after:content-[''] after:absolute after:inset-0"
+            className="no-underline text-inherit group-hover:opacity-75 transition-opacity focus-visible:outline-none after:content-[''] after:absolute after:inset-0"
           >
             {cleanTitle}
           </Link>
         </h3>
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-0.5">
-          <span className="text-sm sm:text-base font-black text-[#0D0D0F] tracking-tight">
+          <span className="text-sm sm:text-base font-black text-[var(--re-text)] tracking-tight">
             {displayPrice}
           </span>
 

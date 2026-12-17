@@ -194,17 +194,17 @@ function ShopInner() {
   const active = TABS.find((c) => c.id === cat) ?? { id: cat, label: cat === 'accessories' || cat === 'womens' || cat === 'blanks' ? 'Archived Category' : 'All Drops' };
 
   return (
-    <main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-24 md:pb-20">
+    <main className="page-top min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20 transition-colors duration-200">
       {/* Editorial Catalog Header */}
-      <section className="bg-[#F3F0EA] border-b border-black/[0.08] py-5 sm:py-10">
+      <section className="bg-[var(--re-elevated)] border-b border-[var(--re-border)] py-5 sm:py-10">
         <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 text-center">
-          <span className="text-xs sm:text-sm font-mono font-bold text-[#E04F33] uppercase tracking-wider block mb-1.5">
+          <span className="text-xs sm:text-sm font-mono font-bold text-[#B45309] dark:text-[#FACC15] uppercase tracking-wider block mb-1.5">
             Independent Streetwear Catalog
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0D0D0F] tracking-tight text-balance">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[var(--re-text)] tracking-tight text-balance">
             Shop Rare Ember Drops
           </h1>
-          <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-1.5 sm:mt-2 font-medium text-pretty">
+          <p className="text-[var(--re-muted)] text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto mt-1.5 sm:mt-2 font-medium text-pretty">
             Built for your own lane. 240–260 GSM structured cotton, embroidered shirts, acid-wash knits, and 320–400 GSM outerwear with express Pan-India shipping included.
           </p>
 
@@ -279,9 +279,9 @@ function ShopInner() {
                 key={sz}
                 type="button"
                 onClick={() => setSizeFilter(sz)}
-                className={`min-h-[38px] px-3 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-all shrink-0 ${
+                  className={`min-h-[38px] px-3 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-all shrink-0 ${
                   sizeFilter === sz
-                    ? 'bg-[#FF4D24] text-white shadow-xs'
+                    ? 'bg-[#0D0D0F] text-white border border-[#0D0D0F] dark:bg-[#FACC15] dark:text-[#0A0A0A] dark:border-[#FACC15] shadow-xs'
                     : 'bg-white text-neutral-700 border border-black/10 hover:border-black/30'
                 }`}
               >
@@ -294,12 +294,12 @@ function ShopInner() {
 
       {/* Catalog Grid */}
       <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 md:px-8 lg:px-12 pt-5 sm:pt-8 overflow-x-hidden">
-        <div className="flex items-center justify-between pb-3 mb-4 sm:mb-5 border-b border-zinc-200/80">
+        <div className="flex items-center justify-between pb-3 mb-4 sm:mb-5 border-b border-[var(--re-border)]">
           <div>
-            <div className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#E04F33] font-bold mb-0.5">
+            <div className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#B45309] dark:text-[#FACC15] font-bold mb-0.5">
               Store Catalog
             </div>
-            <h2 className="text-xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--re-text)] tracking-tight">
               {active.label}
             </h2>
           </div>
@@ -390,7 +390,7 @@ export default function ShopPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(shopFaqSchema) }}
       />
-      <Suspense fallback={<main className="page-top min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-24 md:pb-20" />}>
+      <Suspense fallback={<main className="page-top min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20" />}>
         <ShopInner />
       </Suspense>
     </>

@@ -144,10 +144,12 @@ export default function Navbar() {
                     aria-current={isActive ? 'page' : undefined}
                     className={`no-underline whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
                       isActive
-                        ? 'text-[#FACC15] border-[#FACC15]'
+                        ? isDark
+                          ? 'text-[#FACC15] border-[#FACC15]'
+                          : 'text-[#0D0D0F] border-[#0D0D0F]'
                         : isDark
                           ? 'text-[#F5F5F5]/80 border-transparent hover:text-[#FACC15]'
-                          : 'text-[#0A0A0A]/80 border-transparent hover:text-[#0A0A0A]'
+                          : 'text-[#0D0D0F]/70 border-transparent hover:text-[#0D0D0F]'
                     }`}
                   >
                     {l.label}
@@ -240,7 +242,7 @@ export default function Navbar() {
               }`}
             >
               <div className="max-w-xl mx-auto">
-                <SmartSearch />
+                <SmartSearch autoFocus onNavigate={() => setSearchOpen(false)} />
               </div>
             </motion.div>
           )}

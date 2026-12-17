@@ -722,19 +722,33 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(returnsSrc).toContain('within <b>2 hours of placement</b>');
     expect(navbarSrc).not.toContain('FOR ₹50 OFF (₹669+)');
 
-    // Boutique Dark-First Architecture + Hero Lookbook + The Rack + Editorial Collections + Mobile Bottom Nav
+    // Contrast Gallery Default + Dark-Studio Hero Lookbook + Minimal Grids + Silhouettes + Chrome Rack + Collections + Mobile Nav
     expect(SHOP_CATEGORIES.map((c) => c.id)).toEqual(['tees', 'premium', 'hoodies', 'jackets']);
+    expect(cssSrc).toContain('--re-bg: #FAF8F5');
     expect(cssSrc).toContain('--re-bg: #0A0A0A');
     expect(cssSrc).toContain('--re-accent: #FACC15');
-    expect(themeSrc).toContain("useState<ThemeMode>('dark')");
+    expect(cssSrc).toContain('color-scheme: only dark');
+    expect(themeSrc).toContain("useState<ThemeMode>('light')");
     expect(navbarSrc).toContain('FREE EXPRESS AIR DELIVERY');
     expect(navbarSrc).toContain('PREPAID50');
     expect(navbarSrc).toContain('toggleTheme');
     expect(homeSrc).toContain('StreetwearBoutiqueClient');
+    expect(homeSrc).toContain('signatureOriginals');
+    expect(homeSrc).toContain('freshDrops');
+    const gridsSrc = readAppFile('components/boutique/EditorialPickGrids.tsx');
+    const silhouettesSrc = readAppFile('components/boutique/SilhouetteCategories.tsx');
+    const boutiqueSrc = readAppFile('components/boutique/StreetwearBoutiqueClient.tsx');
+    expect(gridsSrc).toContain('MinimalPickGridSection');
+    expect(gridsSrc).toContain('EditorialSplitShowcase');
+    expect(silhouettesSrc).toContain('Shop by Silhouette');
+    expect(boutiqueSrc).toContain('Signature Originals');
+    expect(boutiqueSrc).toContain('Fresh Arrivals');
     expect(heroSrc).toContain('STREETWEAR / LOOKBOOK');
+    expect(heroSrc).toContain('dark-studio-surface');
     expect(heroSrc).toContain('240 GSM Oversized');
     expect(heroSrc).toContain('260 GSM Terry');
     expect(rackSrc).toContain('bg-[#111111]');
+    expect(rackSrc).toContain('dark-studio-surface');
     expect(rackSrc).toContain('THE RACK');
     expect(rackSrc).toContain('scale(0.88)');
     expect(collSrc).toContain('Track-spec archive.');
@@ -757,13 +771,14 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
       expect(s).not.toMatch(/Partial COD \(Capped at ₹2,999\)|High-Value Order Protection|isAboveCodThreshold|finalTotal\s*>=\s*3000|up to ₹2,999/i);
     }
 
-    // Desktop single-line nav + mobile 44px controls + accurate PDP embroidery/sublimation copy
+    // Desktop single-line nav + mobile 44px controls + instant product-only search + accurate PDP copy
     expect(navbarSrc).toContain('whitespace-nowrap shrink-0');
     expect(navbarSrc).toContain('w-11 h-11');
     const cardSrc = readAppFile('components/ui/ProductCard.tsx');
     expect(cardSrc).toContain('canHover && hovered && hoverSrc');
     const searchSrc = readAppFile('components/ui/SmartSearch.tsx');
     expect(searchSrc).toContain('minWidth: 0');
+    expect(searchSrc).toContain('liveMatches');
     const pdpSrc = readAppFile('app/product/[id]/ProductClient.tsx');
     expect(pdpSrc).toContain('High-Density Studio Embroidery');
     expect(pdpSrc).toContain('Fade-Proof Sublimation Print');

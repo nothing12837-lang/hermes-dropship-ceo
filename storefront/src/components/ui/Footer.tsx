@@ -44,7 +44,7 @@ export default function Footer() {
                   <span className="text-white/40 block text-[10px] uppercase font-mono font-bold tracking-wider">
                     Customer Care Helpline
                   </span>
-                  <a href="tel:+919118211860" className="text-white/90 text-xs font-mono font-bold hover:text-[#E04F33] transition-colors">
+                  <a href="tel:+919118211860" className="text-white/90 text-xs font-mono font-bold hover:text-[#FACC15] transition-colors">
                     +91 91182 11860
                   </a>
                   <span className="text-white/40 text-[10px] ml-2 font-mono">(Mon–Sat 9AM–8PM IST)</span>
@@ -56,7 +56,7 @@ export default function Footer() {
                   <span className="text-white/40 block text-[10px] uppercase font-mono font-bold tracking-wider">
                     Official Support Email
                   </span>
-                  <a href="mailto:support@rareember.shop" className="text-white/90 text-xs font-mono font-bold hover:text-[#E04F33] transition-colors">
+                  <a href="mailto:support@rareember.shop" className="text-white/90 text-xs font-mono font-bold hover:text-[#FACC15] transition-colors">
                     support@rareember.shop
                   </a>
                 </div>
