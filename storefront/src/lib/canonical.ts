@@ -28,8 +28,22 @@ export function getCanonicalSiteUrl(): string {
 /**
  * Generates an absolute canonical auth callback URL.
  */
+export function safeRedirectPath(raw: string | null | undefined, fallback = '/'): string {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (!value || !value.startsWith('/') || value.startsWith('//')) return fallback;
+  if (value.includes('\\') || /[\u0000-\u001f\u007f]/.test(value)) return fallback;
+  try {
+    const base = 'https://www.rareember.shop';
+    const resolved = new URL(value, base);
+    if (resolved.origin !== base) return fallback;
+    return `${resolved.pathname}${resolved.search}${resolved.hash}` || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function getCanonicalAuthCallbackUrl(nextPath = '/profile'): string {
   const base = getCanonicalSiteUrl();
-  const cleanNext = nextPath.startsWith('/') ? nextPath : `/${nextPath}`;
+  const cleanNext = safeRedirectPath(nextPath, '/profile');
   return `${base}/auth/callback?next=${encodeURIComponent(cleanNext)}`;
 }

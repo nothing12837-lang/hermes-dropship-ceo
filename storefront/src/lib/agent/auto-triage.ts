@@ -58,13 +58,19 @@ export async function draftSupportReplyWithAI(params: {
   let matchedOrderId = params.orderId || null;
 
   try {
+    const reqEmail = (params.email || '').trim().toLowerCase();
     const cust = await lookupCustomerOps(params.orderId || params.email);
-    if (cust.ok && cust.orders && cust.orders.length > 0) {
-      const ord = cust.orders[0] as Record<string, any>;
-      matchedOrderId = String(ord.id || matchedOrderId || '');
-      latestOrderStatus = ord.status ? String(ord.status) : null;
-      trackingNumber = ord.tracking_number ? String(ord.tracking_number) : null;
-      trackingUrl = ord.tracking_url ? String(ord.tracking_url) : null;
+    if (cust.ok && cust.orders && cust.orders.length > 0 && reqEmail) {
+      // Only attach order status/tracking context when the order belongs to the requester email.
+      const owned = (cust.orders as Array<Record<string, any>>).find(
+        (o) => String(o.user_email || '').trim().toLowerCase() === reqEmail
+      );
+      if (owned) {
+        matchedOrderId = String(owned.id || matchedOrderId || '');
+        latestOrderStatus = owned.status ? String(owned.status) : null;
+        trackingNumber = owned.tracking_number ? String(owned.tracking_number) : null;
+        trackingUrl = owned.tracking_url ? String(owned.tracking_url) : null;
+      }
     }
   } catch {
     // Non-fatal customer lookup fallback

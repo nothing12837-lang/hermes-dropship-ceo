@@ -22,11 +22,13 @@ export function LoginClient() {
   const searchParams = useSearchParams();
   const rawTarget = searchParams.get('redirect') || searchParams.get('next') || '/profile';
   const redirectTarget = (() => {
+    const trimmed = rawTarget.trim();
+    if (!trimmed || !trimmed.startsWith('/') || trimmed.startsWith('//')) return '/profile';
+    if (trimmed.includes('\\') || /[\u0000-\u001f\u007f]/.test(trimmed)) return '/profile';
     try {
-      if (rawTarget.startsWith('/') && !rawTarget.startsWith('//')) {
-        return rawTarget;
-      }
-      const parsed = new URL(rawTarget);
+      const base = 'https://www.rareember.shop';
+      const parsed = new URL(trimmed, base);
+      if (parsed.origin !== base) return '/profile';
       return `${parsed.pathname}${parsed.search}${parsed.hash}` || '/profile';
     } catch {
       return '/profile';

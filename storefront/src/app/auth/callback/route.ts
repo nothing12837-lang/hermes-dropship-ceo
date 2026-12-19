@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase-client';
-import { getCanonicalSiteUrl } from '@/lib/canonical';
+import { getCanonicalSiteUrl, safeRedirectPath } from '@/lib/canonical';
 
 /**
  * Supabase Auth Callback Route.
@@ -25,9 +25,12 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  // Ensure safe local path redirect to prevent open redirect vulnerabilities
-  const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/';
+  // Strictly validate relative path against backslashes, control chars, and cross-origin resolution
+  const safeNext = safeRedirectPath(next, '/');
   const targetUrl = new URL(safeNext, siteUrl);
+  if (targetUrl.origin !== new URL(siteUrl).origin) {
+    return NextResponse.redirect(siteUrl);
+  }
 
   return NextResponse.redirect(targetUrl.toString());
 }

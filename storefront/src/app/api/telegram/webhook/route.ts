@@ -20,17 +20,22 @@ function getExpectedTelegramWebhookSecret(): string | null {
   return crypto.createHmac('sha256', adminSecret).update('telegram-webhook-v1').digest('hex').slice(0, 32);
 }
 
-function isAuthorizedTelegramUser(senderId: string, chatId: string): boolean {
-  const allowed = new Set(
-    [
-      ...(process.env.TELEGRAM_ALLOWED_USERS || '').split(','),
-      process.env.TELEGRAM_CHAT_ID || '',
-    ]
+function isAuthorizedTelegramUser(senderId: string, _chatId: string): boolean {
+  const allowedSenders = new Set(
+    (process.env.TELEGRAM_ALLOWED_USERS || '')
+      .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
   );
-  if (allowed.size === 0) return false;
-  return allowed.has(senderId) || allowed.has(chatId);
+  // Only fall back to TELEGRAM_CHAT_ID when TELEGRAM_ALLOWED_USERS is unset AND it is a private user chat (positive ID).
+  if (allowedSenders.size === 0) {
+    const chatFallback = (process.env.TELEGRAM_CHAT_ID || '').trim();
+    if (chatFallback && !chatFallback.startsWith('-')) {
+      allowedSenders.add(chatFallback);
+    }
+  }
+  if (allowedSenders.size === 0 || !senderId) return false;
+  return allowedSenders.has(senderId);
 }
 
 async function callTelegramApi(method: string, body: Record<string, unknown>) {

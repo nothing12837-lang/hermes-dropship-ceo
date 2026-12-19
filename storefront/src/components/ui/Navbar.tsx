@@ -104,13 +104,13 @@ export default function Navbar() {
             boxShadow: scrolled ? '0 8px 28px rgba(0, 0, 0, 0.28)' : 'none',
           }}
         >
-          <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto h-full px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
+          <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto h-full px-2.5 sm:px-6 lg:px-10 flex items-center justify-between gap-1.5 sm:gap-3">
             {/* Left: Mobile Drawer Button + RARE EMBER Wordmark */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className={`lg:hidden w-11 h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
+                className={`lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
                   isDark
                     ? 'border-white/15 bg-white/5 text-[#F5F5F5] hover:bg-white/10'
                     : 'border-black/15 bg-black/[0.04] text-[#0A0A0A] hover:bg-black/10'
@@ -122,18 +122,18 @@ export default function Navbar() {
 
               <Link
                 href="/"
-                className="no-underline flex items-center gap-2 shrink-0 whitespace-nowrap group min-h-[44px]"
+                className="no-underline flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap group min-h-[40px] sm:min-h-[44px]"
               >
                 <Image
                   src="/flame-icon.png"
                   alt="Rare Ember"
                   width={26}
                   height={26}
-                  className="object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+                  className="w-6 h-6 sm:w-[26px] sm:h-[26px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
                 <span
-                  className={`font-black text-base sm:text-xl tracking-[0.2em] uppercase transition-colors ${
+                  className={`font-black text-[13px] sm:text-xl tracking-[0.09em] sm:tracking-[0.2em] uppercase transition-colors ${
                     isDark ? 'text-[#F5F5F5]' : 'text-[#0A0A0A]'
                   }`}
                 >
@@ -168,14 +168,14 @@ export default function Navbar() {
             </nav>
 
             {/* Right: Theme Toggle, Search Trigger & Cart Bag */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={toggleTheme}
                 aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 aria-pressed={isDark}
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                className={`w-11 h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
                   isDark
                     ? 'border-white/15 bg-white/5 text-[#FACC15] hover:bg-white/10'
                     : 'border-black/15 bg-white text-[#0A0A0A] hover:border-black/40'
@@ -193,7 +193,7 @@ export default function Navbar() {
                 onClick={() => setSearchOpen((prev) => !prev)}
                 aria-label={searchOpen ? 'Close search' : 'Search drops'}
                 aria-expanded={searchOpen}
-                className={`w-11 h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
                   searchOpen
                     ? 'border-[#FACC15] bg-[#FACC15] text-[#0A0A0A]'
                     : isDark
@@ -224,7 +224,7 @@ export default function Navbar() {
                 type="button"
                 onClick={openCart}
                 aria-label="Open shopping bag"
-                className="min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0A0A0A] font-black text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer border-none transition-transform active:scale-95 shrink-0"
+                className="min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-4 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0A0A0A] font-black text-xs uppercase tracking-wider flex items-center gap-1 sm:gap-1.5 cursor-pointer border-none transition-transform active:scale-95 shrink-0"
               >
                 <ShoppingBag className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Bag</span>

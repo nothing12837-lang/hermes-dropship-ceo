@@ -161,10 +161,24 @@ export async function POST(req: NextRequest) {
 
     // Handle Actions
     if (action === 'release_credit') {
+      const ordStatus = String(orderRecord?.status || '').toLowerCase();
+      if (['pending', 'cancelled', 'failed', 'pending_cod'].includes(ordStatus)) {
+        return NextResponse.json(
+          { error: 'Cannot release store credit for an unpaid or cancelled order.' },
+          { status: 400 }
+        );
+      }
       const orderTotal = Number(orderRecord?.total_amount || returnRecord?.order_total_inr || 0);
-      const creditAmount = returnRecord?.credit_amount
+      const isPartialCod = String(orderRecord?.payment_method || '').toLowerCase() === 'partial_cod';
+      const ordAddr = (orderRecord?.shipping_address as any) || {};
+      const creditCap =
+        isPartialCod && ordStatus !== 'delivered' && ordStatus !== 'completed'
+          ? Math.min(orderTotal, Number(ordAddr.advance_paid || 100))
+          : orderTotal;
+      const requestedCredit = returnRecord?.credit_amount
         ? Number(returnRecord.credit_amount)
-        : Math.max(1, Math.round(orderTotal));
+        : Math.max(1, Math.round(creditCap));
+      const creditAmount = Math.max(1, Math.min(requestedCredit, Math.round(creditCap || requestedCredit)));
 
       // Get or generate signed voucher code
       let voucherCode = returnRecord?.voucher_code;

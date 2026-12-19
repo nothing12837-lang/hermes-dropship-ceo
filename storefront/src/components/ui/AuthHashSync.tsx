@@ -46,10 +46,19 @@ export default function AuthHashSync() {
           // ignore storage errors
         }
 
-        const destination =
-          redirectTarget && redirectTarget.startsWith('/') && !redirectTarget.startsWith('//')
-            ? redirectTarget
-            : '/profile';
+        const destination = (() => {
+          const val = (redirectTarget || '').trim();
+          if (!val || !val.startsWith('/') || val.startsWith('//')) return '/profile';
+          if (val.includes('\\') || /[\u0000-\u001f\u007f]/.test(val)) return '/profile';
+          try {
+            const base = 'https://www.rareember.shop';
+            const u = new URL(val, base);
+            if (u.origin !== base) return '/profile';
+            return `${u.pathname}${u.search}${u.hash}` || '/profile';
+          } catch {
+            return '/profile';
+          }
+        })();
 
         // Clean trailing hash from browser address bar
         if (window.location.hash) {

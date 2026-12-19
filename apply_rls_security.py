@@ -25,10 +25,10 @@ if not DB_HOST or not DB_PASS:
     print("ERROR: SUPABASE_DB_HOST and SUPABASE_DB_PASS must be set in .env. Refusing to run.")
     sys.exit(1)
 
-# Certificate context with self-signed compatibility for cloud postgres
+# Require verified TLS certificate and hostname for direct superuser Postgres connections
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
+ctx.check_hostname = True
+ctx.verify_mode = ssl.CERT_REQUIRED
 conn = pg8000.native.Connection(
     user=DB_USER,
     host=DB_HOST,

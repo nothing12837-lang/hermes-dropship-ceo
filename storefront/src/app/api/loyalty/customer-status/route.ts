@@ -65,10 +65,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       isFirstOrder: isFirst,
-      orderCount: existingCount,
     });
   } catch (err: any) {
     console.error('[Customer Status API] Error checking status:', err);
-    return NextResponse.json({ isFirstOrder: true, orderCount: 0 });
+    return NextResponse.json({ isFirstOrder: true });
   }
 }

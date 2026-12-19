@@ -300,18 +300,27 @@ export async function POST(req: NextRequest) {
       }
 
       const order = data[0];
+      const orderStatus = String(order.status || '').toLowerCase();
+      if (!['paid', 'partial_paid_cod_pending', 'processing', 'shipped', 'delivered', 'completed'].includes(orderStatus)) {
+        return NextResponse.json(
+          { error: 'Official invoice is only available for confirmed paid or delivered orders.' },
+          { status: 400 }
+        );
+      }
       const addr = (order.shipping_address as any) || {};
       let voucherData: any = undefined;
-      try {
-        voucherData = await issueOrderLoyaltyVoucher({
-          id: String(order.id),
-          email: String(order.user_email || targetEmail),
-          name: order.shipping_name,
-          total: Number(order.total_amount || 0),
-          purchasedItemTitle: Array.isArray(order.items) && order.items[0]?.title ? order.items[0].title : undefined,
-        }, sb);
-      } catch (vErr) {
-        console.warn('[Orders API] Loyalty voucher query/issue error:', vErr);
+      if (orderStatus === 'delivered' || orderStatus === 'completed') {
+        try {
+          voucherData = await issueOrderLoyaltyVoucher({
+            id: String(order.id),
+            email: String(order.user_email || targetEmail),
+            name: order.shipping_name,
+            total: Number(order.total_amount || 0),
+            purchasedItemTitle: Array.isArray(order.items) && order.items[0]?.title ? order.items[0].title : undefined,
+          }, sb);
+        } catch (vErr) {
+          console.warn('[Orders API] Loyalty voucher query/issue error:', vErr);
+        }
       }
 
       const isPartialCodOrder = String(order.payment_method || '').toLowerCase() === 'partial_cod' || Number(addr.advance_paid || 0) === 100;
@@ -746,7 +755,11 @@ export async function POST(req: NextRequest) {
     } else if (verifiedCoupon && verifiedCoupon.startsWith('RE-GIFT-')) {
       const voucherRedeemed = await redeemLoyaltyVoucher(verifiedCoupon, finalOrderId, sb);
       if (!voucherRedeemed) {
-        console.warn(`[Orders API] Failed to mark loyalty voucher ${verifiedCoupon} as redeemed for order ${finalOrderId}`);
+        await sb.from('orders').delete().eq('id', finalOrderId);
+        return NextResponse.json(
+          { error: 'This loyalty voucher has already been redeemed or expired.' },
+          { status: 400 }
+        );
       }
     }
 

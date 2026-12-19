@@ -18,6 +18,8 @@ posted_history.json
 browser_cookies.json
 dots_gateway/browser_data/
 dots_gateway/assets/cache/
+archive/legacy_agents/dots_gateway/browser_data/
+archive/legacy_agents/dots_gateway/assets/cache/
 generated_posts/
 
 # Temporary media & debug screenshots
@@ -40,6 +42,8 @@ run_publish_new_reel.py
 BOT_BACKUPS/
 HERMES_MEMORY/*.json
 RADHA_MEMORY/*.json
+archive/legacy_agents/HERMES_MEMORY/*.json
+archive/legacy_agents/RADHA_MEMORY/*.json
 scratch_*.py
 all_103_products.json
 unsplash_products_list.json

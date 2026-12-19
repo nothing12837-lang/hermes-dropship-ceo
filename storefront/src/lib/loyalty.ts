@@ -262,17 +262,23 @@ export async function redeemLoyaltyVoucher(
   if (!supabase) return false;
 
   try {
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from('loyalty_vouchers')
       .update({
         is_redeemed: true,
         redeemed_order_id: orderId,
         redeemed_at: new Date().toISOString(),
       })
-      .eq('code', cleanCode);
+      .eq('code', cleanCode)
+      .eq('is_redeemed', false)
+      .select('id');
 
     if (error) {
       console.error('[Loyalty] Failed to redeem voucher:', error.message);
+      return false;
+    }
+    if (!updated || updated.length === 0) {
+      console.warn('[Loyalty] Voucher already redeemed or not found:', cleanCode);
       return false;
     }
     return true;

@@ -10,7 +10,7 @@ function TelemetryNavigationTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (pathname) {
+    if (pathname && !pathname.startsWith('/admin')) {
       const url = searchParams?.toString() ? `${pathname}?${searchParams.toString()}` : pathname;
       trackPageView(url);
     }

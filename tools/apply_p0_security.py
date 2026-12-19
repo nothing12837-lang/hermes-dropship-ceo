@@ -4,8 +4,8 @@ with open('.env', 'r', encoding='utf-8') as f:
     env = dict(l.strip().split('=', 1) for l in f if '=' in l and not l.startswith('#'))
 
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
+ctx.check_hostname = True
+ctx.verify_mode = ssl.CERT_REQUIRED
 
 conn = pg8000.native.Connection(
     user=env['SUPABASE_DB_USER'],

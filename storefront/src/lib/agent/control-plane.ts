@@ -541,6 +541,9 @@ function validateProductSafetyInvariant(productId: string, updates: Record<strin
   const prod = (localCatalog as any[]).find(
     (p) => p.id === productId || p.slug === productId || p.qikinkClientProductId === productId
   );
+  if (updates.active !== undefined && typeof updates.active !== 'boolean') {
+    return 'Invalid active value: must be a boolean true or false.';
+  }
   if (updates.active === true) {
     const printed = Boolean(prod && (prod.is_printed ?? prod.isPrinted) === true);
     if (!prod || !printed || !prod.qikinkClientProductId || isDisallowed180GsmOrThin(prod) || isKidsProduct(prod)) {
@@ -571,18 +574,22 @@ async function buildActionPreview(action: ImportantActionName, args: Record<stri
       if (!ord) return { error: `Order ${orderId} not found` };
       const est = estimateOrderFactoryCost(ord.items);
       return {
-        preview: `Submit Qikink factory order for #${ord.id.slice(0, 8)} (${ord.shipping_name || 'Guest'}, ${ord.payment_method}, Customer Total ₹${ord.total_amount}, Est. Qikink Landed ₹${est.landedCost}${ord.cj_order_id ? `, Existing Qikink #${ord.cj_order_id}` : ''})`,
+        preview: `Submit Qikink factory order for #${ord.id.slice(0, 8)} (${ord.shipping_name || 'Guest'}, ${ord.payment_method}, Customer Total ₹${ord.total_amount}, Est. Qikink Landed ₹${est.landedCost}${ord.cj_order_id ? `, Existing Qikink #${ord.cj_order_id}` : ''}${args.force ? ', FORCE=true [BYPASSES PAYMENT GATE]' : ''})`,
       };
     }
-    return { preview: `Submit Qikink factory order for ${orderId}` };
+    return { preview: `Submit Qikink factory order for ${orderId}${args.force ? ' [FORCE=true]' : ''}` };
   }
 
   if (action === 'update_order_status') {
     const orderId = String(args.orderId || '').trim();
     if (!orderId) return { error: 'orderId is required' };
     const nextStatus = args.status ? String(args.status).trim() : '(tracking/cod flag update)';
+    const extras: string[] = [];
+    if (args.trackingNumber) extras.push(`tracking=${String(args.trackingNumber)}`);
+    if (args.trackingUrl) extras.push(`trackingUrl=${String(args.trackingUrl)}`);
+    if (args.codConfirmed !== undefined) extras.push(`codConfirmed=${String(args.codConfirmed)}`);
     return {
-      preview: `Update Order #${orderId.slice(0, 8)} → status: ${nextStatus}${args.status === 'delivered' ? ' (will email official receipt/invoice & loyalty voucher!)' : ''}`,
+      preview: `Update Order #${orderId.slice(0, 8)} → status: ${nextStatus}${extras.length ? ` [${extras.join(', ')}]` : ''}${args.status === 'delivered' ? ' (will email official receipt/invoice & loyalty voucher!)' : ''}`,
     };
   }
 
@@ -599,7 +606,7 @@ async function buildActionPreview(action: ImportantActionName, args: Record<stri
       return { error: 'Valid customer email is required for support email replies' };
     }
     return {
-      preview: `Send customer email to ${toEmail}${ticketId ? ` (Ticket ${ticketId})` : ''}: "${message.slice(0, 140)}${message.length > 140 ? '…' : ''}"`,
+      preview: `Send customer email to ${toEmail}${ticketId ? ` (Ticket ${ticketId})` : ''}${args.subject ? ` | Subject: "${String(args.subject)}"` : ''}${args.markResolved !== undefined ? ` | markResolved=${String(args.markResolved)}` : ''}: "${message.slice(0, 140)}${message.length > 140 ? '…' : ''}"`,
     };
   }
 

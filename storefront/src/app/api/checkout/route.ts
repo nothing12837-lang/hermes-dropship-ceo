@@ -170,18 +170,14 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      // Checkout charges strictly in INR (currency: 'INR'); always compute unitPrice in INR.
       let unitPrice = 0;
       const isUsdFloat = (p: number) => p > 0 && p < 60 && !Number.isInteger(p);
-      if (isIndia) {
-        if (prod.price_inr != null && Number(prod.price_inr) > 0) {
-          unitPrice = Number(prod.price_inr);
-        } else {
-          const p = Number(prod.price);
-          unitPrice = isUsdFloat(p) ? Math.round(p * 85) : Math.round(p);
-        }
+      if (prod.price_inr != null && Number(prod.price_inr) > 0) {
+        unitPrice = Math.round(Number(prod.price_inr));
       } else {
         const p = Number(prod.price);
-        unitPrice = p >= 80 ? Number((p / 85).toFixed(2)) : p;
+        unitPrice = isUsdFloat(p) ? Math.round(p * 85) : Math.round(p);
       }
       subtotal += unitPrice * item.qty;
       enrichedItems.push({
@@ -355,10 +351,8 @@ export async function POST(req: NextRequest) {
     }
 
     const isPartialCodOrder = isPartialCod;
-    // For Partial COD, charge exactly ₹100.00 advance (10,000 paise). Full prepaid charges finalTotal.
-    const inrPaise = isPartialCodOrder
-      ? 10000
-      : (isIndia ? Math.round(finalTotal * 100) : Math.round(finalTotal * 85 * 100));
+    // For Partial COD, charge exactly ₹100.00 advance (10,000 paise). Full prepaid charges finalTotal in INR.
+    const inrPaise = isPartialCodOrder ? 10000 : Math.round(finalTotal * 100);
 
     const checkoutOrderId = crypto.randomUUID();
     const rzpOrder = await razorpay.orders.create({
@@ -417,7 +411,13 @@ export async function POST(req: NextRequest) {
     } else if (verifiedCoupon && verifiedCoupon.startsWith('RE-GIFT-')) {
       const voucherRedeemed = await redeemLoyaltyVoucher(verifiedCoupon, checkoutOrderId, supabase);
       if (!voucherRedeemed) {
-        console.warn(`[Checkout API] Failed to mark loyalty voucher ${verifiedCoupon} as redeemed for order ${checkoutOrderId}`);
+        if (supabase) {
+          await supabase.from('orders').delete().eq('id', checkoutOrderId);
+        }
+        return NextResponse.json(
+          { error: 'This loyalty voucher has already been redeemed or expired.' },
+          { status: 400 }
+        );
       }
     }
 

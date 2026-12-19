@@ -101,12 +101,18 @@ export async function POST(req: NextRequest) {
     const allowedUsers = process.env.TELEGRAM_ALLOWED_USERS || process.env.TELEGRAM_CHAT_ID;
     const chatId = allowedUsers ? allowedUsers.split(',')[0].trim() : null;
     if (token && chatId && data) {
+      const esc = (v: unknown) =>
+        String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
       const stars = '★'.repeat(data.rating) + '☆'.repeat(5 - data.rating);
-      const text = `⭐ *NEW CUSTOMER REVIEW ON RAREEMBER!*\n\n` +
-        `👤 *Customer:* ${data.user_name}\n` +
-        `⭐ *Rating:* ${data.rating}/5 (${stars})\n` +
-        `📦 *Product:* ${data.product_id}\n` +
-        `👉 View on Store: https://www.rareember.shop/product/${data.product_id}`;
+      const safeProductId = encodeURIComponent(String(data.product_id || '').trim());
+      const text = `⭐ <b>NEW CUSTOMER REVIEW ON RAREEMBER!</b>\n\n` +
+        `👤 <b>Customer:</b> ${esc(data.user_name)}\n` +
+        `⭐ <b>Rating:</b> ${esc(data.rating)}/5 (${stars})\n` +
+        `📦 <b>Product:</b> ${esc(data.product_id)}\n` +
+        `👉 View on Store: https://www.rareember.shop/product/${safeProductId}`;
 
       fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: 'POST',
@@ -114,9 +120,14 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           chat_id: chatId,
           text,
-          parse_mode: 'Markdown',
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) console.warn('[Reviews API] Telegram alert failed:', res.status);
+        })
+        .catch(() => {});
     }
 
     return NextResponse.json({ success: true, review: data }, { status: 201 });

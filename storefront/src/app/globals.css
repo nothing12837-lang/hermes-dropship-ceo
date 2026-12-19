@@ -676,7 +676,7 @@
   color: var(--re-text) !important;
 }
 
-:root[data-theme="dark"] .re-theme-page :is(section, article, div, aside, form, header, table, footer, tr, li):is(
+:root[data-theme="dark"] .re-theme-page :is(section, article, div, aside, form, header, table, footer, tr, li, span):is(
   .bg-white,
   [class*="bg-white/8"],
   [class*="bg-white/9"],
@@ -693,6 +693,30 @@
 ):not(.re-preserve-light):not(.tax-invoice-sheet):not(.tax-invoice-printable-sheet):not(.invoice-sheet):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]) {
   background-color: #141416 !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.re-qty-wrap {
+  background: #f5f5f4;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: #0d0d0f;
+}
+
+.re-qty-btn {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #0d0d0f;
+}
+
+:root[data-theme="dark"] .re-qty-wrap {
+  background: #141416;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f5f5f5;
+}
+
+:root[data-theme="dark"] .re-qty-btn {
+  background: #232327;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f5f5f5;
 }
 
 :root[data-theme="dark"] .re-theme-page :is(input, select, textarea):not(.re-preserve-light) {

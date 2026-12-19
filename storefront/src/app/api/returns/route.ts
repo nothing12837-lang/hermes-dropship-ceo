@@ -190,11 +190,12 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Check order status on the order itself
+      // Check order status on the order itself: only paid/shipped/delivered orders may claim store credit or replacement
+      const orderStatus = String(order.status || '').toLowerCase();
       if (
-        order.status === 'return_requested' ||
-        order.status === 'returned' ||
-        order.status === 'refunded'
+        orderStatus === 'return_requested' ||
+        orderStatus === 'returned' ||
+        orderStatus === 'refunded'
       ) {
         return NextResponse.json(
           {
@@ -205,17 +206,32 @@ export async function POST(req: NextRequest) {
           { status: 409 }
         );
       }
+      if (['pending', 'cancelled', 'failed', 'pending_cod'].includes(orderStatus)) {
+        return NextResponse.json(
+          {
+            error: 'Returns and store credit claims are only eligible on paid or delivered orders.',
+          },
+          { status: 400 }
+        );
+      }
     } catch {
       // safe fallback if tables are not yet migrated
     }
 
     const claimId = `RE-CLM-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
     const orderTotal = Number(order.total_amount || 0);
-    const customerName = order.shipping_name || (order.shipping_address as any)?.name || 'Customer';
+    const orderAddr = (order.shipping_address as any) || {};
+    const isPartialCod = String(order.payment_method || '').toLowerCase() === 'partial_cod';
+    const orderStatusForCredit = String(order.status || '').toLowerCase();
+    const eligibleCreditCap =
+      isPartialCod && orderStatusForCredit !== 'delivered' && orderStatusForCredit !== 'completed'
+        ? Math.min(orderTotal, Number(orderAddr.advance_paid || 100))
+        : orderTotal;
+    const customerName = order.shipping_name || orderAddr?.name || 'Customer';
 
     // 5. Automated Store Credit Engine (Cryptographically Signed & Locked behind Verification):
     const isStoreCredit = preference.toLowerCase().includes('credit');
-    const storeCreditAmount = isStoreCredit ? Math.round(orderTotal) : null;
+    const storeCreditAmount = isStoreCredit ? Math.max(1, Math.round(eligibleCreditCap)) : null;
     const storeCreditCode = isStoreCredit
       ? generateSignedStoreCredit(order.id, storeCreditAmount!)
       : null;

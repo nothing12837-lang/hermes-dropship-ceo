@@ -47,11 +47,12 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const userEmail = (user.email || '').toLowerCase().trim();
     const userId = user.id;
-    const cleanEmail = userEmail ? userEmail.toLowerCase().trim() : '';
+    const isEmailVerified = Boolean(user.email_confirmed_at);
+    const rawEmail = isEmailVerified ? (user.email || '').toLowerCase().trim() : '';
+    const cleanEmail = rawEmail && /^[^,\s()]+@[^,\s()]+\.[^,\s()]+$/.test(rawEmail) ? rawEmail : '';
 
-    // Fetch user orders matching either verified user_id or verified email
+    // Fetch user orders matching user_id, plus user_email ONLY when email ownership is confirmed.
     let q = serviceSb
       .from('orders')
       .select('id, user_email, total_amount, status, payment_method, cj_order_id, items, created_at, tracking_number, tracking_url, shipping_address, shipping_name')
@@ -62,8 +63,10 @@ export async function GET(req: NextRequest) {
       q = q.or(`user_id.eq.${userId},user_email.eq.${cleanEmail}`);
     } else if (userId) {
       q = q.eq('user_id', userId);
-    } else {
+    } else if (cleanEmail) {
       q = q.eq('user_email', cleanEmail);
+    } else {
+      return NextResponse.json({ orders: [] });
     }
 
     const { data: orders, error: dbError } = await q;

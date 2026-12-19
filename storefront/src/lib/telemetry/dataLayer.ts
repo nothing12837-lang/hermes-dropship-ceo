@@ -217,10 +217,20 @@ function logTelemetry(eventName: string, eventId: string, payload: unknown) {
  */
 export function trackPageView(pathname: string, title?: string) {
   if (typeof window === 'undefined') return;
+  if (pathname.startsWith('/admin') || window.location?.pathname?.startsWith('/admin')) return;
   const dl = getSafeDataLayer();
   const eventId = generateEventId('pv');
   const pageTitle = title || (typeof document !== 'undefined' ? document.title : '');
-  const pageLocation = typeof window !== 'undefined' ? window.location.href : '';
+  const sanitizedHref = (() => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.delete('key');
+      return u.toString();
+    } catch {
+      return window.location.origin + window.location.pathname;
+    }
+  })();
+  const pageLocation = sanitizedHref;
 
   dl.push({
     event: 'page_view',

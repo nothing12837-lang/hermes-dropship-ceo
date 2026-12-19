@@ -2690,10 +2690,11 @@ export function ProductClient({ product }: Props) {
 
                 {/* Secondary Row: Quantity, Add to Bag, Wishlist */}
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', gap: '0.25rem', alignItems: 'center', background: '#f5f5f4', padding: '0.25rem 0.45rem', borderRadius: '0.75rem', border: '1px solid rgba(0,0,0,0.06)' }}>
+                  <div className="re-qty-wrap" style={{ display: 'flex', gap: '0.25rem', alignItems: 'center', padding: '0.25rem 0.45rem', borderRadius: '0.75rem' }}>
                     <button
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
                       aria-label="Decrease quantity"
+                      className="re-qty-btn"
                       style={qtyBtn}
                     >
                       −
@@ -2702,6 +2703,7 @@ export function ProductClient({ product }: Props) {
                     <button
                       onClick={() => setQty((q) => Math.min(99, q + 1))}
                       aria-label="Increase quantity"
+                      className="re-qty-btn"
                       style={qtyBtn}
                     >
                       +
@@ -3390,8 +3392,6 @@ const qtyBtn: React.CSSProperties = {
   width: '42px',
   height: '42px',
   borderRadius: '50%',
-  border: '1px solid rgba(0,0,0,0.08)',
-  background: 'white',
   cursor: 'pointer',
   fontWeight: 800,
   fontSize: '1.1rem',

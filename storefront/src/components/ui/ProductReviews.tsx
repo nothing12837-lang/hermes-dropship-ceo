@@ -405,16 +405,28 @@ export default function ProductReviews({ productId, productTitle }: ProductRevie
                 {rev.comment}
               </p>
 
-              {rev.image_url && (
-                <div className="mt-3">
-                  <img
-                    src={rev.image_url}
-                    alt="Customer photo"
-                    className="w-24 h-24 object-cover rounded-xl border border-neutral-200 shadow-xs cursor-pointer hover:opacity-90 transition-opacity"
-                    onClick={() => window.open(rev.image_url || '', '_blank')}
-                  />
-                </div>
-              )}
+              {rev.image_url && (() => {
+                let safeUrl: string | null = null;
+                try {
+                  const parsed = new URL(rev.image_url);
+                  if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    safeUrl = parsed.toString();
+                  }
+                } catch {
+                  safeUrl = null;
+                }
+                if (!safeUrl) return null;
+                return (
+                  <div className="mt-3">
+                    <img
+                      src={safeUrl}
+                      alt="Customer photo"
+                      className="w-24 h-24 object-cover rounded-xl border border-neutral-200 shadow-xs cursor-pointer hover:opacity-90 transition-opacity"
+                      onClick={() => window.open(safeUrl!, '_blank', 'noopener,noreferrer')}
+                    />
+                  </div>
+                );
+              })()}
             </div>
           ))
         )}

@@ -57,13 +57,23 @@ export function isPlaceholderTracking(trackingNumber?: string | null, cjOrderId?
   return false;
 }
 
+function normalizeSafeTrackingUrl(raw?: string | null): string | null {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed || trimmed.endsWith('?awb=') || trimmed.endsWith('awb=')) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 export function sanitizeTrackingUrl(trackingUrl?: string | null, trackingNumber?: string | null, cjOrderId?: string | null): string | null {
   if (isPlaceholderTracking(trackingNumber, cjOrderId)) return null;
-  const raw = String(trackingUrl || '').trim();
-  if (!raw || raw.endsWith('?awb=') || raw.endsWith('awb=')) {
-    return trackingNumber ? buildCourierTrackingUrl(trackingNumber) : null;
-  }
-  return raw;
+  const safe = normalizeSafeTrackingUrl(trackingUrl);
+  if (safe) return safe;
+  return trackingNumber ? buildCourierTrackingUrl(trackingNumber) : null;
 }
 
 export function estimateOrderFactoryCost(items: any[] | null | undefined, shippingInr = 100): {
@@ -702,7 +712,7 @@ export async function fulfillQikinkOrder(
     } else {
       const { data: dbOrder } = await supabase
         .from('orders')
-        .select('id, user_email, total_amount, shipping_name, shipping_address, items, payment_method, status, cj_order_id')
+        .select('id, user_email, total_amount, shipping_name, shipping_address, items, payment_method, status, cj_order_id, fulfillment_attempts')
         .eq('id', orderId)
         .maybeSingle();
       order = dbOrder;
@@ -961,13 +971,22 @@ export async function fulfillQikinkOrder(
   // `fulfillment_attempts` is the lease: it is incremented before the call,
   // and the retry worker stops selecting orders that have exhausted their
   // attempts, so a failing order can never loop forever.
-  const { data: attemptRow, error: attemptErr } = await supabase
+  const rawPrevAttempts = (order as any)?.fulfillment_attempts;
+  const prevAttempts = rawPrevAttempts == null ? null : Number(rawPrevAttempts) || 0;
+  let claimQuery = supabase
     .from('orders')
     .update({
-      fulfillment_attempts: (Number((order as any)?.fulfillment_attempts) || 0) + 1,
+      fulfillment_attempts: (prevAttempts ?? 0) + 1,
       fulfillment_error: null,
     })
-    .eq('id', order.id)
+    .eq('id', order.id);
+  if (typeof claimQuery.is === 'function') {
+    claimQuery = claimQuery.is('cj_order_id', null);
+    claimQuery = prevAttempts === null
+      ? claimQuery.is('fulfillment_attempts', null)
+      : claimQuery.eq('fulfillment_attempts', prevAttempts);
+  }
+  const { data: attemptRow, error: attemptErr } = await claimQuery
     .select('fulfillment_attempts')
     .maybeSingle();
   if (attemptErr) {
@@ -975,8 +994,8 @@ export async function fulfillQikinkOrder(
     return { ok: false, reason: 'Could not claim order for fulfilment: ' + attemptErr.message };
   }
   if (!attemptRow) {
-    console.error('[Qikink] Order %s could not be claimed (row missing).', order.id);
-    return { ok: false, reason: 'Order could not be claimed for fulfilment.' };
+    console.warn('[Qikink] Order %s already claimed or dispatched by another worker.', order.id);
+    return { ok: false, reason: 'Order already claimed or dispatched for fulfilment.' };
   }
 
   if (clientSecret) {
@@ -1215,8 +1234,9 @@ export async function syncQikinkOrderStatus(
     const liveDate = typeof record.live_date === 'string' && record.live_date.trim() ? record.live_date.trim() : null;
 
     const rawLink = typeof ship.tracking_link === 'string' ? ship.tracking_link.trim() : '';
+    const safeRawLink = normalizeSafeTrackingUrl(rawLink);
     const resolvedTrackingUrl = awb
-      ? (rawLink && !rawLink.endsWith('?awb=') ? rawLink : buildCourierTrackingUrl(awb, courier))
+      ? (safeRawLink || buildCourierTrackingUrl(awb, courier))
       : '';
     const resolvedTrackingNumber = awb || '';
     const mappedStatus = mapQikinkStatusToOrderStatus(qStatus, String(order.status || 'processing'), awb, deliveredOn);
