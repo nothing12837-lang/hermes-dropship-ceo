@@ -6,6 +6,7 @@ import path from 'path';
 import { isAdmin } from '@/lib/security/auth';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
+import { isDisallowed180GsmOrThin, isKidsProduct } from '@/lib/data/products';
 import localCatalog from '@/lib/data/qikink-products.json';
 import rawCatalog from '@/lib/data/qikink-raw-catalog.json';
 import variantsMap from '@/lib/data/qikink-variants-map.json';
@@ -288,7 +289,22 @@ export async function PATCH(req: NextRequest) {
 
   // ACTION 1: TOGGLE ACTIVE (PAUSE / RESUME)
   if (action === 'toggle_active') {
-    const newActiveState = Boolean(body.active);
+    if (typeof body.active !== 'boolean') {
+      return NextResponse.json({ error: 'active must be a boolean true or false' }, { status: 400 });
+    }
+    const newActiveState = body.active;
+    const matchedProd = productIdx >= 0 ? catalogCopy[productIdx] : null;
+    const canonicalId = matchedProd?.id || productId;
+
+    if (newActiveState === true) {
+      const printed = Boolean(matchedProd && (matchedProd.is_printed ?? matchedProd.isPrinted) === true);
+      if (!matchedProd || !printed || !matchedProd.qikinkClientProductId || isDisallowed180GsmOrThin(matchedProd) || isKidsProduct(matchedProd)) {
+        return NextResponse.json(
+          { ok: false, error: 'Blocked by brand invariant: only verified custom-printed Qikink drops (240+ GSM, non-blank) may be active.' },
+          { status: 400 }
+        );
+      }
+    }
 
     if (productIdx >= 0) {
       catalogCopy[productIdx].active = newActiveState;
@@ -300,7 +316,7 @@ export async function PATCH(req: NextRequest) {
         .from('products')
         .upsert(
           {
-            id: productId,
+            id: canonicalId,
             active: newActiveState,
             updated_at: new Date().toISOString(),
           },
@@ -312,9 +328,15 @@ export async function PATCH(req: NextRequest) {
       }
     }
 
+    try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/shop');
+      revalidatePath('/');
+    } catch {}
+
     return NextResponse.json({
       ok: true,
-      productId,
+      productId: canonicalId,
       active: newActiveState,
       message: `Product drop ${newActiveState ? 'resumed (LIVE)' : 'paused (OUT OF STOCK)'}.`,
     });
@@ -325,6 +347,27 @@ export async function PATCH(req: NextRequest) {
     const { updates } = body;
     if (!updates || typeof updates !== 'object') {
       return NextResponse.json({ error: 'updates object required' }, { status: 400 });
+    }
+
+    if (updates.active != null && typeof updates.active !== 'boolean') {
+      return NextResponse.json({ error: 'updates.active must be a boolean true or false' }, { status: 400 });
+    }
+    if (updates.price != null) {
+      const prCheck = Math.round(Number(updates.price));
+      if (!Number.isFinite(prCheck) || prCheck < 299 || prCheck > 25000) {
+        return NextResponse.json({ error: 'Invalid selling price: must be between ₹299 and ₹25,000.' }, { status: 400 });
+      }
+    }
+    const matchedUpdateProd = productIdx >= 0 ? catalogCopy[productIdx] : null;
+    const canonicalUpdateId = matchedUpdateProd?.id || productId;
+    if (updates.active === true) {
+      const printed = Boolean(matchedUpdateProd && (matchedUpdateProd.is_printed ?? matchedUpdateProd.isPrinted) === true);
+      if (!matchedUpdateProd || !printed || !matchedUpdateProd.qikinkClientProductId || isDisallowed180GsmOrThin(matchedUpdateProd) || isKidsProduct(matchedUpdateProd)) {
+        return NextResponse.json(
+          { ok: false, error: 'Blocked by brand invariant: only verified custom-printed Qikink drops (240+ GSM, non-blank) may be active.' },
+          { status: 400 }
+        );
+      }
     }
 
     let updatedProduct = null;
@@ -344,7 +387,7 @@ export async function PATCH(req: NextRequest) {
       if (updates.category) p.category = updates.category.trim();
       if (updates.tag) p.tag = updates.tag.trim();
       if (updates.subtitle) p.short = updates.subtitle.trim();
-      if (updates.active != null) p.active = Boolean(updates.active);
+      if (typeof updates.active === 'boolean') p.active = updates.active;
 
       catalogCopy[productIdx] = p;
       updatedProduct = p;
@@ -353,7 +396,7 @@ export async function PATCH(req: NextRequest) {
 
     if (supabase) {
       const dbPayload: Record<string, any> = {
-        id: productId,
+        id: canonicalUpdateId,
         updated_at: new Date().toISOString(),
       };
       if (updates.title) dbPayload.title = updates.title.trim();
@@ -365,7 +408,7 @@ export async function PATCH(req: NextRequest) {
         dbPayload.compare_at_price = Math.round(Number(updates.compareAtPrice));
       }
       if (updates.category) dbPayload.category = updates.category.trim();
-      if (updates.active != null) dbPayload.active = Boolean(updates.active);
+      if (typeof updates.active === 'boolean') dbPayload.active = updates.active;
 
       const { error: upsertErr } = await supabase.from('products').upsert(dbPayload, { onConflict: 'id' });
       if (upsertErr) {
@@ -485,10 +528,16 @@ export async function DELETE(req: NextRequest) {
     );
   }
 
+  const catalogForDelete: any[] = JSON.parse(JSON.stringify(localCatalog));
+  const deleteIdx = catalogForDelete.findIndex(
+    (p) => p.id === productId || p.slug === productId || p.qikinkClientProductId === productId
+  );
+  const canonicalDeleteId = deleteIdx >= 0 ? catalogForDelete[deleteIdx].id : productId;
+
   const { error: delErr } = await supabase
     .from('products')
     .update({ active: false, updated_at: new Date().toISOString() })
-    .eq('id', productId);
+    .eq('id', canonicalDeleteId);
 
   if (delErr) {
     return NextResponse.json({ ok: false, error: `Database update failed: ${delErr.message}` }, { status: 500 });
@@ -496,14 +545,10 @@ export async function DELETE(req: NextRequest) {
 
   // Soft-delete in local catalog cache if possible
   try {
-    const catalogCopy: any[] = JSON.parse(JSON.stringify(localCatalog));
-    const productIdx = catalogCopy.findIndex(
-      (p) => p.id === productId || p.slug === productId || p.qikinkClientProductId === productId
-    );
-    if (productIdx >= 0) {
-      catalogCopy[productIdx].active = false;
-      catalogCopy[productIdx].archived = true;
-      persistLocalCatalog(catalogCopy);
+    if (deleteIdx >= 0) {
+      catalogForDelete[deleteIdx].active = false;
+      catalogForDelete[deleteIdx].archived = true;
+      persistLocalCatalog(catalogForDelete);
     }
   } catch (localErr) {
     console.warn('[Admin Products API] Local catalog write skipped:', localErr);
@@ -553,6 +598,13 @@ export async function POST(req: NextRequest) {
   );
 
   const cleanTitle = (body.title || rawMatch?.title || `Rare Ember Custom Drop ${qikinkId}`).trim();
+  const candidateCheck = { id: qikinkId, title: cleanTitle, qikinkSkuPrefix: rawMatch?.blank_sku || body.blankSku || '', details: rawMatch?.details || [] };
+  if (isDisallowed180GsmOrThin(candidateCheck) || isKidsProduct(candidateCheck)) {
+    return NextResponse.json(
+      { ok: false, error: 'Blocked by brand invariant: 180 GSM, blank, or kids products cannot be imported.' },
+      { status: 400 }
+    );
+  }
   const slug = `${slugify(cleanTitle)}-${qikinkId}`;
   const id = `qikink-${qikinkId}-${slugify(cleanTitle)}`;
 
@@ -560,6 +612,9 @@ export async function POST(req: NextRequest) {
   const baseCost = Number(rawMatch?.variants?.[0]?.updated_base_price || BLANK_DEFAULT_COSTS[blankSku] || 399);
 
   const sellingPrice = body.sellingPrice ? Math.round(Number(body.sellingPrice)) : Math.max(669, Math.round((baseCost * 1.65) / 10) * 10 - 1);
+  if (!Number.isFinite(sellingPrice) || sellingPrice < 299 || sellingPrice > 25000) {
+    return NextResponse.json({ error: 'Invalid sellingPrice: must be between ₹299 and ₹25,000.' }, { status: 400 });
+  }
   const compareAtPrice = body.compareAtPrice ? Math.round(Number(body.compareAtPrice)) : Math.round((sellingPrice * 1.65) / 50) * 50 - 1;
 
   // Build colors and color mockups

@@ -260,6 +260,7 @@ const MCP_TOOLS = [
       properties: {
         approvalId: { type: 'string', description: 'e.g. APR-A1B2C3' },
         founderApproved: { type: 'boolean', description: 'Must be true only after explicit founder approval.' },
+        approvalToken: { type: 'string', description: 'Optional out-of-band founder confirmation token (required when MCP_FOUNDER_APPROVAL_TOKEN is set).' },
       },
       required: ['approvalId', 'founderApproved'],
     },
@@ -343,6 +344,7 @@ async function executeMcpTool(name: string, args: Record<string, unknown>) {
         approvalId: String(args.approvalId || ''),
         founderApproved: args.founderApproved === true,
         actor: 'hermes-mcp',
+        approvalToken: typeof args.approvalToken === 'string' ? args.approvalToken : undefined,
       });
     case 'reject_pending_action':
       return await rejectPendingAction({

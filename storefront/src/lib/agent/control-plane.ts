@@ -1,4 +1,4 @@
-import { randomBytes } from 'crypto';
+import { randomBytes, timingSafeEqual } from 'crypto';
 import { NextRequest } from 'next/server';
 import { getServiceSupabase } from '@/lib/supabase-server';
 import { requireEnvSecret } from '@/lib/security/auth';
@@ -923,9 +923,20 @@ export async function executeApprovedAction(params: {
   approvalId: string;
   founderApproved: boolean;
   actor?: string;
+  approvalToken?: string;
 }) {
   if (params.founderApproved !== true) {
     return { ok: false, error: 'Explicit founderApproved: true confirmation is required before executing.' };
+  }
+
+  // Optional out-of-band token gate for MCP calls when MCP_FOUNDER_APPROVAL_TOKEN is configured.
+  const requiredMcpToken = (process.env.MCP_FOUNDER_APPROVAL_TOKEN || '').trim();
+  if (params.actor === 'hermes-mcp' && requiredMcpToken) {
+    const provided = Buffer.from(String(params.approvalToken || '').trim(), 'utf8');
+    const expected = Buffer.from(requiredMcpToken, 'utf8');
+    if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+      return { ok: false, error: 'Out-of-band approvalToken required for MCP execution.' };
+    }
   }
 
   const approvalId = String(params.approvalId || '').trim().toUpperCase();

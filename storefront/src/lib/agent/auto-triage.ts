@@ -90,6 +90,15 @@ export async function draftSupportReplyWithAI(params: {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return { draft: fallback, aiGenerated: false };
 
+  // Bound per-instance Gemini API calls per hour so automated ticket/mail spam cannot exhaust quota.
+  const now = Date.now();
+  const g = globalThis as { __reGeminiHits?: number[] };
+  g.__reGeminiHits = (g.__reGeminiHits || []).filter((t) => now - t < 3_600_000);
+  if (g.__reGeminiHits.length >= 40) {
+    return { draft: fallback, aiGenerated: false };
+  }
+  g.__reGeminiHits.push(now);
+
   try {
     const prompt = [
       `Write a polite, concise, luxury-brand customer support email reply for Rare Ember (Indian custom-printed heavyweight streetwear brand).`,
@@ -105,10 +114,13 @@ export async function draftSupportReplyWithAI(params: {
     ].join('\n');
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.35, maxOutputTokens: 280 },

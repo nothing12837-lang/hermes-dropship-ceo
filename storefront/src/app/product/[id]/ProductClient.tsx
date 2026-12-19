@@ -1993,7 +1993,7 @@ export function ProductClient({ product }: Props) {
                 {geoFormatPrice(effectivePriceUsd, effectiveInr)}
               </span>
               <span className="text-xs font-medium text-neutral-500">
-                Inclusive of all taxes
+                All-inclusive price • ₹0 shipping
               </span>
               {(() => {
                 const isOutOfStock = (product as any).active === false || ((product as any).stock != null && Number((product as any).stock) <= 0);

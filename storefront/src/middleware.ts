@@ -1,10 +1,31 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const WINDOW_MS = 60_000;
+const edgeBuckets = new Map<string, number[]>();
+
+function hitEdge(key: string, limit: number): boolean {
+  const now = Date.now();
+  if (edgeBuckets.size > 2000) {
+    for (const [k, arr] of edgeBuckets) {
+      const active = arr.filter((t) => now - t < WINDOW_MS);
+      if (active.length === 0) edgeBuckets.delete(k);
+      else edgeBuckets.set(k, active);
+    }
+  }
+  const hits = (edgeBuckets.get(key) || []).filter((t) => now - t < WINDOW_MS);
+  hits.push(now);
+  edgeBuckets.set(key, hits);
+  if (edgeBuckets.size > 5000) {
+    const oldest = edgeBuckets.keys().next().value;
+    if (oldest) edgeBuckets.delete(oldest);
+  }
+  return hits.length <= limit;
+}
+
 /**
- * Middleware: Canonical Domain Enforcement & Edge Route Handling.
- * Immediately redirects all non-canonical hostnames (e.g., *.vercel.app, bare rareember.shop)
- * to https://www.rareember.shop via 308 Permanent Redirect, preserving path and query params.
+ * Middleware: Canonical Domain Enforcement, Edge Rate Limiting & Route Handling.
+ * Redirects non-canonical hostnames (*.vercel.app, bare rareember.shop) to https://www.rareember.shop.
  */
 export function middleware(request: NextRequest) {
   const host = request.headers.get('host') || '';
@@ -61,7 +82,38 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  // Never rate-limit payment/bot webhooks so retries aren't dropped.
+  if (pathname.startsWith('/api/webhooks/')) {
+    const res = NextResponse.next();
+    res.headers.set('X-Content-Type-Options', 'nosniff');
+    return res;
+  }
+
+  const ip =
+    request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('cf-connecting-ip')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ||
+    request.headers.get('x-real-ip')?.trim() ||
+    'unknown';
+
+  if (pathname === '/api/telemetry/collect') {
+    if (!hitEdge(`telemetry:${ip}`, 120)) return new NextResponse(null, { status: 204 });
+  } else if (pathname === '/api/mcp' || pathname.startsWith('/api/admin/')) {
+    if (!hitEdge(`ops:${ip}`, 90)) {
+      return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429, headers: { 'Retry-After': '60' } });
+    }
+  } else if (pathname.startsWith('/api/')) {
+    if (!hitEdge(`api:${ip}`, 45)) {
+      return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429, headers: { 'Retry-After': '60' } });
+    }
+  } else if (!hitEdge(`page:${ip}`, 150)) {
+    return new NextResponse('Too many requests', { status: 429 });
+  }
+
+  const res = NextResponse.next();
+  res.headers.set('X-Content-Type-Options', 'nosniff');
+  res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return res;
 }
 
 export const config = {

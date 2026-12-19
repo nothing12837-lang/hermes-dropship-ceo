@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { checkRateLimit } from '@/lib/security/rate-limit';
+import { clientIp } from '@/lib/security/validation';
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ pin: string }> }
 ) {
+  const rl = checkRateLimit(`pincode:${clientIp(req.headers)}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many PIN lookups. Please wait.' }, { status: 429 });
+  }
   const { pin } = await params;
   const clean = (pin || '').replace(/\D/g, '').slice(0, 6);
   if (clean.length !== 6 || !/^\d{6}$/.test(clean)) {

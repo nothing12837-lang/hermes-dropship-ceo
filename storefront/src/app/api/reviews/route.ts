@@ -12,6 +12,10 @@ function getSupabase() {
 
 // GET /api/reviews?product_id=...
 export async function GET(req: NextRequest) {
+  const rl = checkRateLimit(`review_get:${clientIp(req.headers)}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests. Please wait.' }, { status: 429 });
+  }
   try {
     const { searchParams } = new URL(req.url);
     const productId = searchParams.get('product_id')?.trim();
@@ -27,9 +31,10 @@ export async function GET(req: NextRequest) {
 
     const { data, error } = await sb
       .from('reviews')
-      .select('*')
+      .select('id,product_id,user_name,rating,comment,image_url,created_at,verified_purchase')
       .eq('product_id', productId)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(100);
 
     if (error) {
       return NextResponse.json({ error: 'Failed to fetch reviews' }, { status: 500 });

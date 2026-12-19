@@ -37,8 +37,11 @@ function normalizeMailSubject(subject: string): string {
 }
 
 function isSelfOrInvalidEmail(email: string): boolean {
-  const lower = email.toLowerCase();
-  return !lower || !lower.includes('@') || lower === 'support@rareember.shop';
+  const lower = email.toLowerCase().trim();
+  if (!lower || !lower.includes('@')) return true;
+  const [, domain] = lower.split('@');
+  if (!domain) return true;
+  return domain === 'rareember.shop' || domain.endsWith('.rareember.shop');
 }
 
 function isAutomatedSender(email: string): boolean {
@@ -109,7 +112,7 @@ export async function POST(req: NextRequest) {
         const targetSubjLower = subject.toLowerCase();
         const targetBaseSubj = normalizeMailSubject(subject);
         const bySender = listedEmails.filter((item) => {
-          const candidate = parseEmailIdentity(String(item.replyTo || item.fromAddress || '')).email;
+          const candidate = parseEmailIdentity(String(item.fromAddress || item.replyTo || '')).email;
           return Boolean(candidate) && candidate === fromEmail;
         });
         const matched =
@@ -131,7 +134,7 @@ export async function POST(req: NextRequest) {
       const fetched = await readHostingerEmail({ uid, folder });
       if (fetched.ok) {
         const resolved = parseEmailIdentity(
-          String(fetched.replyTo || fetched.fromAddress || fromEmail),
+          String(fetched.fromAddress || fromEmail),
           String(fetched.fromName || fromName)
         );
         if (resolved.email) fromEmail = resolved.email;
@@ -152,12 +155,17 @@ export async function POST(req: NextRequest) {
   if (supabase) {
     try {
       const threeMinAgoMs = Date.now() - 3 * 60_000;
-      const { data: recentRows } = await supabase
+      const { data: recentRows, error: dedupErr } = await supabase
         .from('agent_reports')
         .select('id, body, ts')
         .eq('kind', 'inbound_email')
         .order('id', { ascending: false })
-        .limit(10);
+        .limit(50);
+
+      if (dedupErr) {
+        console.warn('[Mail Webhook] Dedup lookup error (failing closed):', dedupErr.message);
+        return NextResponse.json({ ok: false, error: 'Deduplication store unavailable' }, { status: 503 });
+      }
 
       const targetSubjLower = subject.toLowerCase();
       const isDuplicate =

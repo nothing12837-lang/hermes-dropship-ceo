@@ -19,7 +19,6 @@ import {
 import { isAllowedBlog, deduplicatePosts } from '@/app/blog/page';
 import { generateMetadata as journalGenerateMetadata } from '@/app/journal/[slug]/page';
 import { blogPosts } from '@/lib/data/content';
-import { middleware as rootMiddleware } from '../middleware';
 import { middleware as srcMiddleware } from '@/middleware';
 import { validateCouponCode } from '@/lib/festivals';
 import { ENABLE_CUSTOM_NECK_LABEL, expandBundleItems } from '@/lib/fulfillment/qikink';
@@ -552,7 +551,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
 });
 
 describe('GSC Indexing & Legacy 404/Soft-404 Redirect Rules', () => {
-  it('301-redirects GSC 404/Soft-404 URLs and category remnants cleanly in both middleware files', () => {
+  it('301-redirects GSC 404/Soft-404 URLs and category remnants cleanly in active src/middleware.ts', () => {
     const cases: Array<[string, string]> = [
       ['/product/rare-ember-button-badge', 'https://www.rareember.shop/shop'],
       ['/product/crop-top-32476851', 'https://www.rareember.shop/shop'],
@@ -563,7 +562,7 @@ describe('GSC Indexing & Legacy 404/Soft-404 Redirect Rules', () => {
       ['/shop?cat=general', 'https://www.rareember.shop/shop'],
     ];
 
-    for (const mw of [rootMiddleware, srcMiddleware]) {
+    for (const mw of [srcMiddleware]) {
       for (const [path, expectedLoc] of cases) {
         const res = mw(new NextRequest(`https://www.rareember.shop${path}`));
         expect(res.status).toBe(301);

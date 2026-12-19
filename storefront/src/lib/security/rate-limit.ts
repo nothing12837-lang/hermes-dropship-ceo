@@ -7,11 +7,12 @@
 
 interface Bucket {
   hits: number[];
+  windowMs: number;
 }
 
 const buckets = new Map<string, Bucket>();
 
-function prune(now: number, windowMs: number, bucket: Bucket): void {
+function prune(now: number, bucket: Bucket, windowMs = bucket.windowMs): void {
   while (bucket.hits.length > 0 && bucket.hits[0] <= now - windowMs) {
     bucket.hits.shift();
   }
@@ -29,24 +30,32 @@ export function checkRateLimit(
   windowMs = 60_000,
   now = Date.now()
 ): RateLimit {
-  // Drop fully-expired buckets so the map does not leak memory for ever.
+  // Drop only fully-expired buckets using each bucket's OWN windowMs.
   if (buckets.size > 1000) {
     for (const [k, b] of buckets) {
-      prune(now, windowMs, b);
+      prune(now, b);
       if (b.hits.length === 0) buckets.delete(k);
     }
   }
   let bucket = buckets.get(key);
   if (!bucket) {
-    // Cap the map so a spoofed-IP flood cannot grow it without bound.
+    // Cap the map: purge expired buckets first before falling back to FIFO eviction.
+    if (buckets.size > 5000) {
+      for (const [k, b] of buckets) {
+        prune(now, b);
+        if (b.hits.length === 0) buckets.delete(k);
+      }
+    }
     if (buckets.size > 5000) {
       const oldest = buckets.keys().next().value;
       if (oldest) buckets.delete(oldest);
     }
-    bucket = { hits: [] };
+    bucket = { hits: [], windowMs };
     buckets.set(key, bucket);
+  } else {
+    bucket.windowMs = Math.max(bucket.windowMs, windowMs);
   }
-  prune(now, windowMs, bucket);
+  prune(now, bucket, windowMs);
   if (bucket.hits.length >= limit) {
     return { allowed: false, remaining: 0, resetAfterMs: bucket.hits[0] + windowMs - now };
   }

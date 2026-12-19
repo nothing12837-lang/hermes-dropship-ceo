@@ -1,10 +1,15 @@
+import os
+import sys
 import requests
 import json
 import random
 import time
 
-client_id = "964148691892386"
-client_secret = "fe0d6ac80daf56ce8e0f5e969dc4c55d2fb6fd80ac20a4228419fe1e7612e2a8"
+client_id = os.environ.get("QIKINK_SANDBOX_CLIENT_ID", "").strip()
+client_secret = os.environ.get("QIKINK_SANDBOX_CLIENT_SECRET", "").strip()
+if not client_id or not client_secret:
+    print("ERROR: Set QIKINK_SANDBOX_CLIENT_ID and QIKINK_SANDBOX_CLIENT_SECRET in environment.", file=sys.stderr)
+    sys.exit(1)
 base_url = "https://sandbox.qikink.com"
 
 # 1. Get Token

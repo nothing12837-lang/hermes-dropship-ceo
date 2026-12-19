@@ -134,6 +134,17 @@ function SuccessInner() {
   };
 
   useEffect(() => {
+    // Skip firing purchase telemetry on unverified direct hits without a real order ID/total.
+    if (!session || orderId === 'ord_pending' || !total || !Number.isFinite(orderTotal) || orderTotal <= 0) {
+      return;
+    }
+    const dedupKey = `re_purchase_tracked_${orderId}`;
+    try {
+      if (sessionStorage.getItem(dedupKey) === '1') return;
+      sessionStorage.setItem(dedupKey, '1');
+    } catch {
+      // ignore storage errors
+    }
     trackPurchase({
       transactionId: orderId,
       value: orderTotal,
@@ -148,7 +159,7 @@ function SuccessInner() {
         },
       ],
     });
-  }, [orderId, orderTotal]);
+  }, [orderId, orderTotal, session, total]);
 
   const trackUrl = `/track?email=${encodeURIComponent(email)}${session ? `&orderId=${encodeURIComponent(session)}` : ''}`;
   const whatsappVipUrl = `https://wa.me/919118211860?text=${encodeURIComponent(`Hi Rare Ember Support! Please lock in VIP dispatch updates for my Order #${orderId}`)}`;

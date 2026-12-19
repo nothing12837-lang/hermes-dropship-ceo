@@ -355,10 +355,10 @@ export async function POST(req: NextRequest) {
       });
 
       if (!sendRes.ok) {
-        return NextResponse.json({ ok: false, error: sendRes.error || 'Failed to dispatch tax invoice email' }, { status: 502 });
+        return NextResponse.json({ ok: false, error: sendRes.error || 'Failed to dispatch order receipt email' }, { status: 502 });
       }
 
-      return NextResponse.json({ ok: true, message: 'Tax invoice dispatched successfully' });
+      return NextResponse.json({ ok: true, message: 'Order receipt dispatched successfully' });
     }
 
     // Payment method is a CLOSED enum. Any other value previously slipped past

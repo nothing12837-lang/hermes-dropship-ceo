@@ -3,6 +3,7 @@ import { safeRedirectPath } from '@/lib/canonical';
 import { sanitizeTrackingUrl } from '@/lib/fulfillment/qikink';
 import { redeemLoyaltyVoucher } from '@/lib/loyalty';
 import { trackPageView } from '@/lib/telemetry/dataLayer';
+import { checkRateLimit, clearRateLimits } from '@/lib/security/rate-limit';
 
 describe('Security Audit Remediation Regression Tests (run-1)', () => {
   describe('safeRedirectPath (backslash & cross-origin redirect guard)', () => {
@@ -87,6 +88,21 @@ describe('Security Audit Remediation Regression Tests (run-1)', () => {
       } finally {
         (globalThis as any).window = prevWindow;
       }
+    });
+  });
+
+  describe('checkRateLimit (per-bucket windowMs preservation)', () => {
+    it('does not prune 600s buckets with another route 60s windowMs', () => {
+      clearRateLimits();
+      const t0 = 1_000_000;
+      checkRateLimit('cod-otp:target', 1, 600_000, t0);
+      // Fill > 1000 short-window keys so global prune runs with windowMs = 60_000
+      for (let i = 0; i < 1050; i++) {
+        checkRateLimit(`short:${i}`, 10, 60_000, t0 + 120_000);
+      }
+      // 600s bucket should STILL be active at t0 + 120_000
+      const r = checkRateLimit('cod-otp:target', 1, 600_000, t0 + 120_000);
+      expect(r.allowed).toBe(false);
     });
   });
 });
