@@ -752,3 +752,242 @@
 :root[data-theme="dark"] .re-theme-page [class*="border-black/"] {
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
+
+/* ── Flagship Interactive 3D Hanging Garment Rack Studio Styles ── */
+.re-studio-light {
+  background: radial-gradient(ellipse 68% 58% at 50% 42%, #FAF7F1 0%, #F2EDE4 56%, #E2DACB 100%);
+}
+
+.re-studio-dark {
+  background: radial-gradient(ellipse 68% 58% at 50% 40%, #1B1A17 0%, #0D0D0F 58%, #050506 100%);
+}
+
+.re-studio-mood-layer {
+  background: radial-gradient(circle 48vmax at 52% 38%, var(--re-mood-glow, rgba(23, 23, 23, 0.08)) 0%, transparent 72%);
+  transition: background 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@keyframes re-studio-beam-drift {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-14deg);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(4%, 1%, 0) rotate(-11deg);
+    opacity: 0.68;
+  }
+}
+
+.re-studio-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 45%,
+    rgba(255, 250, 238, 0.48) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    transparent 100%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.re-studio-dark .re-studio-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(250, 204, 21, 0.07) 46%,
+    rgba(255, 248, 225, 0.14) 50%,
+    rgba(255, 77, 28, 0.05) 54%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .re-studio-beam {
+    animation: re-studio-beam-drift 14s ease-in-out infinite;
+  }
+}
+
+@keyframes re-studio-mote-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(18px, -110px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.re-studio-mote {
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .re-studio-mote {
+    animation: re-studio-mote-float linear infinite;
+  }
+}
+
+.re-metal-rail {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    #fbf9f6 0%,
+    #d4cfc6 22%,
+    #8c8780 54%,
+    #e0dcd4 78%,
+    #635f59 100%
+  );
+  box-shadow:
+    0 5px 14px rgba(20, 18, 15, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+}
+
+.re-studio-dark .re-metal-rail {
+  background: linear-gradient(
+    180deg,
+    #f5f5f4 0%,
+    #b4b2ad 22%,
+    #52525b 56%,
+    #d4d4d8 80%,
+    #27272a 100%
+  );
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes re-metal-glint {
+  0% { transform: translateX(-120%); }
+  45%, 100% { transform: translateX(220%); }
+}
+
+.re-metal-rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .re-metal-rail::after {
+    animation: re-metal-glint 7.5s ease-in-out infinite;
+  }
+}
+
+.re-rail-mount {
+  background: linear-gradient(90deg, #635f59 0%, #dedad2 48%, #54504b 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.re-garment-cutout {
+  filter: drop-shadow(0 20px 26px rgba(28, 22, 16, 0.2));
+}
+
+.re-studio-dark .re-garment-cutout {
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.65));
+}
+
+.re-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(28, 24, 18, 0.24) 0%, rgba(28, 24, 18, 0.08) 45%, transparent 72%);
+  filter: blur(7px);
+}
+
+.re-studio-dark .re-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.22) 45%, transparent 72%);
+}
+
+.re-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.re-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: rotate(22deg);
+  pointer-events: none;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.re-btn-sheen:hover::after {
+  transform: translateX(340%) rotate(22deg);
+}
+
+@keyframes re-marquee-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.re-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .re-marquee-track {
+    animation: re-marquee-loop 28s linear infinite;
+  }
+}
+
+.re-marquee-wrapper:hover .re-marquee-track,
+.re-marquee-wrapper:focus-within .re-marquee-track,
+.re-marquee-wrapper[data-paused="true"] .re-marquee-track {
+  animation-play-state: paused;
+}
+
+dialog.re-native-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+dialog.re-native-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.re-native-dialog::backdrop {
+  background: rgba(12, 11, 10, 0.56);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.re-native-dialog[open] {
+  display: flex;
+}
+
+dialog.re-rack-modal {
+  margin: auto;
+  width: min(94vw, 880px);
+  max-height: 92dvh;
+}
+
+dialog.re-alert-modal {
+  margin: auto;
+  width: min(92vw, 480px);
+  max-height: 92dvh;
+}
