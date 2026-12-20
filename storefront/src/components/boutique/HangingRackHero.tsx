@@ -1449,6 +1449,35 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                   </span>
                 </div>
 
+                {/* Primary Modal Actions — Promoted to Top for Instant Access */}
+                <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  <Link
+                    href={toProductHref(quickViewProduct)}
+                    onClick={() => setQuickViewProduct(null)}
+                    className={`w-full sm:w-auto sm:flex-1 min-h-[44px] h-11 shrink-0 px-4 rounded-full text-xs font-black uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1.5 no-underline border transition-colors ${
+                      isDark
+                        ? 'bg-transparent text-[#FACC15] border-[#FACC15]/55 hover:bg-[#FACC15]/12'
+                        : 'bg-white text-[#141414] border-black/25 hover:border-[#141414] hover:bg-black/[0.04]'
+                    }`}
+                  >
+                    <span>Full Product Page</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleAddToCart(quickViewProduct, false);
+                      setQuickViewProduct(null);
+                    }}
+                    className={`w-full sm:w-auto sm:flex-1 min-h-[44px] h-11 shrink-0 px-5 rounded-full text-xs font-black uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 cursor-pointer border-0 transition-opacity hover:opacity-90 ${
+                      isDark ? 'bg-[#FACC15] text-[#0A0A0A]' : 'bg-[#141414] text-[#FAF7F1]'
+                    }`}
+                  >
+                    <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Add to Bag</span>
+                  </button>
+                </div>
+
                 {/* Full Fabric / Fit / Care Details */}
                 <div className="mt-4 space-y-3 text-xs border-t border-b border-current/10 py-3.5">
                   <div className="flex items-start gap-2.5">
@@ -1564,35 +1593,6 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                       </button>
                     ))}
                   </div>
-                </div>
-
-                {/* Modal Action Buttons */}
-                <div className="mt-5 flex flex-col sm:flex-row gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleAddToCart(quickViewProduct, false);
-                      setQuickViewProduct(null);
-                    }}
-                    className={`flex-1 h-11 rounded-full text-xs font-black uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 cursor-pointer border-0 ${
-                      isDark ? 'bg-[#FACC15] text-[#0A0A0A]' : 'bg-[#141414] text-[#FAF7F1]'
-                    }`}
-                  >
-                    <Plus className="w-4 h-4" aria-hidden="true" />
-                    <span>Add to Bag</span>
-                  </button>
-                  <Link
-                    href={toProductHref(quickViewProduct)}
-                    onClick={() => setQuickViewProduct(null)}
-                    className={`h-11 px-4 rounded-full text-xs font-black uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1 no-underline border ${
-                      isDark
-                        ? 'text-white border-white/25 hover:bg-white/10'
-                        : 'text-[#141414] border-black/20 hover:bg-black/5'
-                    }`}
-                  >
-                    <span>Full Product Page</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
                 </div>
               </div>
             </div>
