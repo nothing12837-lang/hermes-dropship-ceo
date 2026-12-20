@@ -103,25 +103,25 @@ const HANGER_DEFAULT_COLOR: Record<string, string> = {
 };
 
 const SIZE_MEASUREMENTS_TEE: Record<string, string> = {
-  XS: 'Chest 38" · Length 26.5"',
-  S: 'Chest 40" · Length 27.5"',
-  M: 'Chest 42" · Length 28.5"',
-  L: 'Chest 44" · Length 29.5"',
-  XL: 'Chest 46" · Length 30.5"',
-  XXL: 'Chest 48" · Length 31.5"',
-  '2XL': 'Chest 48" · Length 31.5"',
-  '3XL': 'Chest 50" · Length 32.5"',
+  XS: 'Chest 36" · Length 26.5"',
+  S: 'Chest 38" · Length 27.5"',
+  M: 'Chest 40" · Length 28.5"',
+  L: 'Chest 42" · Length 29.5"',
+  XL: 'Chest 44" · Length 30.5"',
+  XXL: 'Chest 46" · Length 31.5"',
+  '2XL': 'Chest 46" · Length 31.5"',
+  '3XL': 'Chest 48" · Length 32.5"',
 };
 
 const SIZE_MEASUREMENTS_OUTER: Record<string, string> = {
-  XS: 'Chest 39" · Length 26"',
-  S: 'Chest 41" · Length 27"',
-  M: 'Chest 43" · Length 28"',
-  L: 'Chest 45" · Length 29"',
-  XL: 'Chest 47" · Length 30"',
-  XXL: 'Chest 49" · Length 31"',
-  '2XL': 'Chest 49" · Length 31"',
-  '3XL': 'Chest 51" · Length 32"',
+  XS: 'Chest 36" · Length 26"',
+  S: 'Chest 38" · Length 27"',
+  M: 'Chest 40" · Length 28"',
+  L: 'Chest 42" · Length 29"',
+  XL: 'Chest 44" · Length 30"',
+  XXL: 'Chest 46" · Length 31"',
+  '2XL': 'Chest 46" · Length 31"',
+  '3XL': 'Chest 48" · Length 32"',
 };
 
 const FLOATING_MOTES = [
@@ -524,9 +524,9 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
       <div className="relative z-20 max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         {/* Left: Brand Flame + Archive Metadata */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 shrink-0">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.16em] border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.14em] whitespace-nowrap shrink-0 border ${
                 isDark
                   ? 'bg-white/8 border-white/15 text-[#FACC15]'
                   : 'bg-[#141414] border-[#141414] text-[#FAF7F1]'
@@ -538,16 +538,17 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                 aria-hidden="true"
                 width={13}
                 height={13}
-                className="w-3 h-3 object-contain"
+                className="w-3 h-3 object-contain shrink-0"
               />
               <span>ARCHIVE 01</span>
             </span>
             <span
-              className={`font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] ${
+              className={`font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 ${
                 isDark ? 'text-neutral-300' : 'text-[#57524a]'
               }`}
             >
-              {total} Studio Drops
+              <span className="sm:hidden">{total} Drops</span>
+              <span className="hidden sm:inline">{total} Studio Drops</span>
             </span>
           </div>
 
@@ -559,7 +560,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
             id="rack-jump-mobile"
             value={safeIdx}
             onChange={(e) => goTo(Number(e.target.value))}
-            className={`lg:hidden h-8 px-2.5 rounded-full font-mono text-[10px] font-bold outline-none cursor-pointer max-w-[148px] truncate border ${
+            className={`lg:hidden h-8 pl-2.5 pr-6 rounded-full font-mono text-[10px] font-bold outline-none cursor-pointer max-w-[138px] min-w-0 truncate border ${
               isDark
                 ? 'bg-[#18181B] border-white/20 text-[#F5F5F5]'
                 : 'bg-white/80 border-black/15 text-[#141414]'
@@ -655,10 +656,10 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
           </span>
         </motion.div>
 
-        {/* Right-Side Hanging Studio Lighting Mood Swatches (Desktop/Tablet) */}
+        {/* Right-Side Hanging Studio Lighting Mood Swatches (Desktop/Wide Tablet) */}
         <aside
           aria-label="Ambient studio lighting swatches"
-          className="hidden sm:flex flex-col items-center gap-2.5 absolute right-4 lg:right-7 top-1/2 -translate-y-1/2 z-30"
+          className="hidden md:flex flex-col items-center gap-2.5 absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 z-30"
         >
           <span
             className={`text-[9px] font-bold uppercase tracking-[0.2em] [writing-mode:vertical-rl] rotate-180 select-none mb-0.5 ${
@@ -896,7 +897,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
 
             {/* Floating Circular Left / Right Arrows */}
             {total > 1 && (
-              <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 max-w-[1060px] mx-auto px-2.5 sm:px-6 flex items-center justify-between z-30">
+              <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 max-w-[1040px] mx-auto pl-2.5 pr-2.5 md:pl-6 md:pr-20 xl:px-6 flex items-center justify-between z-30">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.92 }}
@@ -1212,13 +1213,13 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => handleAddToCart(activeProduct, false)}
-              className={`re-btn-sheen flex-1 h-11 px-5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.14em] inline-flex items-center justify-center gap-1.5 cursor-pointer border-0 shadow-lg transition-colors ${
+              className={`re-btn-sheen w-full sm:w-auto sm:flex-1 min-h-[44px] h-11 shrink-0 px-5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.14em] inline-flex items-center justify-center gap-1.5 cursor-pointer border-0 shadow-lg transition-colors ${
                 isDark
                   ? 'bg-[#FACC15] text-[#0A0A0A] hover:bg-[#fde047]'
                   : 'bg-[#141414] text-[#FAF7F1] hover:bg-[#262624]'
               }`}
             >
-              <Plus className="w-4 h-4" aria-hidden="true" />
+              <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Add to Bag — {formatPrice(activePrice)}</span>
             </motion.button>
 
