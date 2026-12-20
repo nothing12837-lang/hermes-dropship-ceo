@@ -907,6 +907,26 @@
   filter: blur(7px);
 }
 
+@keyframes re-gentle-sway-kf {
+  0%, 100% {
+    transform: rotate(-0.38deg);
+  }
+  50% {
+    transform: rotate(0.38deg);
+  }
+}
+
+.re-gentle-sway {
+  transform-origin: 50% 4.6%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .re-gentle-sway {
+    animation: re-gentle-sway-kf 7.5s ease-in-out infinite;
+  }
+}
+
 .re-studio-dark .re-floor-shadow {
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.22) 45%, transparent 72%);
 }

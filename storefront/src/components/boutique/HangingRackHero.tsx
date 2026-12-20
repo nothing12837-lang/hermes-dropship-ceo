@@ -3,7 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowUpRight,
   Bell,
@@ -174,7 +181,7 @@ function matchesHeroFilter(filter: HeroRackFilter, p: Product): boolean {
 function getHangerUrl(p: Product): string | null {
   const qid = p.qikinkClientProductId;
   if (!qid) return null;
-  return `/images/rack/${qid}.webp`;
+  return `/images/rack/${qid}.webp?v=2`;
 }
 
 function getShortDisplayName(title: string): { collection: string; name: string } {
@@ -258,17 +265,23 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [alertOpen, setAlertOpen] = useState(false);
   const [marqueePaused, setMarqueePaused] = useState(false);
-  const [dragX, setDragX] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [liveMsg, setLiveMsg] = useState('');
   const [isMobile, setIsMobile] = useState(false);
+
+  // GPU-composited MotionValues: ZERO React re-renders during touch/mouse swipe!
+  const dragOffset = useMotionValue(0);
+  const smoothDrag = useSpring(dragOffset, { stiffness: 280, damping: 32, mass: 0.5 });
+  const dragTilt = useTransform(smoothDrag, [-140, 0, 140], [5.2, 0, -5.2]);
+  const watermarkDrag = useTransform(smoothDrag, (v) => v * 0.25);
 
   // Drop alert form state (persisted to real /api/restock Supabase route)
   const [alertContact, setAlertContact] = useState('');
   const [alertStatus, setAlertStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
   const [alertError, setAlertError] = useState('');
 
-  const pointerStartRef = useRef<{ x: number; y: number; id: number; dragged: boolean } | null>(null);
+  const pointerStartRef = useRef<{ x: number; y: number; t: number; id: number; dragged: boolean } | null>(null);
+  const lastWheelNavRef = useRef(0);
   const prevIndexRef = useRef(0);
   const toastTimerRef = useRef<number | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -342,11 +355,11 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [goPrev, goNext, quickViewProduct, alertOpen]);
 
-  // Live touch/pointer drag-swipe to physically pull the clothing rack
+  // Live 120Hz GPU-only touch/pointer drag-swipe (zero React state updates per pixel!)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    pointerStartRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId, dragged: false };
-    setDragX(0);
+    pointerStartRef.current = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, dragged: false };
+    dragOffset.set(0);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -354,9 +367,11 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
     if (!start || start.id !== e.pointerId) return;
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
-    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1) {
       start.dragged = true;
-      setDragX(Math.max(-130, Math.min(130, dx * 0.65)));
+      // Soft rubber-band resistance past ±90px for organic cloth feel
+      const clamped = Math.tanh(dx / 170) * 125;
+      dragOffset.set(clamped);
     }
   };
 
@@ -365,15 +380,31 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
     if (!start || start.id !== e.pointerId) return;
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
+    const dt = Math.max(16, performance.now() - start.t);
+    const velocity = dx / dt; // px/ms
     const wasDragged = start.dragged;
     pointerStartRef.current = null;
-    setDragX(0);
-    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+    dragOffset.set(0);
+    const isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.1;
+    const passedDistance = Math.abs(dx) >= 40;
+    const passedFlick = Math.abs(velocity) >= 0.34 && Math.abs(dx) >= 18;
+    if (isHorizontal && (passedDistance || passedFlick)) {
       if (dx < 0) goNext();
       else goPrev();
       return true;
     }
     return wasDragged;
+  };
+
+  // Smooth horizontal trackpad / mouse-wheel swipe support
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+      const now = performance.now();
+      if (now - lastWheelNavRef.current < 380) return;
+      lastWheelNavRef.current = now;
+      if (e.deltaX > 0) goNext();
+      else goPrev();
+    }
   };
 
   const showToast = (msg: string) => {
@@ -640,20 +671,21 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
 
       {/* Interactive 3D Depth-of-Field Hanging Rack Stage */}
       <div className="relative w-full mt-2 sm:mt-3 select-none">
-        {/* Kinetic Oversized Watermark */}
+        {/* Kinetic Oversized Watermark with smooth GPU drag parallax (nested to avoid x conflict) */}
         <motion.div
           aria-hidden="true"
-          animate={{ x: prefersReducedMotion ? 0 : (safeIdx - (total - 1) / 2) * -22 + dragX * 0.25 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 24 }}
+          animate={{ x: prefersReducedMotion ? 0 : (safeIdx - (total - 1) / 2) * -22 }}
+          transition={{ type: 'spring', stiffness: 75, damping: 24 }}
           className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center overflow-hidden z-0"
         >
-          <span
-            className={`font-black uppercase text-[18vw] sm:text-[14vw] lg:text-[185px] leading-none tracking-[-0.04em] whitespace-nowrap ${
+          <motion.span
+            style={{ x: prefersReducedMotion ? 0 : watermarkDrag }}
+            className={`font-black uppercase text-[18vw] sm:text-[14vw] lg:text-[185px] leading-none tracking-[-0.04em] whitespace-nowrap will-change-transform ${
               isDark ? 'text-white/[0.035]' : 'text-[#141414]/[0.04]'
             }`}
           >
             RARE EMBER
-          </span>
+          </motion.span>
         </motion.div>
 
         {/* Right-Side Hanging Studio Lighting Mood Swatches (Desktop/Wide Tablet) */}
@@ -734,129 +766,175 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
             onPointerMove={handlePointerMove}
             onPointerUp={finishPointer}
             onPointerCancel={finishPointer}
+            onWheel={handleWheel}
           >
-            {filtered.map((product, idx) => {
-              const offset = circularOffset(idx, safeIdx, total);
-              const absOffset = Math.abs(offset);
-              if (absOffset > 2) return null;
+            {/* Single GPU-accelerated drag track carries all hangers smoothly with zero re-renders */}
+            <motion.div
+              className="relative w-full h-full flex items-start justify-center"
+              style={{ x: prefersReducedMotion ? 0 : smoothDrag }}
+            >
+              {filtered.map((product, idx) => {
+                const offset = circularOffset(idx, safeIdx, total);
+                const absOffset = Math.abs(offset);
+                if (absOffset > 2) return null;
 
-              const isCenter = offset === 0;
-              const baseX =
-                offset === 0 ? 0 : Math.sign(offset) * (absOffset === 1 ? stepX1 : stepX2);
-              const translateX = baseX + dragX;
-              const scale = isCenter ? 1 : absOffset === 1 ? 0.68 : 0.46;
-              const opacity = isCenter ? 1 : absOffset === 1 ? 0.78 : 0.35;
-              const blurPx = isCenter ? 0 : absOffset === 1 ? 3.2 : 7;
-              const zIndex = isCenter ? 22 : absOffset === 1 ? 15 : 8;
+                const isCenter = offset === 0;
+                const baseX =
+                  offset === 0 ? 0 : Math.sign(offset) * (absOffset === 1 ? stepX1 : stepX2);
+                const scale = isCenter ? 1 : absOffset === 1 ? 0.68 : 0.46;
+                const opacity = isCenter ? 1 : absOffset === 1 ? 0.8 : 0.36;
+                const blurPx = isCenter ? 0 : absOffset === 1 ? 2.6 : 5.8;
+                const zIndex = isCenter ? 22 : absOffset === 1 ? 15 : 8;
 
-              const hangerUrl = getHangerUrl(product);
-              const showHangerCutout = isCenter
-                ? isViewingDefaultHanger(product) && Boolean(hangerUrl)
-                : Boolean(hangerUrl && !failedHangerIds[product.qikinkClientProductId || '']);
-              const selectedColor = getActiveColor(product);
-              const altColorImg = resolveColorImage(product, selectedColor) || product.image_url;
-              const itemShort = getShortDisplayName(product.title);
+                const hangerUrl = getHangerUrl(product);
+                const showHangerCutout = isCenter
+                  ? isViewingDefaultHanger(product) && Boolean(hangerUrl)
+                  : Boolean(hangerUrl && !failedHangerIds[product.qikinkClientProductId || '']);
+                const selectedColor = getActiveColor(product);
+                const altColorImg = resolveColorImage(product, selectedColor) || product.image_url;
+                const itemShort = getShortDisplayName(product.title);
 
-              return (
-                <motion.div
-                  key={product.id}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${idx + 1} of ${total}: ${cleanBrandTitle(product.title)}`}
-                  initial={false}
-                  animate={{
-                    x: translateX,
-                    scale,
-                    opacity,
-                    filter: `blur(${blurPx}px)`,
-                  }}
-                  transition={
-                    dragX !== 0
-                      ? { duration: 0 }
-                      : prefersReducedMotion
-                        ? { duration: 0.16 }
-                        : { type: 'spring', stiffness: 220, damping: 26, mass: 0.9 }
-                  }
-                  className="absolute will-change-transform top-0"
-                  style={{
-                    zIndex,
-                    transformOrigin: '50% 4.6%',
-                  }}
-                >
-                  <motion.button
-                    key={isCenter ? `${product.id}-swing-${swingKey}` : `${product.id}-rest`}
-                    type="button"
-                    onClick={() => {
-                      if (Math.abs(dragX) > 10) return;
-                      if (isCenter) setQuickViewProduct(product);
-                      else goTo(idx);
+                return (
+                  <motion.div
+                    key={product.id}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${idx + 1} of ${total}: ${cleanBrandTitle(product.title)}`}
+                    initial={false}
+                    animate={{
+                      x: baseX,
+                      scale,
+                      opacity,
                     }}
-                    aria-label={
-                      isCenter
-                        ? `Inspect ${cleanBrandTitle(product.title)} details`
-                        : `Rotate ${cleanBrandTitle(product.title)} to center`
-                    }
-                    animate={
-                      isCenter && !prefersReducedMotion
-                        ? { rotate: [0, 3.2 * swingDir, -2.0 * swingDir, 0.9 * swingDir, -0.3 * swingDir, 0] }
-                        : { rotate: 0 }
-                    }
                     transition={
-                      isCenter && !prefersReducedMotion
-                        ? { duration: 1.3, ease: [0.22, 1, 0.36, 1] }
-                        : { duration: 0.2 }
+                      prefersReducedMotion
+                        ? { duration: 0.16 }
+                        : { type: 'spring', stiffness: 155, damping: 24, mass: 1.05 }
                     }
-                    style={{ transformOrigin: '50% 4.6%' }}
-                    className={`relative block bg-transparent border-0 p-0 group ${
-                      isCenter ? 'cursor-zoom-in' : 'cursor-pointer'
-                    }`}
+                    className="absolute will-change-transform top-0"
+                    style={{
+                      zIndex,
+                      transformOrigin: '50% 4.6%',
+                      filter: `blur(${blurPx}px)`,
+                      transition: 'filter 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
                   >
-                    {showHangerCutout && hangerUrl ? (
-                      <img
-                        src={hangerUrl}
-                        alt={`${itemShort.name} in ${getDefaultColorForProduct(product)} on wooden hanger`}
-                        draggable={false}
-                        loading={absOffset <= 1 ? 'eager' : 'lazy'}
-                        onError={() => {
-                          const qid = product.qikinkClientProductId;
-                          if (qid) setFailedHangerIds((prev) => ({ ...prev, [qid]: true }));
+                    {/* Inertial drag-tilt wrapper pivots strictly from the chrome hook clasp */}
+                    <motion.div
+                      style={{
+                        rotate: prefersReducedMotion ? 0 : dragTilt,
+                        transformOrigin: '50% 4.6%',
+                      }}
+                    >
+                      {/* Realistic damped pendulum swing + sympathetic neighbor rail ripple */}
+                      <motion.button
+                        key={isCenter || absOffset === 1 ? `${product.id}-swing-${swingKey}-${offset}` : `${product.id}-rest`}
+                        type="button"
+                        onClick={() => {
+                          if (Math.abs(dragOffset.get()) > 10) return;
+                          if (isCenter) setQuickViewProduct(product);
+                          else goTo(idx);
                         }}
-                        className={`re-garment-cutout block object-contain pointer-events-none transition-transform duration-300 ${
-                          isMobile
-                            ? 'w-[218px] h-[291px]'
-                            : 'w-[266px] sm:w-[272px] lg:w-[296px] h-[354px] sm:h-[362px] lg:h-[394px]'
-                        } ${isCenter ? 'group-hover:scale-[1.018]' : ''}`}
-                      />
-                    ) : (
-                      /* Alternate Colorway Preview Frame (keeps exact selected colorway accurate!) */
-                      <div
-                        className={`relative mt-5 rounded-2xl overflow-hidden shadow-2xl border ${
-                          isDark
-                            ? 'bg-[#18181B] border-white/20'
-                            : 'bg-white border-black/12'
-                        } ${
-                          isMobile
-                            ? 'w-[210px] h-[265px]'
-                            : 'w-[258px] sm:w-[264px] lg:w-[288px] h-[325px] sm:h-[334px] lg:h-[362px]'
+                        aria-label={
+                          isCenter
+                            ? `Inspect ${cleanBrandTitle(product.title)} details`
+                            : `Rotate ${cleanBrandTitle(product.title)} to center`
+                        }
+                        animate={
+                          !prefersReducedMotion
+                            ? isCenter
+                              ? {
+                                  rotate: [
+                                    0,
+                                    2.8 * swingDir,
+                                    -1.65 * swingDir,
+                                    0.85 * swingDir,
+                                    -0.35 * swingDir,
+                                    0.12 * swingDir,
+                                    0,
+                                  ],
+                                }
+                              : absOffset === 1
+                                ? {
+                                    rotate: [0, 1.1 * swingDir, -0.5 * swingDir, 0.18 * swingDir, 0],
+                                  }
+                                : { rotate: 0 }
+                            : { rotate: 0 }
+                        }
+                        transition={
+                          !prefersReducedMotion
+                            ? isCenter
+                              ? { duration: 1.75, ease: [0.37, 0, 0.63, 1] }
+                              : { duration: 1.3, delay: 0.07, ease: [0.37, 0, 0.63, 1] }
+                            : { duration: 0.2 }
+                        }
+                        style={{ transformOrigin: '50% 4.6%' }}
+                        className={`relative block bg-transparent border-0 p-0 group ${
+                          isCenter ? 'cursor-zoom-in' : 'cursor-pointer'
                         }`}
                       >
-                        {altColorImg && (
-                          <img
-                            src={altColorImg}
-                            alt={`${itemShort.name} in ${selectedColor}`}
-                            draggable={false}
-                            className="w-full h-full object-contain bg-[#F6F4EF] pointer-events-none"
-                          />
-                        )}
-                        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/80 text-white font-mono text-[9px] font-bold uppercase tracking-wider">
-                          {selectedColor}
-                        </span>
-                      </div>
-                    )}
-                  </motion.button>
-                </motion.div>
-              );
-            })}
+                        <div className={isCenter ? 're-gentle-sway' : ''}>
+                          <AnimatePresence mode="wait" initial={false}>
+                            {showHangerCutout && hangerUrl ? (
+                              <motion.img
+                                key={`hanger-${product.id}`}
+                                src={hangerUrl}
+                                alt={`${itemShort.name} in ${getDefaultColorForProduct(product)} on wooden hanger`}
+                                draggable={false}
+                                loading={absOffset <= 1 ? 'eager' : 'lazy'}
+                                initial={{ opacity: 0.6 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                                onError={() => {
+                                  const qid = product.qikinkClientProductId;
+                                  if (qid) setFailedHangerIds((prev) => ({ ...prev, [qid]: true }));
+                                }}
+                                className={`re-garment-cutout block object-contain pointer-events-none transition-transform duration-500 ease-out ${
+                                  isMobile
+                                    ? 'w-[218px] h-[291px]'
+                                    : 'w-[266px] sm:w-[272px] lg:w-[296px] h-[354px] sm:h-[362px] lg:h-[394px]'
+                                } ${isCenter ? 'group-hover:scale-[1.018]' : ''}`}
+                              />
+                            ) : (
+                              /* Alternate Colorway Preview Frame (smooth crossfade!) */
+                              <motion.div
+                                key={`alt-${product.id}-${selectedColor}`}
+                                initial={{ opacity: 0, scale: 0.97 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.97 }}
+                                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                                className={`relative mt-5 rounded-2xl overflow-hidden shadow-2xl border ${
+                                  isDark
+                                    ? 'bg-[#18181B] border-white/20'
+                                    : 'bg-white border-black/12'
+                                } ${
+                                  isMobile
+                                    ? 'w-[210px] h-[265px]'
+                                    : 'w-[258px] sm:w-[264px] lg:w-[288px] h-[325px] sm:h-[334px] lg:h-[362px]'
+                                }`}
+                              >
+                                {altColorImg && (
+                                  <img
+                                    src={altColorImg}
+                                    alt={`${itemShort.name} in ${selectedColor}`}
+                                    draggable={false}
+                                    className="w-full h-full object-contain bg-[#F6F4EF] pointer-events-none"
+                                  />
+                                )}
+                                <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/80 text-white font-mono text-[9px] font-bold uppercase tracking-wider">
+                                  {selectedColor}
+                                </span>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      </motion.button>
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
 
             {/* Reset to Hanger View pill when inspecting an alternate colorway */}
             {!activeShowingHanger && getHangerUrl(activeProduct) && !failedHangerIds[activeProduct.qikinkClientProductId || ''] && (
@@ -879,18 +957,18 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
               </button>
             )}
 
-            {/* Dynamic Floor Shadow syncing subtly with pendulum swing */}
+            {/* Dynamic Floor Shadow syncing smoothly with damped pendulum swing */}
             <motion.div
               key={`shadow-${swingKey}`}
               animate={
                 prefersReducedMotion
-                  ? { x: 0, scaleX: 1 }
+                  ? { x: 0, scaleX: 1, opacity: 1 }
                   : {
-                      x: [0, -14 * swingDir, 9 * swingDir, -4 * swingDir, 0],
-                      scaleX: [1, 1.06, 0.96, 1.02, 1],
+                      x: [0, -13 * swingDir, 8 * swingDir, -4 * swingDir, 1.5 * swingDir, 0],
+                      scaleX: [1, 1.06, 0.96, 1.02, 0.99, 1],
                     }
               }
-              transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1.75, ease: [0.37, 0, 0.63, 1] }}
               className="re-floor-shadow absolute bottom-0 left-1/2 -translate-x-1/2 w-[180px] sm:w-[250px] h-5 rounded-full pointer-events-none z-0"
               aria-hidden="true"
             />
