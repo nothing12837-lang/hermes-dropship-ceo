@@ -397,14 +397,16 @@ export default function CheckoutPage() {
     }
   }, [isFirstOrder, appliedCouponCode]);
 
-  // Clear prepaid-only coupons if switching to COD
+  // Clear prepaid-only coupons if switching to COD and explain clearly instead of dropping silently
   useEffect(() => {
     if (paymentMethod === 'cod' && PREPAID_ONLY_COUPONS.has(appliedCouponCode)) {
+      const dropped = appliedCouponCode;
       setCoupon('');
       setAppliedCouponCode('');
       setAppliedCouponLabel('');
       setDiscount(0);
       setCouponApplied(false);
+      setError(`${dropped} applies to Online UPI / Card payments only — switch back to Online Payment to keep ₹50 OFF, or use FIRST50.`);
     }
   }, [paymentMethod, appliedCouponCode]);
   // First-Order Privilege (₹69 on ₹1,000+, ₹149 on ₹2,000+) - First-time buyers ONLY per email/phone/account
@@ -982,14 +984,18 @@ export default function CheckoutPage() {
                 {isFirstOrder && subtotal >= 669 && (
                   <button
                     type="button"
-                    onClick={() => applyCoupon('FIRST50')}
+                    onClick={() => applyCoupon(paymentMethod === 'online' ? 'PREPAID50' : 'FIRST50')}
                     className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
-                      appliedCouponCode === 'FIRST50'
+                      appliedCouponCode === 'FIRST50' || appliedCouponCode === 'PREPAID50'
                         ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
                         : 'bg-white/[0.08] border-white/15 text-white hover:border-[#FF4D24]/60'
                     }`}
                   >
-                    {appliedCouponCode === 'FIRST50' ? '✓ FIRST50 (−₹50)' : 'Tap: FIRST50 (₹50 OFF)'}
+                    {appliedCouponCode === 'FIRST50' || appliedCouponCode === 'PREPAID50'
+                      ? `✓ ${appliedCouponCode} (−₹50)`
+                      : paymentMethod === 'online'
+                        ? 'Tap: PREPAID50 (₹50 OFF)'
+                        : 'Tap: FIRST50 (₹50 OFF)'}
                   </button>
                 )}
                   {subtotal >= 1499 && (
@@ -1489,7 +1495,8 @@ export default function CheckoutPage() {
                         <span>Pay at Doorstep: <b className="text-emerald-700 font-bold">₹{Math.max(0, Math.round(total - 100)).toLocaleString('en-IN')}</b></span>
                       </div>
 
-                      {/* Transparent Reason for ₹100 Advance */}
+                      {/* Transparent Reason for ₹100 Advance (expanded only when COD is selected to keep mobile checkout compact) */}
+                      {paymentMethod === 'cod' && (
                       <div className="mt-2.5 p-3 rounded-xl bg-amber-500/[0.07] border border-amber-500/20 text-xs">
                         <div className="flex items-center gap-1.5 font-bold text-neutral-900 mb-1.5">
                           <span className="text-[#FF4D24]">💡</span>
@@ -1514,6 +1521,7 @@ export default function CheckoutPage() {
                           </li>
                         </ul>
                       </div>
+                      )}
                     </div>
                   </label>
               </div>

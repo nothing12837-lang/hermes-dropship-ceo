@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
 
     const { data, error } = await sb
       .from('reviews')
-      .select('id,product_id,user_name,rating,comment,image_url,created_at,verified_purchase')
+      .select('id,product_id,user_name,rating,comment,image_url,created_at,verified_buyer')
       .eq('product_id', productId)
       .order('created_at', { ascending: false })
       .limit(100);
