@@ -24,28 +24,28 @@ export default function SilhouetteCategories({ products }: Props) {
       label: '240 GSM Oversized',
       sub: 'Structured Cotton Tees',
       href: '/shop?cat=tees',
-      image: findLead('32585584', /monolith|tokyo|chrome\s*bengaluru/i) || '/images/lookbook/apex-motorsport-model.jpg',
+      image: findLead('32585584', /monolith|tokyo|chrome\s*bengaluru/i) || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_53.jpg',
     },
     {
       id: 'terry-260',
       label: '260 GSM Terry',
       sub: 'Dense French Terry',
       href: '/shop?cat=premium',
-      image: findLead('32585577', /260\s*gsm|terry|apex\s*motorsport/i) || '/images/lookbook/apex-motorsport-model.jpg',
+      image: findLead('32585577', /260\s*gsm|terry|apex\s*motorsport/i) || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_25.jpg',
     },
     {
       id: 'hoodies-heavy',
       label: 'Heavyweight Hoodies',
       sub: '320–400 GSM Fleece',
       href: '/shop?cat=hoodies',
-      image: findLead('32493938', /hoodie|chrome\s*lotus|tiger/i) || '/images/lookbook/chrome-lotus-model.jpg',
+      image: findLead('32493938', /hoodie|chrome\s*lotus|tiger/i) || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32493938/images/Front_1_c_43.jpg',
     },
     {
       id: 'varsity-outerwear',
       label: 'Varsity & Acid Wash',
       sub: 'Outerwear & Embroidery',
       href: '/shop?cat=jackets',
-      image: findLead('32611694', /varsity|embroider|lion\s*heraldry/i) || '/images/lookbook/chrome-lotus-model.jpg',
+      image: findLead('32611694', /varsity|embroider|lion\s*heraldry/i) || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg',
     },
   ];
 

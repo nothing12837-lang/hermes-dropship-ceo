@@ -15,7 +15,6 @@ import { supabase } from '@/lib/supabase-client';
 const navLinks = [
   { href: '/shop', label: 'All Drops' },
   { href: '/#the-rack', label: 'The Rack' },
-  { href: '/#silhouettes', label: 'Silhouettes' },
   { href: '/track', label: 'Track Order' },
   { href: '/about', label: 'Brand Story' },
 ];

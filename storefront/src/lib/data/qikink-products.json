@@ -5405,7 +5405,6 @@
     "rating": 5,
     "reviews": 0,
     "images": [
-      "/images/lookbook/chrome-lotus-model.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_10.jpg",
@@ -5724,7 +5723,7 @@
         "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_25.jpg"
       }
     ],
-    "image_url": "/images/lookbook/chrome-lotus-model.jpg"
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg"
   },
   {
     "id": "qikink-32493938-unisex-heavyweight-hoodie",
@@ -5750,9 +5749,8 @@
     "old_price": 2699,
     "rating": 4.9,
     "reviews": 46,
-    "image_url": "/images/lookbook/unstoppable-tiger-model.jpg",
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32493938/images/Front_1_c_43.jpg",
     "images": [
-      "/images/lookbook/unstoppable-tiger-model.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32493938/images/Front_1_c_43.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32493938/images/Front_1_c_2.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32493938/images/Front_1_c_25.jpg",
@@ -6438,7 +6436,6 @@
     "rating": 5,
     "reviews": 0,
     "images": [
-      "/images/lookbook/apex-motorsport-model.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_25.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_10.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_2.jpg",
@@ -6803,7 +6800,7 @@
         "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_54.jpg"
       }
     ],
-    "image_url": "/images/lookbook/apex-motorsport-model.jpg"
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_25.jpg"
   },
   {
     "id": "qikink-32585584-unisex-oversized-classic-t-shirt",
@@ -6828,7 +6825,6 @@
     "rating": 5,
     "reviews": 0,
     "images": [
-      "/images/lookbook/monolith-wings-model.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_53.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_2.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_9.jpg",
@@ -7147,7 +7143,7 @@
         "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_53.jpg"
       }
     ],
-    "image_url": "/images/lookbook/monolith-wings-model.jpg"
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585584/images/Front_1_c_53.jpg"
   },
   {
     "id": "qikink-32476620-unisex-terry-oversized-tee",

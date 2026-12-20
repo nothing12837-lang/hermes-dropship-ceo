@@ -91,10 +91,10 @@ export const metadata: Metadata = {
     description: '240 GSM combed cotton oversized streetwear, acid wash hoodies, and original graphic drops with Pan-India air delivery included.',
     images: [
       {
-        url: '/images/lookbook/chrome-lotus-model.jpg',
+        url: 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg',
         width: 1200,
         height: 1500,
-        alt: 'Rare Ember Heavyweight Streetwear Lookbook — Chrome Lotus 380 GSM Hoodie',
+        alt: 'Rare Ember — Chrome Lotus 380 GSM Brushed Fleece Hoodie',
       },
     ],
   },
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Rare Ember — Heavyweight Acid Wash Hoodies & 240 GSM Structured Cotton',
     description: '240 GSM combed cotton oversized streetwear, acid wash hoodies, and original graphic drops with Pan-India air delivery included.',
-    images: ['/images/lookbook/chrome-lotus-model.jpg'],
+    images: ['https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg'],
     creator: '@rareember',
   },
   icons: {

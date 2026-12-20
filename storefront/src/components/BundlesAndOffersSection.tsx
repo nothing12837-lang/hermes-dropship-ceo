@@ -159,13 +159,13 @@ export default function BundlesAndOffersSection({ compact = false }: { compact?:
                   {bundle.badge}
                 </span>
 
-                {/* Dual Lookbook / Product Preview */}
+                {/* Dual Product Preview */}
                 <div className="grid grid-cols-2 gap-2">
                   {bundle.resolvedItems.map((item, idx) => {
                     const img =
-                      (Array.isArray(item.product.images) && item.product.images[1]) ||
                       resolveProductImage(item.product.id, item.product.image_url) ||
-                      '/images/lookbook/chrome-lotus-model.jpg';
+                      (Array.isArray(item.product.images) && item.product.images[0]) ||
+                      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg';
                     return (
                       <Link
                         key={item.product.id + idx}

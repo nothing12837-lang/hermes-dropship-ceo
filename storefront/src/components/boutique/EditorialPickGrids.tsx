@@ -175,10 +175,10 @@ export function EditorialSplitShowcase({
 }: EditorialSplitShowcaseProps) {
   const teesImg = teesLead
     ? resolveProductImage(teesLead.id, teesLead.image_url)
-    : '/images/lookbook/apex-motorsport-model.jpg';
+    : 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_25.jpg';
   const hoodiesImg = hoodiesLead
     ? resolveProductImage(hoodiesLead.id, hoodiesLead.image_url)
-    : '/images/lookbook/chrome-lotus-model.jpg';
+    : 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg';
 
   const panels = [
     {
@@ -188,7 +188,7 @@ export function EditorialSplitShowcase({
       spec: '240–260 GSM Structured Cotton & Terry',
       cta: 'Shop Tees',
       href: '/shop?cat=tees',
-      image: teesImg || '/images/lookbook/apex-motorsport-model.jpg',
+      image: teesImg || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585577/images/Front_1_c_25.jpg',
     },
     {
       id: 'heavyweight-fleece',
@@ -197,7 +197,7 @@ export function EditorialSplitShowcase({
       spec: 'Brushed Cotton & Acid-Wash Hoodies',
       cta: 'Shop Hoodies',
       href: '/shop?cat=hoodies',
-      image: hoodiesImg || '/images/lookbook/chrome-lotus-model.jpg',
+      image: hoodiesImg || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg',
     },
   ];
 

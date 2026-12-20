@@ -643,10 +643,23 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     expect(tiger?.colors).not.toContain('Grey Melange');
     expect(tiger?.colorImages?.['Grey Melange']).toBeUndefined();
     expect(tiger?.colors?.length).toBe(5);
-    expect(tiger?.image_url).toBe('/images/lookbook/unstoppable-tiger-model.jpg');
+    expect(tiger?.image_url).toBe(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32493938/images/Front_1_c_43.jpg'
+    );
+    expect(tiger?.images?.some((u) => u.includes('/images/lookbook/'))).toBe(false);
 
     const lotus = getProduct('32585570');
-    expect(lotus?.image_url).toBe('/images/lookbook/chrome-lotus-model.jpg');
+    expect(lotus?.image_url).toBe(
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg'
+    );
+    expect(lotus?.images?.some((u) => u.includes('/images/lookbook/'))).toBe(false);
+
+    for (const p of products) {
+      expect(p.image_url || '').not.toMatch(/\/images\/lookbook\/|-model\./);
+      for (const u of p.images || []) {
+        expect(u).not.toMatch(/\/images\/lookbook\/|-model\./);
+      }
+    }
 
     const rhino = getProduct('32611173');
     expect(rhino?.images).not.toContain(
@@ -738,17 +751,22 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(navbarSrc).toContain('toggleTheme');
     expect(navbarSrc).toContain('/flame-icon.png');
     expect(navbarSrc).not.toContain('/#collections');
+    expect(navbarSrc).not.toContain('/#silhouettes');
     expect(homeSrc).toContain('StreetwearBoutiqueClient');
-    expect(homeSrc).toContain('signatureOriginals');
-    expect(homeSrc).toContain('freshDrops');
     expect(boutiqueSrc).not.toContain('HeroLookbookSwitcher');
     expect(boutiqueSrc).not.toContain('EditorialCollections');
     expect(boutiqueSrc).toContain('HangingRackHero');
+    expect(boutiqueSrc).not.toContain('Signature Originals');
+    expect(boutiqueSrc).not.toContain('Fresh Arrivals');
+    expect(boutiqueSrc).not.toContain('EditorialSplitShowcase');
+    expect(boutiqueSrc).not.toContain('SilhouetteCategories');
+    expect(boutiqueSrc).not.toContain('01 / SHIPPING');
     expect(gridsSrc).toContain('MinimalPickGridSection');
     expect(gridsSrc).toContain('EditorialSplitShowcase');
     expect(silhouettesSrc).toContain('Shop by Silhouette');
-    expect(boutiqueSrc).toContain('Signature Originals');
-    expect(boutiqueSrc).toContain('Fresh Arrivals');
+    expect(fs.existsSync(path.join(process.cwd(), 'public', 'images', 'lookbook'))).toBe(false);
+    const layoutSrc = readAppFile('app/layout.tsx');
+    expect(layoutSrc).not.toMatch(/\/images\/lookbook\/|-model\./);
     const hangingRackSrc = readAppFile('components/boutique/HangingRackHero.tsx');
     expect(hangingRackSrc).toContain('re-metal-rail');
     expect(hangingRackSrc).toContain('All-inclusive price');
