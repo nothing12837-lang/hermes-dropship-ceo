@@ -34,6 +34,7 @@ import {
   computeDiscount,
   enforcePriceFloor,
   formatPrice,
+  getDropThemes,
   getGarmentFabricSpecs,
   getGarmentSpecBadge,
   sortSizes,
@@ -49,15 +50,33 @@ import { useCart } from '@/lib/store/cart';
 import { useTheme } from '@/context/ThemeContext';
 import { NativeModalDialog } from './NativeModalDialog';
 
-type HeroRackFilter = 'all' | 'tees240' | 'terry260' | 'hoodies' | 'sweats' | 'varsity';
+type HeroRackFilter =
+  | 'all'
+  | 'animals'
+  | 'riders'
+  | 'nature'
+  | 'memes'
+  | 'dark'
+  | 'tees240'
+  | 'terry260'
+  | 'shirts'
+  | 'hoodies'
+  | 'sweats'
+  | 'varsity';
 
 const HERO_FILTERS: Array<{ id: HeroRackFilter; label: string }> = [
   { id: 'all', label: 'All Drops' },
+  { id: 'animals', label: 'Animals & Myth' },
+  { id: 'riders', label: 'Riders & Moto' },
+  { id: 'nature', label: 'Nature & Heritage' },
+  { id: 'memes', label: 'Memes & Culture' },
+  { id: 'dark', label: 'Dark Archive' },
+  { id: 'hoodies', label: 'Hoodies' },
+  { id: 'varsity', label: 'Varsity' },
+  { id: 'sweats', label: 'Sweatshirts' },
+  { id: 'shirts', label: 'Shirts' },
   { id: 'tees240', label: '240 GSM Tees' },
   { id: 'terry260', label: '260 GSM Terry' },
-  { id: 'hoodies', label: 'Hoodies' },
-  { id: 'sweats', label: 'Sweatshirts' },
-  { id: 'varsity', label: 'Varsity' },
 ];
 
 const STUDIO_MOODS = [
@@ -94,8 +113,6 @@ const HERO_LEAD_ORDER = [
   '32611694', // Lion Heraldry Varsity (Bottle Green)
   '32585570', // Chrome Lotus Hoodie
   '32476629', // Flame Embroidered Icon
-  '32476280', // Cyber Sublimation Jersey
-  '32476332', // Tokyo Street Graphic
 ];
 
 // Color matching for the 6 pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
@@ -106,7 +123,6 @@ const HANGER_DEFAULT_COLOR: Record<string, string> = {
   '32493938': 'Mustard Yellow',
   '32611552': 'Grey Melange',
   '32611694': 'Bottle Green',
-  '32476431': 'Black',
 };
 
 const SIZE_MEASUREMENTS_TEE: Record<string, string> = {
@@ -168,10 +184,14 @@ function getPrintTechnique(p: Product): string {
 
 function matchesHeroFilter(filter: HeroRackFilter, p: Product): boolean {
   if (filter === 'all') return true;
+  if (filter === 'animals' || filter === 'riders' || filter === 'nature' || filter === 'memes' || filter === 'dark') {
+    return getDropThemes(p).includes(filter);
+  }
   const gsm = getGarmentFabricSpecs(p).gsm;
   const text = `${p.title || ''} ${p.id || ''}`.toLowerCase();
   if (filter === 'tees240') return gsm === 240;
   if (filter === 'terry260') return gsm === 260;
+  if (filter === 'shirts') return /\bshirt\b/i.test(text) && !/t-shirt|sweatshirt/i.test(text);
   if (filter === 'hoodies') return /hoodie/i.test(text);
   if (filter === 'sweats') return /sweatshirt/i.test(text);
   if (filter === 'varsity') return /varsity|jacket/i.test(text);
@@ -513,7 +533,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
     <section
       id="the-rack"
       aria-roledescription="carousel"
-      aria-label="Rare Ember Archive 01 Interactive Hanging Garment Rack"
+      aria-label="Rare Ember Interactive Hanging Garment Rack"
       className={`re-studio-stage relative w-full overflow-x-clip border-b transition-colors duration-300 ${
         isDark ? 're-studio-dark border-white/10 text-[#F5F5F5]' : 're-studio-light border-black/10 text-[#141414]'
       }`}
@@ -553,29 +573,19 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
 
       {/* Top Studio Controls Row: Archive Badge + Category Filter Pills + Jump Selector */}
       <div className="relative z-20 max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        {/* Left: Brand Flame + Archive Metadata */}
+        {/* Left: Brand Flame + Drop Count */}
         <div className="flex items-center justify-between lg:justify-start gap-2.5 shrink-0">
           <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
+            <img
+              src="/flame-icon.png"
+              alt="Rare Ember"
+              width={18}
+              height={18}
+              className="w-[18px] h-[18px] object-contain shrink-0"
+            />
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.14em] whitespace-nowrap shrink-0 border ${
-                isDark
-                  ? 'bg-white/8 border-white/15 text-[#FACC15]'
-                  : 'bg-[#141414] border-[#141414] text-[#FAF7F1]'
-              }`}
-            >
-              <img
-                src="/flame-icon.png"
-                alt=""
-                aria-hidden="true"
-                width={13}
-                height={13}
-                className="w-3 h-3 object-contain shrink-0"
-              />
-              <span>ARCHIVE 01</span>
-            </span>
-            <span
-              className={`font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 ${
-                isDark ? 'text-neutral-300' : 'text-[#57524a]'
+              className={`font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap shrink-0 ${
+                isDark ? 'text-neutral-200' : 'text-[#3f3a34]'
               }`}
             >
               <span className="sm:hidden">{total} Drops</span>
@@ -1377,7 +1387,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
             setAlertError('');
             setAlertOpen(true);
           }}
-          aria-label="Open Archive 01 Drop Alert signup"
+          aria-label="Open Drop Alert signup"
           className="flex-1 overflow-hidden bg-transparent border-0 py-2.5 cursor-pointer text-left"
         >
           <div className="re-marquee-track flex items-center whitespace-nowrap">
@@ -1387,7 +1397,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                 className="inline-flex items-center gap-6 pr-6 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.18em]"
                 aria-hidden={dup === 1 ? 'true' : undefined}
               >
-                <span>RARE EMBER ARCHIVE 01</span>
+                <span>RARE EMBER STUDIO</span>
                 <span>✦</span>
                 <span>240–400 GSM VERIFIED FABRICS</span>
                 <span>✦</span>
@@ -1714,7 +1724,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
 
           {alertStatus === 'done' ? (
             <div className="rounded-2xl bg-emerald-500/15 border border-emerald-500/35 p-4 text-sm font-bold text-emerald-700 dark:text-emerald-300">
-              You are on the Archive 01 drop list. Use code <span className="font-mono">PREPAID50</span> for ₹50 off online orders.
+              You are on the drop list. Use code <span className="font-mono">PREPAID50</span> for ₹50 off online orders.
             </div>
           ) : (
             <form onSubmit={handleDropAlertSubmit} className="space-y-3">

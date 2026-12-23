@@ -51,11 +51,11 @@ describe('normalizeIndianState', () => {
 });
 
 describe('Product Catalog Resolution (Zero 404 Glitches)', () => {
-  it('successfully resolves the Signature Graphic Drop without 404', async () => {
-    const drop = await getProductFromDB('qikink-32476431-unisex-oversized-standard-t-shirt');
+  it('successfully resolves an active Signature Graphic Drop without 404', async () => {
+    const drop = await getProductFromDB('qikink-32585584-unisex-oversized-classic-t-shirt');
     expect(drop).toBeDefined();
-    expect(drop?.id).toBe('qikink-32476431-unisex-oversized-standard-t-shirt');
-    expect(drop?.title).toContain('Oversized Standard T-Shirt');
+    expect(drop?.id).toBe('qikink-32585584-unisex-oversized-classic-t-shirt');
+    expect(drop?.title).toContain('Monolith Wings');
   });
 
   it('resolves all products in the catalog cleanly', async () => {
@@ -508,13 +508,14 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(gallery.length).toBeGreaterThan(0);
   });
 
-  it('enforces all 26 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
-    expect(products.length).toBe(26);
-    expect(qp.length).toBe(26);
+  it('enforces all 22 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
+    expect(products.length).toBe(22);
+    expect(qp.length).toBe(22);
 
     const retiredIds = [
       '32611621', '32608129', '32611661', '32608402',
       '32611584', '32608409', '32493953', '32493470',
+      '32476332', '32476280', '32476431', '32608202',
     ];
     for (const rid of retiredIds) {
       expect(getProduct(rid)).toBeUndefined();
@@ -571,6 +572,9 @@ describe('GSC Indexing & Legacy 404/Soft-404 Redirect Rules', () => {
 
       const goneRes = mw(new NextRequest('https://www.rareember.shop/product/unisex-acid-wash-hoodie-32493953'));
       expect(goneRes.status).toBe(410);
+      for (const removedId of ['32476332', '32476280', '32476431', '32608202']) {
+        expect(mw(new NextRequest(`https://www.rareember.shop/product/drop-${removedId}`)).status).toBe(410);
+      }
 
       const okRes = mw(new NextRequest('https://www.rareember.shop/product/unisex-acid-wash-hoodie-brutalist-owl-32608150'));
       expect(okRes.status).toBe(200);
@@ -738,7 +742,7 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(navbarSrc).not.toContain('FOR ₹50 OFF (₹669+)');
 
     // Contrast Gallery Default + Minimal Grids + Silhouettes + Chrome Rack + Mobile Nav (Lookbook Hero & Collections removed per request)
-    expect(SHOP_CATEGORIES.map((c) => c.id)).toEqual(['tees', 'premium', 'hoodies', 'jackets']);
+    expect(SHOP_CATEGORIES.map((c) => c.id)).toEqual(['animals', 'riders', 'nature', 'memes', 'dark', 'tees', 'hoodies', 'jackets']);
     expect(cssSrc).toContain('--re-bg: #FAF8F5');
     expect(cssSrc).toContain('--re-bg: #0A0A0A');
     expect(cssSrc).toContain('--re-accent: #FACC15');
@@ -769,6 +773,11 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(layoutSrc).not.toMatch(/\/images\/lookbook\/|-model\./);
     const hangingRackSrc = readAppFile('components/boutique/HangingRackHero.tsx');
     expect(hangingRackSrc).toContain('re-metal-rail');
+    expect(hangingRackSrc).not.toMatch(/ARCHIVE 01/i);
+    expect(hangingRackSrc).toContain('Animals & Myth');
+    expect(hangingRackSrc).toContain('Riders & Moto');
+    expect(hangingRackSrc).toContain('Nature & Heritage');
+    expect(hangingRackSrc).toContain('Memes & Culture');
     expect(hangingRackSrc).toContain('All-inclusive price');
     expect(hangingRackSrc).not.toMatch(/\bGST\b|Tax Invoice|Inclusive of all taxes/i);
     expect(hangingRackSrc).toContain('sortSizes(activeProduct.sizes)');

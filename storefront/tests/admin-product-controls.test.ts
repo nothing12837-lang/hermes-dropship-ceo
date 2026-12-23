@@ -151,7 +151,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         },
         body: JSON.stringify({
           action: 'toggle_active',
-          productId: 'qikink-32476280-unisex-oversized-jersey',
+          productId: 'qikink-32585584-unisex-oversized-classic-t-shirt',
           active: false,
         }),
       });
@@ -170,7 +170,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         },
         body: JSON.stringify({
           action: 'toggle_active',
-          productId: 'qikink-32476280-unisex-oversized-jersey',
+          productId: 'qikink-32585584-unisex-oversized-classic-t-shirt',
           active: true,
         }),
       });
@@ -190,11 +190,11 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         },
         body: JSON.stringify({
           action: 'update_details',
-          productId: 'qikink-32476280-unisex-oversized-jersey',
+          productId: 'qikink-32585584-unisex-oversized-classic-t-shirt',
           updates: {
-            price: 799,
-            compareAtPrice: 1399,
-            title: 'Unisex Oversized Jersey — Creator Sublimation Jersey',
+            price: 849,
+            compareAtPrice: 1499,
+            title: 'Unisex Oversized Classic T-Shirt — Monolith Wings Edition',
           },
         }),
       });
@@ -202,7 +202,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
       expect(editRes.status).toBe(200);
       const editJson = await editRes.json();
       expect(editJson.ok).toBe(true);
-      expect(editJson.product.price).toBe(799);
+      expect(editJson.product.price).toBe(849);
     });
 
     it('supports resync_qikink to refresh color mockups and variants', async () => {
@@ -214,7 +214,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         },
         body: JSON.stringify({
           action: 'resync_qikink',
-          productId: 'qikink-32476280-unisex-oversized-jersey',
+          productId: 'qikink-32585584-unisex-oversized-classic-t-shirt',
         }),
       });
       const res = await patchAdminProducts(resyncReq);
@@ -224,7 +224,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
       expect(json.message).toContain('Qikink');
     });
 
-    it('supports 1-click import of a verified Qikink product drop', async () => {
+    it('supports 1-click import of a verified active Qikink product drop', async () => {
       const importReq = new NextRequest('http://localhost:3000/api/admin/products', {
         method: 'POST',
         headers: {
@@ -233,10 +233,10 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         },
         body: JSON.stringify({
           action: 'import_qikink',
-          qikinkProductId: '32476280',
-          title: 'Unisex Oversized Jersey — Creator Edition',
-          sellingPrice: 799,
-          compareAtPrice: 1399,
+          qikinkProductId: '32476629',
+          title: 'Unisex Oversized Shirt — Flame Embroidered Icon',
+          sellingPrice: 999,
+          compareAtPrice: 1799,
           category: 'fashion',
         }),
       });
@@ -245,12 +245,12 @@ describe('Admin Product Controls & Qikink Verification API', () => {
       const json = await res.json();
       expect(json.ok).toBe(true);
       expect(json.product).toBeDefined();
-      expect(json.product.price).toBe(799);
-      expect(json.product.qikinkClientProductId).toBe('32476280');
+      expect(json.product.price).toBe(999);
+      expect(json.product.qikinkClientProductId).toBe('32476629');
     });
 
     it('supports soft-deleting / removing a product from the catalog', async () => {
-      const deleteReq = new NextRequest('http://localhost:3000/api/admin/products?productId=qikink-32476280-unisex-oversized-jersey', {
+      const deleteReq = new NextRequest('http://localhost:3000/api/admin/products?productId=qikink-32585584-unisex-oversized-classic-t-shirt', {
         method: 'DELETE',
         headers: {
           Authorization: 'Bearer test_secret_vault_123',
@@ -260,7 +260,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
       expect(res.status).toBe(200);
       const json = await res.json();
       expect(json.ok).toBe(true);
-      expect(json.deletedId).toBe('qikink-32476280-unisex-oversized-jersey');
+      expect(json.deletedId).toBe('qikink-32585584-unisex-oversized-classic-t-shirt');
 
       // Re-activate product for test cleanliness
       const reactivateReq = new NextRequest('http://localhost:3000/api/admin/products', {
@@ -271,7 +271,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         },
         body: JSON.stringify({
           action: 'toggle_active',
-          productId: 'qikink-32476280-unisex-oversized-jersey',
+          productId: 'qikink-32585584-unisex-oversized-classic-t-shirt',
           active: true,
         }),
       });

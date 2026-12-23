@@ -118,11 +118,39 @@ export function computeDiscount(rawPrice: number, rawCompare?: number, priceInr?
 }
 
 export const SHOP_CATEGORIES = [
-  { id: 'tees', label: 'Rare Graphics', count: 16, hint: '240–260 GSM Structured Tees & Jerseys' },
-  { id: 'premium', label: 'Rare Premium', count: 11, hint: 'Acid Wash, Embroidered & French Terry' },
+  { id: 'animals', label: 'Animals & Myth', count: 10, hint: 'Tiger, Lion, Owl, Koi, Wolf, Rhino & Myth' },
+  { id: 'riders', label: 'Riders & Moto', count: 5, hint: 'Track-Spec Motorsport & Highway Editions' },
+  { id: 'nature', label: 'Nature & Heritage', count: 5, hint: 'Botanical, Mountain & Archival Heritage' },
+  { id: 'memes', label: 'Memes & Culture', count: 2, hint: 'Witty Street Culture & Signature Icons' },
+  { id: 'dark', label: 'Dark Archive', count: 5, hint: 'Oni, Skull Heraldry & Acid-Wash Goth' },
+  { id: 'tees', label: '240–260 GSM Tees', count: 13, hint: 'Structured Cotton, Shirts & French Terry' },
   { id: 'hoodies', label: 'Heavyweight Hoodies', count: 6, hint: '320–400 GSM Heavy Fleece' },
   { id: 'jackets', label: 'Varsity & Crewnecks', count: 4, hint: '300–350 GSM Outerwear' },
 ];
+
+export type DropThemeKey = 'animals' | 'riders' | 'nature' | 'memes' | 'dark';
+
+export function getDropThemes(p?: { id?: string; title?: string; qikinkClientProductId?: string } | null): DropThemeKey[] {
+  if (!p) return [];
+  const s = `${p.qikinkClientProductId || ''} ${p.id || ''} ${p.title || ''}`.toLowerCase();
+  const themes: DropThemeKey[] = [];
+  if (/32611694|32608032|32493938|32608150|32608173|32608180|32608189|32611173|32611148|32611555|tiger|lion|owl|koi|wolf|phoenix|rhino|dragon|horsemen/.test(s)) {
+    themes.push('animals');
+  }
+  if (/32585577|32608231|32608216|32585584|32585561|motorsport|throttle|rider|moto|kinetic|dagger|monolith|ronin|highway|ladakh/.test(s)) {
+    themes.push('riders');
+  }
+  if (/32585570|32608173|32611552|32608189|32608180|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix/.test(s)) {
+    themes.push('nature');
+  }
+  if (/32476620|32476629|not today|meme|chai|introvert|flame embroidered/.test(s)) {
+    themes.push('memes');
+  }
+  if (/32608139|32611509|32607990|32608150|32585561|oni|skull|imperial|brutalist|ronin|reaper|demon/.test(s)) {
+    themes.push('dark');
+  }
+  return themes;
+}
 
 export function isKidsProduct(p: { id?: string; title?: string; category?: string; gender?: string; sizes?: string[] } | null | undefined): boolean {
   if (!p) return false;
@@ -159,11 +187,11 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
   if (/32477737|32476824|32476756|32476736|64953648/i.test(str)) return true;
 
   // 4. Raw Unprinted Factory Blanks, Retired Drops & Non-Printed Products (Must have verified custom printing)
-  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661/i.test(str)) {
+  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661|32476332|32476280|32476431|32608202/i.test(str)) {
     return true;
   }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493938|32585561|32585570|32585577|32585584|32476431|32476620|32476280|32476332|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608202|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694/.test(str)) {
       return true;
     }
   }

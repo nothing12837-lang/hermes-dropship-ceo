@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import ProductCard from '@/components/ui/ProductCard';
 import BundlesAndOffersSection from '@/components/BundlesAndOffersSection';
 import { COPY } from '@/lib/data/copy';
-import { formatPrice, computeDiscount, getGarmentSpecBadge, enforcePriceFloor, isKidsProduct, isDisallowed180GsmOrThin, SHOP_CATEGORIES, products as localProducts } from '@/lib/data/products';
+import { formatPrice, computeDiscount, getDropThemes, getGarmentSpecBadge, enforcePriceFloor, isKidsProduct, isDisallowed180GsmOrThin, SHOP_CATEGORIES, products as localProducts } from '@/lib/data/products';
 import { resolveProductImage } from '@/lib/data/fallback-images';
 import { type ProductRow } from '@/lib/supabase';
 
@@ -29,6 +29,9 @@ export function matchesCategory(cat: string, p: any): boolean {
   if (cat === 'all') return true;
   if (cat === 'new') return Boolean(p.is_new === true);
   if (cat === 'mens-printed' || cat === 'printed' || cat === 'mens') return true;
+  if (cat === 'animals' || cat === 'riders' || cat === 'nature' || cat === 'memes' || cat === 'dark') {
+    return getDropThemes(p).includes(cat);
+  }
   if (cat === 'hoodies') {
     const str = `${p.title || ''} ${p.id || ''}`.toLowerCase();
     return str.includes('hoodie');
@@ -53,7 +56,7 @@ export function matchesCategory(cat: string, p: any): boolean {
     if (targetGsm === 380 || targetGsm === 400) return /32493938|32585561|32585570|uoshd|cyber\s*ronin|chrome\s*lotus|uh32|uh24/i.test(str);
     if (targetGsm === 320 || targetGsm === 300) return /32607990|32608032|32608139|32608150|32608173|32611552|32611694|uh62|uh83|uh26|uj31|varsity|sweatshirt|acid.*hoodie|300\s*gsm|320\s*gsm/i.test(str);
     if (targetGsm === 260) return /32476620|32585577|32608216|32608231|32611148|32611173|ut27|ut58|terry|tie[- ]?dye|apex\s*motorsport/i.test(str) && !/sweatshirt/i.test(str);
-    if (targetGsm === 240) return /32476332|32585584|uc22|monolith\s*wings|32476431|us22|ua22|32476629|uc28|32476280|32608180|32608189|32608202|32611509|32611555|uj35|uc61|acid\s*wash.*tee|jersey/i.test(str);
+    if (targetGsm === 240) return /32585584|uc22|monolith\s*wings|32476629|uc28|32608180|32608189|32611509|32611555|uj35|uc61|acid\s*wash.*tee|jersey/i.test(str);
     return false;
   }
   return (p.category ?? 'mens') === cat;
