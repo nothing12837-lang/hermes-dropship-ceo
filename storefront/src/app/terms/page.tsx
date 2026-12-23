@@ -32,7 +32,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-neutral-950 mb-2">2. Products &amp; Pricing</h2>
             <p>
-              All product descriptions, textile weights (GSM), specifications, and prices displayed on RareEmber are verified across every small-batch garment run. All domestic transactions are processed in Indian Rupees (INR ₹) with all-inclusive pricing and ₹0 hidden checkout fees. We reserve the right to adjust catalog pricing and promotional privileges at any time prior to order confirmation.
+              All product descriptions, textile weights (GSM), specifications, and prices displayed on RareEmber are verified across every small-batch garment run. All domestic transactions are processed in Indian Rupees (INR ₹) with all-inclusive pricing and ₹0 hidden checkout fees. We reserve the right to adjust catalog pricing at any time prior to order confirmation.
             </p>
           </section>
 

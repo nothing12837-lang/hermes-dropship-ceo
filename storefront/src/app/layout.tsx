@@ -188,7 +188,7 @@ export default function RootLayout({
               image: `${siteUrl}/icon-512.png`,
               description:
                 'Rare Ember is an Indian direct-to-consumer streetwear label crafting 240 GSM structured cotton tees, 260 GSM French Terry oversized tees, 300 GSM varsity & crewneck fleece, 320 GSM acid wash hoodies, and 380–400 GSM heavyweight brushed fleece hoodies with all-inclusive pricing, Pan-India tracked air delivery, and Cash on Delivery.',
-              priceRange: '₹849 - ₹1,699',
+              priceRange: '₹849 - ₹1,849',
               currenciesAccepted: 'INR',
               areaServed: {
                 '@type': 'Country',

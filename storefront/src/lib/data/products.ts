@@ -241,13 +241,13 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1399) price = 1399;
     if (compare < 2499) compare = 2499;
   }
-  // 2. 350 GSM Contrast-Sleeve Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,649 (M.R.P. ₹2,699)
+  // 2. 300–350 GSM Multi-Print Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,849 (M.R.P. ₹2,999)
   else if (
     pid.includes('varsity') || pid.includes('bomber') || pid.includes('uvj') ||
     title.includes('varsity') || title.includes('bomber')
   ) {
-    if (price < 1649) price = 1649;
-    if (compare < 2699) compare = 2699;
+    if (price < 1849) price = 1849;
+    if (compare < 2999) compare = 2999;
   }
   // 3. 320 GSM Acid Wash Fleece Hoodie (Skull & Dragon 32493953): min ₹1,699 (M.R.P. ₹2,699)
   else if (pid.includes('32493953') || (pid.includes('hoodie') && (pid.includes('acid') || title.includes('acid')))) {

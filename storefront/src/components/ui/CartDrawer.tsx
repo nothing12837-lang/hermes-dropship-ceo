@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/lib/store/cart';
 import { formatPrice, products, cleanBrandTitle, getProduct, enforcePriceFloor, getGarmentSpecBadge, type Product } from '@/lib/data/products';
 import { getColorHex, pickAvailableSize, resolveColorImage } from '@/lib/data/colors';
-import { calculateTierAutoDiscount } from '@/lib/loyalty';
 import { COPY } from '@/lib/data/copy';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -157,8 +156,8 @@ export default function CartDrawer() {
   const subtotal = detailed.reduce((a, b) => a + getItemPrice((b as any).product) * b.qty, 0);
   const totalQuantity = detailed.reduce((sum, item) => sum + (item.qty || 1), 0);
 
-  const autoTierSavings = isIndia ? calculateTierAutoDiscount(subtotal) : 0;
-  const netCartTotal = Math.max(0, subtotal - autoTierSavings);
+  const autoTierSavings = 0;
+  const netCartTotal = Math.max(0, subtotal);
   const cartFabricLabel =
     detailed.length > 0 && detailed.every((d) => (d.id + ' ' + d.product.title).toLowerCase().includes('hoodie'))
       ? '320–380 GSM Heavy Fleece'
@@ -504,65 +503,20 @@ export default function CartDrawer() {
                       <span className="font-bold">{formatCartPrice(subtotal)}</span>
                     </div>
 
-                    {autoTierSavings > 0 && (
-                      <div className="flex justify-between text-xs text-emerald-700 font-bold">
-                        <span>First-Order Privilege ({subtotal >= 2000 ? 'Cart ₹2,000+' : 'Cart ₹1,000+'})</span>
-                        <span>−{formatCartPrice(autoTierSavings)}</span>
-                      </div>
-                    )}
-
-                    <div className="flex justify-between text-xs text-neutral-600 font-medium">
-                      <span>Pan-India Courier Dispatch</span>
-                      <span className="text-emerald-700 font-bold">INCLUDED (₹0 Extra)</span>
-                    </div>
-
                     <div className="flex justify-between text-xs text-neutral-600 font-medium">
                       <span>Doorstep COD Handling Fee</span>
                       <span className="text-emerald-700 font-bold">WAIVED (₹0 Fee)</span>
                     </div>
 
-                    {/* Dynamic Milestone Progress Bar */}
-                    <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-black/[0.08] space-y-2">
-                      <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-neutral-800">
-                        <span className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15] border border-[#0D0D0F]/40 shrink-0" />
-                          <span>Privilege Tiers</span>
-                        </span>
-                        <span className="text-[10px] font-mono text-emerald-700 font-bold">
-                          {subtotal >= 2000 ? 'VIP TIER (₹149 OFF)' : subtotal >= 1000 ? 'TIER 1 (₹69 OFF)' : 'STARTER'}
-                        </span>
-                      </div>
-
-                      <div className="w-full bg-neutral-200 h-2 rounded-full overflow-hidden">
-                        <div
-                          className="bg-[#0D0D0F] h-full transition-all duration-300 rounded-full"
-                          style={{ width: `${Math.min(100, Math.round((subtotal / 2000) * 100))}%` }}
-                        />
-                      </div>
-
-                      <div className="space-y-1.5 text-[11px]">
-                        {subtotal < 1000 ? (
-                          <div className="text-neutral-700 flex justify-between items-center">
-                            <span>• Included: <strong>Tracked Air Delivery (₹0 Extra)</strong></span>
-                            <span className="text-[10px] text-amber-700 font-bold">First Order: Add ₹{1000 - subtotal} for ₹69 OFF + ₹70 Voucher</span>
-                          </div>
-                        ) : subtotal < 2000 ? (
-                          <div className="text-emerald-900 bg-emerald-50/80 p-2 rounded-lg border border-emerald-200/60 space-y-1">
-                            <div className="font-bold flex items-center justify-between">
-                              <span>✓ First Order: Instant ₹69 OFF Applied!</span>
-                              <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-black">+ ₹70 Voucher</span>
-                            </div>
-                            <div className="text-[10px] text-neutral-600 font-medium">
-                              Add ₹{2000 - subtotal} more for <strong>Instant ₹149 OFF + ₹130 Voucher</strong>! (Returning? Redeem your drop voucher at checkout)
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="text-emerald-900 bg-emerald-50 p-2 rounded-lg border border-emerald-300 font-bold flex items-center justify-between">
-                            <span>🎉 VIP First Order: Instant ₹149 OFF Applied!</span>
-                            <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-black">+ ₹130 Voucher</span>
-                          </div>
-                        )}
-                      </div>
+                    {/* All-Inclusive Pricing & Delivery Strip */}
+                    <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-black/[0.08] flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-black uppercase tracking-wider text-neutral-800 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                        All-Inclusive Price
+                      </span>
+                      <span className="text-[10px] font-mono text-emerald-700 font-bold">
+                        ₹0 Shipping • ₹0 COD Fee
+                      </span>
                     </div>
 
                     {/* Why Zero Customers Regret Their Fit Reassurance Strip */}

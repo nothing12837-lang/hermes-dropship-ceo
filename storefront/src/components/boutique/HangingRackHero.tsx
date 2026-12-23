@@ -1389,7 +1389,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
             </span>
             <span className="inline-flex items-center gap-1">
               <Zap className="w-3 h-3 text-amber-500" aria-hidden="true" />
-              ₹100 COD Advance • PREPAID50
+              ₹100 COD Advance • All-Inclusive
             </span>
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="w-3 h-3 text-sky-500" aria-hidden="true" />
@@ -1425,7 +1425,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                 <span>✦</span>
                 <span>240–400 GSM VERIFIED FABRICS</span>
                 <span>✦</span>
-                <span>EXTRA ₹50 OFF PREPAID: PREPAID50</span>
+                <span>ALL-INCLUSIVE PRICING • ₹0 SHIPPING</span>
                 <span>✦</span>
                 <span>FREE PAN-INDIA AIR DELIVERY</span>
                 <span>✦</span>
@@ -1748,7 +1748,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
 
           {alertStatus === 'done' ? (
             <div className="rounded-2xl bg-emerald-500/15 border border-emerald-500/35 p-4 text-sm font-bold text-emerald-700 dark:text-emerald-300">
-              You are on the drop list. Use code <span className="font-mono">PREPAID50</span> for ₹50 off online orders.
+              You are on the drop list. We will notify you first when our next small-batch drop releases.
             </div>
           ) : (
             <form onSubmit={handleDropAlertSubmit} className="space-y-3">

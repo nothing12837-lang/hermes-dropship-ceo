@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import ProductCard from '@/components/ui/ProductCard';
-import BundlesAndOffersSection from '@/components/BundlesAndOffersSection';
 import { COPY } from '@/lib/data/copy';
 import { formatPrice, computeDiscount, getDropThemes, getGarmentSpecBadge, enforcePriceFloor, isKidsProduct, isDisallowed180GsmOrThin, SHOP_CATEGORIES, products as localProducts } from '@/lib/data/products';
 import { resolveProductImage } from '@/lib/data/fallback-images';
@@ -373,10 +372,6 @@ function ShopInner() {
             </button>
           </div>
         )}
-
-        <div className="mt-12">
-          <BundlesAndOffersSection />
-        </div>
       </div>
     </main>
   );

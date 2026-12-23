@@ -198,22 +198,22 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(hoodie.price).toBe(1499);
     expect(hoodie.compareAtPrice).toBe(2499);
 
-    // 350 GSM Contrast-Sleeve Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,649 (M.R.P. ₹2,699)
+    // 300–350 GSM Multi-Print Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,849 (M.R.P. ₹2,999)
     const varsityJacket = enforcePriceFloor({
       id: 'qikink-varsity-jacket-01',
       title: "350 GSM Contrast-Sleeve Varsity Jacket",
       price: 1199,
     } as any);
-    expect(varsityJacket.price).toBe(1649);
-    expect(varsityJacket.compareAtPrice).toBe(2699);
+    expect(varsityJacket.price).toBe(1849);
+    expect(varsityJacket.compareAtPrice).toBe(2999);
 
     const bomberJacket = enforcePriceFloor({
       id: 'qikink-bomber-jacket-01',
       title: "Architectural Streetwear Bomber Jacket",
       price: 1199,
     } as any);
-    expect(bomberJacket.price).toBe(1649);
-    expect(bomberJacket.compareAtPrice).toBe(2699);
+    expect(bomberJacket.price).toBe(1849);
+    expect(bomberJacket.compareAtPrice).toBe(2999);
   });
 
   it('correctly maps getGarmentSpecBadge without shifting array indices', () => {
@@ -335,42 +335,10 @@ describe('Glitches Fix 4: Journal & Blog Filtering & Deduplication', () => {
 });
 
 describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', () => {
-  it('protects coupon minimum order thresholds from eroding margins', () => {
-    // PREPAID30: minOrder: 599
-    expect(validateCouponCode('PREPAID30', 500).valid).toBe(false);
-    expect(validateCouponCode('PREPAID30', 598).valid).toBe(false);
-    const p30 = validateCouponCode('PREPAID30', 599);
-    expect(p30.valid).toBe(true);
-    expect(p30.discountAmount).toBe(30);
-
-    // FIRST50: minOrder: 669
-    expect(validateCouponCode('FIRST50', 649).valid).toBe(false);
-    expect(validateCouponCode('FIRST50', 668).valid).toBe(false);
-    const f50 = validateCouponCode('FIRST50', 669);
-    expect(f50.valid).toBe(true);
-    expect(f50.discountAmount).toBe(50);
-
-    // DIWALI100: minOrder: 1299 (test during active date window)
-    const diwaliDate = new Date('2026-10-25T12:00:00Z');
-    expect(validateCouponCode('DIWALI100', 849, diwaliDate).valid).toBe(false);
-    expect(validateCouponCode('DIWALI100', 1298, diwaliDate).valid).toBe(false);
-    const diwali = validateCouponCode('DIWALI100', 1299, diwaliDate);
-    expect(diwali.valid).toBe(true);
-    expect(diwali.discountAmount).toBe(100);
-
-    // EMBER: minOrder: 1299
-    expect(validateCouponCode('EMBER', 849).valid).toBe(false);
-    expect(validateCouponCode('EMBER', 1298).valid).toBe(false);
-    const ember = validateCouponCode('EMBER', 1299);
-    expect(ember.valid).toBe(true);
-    expect(ember.discountAmount).toBe(130);
-
-    // WELCOME10: minOrder: 1299
-    expect(validateCouponCode('WELCOME10', 849).valid).toBe(false);
-    expect(validateCouponCode('WELCOME10', 1298).valid).toBe(false);
-    const welcome = validateCouponCode('WELCOME10', 1299);
-    expect(welcome.valid).toBe(true);
-    expect(welcome.discountAmount).toBe(130);
+  it('rejects all promotional coupon codes while keeping signed store credits functional', () => {
+    for (const code of ['PREPAID30', 'PREPAID50', 'FIRST50', 'DIWALI100', 'EMBER', 'WELCOME10', 'DUO99', 'BUILDER99', 'BUNDLE150', 'CREATOR1', 'EMBERARCHIVE', 'RE-GIFT-ABC123']) {
+      expect(validateCouponCode(code, 2999).valid, `${code} must be rejected`).toBe(false);
+    }
   });
 
   it('defaults ENABLE_CUSTOM_NECK_LABEL to false to avoid ₹20-25 secondary print charge', () => {
@@ -445,24 +413,10 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(mat?.title).toContain('Desk Mat');
   });
 
-  it('enforces updated bundle coupon minimum order requirements', () => {
-    // DUO99 requires 1499
-    expect(validateCouponCode('DUO99', 899).valid).toBe(false);
-    expect(validateCouponCode('DUO99', 1499).valid).toBe(true);
-
-    // BUILDER99 requires 1499
-    expect(validateCouponCode('BUILDER99', 899).valid).toBe(false);
-    expect(validateCouponCode('BUILDER99', 1499).valid).toBe(true);
-
-    // BUNDLE150 requires 1899
-    expect(validateCouponCode('BUNDLE150', 1199).valid).toBe(false);
-    expect(validateCouponCode('BUNDLE150', 1899).valid).toBe(true);
-
-    // Creator tracking codes (CREATOR1-5) protect margins by requiring ₹1,329+ hoodie orders
-    expect(validateCouponCode('CREATOR1', 749).valid).toBe(false);
-    const cr = validateCouponCode('CREATOR1', 1329);
-    expect(cr.valid).toBe(true);
-    expect(cr.discountAmount).toBe(50);
+  it('keeps promotional bundle coupons disabled after removing all coupons & duos', () => {
+    for (const code of ['DUO99', 'BUILDER99', 'BUNDLE150', 'CREATOR1']) {
+      expect(validateCouponCode(code, 2500).valid).toBe(false);
+    }
   });
 
   it('safely excludes test passes and legacy custom drops blanks from direct lookup', () => {
@@ -489,7 +443,13 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     const varsityJacket = getProduct('32611694');
     expect(varsityJacket).toBeDefined();
     expect(varsityJacket?.title).toContain('Lion Heraldry');
-    expect(varsityJacket?.price_inr).toBe(1649);
+    expect(varsityJacket?.price_inr).toBe(1849);
+
+    const sovereignVarsity = getProduct('32608032');
+    expect(sovereignVarsity?.price_inr).toBe(1849);
+
+    const imperialVarsity = getProduct('32607990');
+    expect(imperialVarsity?.price_inr).toBe(1849);
   });
 
   it('ensures product gallery color images map accurately without spurious color changes on alternate angles', () => {
@@ -754,7 +714,7 @@ describe('Brand Positioning, Policy Consistency & Editorial Homepage Architectur
     expect(themeSrc).toContain("useState<ThemeMode>('light')");
     expect(themeSrc).toContain('rareember-theme-v2');
     expect(navbarSrc).toContain('FREE EXPRESS AIR DELIVERY');
-    expect(navbarSrc).toContain('PREPAID50');
+    expect(navbarSrc).not.toContain('PREPAID50');
     expect(navbarSrc).toContain('toggleTheme');
     expect(navbarSrc).toContain('/flame-icon.png');
     expect(navbarSrc).not.toContain('/#collections');

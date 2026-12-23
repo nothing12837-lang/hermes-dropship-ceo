@@ -594,53 +594,28 @@ export async function POST(req: NextRequest) {
       console.warn('[Orders API] First order check failed, defaulting to true:', checkErr);
     }
 
-    // First-Order Privilege: ₹69 on ₹1,000+ | ₹149 on ₹2,000+ (First time orders ONLY)
-    // Returning customers receive ₹0 auto-discount and redeem their issued RE-GIFT- vouchers instead
-    const autoTierSavings = isFirstOrder ? calculateTierAutoDiscount(calculatedSubtotal) : 0;
+    // Promotional tier auto-discounts & duos/bundles are permanently removed.
+    const autoTierSavings = 0;
 
-    // Apply Coupon / Loyalty Voucher Code server-side (stacks with tier auto-discount for returning customers)
     let couponSavings = 0;
     let verifiedCoupon = '';
     const hasBundle = validatedItems.some((i) => i.id.startsWith('bundle-'));
+    if (hasBundle) {
+      return NextResponse.json({ error: 'Bundle and duo items are no longer available.' }, { status: 400 });
+    }
     if (body.coupon_code) {
-      if (hasBundle) {
-        console.log(`[Orders API] Coupon ${body.coupon_code} disallowed on bundle order.`);
-        return NextResponse.json({ error: 'Coupon codes cannot be applied to combo bundles.' }, { status: 400 });
+      const normalizedCode = String(body.coupon_code).trim().toUpperCase();
+      if (normalizedCode.startsWith('CREDIT-') || normalizedCode.startsWith('RECREDIT-') || normalizedCode.startsWith('RE-CREDIT-')) {
+        const credCheck = await verifyStoreCreditCode(normalizedCode, sb);
+        if (!credCheck.valid) {
+          return NextResponse.json({ error: credCheck.error || 'Invalid store credit voucher.' }, { status: 400 });
+        }
+        couponSavings = Math.min(credCheck.creditAmount, calculatedSubtotal);
+        verifiedCoupon = normalizedCode;
       } else {
-        const normalizedCode = String(body.coupon_code).trim().toUpperCase();
-        if (isCod && isPrepaidOnlyCoupon(normalizedCode)) {
-          return NextResponse.json({
-            error: `The ${normalizedCode} coupon is exclusively valid for online prepaid orders.`
-          }, { status: 400 });
-        }
-        if (normalizedCode.startsWith('CREDIT-') || normalizedCode.startsWith('RECREDIT-') || normalizedCode.startsWith('RE-CREDIT-')) {
-          const credCheck = await verifyStoreCreditCode(normalizedCode, sb);
-          if (!credCheck.valid) {
-            return NextResponse.json({ error: credCheck.error || 'Invalid store credit voucher.' }, { status: 400 });
-          }
-          couponSavings = Math.min(credCheck.creditAmount, Math.max(0, calculatedSubtotal - autoTierSavings));
-          verifiedCoupon = normalizedCode;
-        } else if (normalizedCode.startsWith('RE-GIFT-')) {
-          const voucherCheck = await verifyLoyaltyVoucher(normalizedCode, calculatedSubtotal, sb);
-          if (!voucherCheck.valid) {
-            return NextResponse.json({ error: voucherCheck.error || 'Invalid gift voucher.' }, { status: 400 });
-          }
-          // Returning customer stacks valid gift voucher with any active tier auto-deduction
-          couponSavings = voucherCheck.discountAmount;
-          verifiedCoupon = normalizedCode;
-        } else {
-          // Regular promotional coupon validation (enforce first-order and quantity-gated rules)
-          const totalQty = validatedItems.reduce((sum, it) => sum + Math.max(1, Number(it.qty) || 1), 0);
-          const couponCheck = validateCouponCode(body.coupon_code, calculatedSubtotal, undefined, { isFirstOrder, totalQty });
-          if (couponCheck.valid) {
-            couponSavings = couponCheck.discountAmount;
-            verifiedCoupon = normalizedCode;
-          } else {
-            return NextResponse.json({
-              error: couponCheck.error || `Coupon code "${body.coupon_code}" is invalid or order requirements not met.`
-            }, { status: 400 });
-          }
-        }
+        return NextResponse.json({
+          error: 'Promotional coupon codes are not currently active.'
+        }, { status: 400 });
       }
     }
 
