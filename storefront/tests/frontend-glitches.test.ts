@@ -654,7 +654,7 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
 
     const lotus = getProduct('32585570');
     expect(lotus?.image_url).toBe(
-      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg'
+      'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg'
     );
     expect(lotus?.images?.some((u) => u.includes('/images/lookbook/'))).toBe(false);
 

@@ -103,23 +103,29 @@ const STUDIO_MOODS = [
   },
 ] as const;
 
-// Explicit hero curation order (strongest silhouettes & varied colors lead the rack)
+// Explicit hero curation order (purest luxury silhouettes & varied tones lead the rack; weaker Tier-2 items demoted to back)
 const HERO_LEAD_ORDER = [
   '32585584', // Monolith Wings (Black)
-  '32585577', // Apex Motorsport (Maroon)
-  '32608139', // Crimson Oni Hoodie (Navy Acid)
-  '32493938', // Unstoppable Tiger Hoodie (Mustard)
   '32611552', // Colosseum Rome Sweatshirt (Grey Melange)
   '32611694', // Lion Heraldry Varsity (Bottle Green)
-  '32585570', // Chrome Lotus Hoodie
-  '32476629', // Flame Embroidered Icon
+  '32608139', // Crimson Oni Hoodie (Navy Acid)
+  '32585570', // Chrome Lotus Hoodie (Black)
+  '32476629', // Flame Embroidered Icon Shirt (Black)
+  '32585577', // Apex Motorsport (Maroon)
+  '32608173', // Midnight Koi Hoodie (Maroon Acid)
+  '32607990', // Imperial Crest Varsity (Black)
+  '32608150', // Brutalist Owl Hoodie (Bottle Green Acid)
+  '32585561', // Cyber Ronin Hoodie (Black)
 ];
 
-// Color matching for the 6 pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
+// Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
   '32585584': 'Black',
   '32585577': 'Maroon',
   '32608139': 'Navy Blue',
+  '32585570': 'Black',
+  '32585561': 'Black',
+  '32476629': 'Black',
   '32493938': 'Mustard Yellow',
   '32611552': 'Grey Melange',
   '32611694': 'Bottle Green',
@@ -201,7 +207,7 @@ function matchesHeroFilter(filter: HeroRackFilter, p: Product): boolean {
 function getHangerUrl(p: Product): string | null {
   const qid = p.qikinkClientProductId;
   if (!qid) return null;
-  return `/images/rack/${qid}.webp?v=2`;
+  return `/images/rack/${qid}.webp?v=3`;
 }
 
 function getShortDisplayName(title: string): { collection: string; name: string } {

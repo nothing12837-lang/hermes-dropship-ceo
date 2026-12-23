@@ -5061,8 +5061,8 @@
     "rating": 5,
     "reviews": 0,
     "images": [
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg",
+      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_10.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_8.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_25.jpg"
@@ -5073,8 +5073,8 @@
     "design_code": "drop10chromelotusprint",
     "print_design_name": "Chrome Lotus Edition",
     "colors": [
-      "Royal Blue",
       "Black",
+      "Royal Blue",
       "Red",
       "Bottle Green",
       "Maroon"
@@ -5379,7 +5379,7 @@
         "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_25.jpg"
       }
     ],
-    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg"
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg"
   },
   {
     "id": "qikink-32493938-unisex-heavyweight-hoodie",
@@ -5749,11 +5749,11 @@
     "rating": 5,
     "reviews": 0,
     "images": [
+      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_2.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_49.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_1.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_8.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_25.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_2.jpg"
+      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_25.jpg"
     ],
     "category": "mens",
     "gender": "men",
@@ -5761,11 +5761,11 @@
     "design_code": "drop09cyberroninprint",
     "print_design_name": "Cyber Ronin Edition",
     "colors": [
+      "Black",
       "Lavender",
       "White",
       "Bottle Green",
-      "Maroon",
-      "Black"
+      "Maroon"
     ],
     "sizes": [
       "S",
@@ -6067,7 +6067,7 @@
         "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_49.jpg"
       }
     ],
-    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_49.jpg"
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585561/images/Front_1_c_2.jpg"
   },
   {
     "id": "qikink-32585577-unisex-terry-oversized-tee",
@@ -7213,11 +7213,11 @@
     "compare_at_price": 1799,
     "rating": 4.8,
     "reviews": 180,
-    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_45.jpg",
+    "image_url": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_2.jpg",
     "images": [
+      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_2.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_45.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_1.jpg",
-      "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_2.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_3.jpg",
       "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32476629/images/Left_Pocket_1_c_25.jpg"
     ],
@@ -7227,9 +7227,9 @@
     "design_code": "flameicon_1",
     "print_design_name": "Flame Embroidered Icon",
     "colors": [
+      "Black",
       "Light Baby Pink",
       "White",
-      "Black",
       "Navy Blue",
       "Maroon"
     ],
