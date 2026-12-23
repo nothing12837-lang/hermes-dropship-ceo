@@ -571,10 +571,10 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
         ))}
       </div>
 
-      {/* Top Studio Controls Row: Archive Badge + Category Filter Pills + Jump Selector */}
-      <div className="relative z-20 max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        {/* Left: Brand Flame + Drop Count */}
-        <div className="flex items-center justify-between lg:justify-start gap-2.5 shrink-0">
+      {/* Top Studio Controls Row: Drop Count + Jump Selector, with full-width Category Pill Bar */}
+      <div className="relative z-20 max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-3 sm:px-6 lg:px-10 pt-3 sm:pt-3.5 flex flex-col gap-2">
+        {/* Row 1: Flame + Drop Count on left, Jump-to Selector on right */}
+        <div className="flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
             <img
               src="/flame-icon.png"
@@ -601,7 +601,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
             id="rack-jump-mobile"
             value={safeIdx}
             onChange={(e) => goTo(Number(e.target.value))}
-            className={`lg:hidden h-8 pl-2.5 pr-6 rounded-full font-mono text-[10px] font-bold outline-none cursor-pointer max-w-[138px] min-w-0 truncate border ${
+            className={`lg:hidden h-8 pl-2.5 pr-6 rounded-full font-mono text-[10px] font-bold outline-none cursor-pointer max-w-[180px] min-w-0 truncate border ${
               isDark
                 ? 'bg-[#18181B] border-white/20 text-[#F5F5F5]'
                 : 'bg-white/80 border-black/15 text-[#141414]'
@@ -613,13 +613,36 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
               </option>
             ))}
           </select>
+
+          {/* Desktop Jump-to Selector */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <label htmlFor="rack-jump-desktop" className="sr-only">
+              Jump to garment on rack
+            </label>
+            <select
+              id="rack-jump-desktop"
+              value={safeIdx}
+              onChange={(e) => goTo(Number(e.target.value))}
+              className={`h-8 px-3 rounded-full font-mono text-[11px] font-bold outline-none cursor-pointer w-[240px] truncate border transition-colors ${
+                isDark
+                  ? 'bg-[#18181B]/90 border-white/20 text-[#F5F5F5] hover:border-[#FACC15]'
+                  : 'bg-white/80 border-black/15 text-[#141414] hover:border-black/40'
+              }`}
+            >
+              {filtered.map((item, idx) => (
+                <option key={item.id} value={idx}>
+                  {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} — {getShortDisplayName(item.title).name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* Center: Spring-Sliding Category Filter Pills */}
+        {/* Row 2: Full-width Category Filter Pills (scroll left-aligned on mobile, wrap cleanly centered on desktop — zero clipping!) */}
         <div
           role="group"
           aria-label="Filter hanging rack garments"
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:justify-center"
+          className="flex items-center justify-start lg:justify-center lg:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
         >
           {HERO_FILTERS.map((f) => {
             const active = activeFilter === f.id;
@@ -628,8 +651,8 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                 key={f.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => handleFilterChange(f.id)}
-                className={`relative min-h-[34px] px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-[0.1em] whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
+                onClick={() => handleFilterChange(active && f.id !== 'all' ? 'all' : f.id)}
+                className={`relative min-h-[32px] px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-[0.09em] whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
                   active
                     ? isDark
                       ? 'text-[#0A0A0A] border-transparent'
@@ -653,29 +676,6 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
               </button>
             );
           })}
-        </div>
-
-        {/* Right: Desktop Jump-to Selector */}
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
-          <label htmlFor="rack-jump-desktop" className="sr-only">
-            Jump to garment on rack
-          </label>
-          <select
-            id="rack-jump-desktop"
-            value={safeIdx}
-            onChange={(e) => goTo(Number(e.target.value))}
-            className={`h-9 px-3 rounded-full font-mono text-[11px] font-bold outline-none cursor-pointer w-[230px] truncate border transition-colors ${
-              isDark
-                ? 'bg-[#18181B]/90 border-white/20 text-[#F5F5F5] hover:border-[#FACC15]'
-                : 'bg-white/80 border-black/15 text-[#141414] hover:border-black/40'
-            }`}
-          >
-            {filtered.map((item, idx) => (
-              <option key={item.id} value={idx}>
-                {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} — {getShortDisplayName(item.title).name}
-              </option>
-            ))}
-          </select>
         </div>
       </div>
 

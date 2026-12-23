@@ -214,7 +214,7 @@ function ShopInner() {
           
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2 px-0.5 max-w-full justify-start sm:justify-center mt-4 sm:mt-6">
+          <div className="flex items-center justify-start sm:justify-center sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2 px-0.5 max-w-full mt-4 sm:mt-6">
             {TABS.map((c) => (
               <button
                 key={c.id}
