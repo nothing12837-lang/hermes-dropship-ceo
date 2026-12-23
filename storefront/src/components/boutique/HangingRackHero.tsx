@@ -105,6 +105,9 @@ const STUDIO_MOODS = [
 
 // Explicit hero curation order (brand-new double-sided Front+Back drops + purest luxury silhouettes lead the rack)
 const HERO_LEAD_ORDER = [
+  '32637344', // Still Becoming (Navy Blue, 260 GSM Terry, Front+Back)
+  '32637609', // Slow Mornings Coastal Club (Baby Blue, Summer, Front+Back)
+  '32637532', // Ladakh Pass #07 (Bottle Green, Front+Back)
   '32635708', // Dirt & Glory #21 (Black, Front+Back)
   '32635746', // Overthinking Club (Navy Blue, 260 GSM Terry, Front+Back)
   '32635761', // Internally Screaming (Black, Front+Back)
@@ -123,6 +126,9 @@ const HERO_LEAD_ORDER = [
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32637344': 'Navy Blue',
+  '32637532': 'Bottle Green',
+  '32637609': 'Baby Blue',
   '32635708': 'Black',
   '32635746': 'Navy Blue',
   '32635761': 'Black',

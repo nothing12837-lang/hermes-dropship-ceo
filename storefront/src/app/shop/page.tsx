@@ -55,8 +55,8 @@ export function matchesCategory(cat: string, p: any): boolean {
     const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''}`.toLowerCase();
     if (targetGsm === 380 || targetGsm === 400) return /32493938|32585561|32585570|uoshd|cyber\s*ronin|chrome\s*lotus|uh32|uh24/i.test(str);
     if (targetGsm === 320 || targetGsm === 300) return /32607990|32608032|32608139|32608150|32608173|32611552|32611694|uh62|uh83|uh26|uj31|varsity|sweatshirt|acid.*hoodie|300\s*gsm|320\s*gsm/i.test(str);
-    if (targetGsm === 260) return /32476620|32585577|32608216|32608231|32611148|32611173|32635746|ut27|ut58|terry|tie[- ]?dye|apex\s*motorsport|overthinking/i.test(str) && !/sweatshirt/i.test(str);
-    if (targetGsm === 240) return /32585584|uc22|monolith\s*wings|32476629|uc28|32608180|32608189|32611509|32611555|32635708|32635761|uj35|uc61|acid\s*wash.*tee|jersey|dirt\s*&\s*glory|internally\s*screaming/i.test(str);
+    if (targetGsm === 260) return /32476620|32585577|32608216|32608231|32611148|32611173|32635746|32637344|ut27|ut58|terry|tie[- ]?dye|apex\s*motorsport|overthinking|still\s*becoming/i.test(str) && !/sweatshirt/i.test(str);
+    if (targetGsm === 240) return /32585584|uc22|monolith\s*wings|32476629|uc28|32608180|32608189|32611509|32611555|32635708|32635761|32637532|32637609|uj35|uc61|acid\s*wash.*tee|jersey|dirt\s*&\s*glory|internally\s*screaming|ladakh|slow\s*mornings/i.test(str);
     return false;
   }
   return (p.category ?? 'mens') === cat;
