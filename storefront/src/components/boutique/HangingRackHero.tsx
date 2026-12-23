@@ -105,6 +105,9 @@ const STUDIO_MOODS = [
 
 // Explicit hero curation order (brand-new double-sided Front+Back drops + purest luxury silhouettes lead the rack)
 const HERO_LEAD_ORDER = [
+  '32637969', // Chasing Sunlight (Baby Blue, Summer, Front+Back)
+  '32637919', // No Destination (Navy Blue, 240 GSM, Front+Back)
+  '32637895', // Silent Battles (Black, 260 GSM Terry, Front+Back)
   '32637815', // Quiet Power Wolf (Black, 380 GSM Hoodie, Front+Back)
   '32637609', // Slow Mornings Coastal Club (Baby Blue, Summer, Front+Back)
   '32637834', // Sound Over Silence (Maroon, 260 GSM Terry, Front+Back)
@@ -129,6 +132,9 @@ const HERO_LEAD_ORDER = [
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32637969': 'Baby Blue',
+  '32637919': 'Navy Blue',
+  '32637895': 'Black',
   '32637781': 'Black',
   '32637815': 'Black',
   '32637834': 'Maroon',

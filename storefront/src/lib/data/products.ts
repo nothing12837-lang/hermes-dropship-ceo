@@ -137,16 +137,16 @@ export function getDropThemes(p?: { id?: string; title?: string; qikinkClientPro
   if (/32611694|32608032|32493938|32608150|32608173|32608180|32608189|32611173|32611148|32611555|32635746|32637781|32637815|tiger|lion|owl|koi|wolf|phoenix|rhino|dragon|horsemen|raccoon|overthinking/.test(s)) {
     themes.push('animals');
   }
-  if (/32585577|32608231|32608216|32585584|32585561|32635708|32637532|motorsport|throttle|rider|moto|kinetic|dagger|monolith|ronin|highway|ladakh|dirt/.test(s)) {
+  if (/32585577|32608231|32608216|32585584|32585561|32635708|32637532|32637919|32637969|motorsport|throttle|rider|moto|kinetic|dagger|monolith|ronin|highway|ladakh|dirt|no destination|scooter/.test(s)) {
     themes.push('riders');
   }
-  if (/32585570|32608173|32611552|32608189|32608180|32635746|32637532|32637609|32637815|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix|woods|campfire|coastal|slow mornings/.test(s)) {
+  if (/32585570|32608173|32611552|32608189|32608180|32635746|32637532|32637609|32637815|32637919|32637969|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix|woods|campfire|coastal|slow mornings|chasing sunlight/.test(s)) {
     themes.push('nature');
   }
   if (/32476620|32476629|32635746|32635761|32637344|32637781|32637834|not today|meme|chai|introvert|flame embroidered|overthinking|screaming|vibing|still becoming|social battery|sound over/.test(s)) {
     themes.push('memes');
   }
-  if (/32608139|32611509|32607990|32608150|32585561|32635761|32637344|32637815|32637834|oni|skull|imperial|brutalist|ronin|reaper|demon|screaming|still becoming|quiet power/.test(s)) {
+  if (/32608139|32611509|32607990|32608150|32585561|32635761|32637344|32637815|32637834|32637895|oni|skull|imperial|brutalist|ronin|reaper|demon|screaming|still becoming|quiet power|silent battles/.test(s)) {
     themes.push('dark');
   }
   return themes;
@@ -191,7 +191,7 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
     return true;
   }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834|32637895|32637919|32637969/.test(str)) {
       return true;
     }
   }
@@ -514,7 +514,7 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
     return { gsm: 380, composition: '380 GSM Heavy Brushed Cotton-Poly Thermal Fleece', badge, category: 'Outerwear' };
   }
   if (/32493953|32608129|32608139|32608150|32608173|uh62|uacho|acid.*hoodie/i.test(str)) {
-    return { gsm: 320, composition: '320 GSM 100% Super Combed Cotton French Terry Acid Wash Fleece', badge, category: 'Outerwear' };
+    return { gsm: 320, composition: '320 GSM Heavyweight Cotton French Terry — Multi-Stage Enzyme Acid-Wash Finish (Garment-washed vintage fade; +₹100 craft premium over solid 400 GSM fleece)', badge, category: 'Outerwear' };
   }
   if (/32493470|uh83|pullover.*hoodie/i.test(str)) {
     return { gsm: 320, composition: '320 GSM 100% Super Combed French Terry Cotton Fleece', badge, category: 'Outerwear' };
@@ -547,7 +547,7 @@ export function getGarmentFabricSpecs(p?: { title?: string; id?: string; blank_s
     return { gsm: 240, composition: '240 GSM 100% Premium Woven Combed Cotton Canvas', badge, category: 'Shirts' };
   }
   if (/32476438|32608180|32608189|32608202|32611509|uc61|uact|acid.*tee/i.test(str)) {
-    return { gsm: 240, composition: '240 GSM 100% Super Combed Acid Wash Cotton', badge, category: 'Oversized' };
+    return { gsm: 240, composition: '240 GSM Super Combed Structured Cotton — Multi-Stage Enzyme Acid-Wash Finish (Garment-washed vintage fade & softer drape)', badge, category: 'Oversized' };
   }
   if (/32585584|32476332|uc22|tokyo\s*street|monolith\s*wings/i.test(str)) {
     return { gsm: 240, composition: '240 GSM 100% Super Combed Bio-Washed Structured Cotton', badge, category: 'Oversized' };
