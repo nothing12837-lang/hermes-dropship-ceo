@@ -134,19 +134,19 @@ export function getDropThemes(p?: { id?: string; title?: string; qikinkClientPro
   if (!p) return [];
   const s = `${p.qikinkClientProductId || ''} ${p.id || ''} ${p.title || ''}`.toLowerCase();
   const themes: DropThemeKey[] = [];
-  if (/32611694|32608032|32493938|32608150|32608173|32608180|32608189|32611173|32611148|32611555|32635746|tiger|lion|owl|koi|wolf|phoenix|rhino|dragon|horsemen|raccoon|overthinking/.test(s)) {
+  if (/32611694|32608032|32493938|32608150|32608173|32608180|32608189|32611173|32611148|32611555|32635746|32637781|32637815|tiger|lion|owl|koi|wolf|phoenix|rhino|dragon|horsemen|raccoon|overthinking/.test(s)) {
     themes.push('animals');
   }
   if (/32585577|32608231|32608216|32585584|32585561|32635708|32637532|motorsport|throttle|rider|moto|kinetic|dagger|monolith|ronin|highway|ladakh|dirt/.test(s)) {
     themes.push('riders');
   }
-  if (/32585570|32608173|32611552|32608189|32608180|32635746|32637532|32637609|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix|woods|campfire|coastal|slow mornings/.test(s)) {
+  if (/32585570|32608173|32611552|32608189|32608180|32635746|32637532|32637609|32637815|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix|woods|campfire|coastal|slow mornings/.test(s)) {
     themes.push('nature');
   }
-  if (/32476620|32476629|32635746|32635761|32637344|not today|meme|chai|introvert|flame embroidered|overthinking|screaming|vibing|still becoming/.test(s)) {
+  if (/32476620|32476629|32635746|32635761|32637344|32637781|32637834|not today|meme|chai|introvert|flame embroidered|overthinking|screaming|vibing|still becoming|social battery|sound over/.test(s)) {
     themes.push('memes');
   }
-  if (/32608139|32611509|32607990|32608150|32585561|32635761|32637344|oni|skull|imperial|brutalist|ronin|reaper|demon|screaming|still becoming/.test(s)) {
+  if (/32608139|32611509|32607990|32608150|32585561|32635761|32637344|32637815|32637834|oni|skull|imperial|brutalist|ronin|reaper|demon|screaming|still becoming|quiet power/.test(s)) {
     themes.push('dark');
   }
   return themes;
@@ -191,7 +191,7 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
     return true;
   }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32635708|32635746|32635761|32637344|32637532|32637609/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834/.test(str)) {
       return true;
     }
   }

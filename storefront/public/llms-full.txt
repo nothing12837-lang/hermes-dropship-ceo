@@ -12,35 +12,38 @@
 - **Fulfillment & Delivery**: Custom-printed to order in `2–3` business days + `3–5` business days tracked air transit via BlueDart / Delhivery (`5–8` business days total).
 - **Returns**: Free 7-day replacement or refund for verified defects, damage, or wrong item sent (with unboxing photo/video) via `/returns`.
 
-## Complete Active Catalog (28 Custom-Printed Drops)
+## Complete Active Catalog (31 Custom-Printed Drops)
 
 | # | SKU | Product Title | Fabric & GSM | Colors | Price (INR) | URL |
 |---:|---|---|---|---|---:|---|
-| 1 | `32637344` | Unisex Terry Oversized Tee — Still Becoming Edition | 260 GSM FRENCH TERRY | Navy Blue, Black, Bottle Green | ₹1,149 | `/product/unisex-terry-oversized-tee-still-becoming-32637344` |
-| 2 | `32637532` | Unisex Oversized Tee — Ladakh Pass #07 Edition | 240 GSM STRUCTURED COTTON | Bottle Green, Black, Maroon | ₹1,099 | `/product/unisex-oversized-tee-ladakh-pass-07-32637532` |
-| 3 | `32637609` | Unisex Oversized Tee — Slow Mornings Coastal Club | 240 GSM STRUCTURED COTTON | Baby Blue, Off White, White | ₹1,099 | `/product/unisex-oversized-tee-slow-mornings-coastal-32637609` |
-| 4 | `32635708` | Unisex Oversized Tee — Dirt & Glory Edition | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Bottle Green | ₹1,099 | `/product/unisex-oversized-tee-dirt-and-glory-32635708` |
-| 5 | `32635746` | Unisex Terry Oversized Tee — Overthinking Club | 260 GSM FRENCH TERRY | Navy Blue, Black, Bottle Green | ₹1,149 | `/product/unisex-terry-oversized-tee-overthinking-club-32635746` |
-| 6 | `32635761` | Unisex Oversized Tee — Internally Screaming Edition | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Maroon | ₹1,099 | `/product/unisex-oversized-tee-internally-screaming-32635761` |
-| 7 | `32611694` | Unisex Architectural Varsity Jacket — Lion Heraldry Edition | 300 GSM VARSITY FLEECE JACKET | Bottle Green, Black, Maroon, Navy Blue | ₹1,649 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694` |
-| 8 | `32608139` | Unisex Acid Washed Hoodie — Crimson Oni Demon Edition | 320 GSM ACID WASH FLEECE | Navy Blue, Black, Bottle Green, Maroon | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139` |
-| 9 | `32611173` | Unisex Terry Oversized Tee — Armored Rhino 1515 | 260 GSM FRENCH TERRY | Lavender, Baby Blue, Jade, Off White | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173` |
-| 10 | `32611552` | Unisex French Terry Sweatshirt — Colosseum Rome Archive | 300 GSM FRENCH TERRY SWEATSHIRT | Mustard Yellow, Grey Melange, Lavender, Mint | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552` |
-| 11 | `32608032` | Unisex Streetwear Varsity Jacket — Sovereign Lion Shield | 300 GSM VARSITY FLEECE JACKET | Maroon, Black, Bottle Green, Navy Blue | ₹1,649 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032` |
-| 12 | `32608180` | Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition | 240 GSM ACID WASH COTTON | Bottle Green, Black | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180` |
-| 13 | `32611148` | Unisex Terry Oversized Tee — Dragon Slayer Archive | 260 GSM FRENCH TERRY | Off White, Baby Blue, Jade, Lavender | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148` |
-| 14 | `32611555` | Unisex Oversized Jersey — Four Horsemen Archive | 240 GSM AEROKNIT MESH | White | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555` |
-| 15 | `32608231` | Unisex Terry Oversized Tee — Kinetic Vector Edition | 260 GSM FRENCH TERRY | Jade, Black, Off White, Navy Blue | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231` |
-| 16 | `32611509` | Unisex Acid Wash Oversized Tee — Skull Heraldry Archive | 240 GSM ACID WASH COTTON | Maroon, Black, Bottle Green, Navy Blue | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509` |
-| 17 | `32608150` | Unisex Acid Washed Hoodie — Brutalist Owl Edition | 320 GSM ACID WASH FLEECE | Bottle Green, Black, Maroon, Navy Blue | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150` |
-| 18 | `32607990` | Unisex Architectural Varsity Jacket — Imperial Crest Edition | 300 GSM VARSITY FLEECE JACKET | Black, Bottle Green, Maroon, Navy Blue | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990` |
-| 19 | `32608216` | Unisex Terry Oversized Tee — Urban Dagger Edition | 260 GSM FRENCH TERRY | Navy Blue, Black, Off White, Maroon | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216` |
-| 20 | `32608189` | Unisex Acid Wash Oversized Tee — Shadow Wolf Edition | 240 GSM ACID WASH COTTON | Navy Blue, Black, Bottle Green, Maroon | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189` |
-| 21 | `32608173` | Unisex Acid Washed Hoodie — Midnight Koi Edition | 320 GSM ACID WASH FLEECE | Maroon, Black, Bottle Green, Navy Blue | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173` |
-| 22 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM BRUSHED FLEECE | Black, Royal Blue, Red, Bottle Green | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
-| 23 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM BRUSHED FLEECE | Mustard Yellow, Black, Maroon, Bottle Green | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938` |
-| 24 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM HEAVYWEIGHT FLEECE | Black, Lavender, White, Bottle Green | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
-| 25 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM FRENCH TERRY | Maroon, Red, Black, Bottle Green | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
-| 26 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM STRUCTURED COTTON | Mint, Black, Royal Blue, Coral | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
-| 27 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM COTTON TERRY | Baby Blue, Black, Off White, Bottle Green | ₹999 | `/product/unisex-terry-oversized-tee-32476620` |
-| 28 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM STRUCTURED COTTON | Black, Light Baby Pink, White, Navy Blue | ₹999 | `/product/unisex-oversized-shirt-32476629` |
+| 1 | `32637781` | Unisex Oversized Tee — Social Battery 1% | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Maroon | ₹1,099 | `/product/unisex-oversized-tee-social-battery-1-percent-32637781` |
+| 2 | `32637815` | Unisex Heavyweight Hoodie — Quiet Power Wolf | 380 GSM BRUSHED FLEECE | Black, Bottle Green, Maroon | ₹1,799 | `/product/unisex-heavyweight-hoodie-quiet-power-wolf-32637815` |
+| 3 | `32637834` | Unisex Terry Oversized Tee — Sound Over Silence | 260 GSM FRENCH TERRY | Maroon, Black, Navy Blue | ₹1,149 | `/product/unisex-terry-oversized-tee-sound-over-silence-32637834` |
+| 4 | `32637344` | Unisex Terry Oversized Tee — Still Becoming Edition | 260 GSM FRENCH TERRY | Navy Blue, Black, Bottle Green | ₹1,149 | `/product/unisex-terry-oversized-tee-still-becoming-32637344` |
+| 5 | `32637532` | Unisex Oversized Tee — Ladakh Pass #07 Edition | 240 GSM STRUCTURED COTTON | Bottle Green, Black, Maroon | ₹1,099 | `/product/unisex-oversized-tee-ladakh-pass-07-32637532` |
+| 6 | `32637609` | Unisex Oversized Tee — Slow Mornings Coastal Club | 240 GSM STRUCTURED COTTON | Baby Blue, Off White, White | ₹1,099 | `/product/unisex-oversized-tee-slow-mornings-coastal-32637609` |
+| 7 | `32635708` | Unisex Oversized Tee — Dirt & Glory Edition | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Bottle Green | ₹1,099 | `/product/unisex-oversized-tee-dirt-and-glory-32635708` |
+| 8 | `32635746` | Unisex Terry Oversized Tee — Overthinking Club | 260 GSM FRENCH TERRY | Navy Blue, Black, Bottle Green | ₹1,149 | `/product/unisex-terry-oversized-tee-overthinking-club-32635746` |
+| 9 | `32635761` | Unisex Oversized Tee — Internally Screaming Edition | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Maroon | ₹1,099 | `/product/unisex-oversized-tee-internally-screaming-32635761` |
+| 10 | `32611694` | Unisex Architectural Varsity Jacket — Lion Heraldry Edition | 300 GSM VARSITY FLEECE JACKET | Bottle Green, Black, Maroon, Navy Blue | ₹1,649 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694` |
+| 11 | `32608139` | Unisex Acid Washed Hoodie — Crimson Oni Demon Edition | 320 GSM ACID WASH FLEECE | Navy Blue, Black, Bottle Green, Maroon | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139` |
+| 12 | `32611173` | Unisex Terry Oversized Tee — Armored Rhino 1515 | 260 GSM FRENCH TERRY | Lavender, Baby Blue, Jade, Off White | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173` |
+| 13 | `32611552` | Unisex French Terry Sweatshirt — Colosseum Rome Archive | 300 GSM FRENCH TERRY SWEATSHIRT | Mustard Yellow, Grey Melange, Lavender, Mint | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552` |
+| 14 | `32608032` | Unisex Streetwear Varsity Jacket — Sovereign Lion Shield | 300 GSM VARSITY FLEECE JACKET | Maroon, Black, Bottle Green, Navy Blue | ₹1,649 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032` |
+| 15 | `32608180` | Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition | 240 GSM ACID WASH COTTON | Bottle Green, Black | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180` |
+| 16 | `32611148` | Unisex Terry Oversized Tee — Dragon Slayer Archive | 260 GSM FRENCH TERRY | Off White, Baby Blue, Jade, Lavender | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148` |
+| 17 | `32611555` | Unisex Oversized Jersey — Four Horsemen Archive | 240 GSM AEROKNIT MESH | White | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555` |
+| 18 | `32608231` | Unisex Terry Oversized Tee — Kinetic Vector Edition | 260 GSM FRENCH TERRY | Jade, Black, Off White, Navy Blue | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231` |
+| 19 | `32611509` | Unisex Acid Wash Oversized Tee — Skull Heraldry Archive | 240 GSM ACID WASH COTTON | Maroon, Black, Bottle Green, Navy Blue | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509` |
+| 20 | `32608150` | Unisex Acid Washed Hoodie — Brutalist Owl Edition | 320 GSM ACID WASH FLEECE | Bottle Green, Black, Maroon, Navy Blue | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150` |
+| 21 | `32607990` | Unisex Architectural Varsity Jacket — Imperial Crest Edition | 300 GSM VARSITY FLEECE JACKET | Black, Bottle Green, Maroon, Navy Blue | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990` |
+| 22 | `32608216` | Unisex Terry Oversized Tee — Urban Dagger Edition | 260 GSM FRENCH TERRY | Navy Blue, Black, Off White, Maroon | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216` |
+| 23 | `32608189` | Unisex Acid Wash Oversized Tee — Shadow Wolf Edition | 240 GSM ACID WASH COTTON | Navy Blue, Black, Bottle Green, Maroon | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189` |
+| 24 | `32608173` | Unisex Acid Washed Hoodie — Midnight Koi Edition | 320 GSM ACID WASH FLEECE | Maroon, Black, Bottle Green, Navy Blue | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173` |
+| 25 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM BRUSHED FLEECE | Black, Royal Blue, Red, Bottle Green | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
+| 26 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM BRUSHED FLEECE | Mustard Yellow, Black, Maroon, Bottle Green | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938` |
+| 27 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM HEAVYWEIGHT FLEECE | Black, Lavender, White, Bottle Green | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
+| 28 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM FRENCH TERRY | Maroon, Red, Black, Bottle Green | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
+| 29 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM STRUCTURED COTTON | Mint, Black, Royal Blue, Coral | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
+| 30 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM COTTON TERRY | Baby Blue, Black, Off White, Bottle Green | ₹999 | `/product/unisex-terry-oversized-tee-32476620` |
+| 31 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM STRUCTURED COTTON | Black, Light Baby Pink, White, Navy Blue | ₹999 | `/product/unisex-oversized-shirt-32476629` |
