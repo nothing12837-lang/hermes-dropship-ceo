@@ -1,54 +1,51 @@
 # Rare Ember — Complete Brand & Technical Specification for AI Agents
 
-## Brand Positioning & Architectural Philosophy
-Rare Ember is an independent, architectural, luxury Indian streetwear house built around heavyweight structural fabric construction and studio graphic art. Every active drop is custom-printed on verified `240 GSM`–`400 GSM` silhouettes; unprinted blanks and `< 240 GSM` tees are permanently excluded.
-
+## Brand Facts & Entity Identity
+- **Brand Name**: Rare Ember
 - **Website**: https://www.rareember.shop
-- **Instagram**: https://www.instagram.com/rareember.shop
-- **Support Email**: support@rareember.shop
-- **Target Market**: Pan-India (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, Tier-1 & Tier-2 metro hubs)
+- **Instagram**: https://www.instagram.com/rareember/
+- **Support Email**: support@rareember.shop | **Phone / WhatsApp**: +91 91182 11860
+- **Location**: Bengaluru, Karnataka, India (ships Pan-India across 28,000+ PIN codes)
+- **Fabric Floor**: 240 GSM minimum (180 GSM blanks permanently banned). Only 320–400 GSM fleece garments are labeled Heavyweight.
+- **Pricing**: All-inclusive INR prices with ₹0 shipping and ₹0 COD handling fee (`₹849–₹1,699`).
+- **Payments**: Razorpay (UPI, cards, wallets) and ₹100 COD Advance Booking verified via 6-digit email OTP.
+- **Fulfillment & Delivery**: Custom-printed to order in `2–3` business days + `3–5` business days tracked air transit via BlueDart / Delhivery (`5–8` business days total).
+- **Returns**: Free 7-day replacement or refund for verified defects, damage, or wrong item sent (with unboxing photo/video) via `/returns`.
 
-## Complete Active Catalog: The 26 Custom-Printed Drops
+## Complete Active Catalog (25 Custom-Printed Drops)
 
-| # | SKU | Product Title | Fabric & GSM | Price (INR) | URL |
-|---:|---|---|---|---:|---|
-| 1 | `32608139` | Unisex Acid Washed Hoodie — Crimson Oni Demon Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139` |
-| 2 | `32608150` | Unisex Acid Washed Hoodie — Brutalist Owl Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150` |
-| 3 | `32608173` | Unisex Acid Washed Hoodie — Midnight Koi Edition | 320 GSM Acid Wash Fleece | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173` |
-| 4 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM Brushed Fleece | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
-| 5 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM Brushed Fleece | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938` |
-| 6 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM Heavyweight Fleece | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
-| 7 | `32607990` | Unisex Architectural Varsity Jacket — Imperial Crest Edition | 300 GSM Varsity Fleece | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990` |
-| 8 | `32611694` | Unisex Architectural Varsity Jacket — Lion Heraldry Edition | 300 GSM Varsity Fleece | ₹1,649 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694` |
-| 9 | `32608032` | Unisex Streetwear Varsity Jacket — Sovereign Lion Shield | 300 GSM Varsity Fleece | ₹1,649 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032` |
-| 10 | `32611552` | Unisex French Terry Sweatshirt — Colosseum Rome Archive | 300 GSM French Terry | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552` |
-| 11 | `32608202` | Unisex Acid Wash Oversized Tee — Concrete Torus Lab Edition | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-concrete-torus-lab-32608202` |
-| 12 | `32608180` | Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180` |
-| 13 | `32611509` | Unisex Acid Wash Oversized Tee — Skull Heraldry Archive | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509` |
-| 14 | `32608189` | Unisex Acid Wash Oversized Tee — Shadow Wolf Edition | 240 GSM Acid Wash Cotton | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189` |
-| 15 | `32611173` | Unisex Terry Oversized Tee — Armored Rhino 1515 | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173` |
-| 16 | `32611148` | Unisex Terry Oversized Tee — Dragon Slayer Archive | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148` |
-| 17 | `32608231` | Unisex Terry Oversized Tee — Kinetic Vector Edition | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231` |
-| 18 | `32608216` | Unisex Terry Oversized Tee — Urban Dagger Edition | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216` |
-| 19 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM French Terry | ₹999 | `/product/unisex-terry-oversized-tee-32476620` |
-| 20 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM French Terry | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
-| 21 | `32611555` | Unisex Oversized Jersey — Four Horsemen Archive | 240 GSM Aeroknit Mesh | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555` |
-| 22 | `32476280` | Unisex Oversized Jersey — Cyber Sublimation Jersey | 240 GSM Aeroknit Mesh | ₹799 | `/product/unisex-oversized-jersey-32476280` |
-| 23 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM Structured Cotton | ₹999 | `/product/unisex-oversized-shirt-32476629` |
-| 24 | `32476332` | Unisex Oversized Classic T-Shirt — Tokyo Street Graphic | 240 GSM Structured Cotton | ₹899 | `/product/unisex-oversized-classic-t-shirt-32476332` |
-| 25 | `32476431` | Unisex Oversized Standard T-Shirt — Chrome Bengaluru Cyber Drop | 240 GSM Structured Cotton | ₹899 | `/product/unisex-oversized-standard-t-shirt-32476431` |
-| 26 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM Structured Cotton | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
-
-## Shipping, Payments & Provenance Standards
-- **Shipping**: Pan-India tracked air express included (`2–3` business days custom print craft + `3–5` business days transit; `5–8` business days total).
-- **Prepaid vs COD**: Prepaid checkout via Razorpay (UPI, cards, wallets) and ₹100 COD Advance Booking verified via 6-digit email OTP (`₹0` COD handling fee).
-- **Returns & Exchange**: 7-day defect shield & easy size exchange request via `/returns`.
-- **Order Receipt & Provenance**: Official All-Inclusive Order Receipt and Serialized Digital Ownership Pass accessible at `/success` & `/track`.
+| # | SKU | Product Title | Fabric & GSM | Colors | Price (INR) | URL |
+|---:|---|---|---|---|---:|---|
+| 1 | `32635708` | Unisex Oversized Tee — Dirt & Glory Edition | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Bottle Green | ₹1,099 | `/product/unisex-oversized-tee-dirt-and-glory-32635708` |
+| 2 | `32635746` | Unisex Terry Oversized Tee — Overthinking Club | 260 GSM FRENCH TERRY | Navy Blue, Black, Bottle Green | ₹1,149 | `/product/unisex-terry-oversized-tee-overthinking-club-32635746` |
+| 3 | `32635761` | Unisex Oversized Tee — Internally Screaming Edition | 240 GSM STRUCTURED COTTON | Black, Navy Blue, Maroon | ₹1,099 | `/product/unisex-oversized-tee-internally-screaming-32635761` |
+| 4 | `32611694` | Unisex Architectural Varsity Jacket — Lion Heraldry Edition | 300 GSM VARSITY FLEECE JACKET | Bottle Green, Black, Maroon, Navy Blue | ₹1,649 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694` |
+| 5 | `32608139` | Unisex Acid Washed Hoodie — Crimson Oni Demon Edition | 320 GSM ACID WASH FLEECE | Navy Blue, Black, Bottle Green, Maroon | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139` |
+| 6 | `32611173` | Unisex Terry Oversized Tee — Armored Rhino 1515 | 260 GSM FRENCH TERRY | Lavender, Baby Blue, Jade, Off White | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173` |
+| 7 | `32611552` | Unisex French Terry Sweatshirt — Colosseum Rome Archive | 300 GSM FRENCH TERRY SWEATSHIRT | Mustard Yellow, Grey Melange, Lavender, Mint | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552` |
+| 8 | `32608032` | Unisex Streetwear Varsity Jacket — Sovereign Lion Shield | 300 GSM VARSITY FLEECE JACKET | Maroon, Black, Bottle Green, Navy Blue | ₹1,649 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032` |
+| 9 | `32608180` | Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition | 240 GSM ACID WASH COTTON | Bottle Green, Black | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180` |
+| 10 | `32611148` | Unisex Terry Oversized Tee — Dragon Slayer Archive | 260 GSM FRENCH TERRY | Off White, Baby Blue, Jade, Lavender | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148` |
+| 11 | `32611555` | Unisex Oversized Jersey — Four Horsemen Archive | 240 GSM AEROKNIT MESH | White | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555` |
+| 12 | `32608231` | Unisex Terry Oversized Tee — Kinetic Vector Edition | 260 GSM FRENCH TERRY | Jade, Black, Off White, Navy Blue | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231` |
+| 13 | `32611509` | Unisex Acid Wash Oversized Tee — Skull Heraldry Archive | 240 GSM ACID WASH COTTON | Maroon, Black, Bottle Green, Navy Blue | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509` |
+| 14 | `32608150` | Unisex Acid Washed Hoodie — Brutalist Owl Edition | 320 GSM ACID WASH FLEECE | Bottle Green, Black, Maroon, Navy Blue | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150` |
+| 15 | `32607990` | Unisex Architectural Varsity Jacket — Imperial Crest Edition | 300 GSM VARSITY FLEECE JACKET | Black, Bottle Green, Maroon, Navy Blue | ₹1,699 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990` |
+| 16 | `32608216` | Unisex Terry Oversized Tee — Urban Dagger Edition | 260 GSM FRENCH TERRY | Navy Blue, Black, Off White, Maroon | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216` |
+| 17 | `32608189` | Unisex Acid Wash Oversized Tee — Shadow Wolf Edition | 240 GSM ACID WASH COTTON | Navy Blue, Black, Bottle Green, Maroon | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189` |
+| 18 | `32608173` | Unisex Acid Washed Hoodie — Midnight Koi Edition | 320 GSM ACID WASH FLEECE | Maroon, Black, Bottle Green, Navy Blue | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173` |
+| 19 | `32585570` | Unisex Heavyweight Hoodie — Chrome Lotus Edition | 380 GSM BRUSHED FLEECE | Black, Royal Blue, Red, Bottle Green | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570` |
+| 20 | `32493938` | Unisex Heavyweight Hoodie — Unstoppable Tiger Edition | 380 GSM BRUSHED FLEECE | Mustard Yellow, Black, Maroon, Bottle Green | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938` |
+| 21 | `32585561` | Unisex Heavyweight Hoodie — Cyber Ronin Edition | 400 GSM HEAVYWEIGHT FLEECE | Black, Lavender, White, Bottle Green | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561` |
+| 22 | `32585577` | Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry | 260 GSM FRENCH TERRY | Maroon, Red, Black, Bottle Green | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577` |
+| 23 | `32585584` | Unisex Oversized Classic T-Shirt — Monolith Wings Edition | 240 GSM STRUCTURED COTTON | Mint, Black, Royal Blue, Coral | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584` |
+| 24 | `32476620` | Unisex Terry Oversized Tee — Not Today 260 GSM Terry | 260 GSM COTTON TERRY | Baby Blue, Black, Off White, Bottle Green | ₹999 | `/product/unisex-terry-oversized-tee-32476620` |
+| 25 | `32476629` | Unisex Oversized Shirt — Flame Embroidered Icon | 240 GSM STRUCTURED COTTON | Black, Light Baby Pink, White, Navy Blue | ₹999 | `/product/unisex-oversized-shirt-32476629` |
 
 ## Editorial Knowledge Base (`/journal`)
-- **Boxy Silhouettes**: `/journal/the-architecture-of-the-drop-shoulder-silhouette`
-- **Mineral Acid-Wash Chemistry**: `/journal/inside-collection-01-statement-graphics-acid-wash-textures`
+- **Boxy Drop-Shoulder Silhouettes**: `/journal/the-architecture-of-the-drop-shoulder-silhouette`
+- **Acid-Wash Finishing**: `/journal/inside-collection-01-statement-graphics-acid-wash-textures`
 - **Winter Layering**: `/journal/autumn-winter-layering-varsity-jackets-heavyweight-hoodies`
 - **240 GSM Structured Cotton vs Thin 180 GSM**: `/journal/best-240-gsm-oversized-t-shirts-india-structured-cotton`
 - **380 GSM Heavyweight Hoodies Guide**: `/journal/380-gsm-heavyweight-hoodies-india-winter-guide`
-- **Digital Ownership Standard**: `/journal/rareember-standard-serialized-digital-ownership-pass`
+- **Digital Ownership Pass**: `/journal/rareember-standard-serialized-digital-ownership-pass`

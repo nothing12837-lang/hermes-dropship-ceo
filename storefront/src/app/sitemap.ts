@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${base}/llms.txt`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${base}/llms-full.txt`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
   ];
 
   // Dynamic Product Pages fetched from Supabase

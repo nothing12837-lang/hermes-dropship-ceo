@@ -45,7 +45,7 @@ export default function SilhouetteCategories({ products }: Props) {
       label: 'Varsity & Acid Wash',
       sub: 'Outerwear & Embroidery',
       href: '/shop?cat=jackets',
-      image: findLead('32611694', /varsity|embroider|lion\s*heraldry/i) || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg',
+      image: findLead('32611694', /varsity|embroider|lion\s*heraldry/i) || 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg',
     },
   ];
 

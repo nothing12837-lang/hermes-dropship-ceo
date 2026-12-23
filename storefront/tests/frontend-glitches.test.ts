@@ -508,9 +508,9 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(gallery.length).toBeGreaterThan(0);
   });
 
-  it('enforces all 22 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
-    expect(products.length).toBe(22);
-    expect(qp.length).toBe(22);
+  it('enforces all 25 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
+    expect(products.length).toBe(25);
+    expect(qp.length).toBe(25);
 
     const retiredIds = [
       '32611621', '32608129', '32611661', '32608402',
@@ -526,6 +526,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
       '32607990', '32608032', '32608139', '32608150', '32608173',
       '32608180', '32608189', '32608202', '32608216', '32608231',
       '32611148', '32611173', '32611509', '32611552', '32611555', '32611694',
+      '32635708', '32635746', '32635761',
     ]);
 
     for (const p of products) {

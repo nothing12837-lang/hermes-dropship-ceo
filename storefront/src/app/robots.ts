@@ -15,7 +15,9 @@ export default function robots(): MetadataRoute.Robots {
     '/shipping',
     '/terms',
     '/privacy',
+    '/gsm',
     '/llms.txt',
+    '/llms-full.txt',
     '/api/feed/google.xml',
     '/api/feed/google',
   ];

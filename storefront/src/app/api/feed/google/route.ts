@@ -81,7 +81,8 @@ function getMaterial(p: Product): string {
   if (title.includes('desk mat')) return 'Waterproof Micro-Weave Cloth & Rubber Base';
   if (title.includes('varsity') || title.includes('jacket')) return '300 GSM Combed Cotton Fleece Blend';
   if (title.includes('sweatshirt')) return '300 GSM French Terry Cotton Fleece';
-  if (title.includes('cyber ronin') || title.includes('chrome lotus')) return '90% Super-Combed Cotton / 10% Polyester TriLayer Fleece (400 GSM Heavyweight)';
+  if (title.includes('cyber ronin')) return '90% Super-Combed Cotton / 10% Polyester TriLayer Fleece (400 GSM Heavyweight)';
+  if (title.includes('chrome lotus')) return '100% Super-Combed Bio-Washed Brushed Cotton Fleece (380 GSM Heavyweight)';
   if (title.includes('acid washed hoodie')) return '320 GSM Enzyme Acid-Washed Cotton Fleece';
   if (title.includes('hoodie')) return '100% Super-Combed Bio-Washed Cotton French Terry (380 GSM)';
   if (title.includes('tie-dye')) return '260 GSM Hand-Dyed French Terry Cotton';

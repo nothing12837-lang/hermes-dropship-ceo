@@ -55,8 +55,8 @@ export function matchesCategory(cat: string, p: any): boolean {
     const str = `${p.title || ''} ${p.id || ''} ${p.badge || ''}`.toLowerCase();
     if (targetGsm === 380 || targetGsm === 400) return /32493938|32585561|32585570|uoshd|cyber\s*ronin|chrome\s*lotus|uh32|uh24/i.test(str);
     if (targetGsm === 320 || targetGsm === 300) return /32607990|32608032|32608139|32608150|32608173|32611552|32611694|uh62|uh83|uh26|uj31|varsity|sweatshirt|acid.*hoodie|300\s*gsm|320\s*gsm/i.test(str);
-    if (targetGsm === 260) return /32476620|32585577|32608216|32608231|32611148|32611173|ut27|ut58|terry|tie[- ]?dye|apex\s*motorsport/i.test(str) && !/sweatshirt/i.test(str);
-    if (targetGsm === 240) return /32585584|uc22|monolith\s*wings|32476629|uc28|32608180|32608189|32611509|32611555|uj35|uc61|acid\s*wash.*tee|jersey/i.test(str);
+    if (targetGsm === 260) return /32476620|32585577|32608216|32608231|32611148|32611173|32635746|ut27|ut58|terry|tie[- ]?dye|apex\s*motorsport|overthinking/i.test(str) && !/sweatshirt/i.test(str);
+    if (targetGsm === 240) return /32585584|uc22|monolith\s*wings|32476629|uc28|32608180|32608189|32611509|32611555|32635708|32635761|uj35|uc61|acid\s*wash.*tee|jersey|dirt\s*&\s*glory|internally\s*screaming/i.test(str);
     return false;
   }
   return (p.category ?? 'mens') === cat;
@@ -66,16 +66,16 @@ export function matchesCategory(cat: string, p: any): boolean {
 const shopCollectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'RareEmber™ — Luxury Streetwear Collection',
-  description: 'Modern Streetwear. Timeless Cuts. Statement art & refined silhouettes crafted for the rare, never the crowd.',
+  name: 'Rare Ember — Architectural Streetwear Collection',
+  description: 'Independent Indian streetwear crafted on 240 GSM structured cotton, 260 GSM French Terry, 300 GSM varsity & crewneck fleece, 320 GSM acid wash hoodies, and 380–400 GSM heavyweight winter fleece.',
   url: 'https://www.rareember.shop/shop',
   brand: {
     '@type': 'Brand',
-    name: 'RareEmber',
+    name: 'Rare Ember',
   },
   isPartOf: {
     '@type': 'WebSite',
-    name: 'RareEmber',
+    name: 'Rare Ember',
     url: 'https://www.rareember.shop',
   },
 };
@@ -86,18 +86,18 @@ const shopFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'How do RareEmber streetwear silhouettes fit compared to standard retail?',
+      name: 'How do Rare Ember streetwear silhouettes fit compared to standard retail?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'All RareEmber pieces feature an authentic architectural drop-shoulder cut with generous chest and sleeve volume. Engineered to hang with substantial, structured drape without clinging. If you prefer a tailored streetwear drape, select your true size; for an exaggerated high-street volume, size up one size.',
+        text: 'All Rare Ember pieces feature an architectural drop-shoulder cut with relaxed chest and sleeve volume engineered to drape cleanly without clinging. Choose your regular size for a balanced oversized fit, or check exact Chest and Length specs on each product page before ordering.',
       },
     },
     {
       '@type': 'Question',
-      name: 'How should I care for RareEmber 240 GSM tees and 380 GSM fleece garments?',
+      name: 'How should I care for Rare Ember 240–260 GSM tees and 320–400 GSM fleece garments?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Turn garments inside-out before laundering. Machine wash on a gentle cycle in cold water with mild liquid detergent. Line dry in the shade to maintain cotton fiber integrity and prevent shrinkage. Never iron directly on archival graphic prints.',
+        text: 'Turn garments inside-out before laundering. Machine wash cold on a gentle cycle with mild liquid detergent. Dry flat in the shade to preserve cotton fiber density and wash tones. Never iron directly on studio prints or embroidery.',
       },
     },
     {
@@ -105,15 +105,15 @@ const shopFaqSchema = {
       name: 'What are your delivery timelines across India?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pan-India tracked air shipping (₹100 courier value baked into pricing, ₹0 extra at checkout) is included across 28,000+ PIN codes in India via BlueDart Air and Delhivery. Pieces are custom-printed in 2–3 business days and delivered within 5 to 8 business days total.',
+        text: 'All-inclusive Pan-India tracked air shipping (₹0 extra at checkout) covers 28,000+ PIN codes via BlueDart Air and Delhivery. Pieces are custom-printed to order in 2–3 business days and delivered within 5–8 business days total.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What is the RareEmber 7-Day Doorstep Size Exchange Policy?',
+      name: 'What is the Rare Ember 7-Day Defect Replacement Policy?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We guarantee a 7-day doorstep size exchange. If the silhouette or size does not fit your proportions as desired, initiate an exchange via our /returns portal. Our logistics partner will pick up the piece from your doorstep and deliver your replacement free of charge.',
+        text: 'We provide a free 7-day replacement or refund for verified print/stitching defects, transit damage, or wrong items sent (with unboxing photo/video) via our /returns portal. Because garments are custom-printed per order, please review the Chest & Length chart carefully before checkout.',
       },
     },
   ],

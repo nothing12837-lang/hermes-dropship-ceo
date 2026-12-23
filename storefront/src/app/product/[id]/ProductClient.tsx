@@ -1426,7 +1426,7 @@ export function ProductClient({ product }: Props) {
     }
     if (isCottonTee || isApparel) {
       return [
-        '240 GSM Super Combed 100% Bio-Washed Cotton Heavyweight Jersey',
+        '240 GSM Super Combed 100% Bio-Washed Structured Cotton',
         'Relaxed Drop-Shoulder Oversized Streetwear Silhouette',
         '1.25-Inch Lycra Ribbed Anti-Sag Neckband with Reinforced Collar',
         '1200 DPI Direct-to-Film (DTF) Archival Print with Zero Cracking',

@@ -50,9 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `${cleanTitle} India`,
     'buy streetwear online india',
     'oversized t shirt india',
-    'heavyweight t shirt 240 gsm',
-    '380 gsm hoodie india',
-    'acid wash streetwear',
+    '240 gsm structured cotton t shirt',
+    '260 gsm french terry oversized tee',
+    '320 gsm acid wash hoodie india',
+    '380 gsm heavyweight hoodie india',
     'drop shoulder t shirt',
     'rare ember',
     'cod streetwear india',
@@ -170,7 +171,7 @@ export default async function ProductPage({ params }: Props) {
     name: product.title,
     image: product.image_url ? [product.image_url, ...(product.images || []).filter((i) => i && i !== product.image_url).slice(0, 3)] : [`${siteUrl}/flame-icon.png`],
     description: product.short || product.title,
-    disambiguatingDescription: `Authentic Rare Ember drop. Crafted with ${resolvedMaterial}. Pan-India express air shipping in 2-4 days via BlueDart & Delhivery with Cash on Delivery (COD) and 7-day easy returns.`,
+    disambiguatingDescription: `Authentic Rare Ember drop. Crafted with ${resolvedMaterial}. Custom-printed to order in 2–3 business days with tracked Pan-India air delivery in 5–8 business days total via BlueDart & Delhivery, ₹0 shipping, ₹100 COD advance booking, and 7-day defect replacement shield.`,
     sku: cleanMpn,
     mpn: cleanMpn,
     color: primaryColor,
@@ -178,13 +179,40 @@ export default async function ProductPage({ params }: Props) {
     pattern: product.is_printed ? 'Graphic Print' : 'Solid',
     category: isDrinkware ? 'Artisan Drinkware' : isDeskGear ? 'Desk & Creator Gear' : 'Streetwear Apparel',
     material: resolvedMaterial,
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Fabric Weight',
+        value: fabricSpec.badge,
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Silhouette Fit',
+        value: 'Relaxed Drop-Shoulder Oversized Fit',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Print Durability',
+        value: /embroider/i.test(product.title)
+          ? 'High-Density Studio Embroidery'
+          : /jersey|sublimation/i.test(product.title)
+          ? 'Fade-Proof Sublimation Print'
+          : 'Archival DTF Studio Print',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Shipping & Pricing',
+        value: 'All-inclusive price with ₹0 Pan-India air shipping',
+      },
+    ],
     audience: {
       '@type': 'PeopleAudience',
       suggestedGender,
     },
     brand: {
       '@type': 'Brand',
-      name: 'RareEmber',
+      name: 'Rare Ember',
+      url: siteUrl,
     },
     offers: {
       '@type': 'Offer',
@@ -197,7 +225,8 @@ export default async function ProductPage({ params }: Props) {
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',
-        name: 'RareEmber',
+        '@id': `${siteUrl}/#organization`,
+        name: 'Rare Ember',
         url: siteUrl,
       },
       hasMerchantReturnPolicy: {

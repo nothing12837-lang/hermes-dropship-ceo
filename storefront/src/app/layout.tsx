@@ -91,18 +91,18 @@ export const metadata: Metadata = {
     description: '240 GSM combed cotton oversized streetwear, acid wash hoodies, and original graphic drops with Pan-India air delivery included.',
     images: [
       {
-        url: 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg',
+        url: 'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg',
         width: 1200,
         height: 1500,
-        alt: 'Rare Ember — Chrome Lotus 380 GSM Brushed Fleece Hoodie',
+        alt: 'Rare Ember — Chrome Lotus 380 GSM Brushed Fleece Hoodie in Black',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rare Ember — Heavyweight Acid Wash Hoodies & 240 GSM Structured Cotton',
-    description: '240 GSM combed cotton oversized streetwear, acid wash hoodies, and original graphic drops with Pan-India air delivery included.',
-    images: ['https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_9.jpg'],
+    title: 'Rare Ember — 320–400 GSM Heavyweight Hoodies & 240–260 GSM Tees',
+    description: '240–260 GSM structured cotton oversized streetwear, 320 GSM acid wash hoodies, and 380–400 GSM brushed fleece drops with Pan-India air delivery included.',
+    images: ['https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32585570/images/Front_1_c_2.jpg'],
     creator: '@rareember',
   },
   icons: {
@@ -180,14 +180,15 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': ['Organization', 'OnlineStore'],
+              '@id': `${siteUrl}/#organization`,
               name: 'Rare Ember',
               alternateName: ['RareEmber', 'Rare Ember Shop'],
               url: siteUrl,
               logo: 'https://www.rareember.shop/icon-512.png',
               image: `${siteUrl}/icon-512.png`,
               description:
-                'Rare Ember is an Indian direct-to-consumer streetwear brand specializing in 240 GSM bio-washed oversized graphic tees, 380 GSM acid wash hoodies, and heavyweight streetwear drops with express Pan-India delivery and Cash on Delivery.',
-              priceRange: '₹799 - ₹1,699',
+                'Rare Ember is an Indian direct-to-consumer streetwear label crafting 240 GSM structured cotton tees, 260 GSM French Terry oversized tees, 300 GSM varsity & crewneck fleece, 320 GSM acid wash hoodies, and 380–400 GSM heavyweight brushed fleece hoodies with all-inclusive pricing, Pan-India tracked air delivery, and Cash on Delivery.',
+              priceRange: '₹849 - ₹1,699',
               currenciesAccepted: 'INR',
               areaServed: {
                 '@type': 'Country',
@@ -201,9 +202,10 @@ export default function RootLayout({
               knowsAbout: [
                 'Indian Streetwear',
                 'Heavyweight Oversized T-Shirts',
-                '240 GSM Combed Cotton',
-                'Acid Wash Hoodies',
-                '380 GSM French Terry Fleece',
+                '240 GSM Structured Cotton',
+                '260 GSM French Terry',
+                '320 GSM Acid Wash Hoodies',
+                '380–400 GSM Heavyweight Brushed Fleece',
                 'Drop Shoulder Streetwear Silhouettes',
               ],
               sameAs: [
@@ -272,8 +274,8 @@ export default function RootLayout({
                 {
                   '@type': 'ListItem',
                   position: 3,
-                  name: "Men's Graphic Drops",
-                  item: `${siteUrl}/shop?cat=mens-printed`,
+                  name: 'Oversized Tees & Graphic Drops',
+                  item: `${siteUrl}/shop?cat=tees`,
                 },
               ],
             }),
@@ -293,15 +295,15 @@ export default function RootLayout({
                   name: 'What is a 240 GSM oversized t-shirt?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'A 240 GSM oversized t-shirt is a luxury heavyweight streetwear garment made from dense, super-combed bio-washed cotton that delivers an architectural drop-shoulder drape, durable non-sagging ribbed collar, and substantial opaque structure that maintains form all day in Indian weather.',
+                    text: 'A 240 GSM oversized t-shirt is a structured cotton streetwear garment made from dense, super-combed bio-washed cotton that delivers an architectural drop-shoulder drape, durable non-sagging ribbed collar, and substantial opaque structure suited for Indian weather.',
                   },
                 },
                 {
                   '@type': 'Question',
-                  name: 'What makes Rare Ember acid wash hoodies unique?',
+                  name: 'What makes Rare Ember acid wash and heavyweight hoodies unique?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Our acid wash hoodies are engineered with 380 GSM French terry cotton fleece and an artisanal mineral enzyme wash that creates one-of-a-kind vintage marble textures with zero transparency.',
+                    text: 'Our acid wash hoodies use 320 GSM enzyme-washed cotton fleece for one-of-a-kind vintage marble textures, while our heavyweight winter hoodies are built with 380–400 GSM brushed fleece for structured double-lined hoods and warmth.',
                   },
                 },
                 {

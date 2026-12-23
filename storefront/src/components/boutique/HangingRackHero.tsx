@@ -103,8 +103,11 @@ const STUDIO_MOODS = [
   },
 ] as const;
 
-// Explicit hero curation order (purest luxury silhouettes & varied tones lead the rack; weaker Tier-2 items demoted to back)
+// Explicit hero curation order (brand-new double-sided Front+Back drops + purest luxury silhouettes lead the rack)
 const HERO_LEAD_ORDER = [
+  '32635708', // Dirt & Glory #21 (Black, Front+Back)
+  '32635746', // Overthinking Club (Navy Blue, 260 GSM Terry, Front+Back)
+  '32635761', // Internally Screaming (Black, Front+Back)
   '32585584', // Monolith Wings (Black)
   '32611552', // Colosseum Rome Sweatshirt (Grey Melange)
   '32611694', // Lion Heraldry Varsity (Bottle Green)
@@ -120,6 +123,9 @@ const HERO_LEAD_ORDER = [
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32635708': 'Black',
+  '32635746': 'Navy Blue',
+  '32635761': 'Black',
   '32585584': 'Black',
   '32585577': 'Maroon',
   '32608139': 'Navy Blue',
@@ -207,7 +213,7 @@ function matchesHeroFilter(filter: HeroRackFilter, p: Product): boolean {
 function getHangerUrl(p: Product): string | null {
   const qid = p.qikinkClientProductId;
   if (!qid) return null;
-  return `/images/rack/${qid}.webp?v=3`;
+  return `/images/rack/${qid}.webp?v=4`;
 }
 
 function getShortDisplayName(title: string): { collection: string; name: string } {

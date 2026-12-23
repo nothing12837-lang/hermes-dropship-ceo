@@ -45,14 +45,75 @@ const TIER_BREAKDOWN = [
   },
 ];
 
+const GSM_FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the difference between 240 GSM and 260 GSM oversized t-shirts?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '240 GSM Structured Cotton gives a crisp, opaque, breathable daily streetwear drape suited to warm Indian summers. 260 GSM French Terry adds internal loopback knit density for a slightly boxier, stiffer silhouette and higher moisture absorption.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Which GSM hoodie is best for Indian winters: 320 GSM, 380 GSM, or 400 GSM?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '320 GSM Acid Wash Fleece works best for mild winters and year-round layering with vintage enzyme-washed texture. 380 GSM Brushed Fleece and 400 GSM TriLayer Fleece deliver true heavyweight warmth, structured double-lined hoods, and zero slouch for North Indian winters.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why does Rare Ember ban 180 GSM blanks?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '180 GSM tees are lightweight everyday blanks that lose collar tension, turn semi-sheer, and cling after a few washes. Starting at 240 GSM ensures opaque structured drape and long-term print durability.',
+      },
+    },
+  ],
+};
+
+const GSM_ARTICLE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: '240–400 GSM Fabric & Fleece Architecture Guide — Rare Ember',
+  description:
+    'Complete technical breakdown comparing 240 GSM Structured Cotton, 260 GSM French Terry, 300 GSM Varsity & Crewneck Fleece, 320 GSM Acid Wash Fleece, and 380–400 GSM Heavyweight Brushed Fleece.',
+  url: 'https://www.rareember.shop/gsm',
+  author: {
+    '@type': 'Organization',
+    '@id': 'https://www.rareember.shop/#organization',
+    name: 'Rare Ember',
+  },
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://www.rareember.shop/#organization',
+    name: 'Rare Ember',
+  },
+};
+
 export default async function GsmPage() {
   const allProducts = await getProductsFromDB();
   const printedDrops = allProducts.filter(
     (p) => (p.is_printed === true || (p as any).isPrinted === true) && Boolean(p.qikinkClientProductId) && !p.id.startsWith('bundle-') && !isKidsProduct(p)
   );
 
+  const safeJsonLd = (data: unknown) =>
+    JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+
   return (
     <main id="main-content" className="page-top re-theme-page min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-20 transition-colors duration-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(GSM_ARTICLE_SCHEMA) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(GSM_FAQ_SCHEMA) }}
+      />
       <div className="max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-8 sm:pt-12">
         <div className="max-w-3xl space-y-3 mb-10">
           <div className="text-[11px] font-black uppercase tracking-widest text-[#FF4D24]">
