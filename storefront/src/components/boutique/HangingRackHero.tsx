@@ -105,6 +105,9 @@ const STUDIO_MOODS = [
 
 // Explicit hero curation order (brand-new double-sided Front+Back drops + purest luxury silhouettes lead the rack)
 const HERO_LEAD_ORDER = [
+  '32643060', // Chrome Metamorphosis (Maroon, 380 GSM Hoodie, RARE EMBER back)
+  '32643072', // Monsoon Flora Fig. 04 (Bottle Green, 260 GSM Terry, RARE EMBER back)
+  '32643014', // Silence Sumi-e Edition (Baby Blue, 240 GSM, RARE EMBER back)
   '32637969', // Chasing Sunlight (Baby Blue, Summer, Front+Back)
   '32637919', // No Destination (Navy Blue, 240 GSM, Front+Back)
   '32637895', // Silent Battles (Black, 260 GSM Terry, Front+Back)
@@ -132,6 +135,9 @@ const HERO_LEAD_ORDER = [
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32643060': 'Maroon',
+  '32643072': 'Bottle Green',
+  '32643014': 'Baby Blue',
   '32637969': 'Baby Blue',
   '32637919': 'Navy Blue',
   '32637895': 'Black',

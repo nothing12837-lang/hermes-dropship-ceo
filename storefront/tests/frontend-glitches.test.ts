@@ -468,9 +468,9 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(gallery.length).toBeGreaterThan(0);
   });
 
-  it('enforces all 34 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
-    expect(products.length).toBe(34);
-    expect(qp.length).toBe(34);
+  it('enforces all 37 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
+    expect(products.length).toBe(37);
+    expect(qp.length).toBe(37);
 
     const retiredIds = [
       '32611621', '32608129', '32611661', '32608402',
@@ -490,6 +490,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
       '32637344', '32637532', '32637609',
       '32637781', '32637815', '32637834',
       '32637895', '32637919', '32637969',
+      '32643014', '32643060', '32643072',
     ]);
 
     for (const p of products) {
@@ -606,6 +607,10 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     expect(zenithPhoenix?.images).not.toContain(
       'https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32608180/images/Front_1_c_41.jpg'
     );
+
+    const chromeMeta = getProduct('32643060');
+    expect(chromeMeta?.colors).toEqual(['Maroon']);
+    expect(chromeMeta?.image_url).toContain('Front_1_c_25.jpg');
 
     const tiger = getProduct('32493938');
     expect(tiger?.colors).not.toContain('Grey Melange');
