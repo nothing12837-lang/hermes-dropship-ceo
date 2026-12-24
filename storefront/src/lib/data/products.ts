@@ -134,7 +134,7 @@ export function getDropThemes(p?: { id?: string; title?: string; qikinkClientPro
   if (!p) return [];
   const s = `${p.qikinkClientProductId || ''} ${p.id || ''} ${p.title || ''}`.toLowerCase();
   const themes: DropThemeKey[] = [];
-  if (/32611694|32608032|32493938|32608150|32608173|32608180|32608189|32611173|32611148|32611555|32635746|32637781|32637815|32643014|32643060|tiger|lion|owl|koi|wolf|phoenix|rhino|dragon|horsemen|raccoon|overthinking|raven|butterfly/.test(s)) {
+  if (/32611694|32608032|32493938|32608150|32608173|32608180|32608189|32611173|32611148|32611555|32635746|32637781|32637815|32643014|32643060|32643123|tiger|lion|owl|koi|wolf|phoenix|rhino|dragon|horsemen|raccoon|overthinking|raven|butterfly/.test(s)) {
     themes.push('animals');
   }
   if (/32585577|32608231|32608216|32585584|32585561|32635708|32637532|32637919|32637969|motorsport|throttle|rider|moto|kinetic|dagger|monolith|ronin|highway|ladakh|dirt|no destination|scooter/.test(s)) {
@@ -146,7 +146,7 @@ export function getDropThemes(p?: { id?: string; title?: string; qikinkClientPro
   if (/32476620|32476629|32635746|32635761|32637344|32637781|32637834|not today|meme|chai|introvert|flame embroidered|overthinking|screaming|vibing|still becoming|social battery|sound over/.test(s)) {
     themes.push('memes');
   }
-  if (/32608139|32611509|32607990|32608150|32585561|32635761|32637344|32637815|32637834|32637895|32643060|oni|skull|imperial|brutalist|ronin|reaper|demon|screaming|still becoming|quiet power|silent battles|metamorphosis/.test(s)) {
+  if (/32608139|32611509|32607990|32608150|32585561|32635761|32637344|32637815|32637834|32637895|32643060|32643123|32643147|oni|skull|imperial|brutalist|ronin|reaper|demon|screaming|still becoming|quiet power|silent battles|metamorphosis|midnight tiger|quiet discipline/.test(s)) {
     themes.push('dark');
   }
   return themes;
@@ -187,11 +187,11 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
   if (/32477737|32476824|32476756|32476736|64953648/i.test(str)) return true;
 
   // 4. Raw Unprinted Factory Blanks, Retired Drops & Non-Printed Products (Must have verified custom printing)
-  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661|32476332|32476280|32476431|32608202/i.test(str)) {
+  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661|32476332|32476280|32476431|32608202|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834|32637895|32637919|32637969/i.test(str)) {
     return true;
   }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834|32637895|32637919|32637969|32643014|32643060|32643072/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32643014|32643060|32643072|32643123|32643147/.test(str)) {
       return true;
     }
   }

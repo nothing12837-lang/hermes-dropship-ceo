@@ -103,53 +103,44 @@ const STUDIO_MOODS = [
   },
 ] as const;
 
-// Explicit hero curation order (brand-new double-sided Front+Back drops + purest luxury silhouettes lead the rack)
+// Shuffled editorial rack order — alternates colorways & silhouettes (Hoodie / Tee / Sweatshirt / Varsity / Shirt)
 const HERO_LEAD_ORDER = [
-  '32643060', // Chrome Metamorphosis (Maroon, 380 GSM Hoodie, RARE EMBER back)
-  '32643072', // Monsoon Flora Fig. 04 (Bottle Green, 260 GSM Terry, RARE EMBER back)
-  '32643014', // Silence Sumi-e Edition (Baby Blue, 240 GSM, RARE EMBER back)
-  '32637969', // Chasing Sunlight (Baby Blue, Summer, Front+Back)
-  '32637919', // No Destination (Navy Blue, 240 GSM, Front+Back)
-  '32637895', // Silent Battles (Black, 260 GSM Terry, Front+Back)
-  '32637815', // Quiet Power Wolf (Black, 380 GSM Hoodie, Front+Back)
-  '32637609', // Slow Mornings Coastal Club (Baby Blue, Summer, Front+Back)
-  '32637834', // Sound Over Silence (Maroon, 260 GSM Terry, Front+Back)
-  '32637344', // Still Becoming (Navy Blue, 260 GSM Terry, Front+Back)
-  '32637532', // Ladakh Pass #07 (Bottle Green, Front+Back)
-  '32637781', // Social Battery 1% (Black, Front+Back)
-  '32635708', // Dirt & Glory #21 (Black, Front+Back)
-  '32635746', // Overthinking Club (Navy Blue, 260 GSM Terry, Front+Back)
-  '32635761', // Internally Screaming (Black, Front+Back)
-  '32585584', // Monolith Wings (Black)
-  '32611552', // Colosseum Rome Sweatshirt (Grey Melange)
-  '32611694', // Lion Heraldry Varsity (Bottle Green)
-  '32608139', // Crimson Oni Hoodie (Navy Acid)
-  '32585570', // Chrome Lotus Hoodie (Black)
-  '32476629', // Flame Embroidered Icon Shirt (Black)
-  '32585577', // Apex Motorsport (Maroon)
-  '32608173', // Midnight Koi Hoodie (Maroon Acid)
-  '32607990', // Imperial Crest Varsity (Black)
-  '32608150', // Brutalist Owl Hoodie (Bottle Green Acid)
-  '32585561', // Cyber Ronin Hoodie (Black)
+  '32643147', // Quiet Discipline (Black, 380 GSM Hoodie)
+  '32643014', // Silence Sumi-e Edition (Baby Blue, 240 GSM Tee)
+  '32643060', // Chrome Metamorphosis (Maroon, 380 GSM Hoodie)
+  '32611552', // Colosseum Rome (Grey Melange, 300 GSM Sweatshirt)
+  '32643072', // Monsoon Flora Fig. 04 (Bottle Green, 260 GSM Terry)
+  '32493938', // Unstoppable Tiger (Mustard Yellow, 380 GSM Hoodie)
+  '32585584', // Monolith Wings (Black, 240 GSM Tee)
+  '32643123', // Midnight Tiger (Bottle Green, 380 GSM Hoodie)
+  '32585577', // Apex Motorsport (Maroon, 260 GSM Terry)
+  '32608139', // Crimson Oni (Navy Blue, 320 GSM Acid Hoodie)
+  '32611694', // Lion Heraldry (Bottle Green, 300 GSM Varsity)
+  '32476629', // Flame Embroidered Icon (Black, 240 GSM Shirt)
+  '32608173', // Midnight Koi (Maroon, 320 GSM Acid Hoodie)
+  '32585570', // Chrome Lotus (Black, 380 GSM Hoodie)
+  '32607990', // Imperial Crest (Black, 300 GSM Varsity)
+  '32608150', // Brutalist Owl (Bottle Green, 320 GSM Acid Hoodie)
+  '32585561', // Cyber Ronin (Black, 400 GSM Hoodie)
+  '32608032', // Sovereign Lion Shield (300 GSM Varsity)
+  '32608180', // Zenith Phoenix (Bottle Green, 240 GSM Acid Tee)
+  '32611509', // Skull Heraldry (Maroon, 240 GSM Acid Tee)
+  '32608189', // Shadow Wolf (Navy Blue, 240 GSM Acid Tee)
+  '32611148', // 260 GSM Terry
+  '32611173', // Rhino (260 GSM Terry)
+  '32608231', // Kinetic Vector (260 GSM Terry)
+  '32608216', // Urban Dagger (260 GSM Terry)
+  '32611555', // Four Horsemen (White, 240 GSM Jersey)
+  '32476620', // Not Today (260 GSM Terry)
 ];
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32643147': 'Black',
+  '32643123': 'Bottle Green',
   '32643060': 'Maroon',
   '32643072': 'Bottle Green',
   '32643014': 'Baby Blue',
-  '32637969': 'Baby Blue',
-  '32637919': 'Navy Blue',
-  '32637895': 'Black',
-  '32637781': 'Black',
-  '32637815': 'Black',
-  '32637834': 'Maroon',
-  '32637344': 'Navy Blue',
-  '32637532': 'Bottle Green',
-  '32637609': 'Baby Blue',
-  '32635708': 'Black',
-  '32635746': 'Navy Blue',
-  '32635761': 'Black',
   '32585584': 'Black',
   '32585577': 'Maroon',
   '32608139': 'Navy Blue',

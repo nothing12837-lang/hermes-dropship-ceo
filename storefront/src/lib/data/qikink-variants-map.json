@@ -23229,2286 +23229,6 @@
     "size": "XS",
     "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32608173/images/Front_1_c_25.jpg"
   },
-  "32635708_black_xs": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-HuZ",
-    "product_sku": "UOsMRnHs-Bk-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_2.jpg"
-  },
-  "32635708_black_s": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-Huc",
-    "product_sku": "UOsMRnHs-Bk-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_2.jpg"
-  },
-  "32635708_black_m": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-Hud",
-    "product_sku": "UOsMRnHs-Bk-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_2.jpg"
-  },
-  "32635708_black_l": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-Hue",
-    "product_sku": "UOsMRnHs-Bk-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_2.jpg"
-  },
-  "32635708_black_xl": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-Huf",
-    "product_sku": "UOsMRnHs-Bk-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_2.jpg"
-  },
-  "32635708_black_xxl": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-HuY",
-    "product_sku": "UOsMRnHs-Bk-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_2.jpg"
-  },
-  "32635708_navy_blue_xs": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKd",
-    "product_sku": "UOsMRnHs-Nb-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_3.jpg"
-  },
-  "32635708_navy_blue_s": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-Hua",
-    "product_sku": "UOsMRnHs-Nb-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_3.jpg"
-  },
-  "32635708_navy_blue_m": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-Hub",
-    "product_sku": "UOsMRnHs-Nb-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_3.jpg"
-  },
-  "32635708_navy_blue_l": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-HuU",
-    "product_sku": "UOsMRnHs-Nb-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_3.jpg"
-  },
-  "32635708_navy_blue_xl": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzf-HuV",
-    "product_sku": "UOsMRnHs-Nb-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_3.jpg"
-  },
-  "32635708_navy_blue_xxl": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKc",
-    "product_sku": "UOsMRnHs-Nb-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_3.jpg"
-  },
-  "32635708_bottle_green_xs": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKb",
-    "product_sku": "UOsMRnHs-Gn-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_8.jpg"
-  },
-  "32635708_bottle_green_s": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKe",
-    "product_sku": "UOsMRnHs-Gn-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_8.jpg"
-  },
-  "32635708_bottle_green_m": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKf",
-    "product_sku": "UOsMRnHs-Gn-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_8.jpg"
-  },
-  "32635708_bottle_green_l": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKY",
-    "product_sku": "UOsMRnHs-Gn-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_8.jpg"
-  },
-  "32635708_bottle_green_xl": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKZ",
-    "product_sku": "UOsMRnHs-Gn-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_8.jpg"
-  },
-  "32635708_bottle_green_xxl": {
-    "product_id": "32635708",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxchubfUrQzc8XKa",
-    "product_sku": "UOsMRnHs-Gn-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635708/images/Front_1_c_8.jpg"
-  },
-  "32635746_black_xs": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qZ",
-    "product_sku": "UOsTMRnHs-Bk-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_black_s": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93WV",
-    "product_sku": "UOsTMRnHs-Bk-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_black_m": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qc",
-    "product_sku": "UOsTMRnHs-Bk-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_black_l": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qd",
-    "product_sku": "UOsTMRnHs-Bk-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_black_xl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qe",
-    "product_sku": "UOsTMRnHs-Bk-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_black_xxl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qf",
-    "product_sku": "UOsTMRnHs-Bk-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_black_3xl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qY",
-    "product_sku": "UOsTMRnHs-Bk-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_2.jpg"
-  },
-  "32635746_navy_blue_xs": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93ue",
-    "product_sku": "UOsTMRnHs-Nb-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_navy_blue_s": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qa",
-    "product_sku": "UOsTMRnHs-Nb-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_navy_blue_m": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qb",
-    "product_sku": "UOsTMRnHs-Nb-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_navy_blue_l": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qU",
-    "product_sku": "UOsTMRnHs-Nb-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_navy_blue_xl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93qV",
-    "product_sku": "UOsTMRnHs-Nb-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_navy_blue_xxl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93uc",
-    "product_sku": "UOsTMRnHs-Nb-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_navy_blue_3xl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93ud",
-    "product_sku": "UOsTMRnHs-Nb-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_3.jpg"
-  },
-  "32635746_bottle_green_xs": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93uV",
-    "product_sku": "UOsTMRnHs-Gn-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635746_bottle_green_s": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93uf",
-    "product_sku": "UOsTMRnHs-Gn-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635746_bottle_green_m": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93uY",
-    "product_sku": "UOsTMRnHs-Gn-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635746_bottle_green_l": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93uZ",
-    "product_sku": "UOsTMRnHs-Gn-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635746_bottle_green_xl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93ua",
-    "product_sku": "UOsTMRnHs-Gn-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635746_bottle_green_xxl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93ub",
-    "product_sku": "UOsTMRnHs-Gn-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635746_bottle_green_3xl": {
-    "product_id": "32635746",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxMvubfUrQzc93uU",
-    "product_sku": "UOsTMRnHs-Gn-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635746/images/Front_1_c_8.jpg"
-  },
-  "32635761_black_xs": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XaV",
-    "product_sku": "UOsMRnHs-Bk-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_2.jpg"
-  },
-  "32635761_black_s": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XaY",
-    "product_sku": "UOsMRnHs-Bk-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_2.jpg"
-  },
-  "32635761_black_m": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XaZ",
-    "product_sku": "UOsMRnHs-Bk-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_2.jpg"
-  },
-  "32635761_black_l": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xaa",
-    "product_sku": "UOsMRnHs-Bk-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_2.jpg"
-  },
-  "32635761_black_xl": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xab",
-    "product_sku": "UOsMRnHs-Bk-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_2.jpg"
-  },
-  "32635761_black_xxl": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XaU",
-    "product_sku": "UOsMRnHs-Bk-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_2.jpg"
-  },
-  "32635761_navy_blue_xs": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XeZ",
-    "product_sku": "UOsMRnHs-Nb-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_3.jpg"
-  },
-  "32635761_navy_blue_s": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xec",
-    "product_sku": "UOsMRnHs-Nb-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_3.jpg"
-  },
-  "32635761_navy_blue_m": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xed",
-    "product_sku": "UOsMRnHs-Nb-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_3.jpg"
-  },
-  "32635761_navy_blue_l": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xee",
-    "product_sku": "UOsMRnHs-Nb-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_3.jpg"
-  },
-  "32635761_navy_blue_xl": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xef",
-    "product_sku": "UOsMRnHs-Nb-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_3.jpg"
-  },
-  "32635761_navy_blue_xxl": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XeY",
-    "product_sku": "UOsMRnHs-Nb-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_3.jpg"
-  },
-  "32635761_maroon_xs": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XSd",
-    "product_sku": "UOsMRnHs-Mn-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_25.jpg"
-  },
-  "32635761_maroon_s": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xea",
-    "product_sku": "UOsMRnHs-Mn-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_25.jpg"
-  },
-  "32635761_maroon_m": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8Xeb",
-    "product_sku": "UOsMRnHs-Mn-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_25.jpg"
-  },
-  "32635761_maroon_l": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XeU",
-    "product_sku": "UOsMRnHs-Mn-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_25.jpg"
-  },
-  "32635761_maroon_xl": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XeV",
-    "product_sku": "UOsMRnHs-Mn-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_25.jpg"
-  },
-  "32635761_maroon_xxl": {
-    "product_id": "32635761",
-    "variant_sku": "v-9R2o0i6GaVZW1cQKMxEoubfUrQzd8XSc",
-    "product_sku": "UOsMRnHs-Mn-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32635761/images/Front_1_c_25.jpg"
-  },
-  "32637344_black_xs": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ae",
-    "product_sku": "UOsTMRnHs-Bk-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_black_s": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93Ga",
-    "product_sku": "UOsTMRnHs-Bk-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_black_m": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93Gb",
-    "product_sku": "UOsTMRnHs-Bk-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_black_l": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93GU",
-    "product_sku": "UOsTMRnHs-Bk-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_black_xl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93GV",
-    "product_sku": "UOsTMRnHs-Bk-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_black_xxl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ac",
-    "product_sku": "UOsTMRnHs-Bk-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_black_3xl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ad",
-    "product_sku": "UOsTMRnHs-Bk-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_2.jpg"
-  },
-  "32637344_navy_blue_xs": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93aV",
-    "product_sku": "UOsTMRnHs-Nb-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_navy_blue_s": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93af",
-    "product_sku": "UOsTMRnHs-Nb-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_navy_blue_m": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93aY",
-    "product_sku": "UOsTMRnHs-Nb-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_navy_blue_l": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93aZ",
-    "product_sku": "UOsTMRnHs-Nb-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_navy_blue_xl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93aa",
-    "product_sku": "UOsTMRnHs-Nb-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_navy_blue_xxl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ab",
-    "product_sku": "UOsTMRnHs-Nb-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_navy_blue_3xl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93aU",
-    "product_sku": "UOsTMRnHs-Nb-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_3.jpg"
-  },
-  "32637344_bottle_green_xs": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ea",
-    "product_sku": "UOsTMRnHs-Gn-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637344_bottle_green_s": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ec",
-    "product_sku": "UOsTMRnHs-Gn-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637344_bottle_green_m": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ed",
-    "product_sku": "UOsTMRnHs-Gn-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637344_bottle_green_l": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ee",
-    "product_sku": "UOsTMRnHs-Gn-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637344_bottle_green_xl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93ef",
-    "product_sku": "UOsTMRnHs-Gn-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637344_bottle_green_xxl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93eY",
-    "product_sku": "UOsTMRnHs-Gn-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637344_bottle_green_3xl": {
-    "product_id": "32637344",
-    "variant_sku": "v-9R2o0i6GaVZW1cQINxMtubfUrQLf93eZ",
-    "product_sku": "UOsTMRnHs-Gn-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637344/images/Front_1_c_8.jpg"
-  },
-  "32637532_black_xs": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWc",
-    "product_sku": "UOsMRnHs-Bk-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_2.jpg"
-  },
-  "32637532_black_s": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HSZ",
-    "product_sku": "UOsMRnHs-Bk-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_2.jpg"
-  },
-  "32637532_black_m": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HSa",
-    "product_sku": "UOsMRnHs-Bk-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_2.jpg"
-  },
-  "32637532_black_l": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HSb",
-    "product_sku": "UOsMRnHs-Bk-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_2.jpg"
-  },
-  "32637532_black_xl": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HSU",
-    "product_sku": "UOsMRnHs-Bk-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_2.jpg"
-  },
-  "32637532_black_xxl": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HSV",
-    "product_sku": "UOsMRnHs-Bk-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_2.jpg"
-  },
-  "32637532_bottle_green_xs": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWa",
-    "product_sku": "UOsMRnHs-Gn-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_8.jpg"
-  },
-  "32637532_bottle_green_s": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWd",
-    "product_sku": "UOsMRnHs-Gn-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_8.jpg"
-  },
-  "32637532_bottle_green_m": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWe",
-    "product_sku": "UOsMRnHs-Gn-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_8.jpg"
-  },
-  "32637532_bottle_green_l": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWf",
-    "product_sku": "UOsMRnHs-Gn-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_8.jpg"
-  },
-  "32637532_bottle_green_xl": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWY",
-    "product_sku": "UOsMRnHs-Gn-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_8.jpg"
-  },
-  "32637532_bottle_green_xxl": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWZ",
-    "product_sku": "UOsMRnHs-Gn-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_8.jpg"
-  },
-  "32637532_maroon_xs": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-Hqe",
-    "product_sku": "UOsMRnHs-Mn-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_25.jpg"
-  },
-  "32637532_maroon_s": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWb",
-    "product_sku": "UOsMRnHs-Mn-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_25.jpg"
-  },
-  "32637532_maroon_m": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWU",
-    "product_sku": "UOsMRnHs-Mn-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_25.jpg"
-  },
-  "32637532_maroon_l": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-HWV",
-    "product_sku": "UOsMRnHs-Mn-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_25.jpg"
-  },
-  "32637532_maroon_xl": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-Hqc",
-    "product_sku": "UOsMRnHs-Mn-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_25.jpg"
-  },
-  "32637532_maroon_xxl": {
-    "product_id": "32637532",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMRQrubfUrQLd-Hqd",
-    "product_sku": "UOsMRnHs-Mn-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637532/images/Front_1_c_25.jpg"
-  },
-  "32637609_white_xs": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCZ",
-    "product_sku": "UOsMRnHs-Wh-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_1.jpg"
-  },
-  "32637609_white_s": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCc",
-    "product_sku": "UOsMRnHs-Wh-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_1.jpg"
-  },
-  "32637609_white_m": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCd",
-    "product_sku": "UOsMRnHs-Wh-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_1.jpg"
-  },
-  "32637609_white_l": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCe",
-    "product_sku": "UOsMRnHs-Wh-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_1.jpg"
-  },
-  "32637609_white_xl": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCf",
-    "product_sku": "UOsMRnHs-Wh-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_1.jpg"
-  },
-  "32637609_white_xxl": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCY",
-    "product_sku": "UOsMRnHs-Wh-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_1.jpg"
-  },
-  "32637609_baby_blue_xs": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGd",
-    "product_sku": "UOsMRnHs-BB-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_54.jpg"
-  },
-  "32637609_baby_blue_s": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCa",
-    "product_sku": "UOsMRnHs-BB-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_54.jpg"
-  },
-  "32637609_baby_blue_m": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCb",
-    "product_sku": "UOsMRnHs-BB-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_54.jpg"
-  },
-  "32637609_baby_blue_l": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCU",
-    "product_sku": "UOsMRnHs-BB-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_54.jpg"
-  },
-  "32637609_baby_blue_xl": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XCV",
-    "product_sku": "UOsMRnHs-BB-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_54.jpg"
-  },
-  "32637609_baby_blue_xxl": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGc",
-    "product_sku": "UOsMRnHs-BB-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_54.jpg"
-  },
-  "32637609_off_white_xs": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGb",
-    "product_sku": "UOsMRnHs-OFw-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_61.jpg"
-  },
-  "32637609_off_white_s": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGe",
-    "product_sku": "UOsMRnHs-OFw-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_61.jpg"
-  },
-  "32637609_off_white_m": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGf",
-    "product_sku": "UOsMRnHs-OFw-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_61.jpg"
-  },
-  "32637609_off_white_l": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGY",
-    "product_sku": "UOsMRnHs-OFw-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_61.jpg"
-  },
-  "32637609_off_white_xl": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGZ",
-    "product_sku": "UOsMRnHs-OFw-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_61.jpg"
-  },
-  "32637609_off_white_xxl": {
-    "product_id": "32637609",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMhcgubfUrQLa-XGa",
-    "product_sku": "UOsMRnHs-OFw-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637609/images/Front_1_c_61.jpg"
-  },
-  "32637781_black_xs": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93OZ",
-    "product_sku": "UOsMRnHs-Bk-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_2.jpg"
-  },
-  "32637781_black_s": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Oc",
-    "product_sku": "UOsMRnHs-Bk-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_2.jpg"
-  },
-  "32637781_black_m": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Od",
-    "product_sku": "UOsMRnHs-Bk-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_2.jpg"
-  },
-  "32637781_black_l": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Oe",
-    "product_sku": "UOsMRnHs-Bk-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_2.jpg"
-  },
-  "32637781_black_xl": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Of",
-    "product_sku": "UOsMRnHs-Bk-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_2.jpg"
-  },
-  "32637781_black_xxl": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93OY",
-    "product_sku": "UOsMRnHs-Bk-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_2.jpg"
-  },
-  "32637781_navy_blue_xs": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Cd",
-    "product_sku": "UOsMRnHs-Nb-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_3.jpg"
-  },
-  "32637781_navy_blue_s": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Oa",
-    "product_sku": "UOsMRnHs-Nb-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_3.jpg"
-  },
-  "32637781_navy_blue_m": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Ob",
-    "product_sku": "UOsMRnHs-Nb-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_3.jpg"
-  },
-  "32637781_navy_blue_l": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93OU",
-    "product_sku": "UOsMRnHs-Nb-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_3.jpg"
-  },
-  "32637781_navy_blue_xl": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93OV",
-    "product_sku": "UOsMRnHs-Nb-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_3.jpg"
-  },
-  "32637781_navy_blue_xxl": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Cc",
-    "product_sku": "UOsMRnHs-Nb-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_3.jpg"
-  },
-  "32637781_maroon_xs": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Cb",
-    "product_sku": "UOsMRnHs-Mn-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_25.jpg"
-  },
-  "32637781_maroon_s": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Ce",
-    "product_sku": "UOsMRnHs-Mn-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_25.jpg"
-  },
-  "32637781_maroon_m": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Cf",
-    "product_sku": "UOsMRnHs-Mn-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_25.jpg"
-  },
-  "32637781_maroon_l": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93CY",
-    "product_sku": "UOsMRnHs-Mn-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_25.jpg"
-  },
-  "32637781_maroon_xl": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93CZ",
-    "product_sku": "UOsMRnHs-Mn-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_25.jpg"
-  },
-  "32637781_maroon_xxl": {
-    "product_id": "32637781",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIMx8oubfUrQLY93Ca",
-    "product_sku": "UOsMRnHs-Mn-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Maroon",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637781/images/Front_1_c_25.jpg"
-  },
-  "32637815_black_s": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HGa",
-    "product_sku": "UOsHd-Bk-S",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_2.jpg"
-  },
-  "32637815_black_m": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HGb",
-    "product_sku": "UOsHd-Bk-M",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_2.jpg"
-  },
-  "32637815_black_l": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HGU",
-    "product_sku": "UOsHd-Bk-L",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_2.jpg"
-  },
-  "32637815_black_xl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HGV",
-    "product_sku": "UOsHd-Bk-XL",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_2.jpg"
-  },
-  "32637815_black_xxl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hac",
-    "product_sku": "UOsHd-Bk-XXL",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_2.jpg"
-  },
-  "32637815_black_3xl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Had",
-    "product_sku": "UOsHd-Bk-3XL",
-    "cost_price": 987,
-    "selling_price": 1799,
-    "color": "Black",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_2.jpg"
-  },
-  "32637815_bottle_green_s": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hae",
-    "product_sku": "UOsHd-Gn-S",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_8.jpg"
-  },
-  "32637815_bottle_green_m": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Haf",
-    "product_sku": "UOsHd-Gn-M",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_8.jpg"
-  },
-  "32637815_bottle_green_l": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HaY",
-    "product_sku": "UOsHd-Gn-L",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_8.jpg"
-  },
-  "32637815_bottle_green_xl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HaZ",
-    "product_sku": "UOsHd-Gn-XL",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_8.jpg"
-  },
-  "32637815_bottle_green_xxl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Haa",
-    "product_sku": "UOsHd-Gn-XXL",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_8.jpg"
-  },
-  "32637815_bottle_green_3xl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hab",
-    "product_sku": "UOsHd-Gn-3XL",
-    "cost_price": 987,
-    "selling_price": 1799,
-    "color": "Bottle Green",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_8.jpg"
-  },
-  "32637815_maroon_s": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HaU",
-    "product_sku": "UOsHd-Mn-S",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Maroon",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_25.jpg"
-  },
-  "32637815_maroon_m": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-HaV",
-    "product_sku": "UOsHd-Mn-M",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Maroon",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_25.jpg"
-  },
-  "32637815_maroon_l": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hec",
-    "product_sku": "UOsHd-Mn-L",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Maroon",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_25.jpg"
-  },
-  "32637815_maroon_xl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hed",
-    "product_sku": "UOsHd-Mn-XL",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Maroon",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_25.jpg"
-  },
-  "32637815_maroon_xxl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hee",
-    "product_sku": "UOsHd-Mn-XXL",
-    "cost_price": 945,
-    "selling_price": 1799,
-    "color": "Maroon",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_25.jpg"
-  },
-  "32637815_maroon_3xl": {
-    "product_id": "32637815",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBYsubfUrQLY-Hef",
-    "product_sku": "UOsHd-Mn-3XL",
-    "cost_price": 987,
-    "selling_price": 1799,
-    "color": "Maroon",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637815/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_xs": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGb",
-    "product_sku": "UOsTMRnHs-Mn-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_s": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGd",
-    "product_sku": "UOsTMRnHs-Mn-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_m": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGe",
-    "product_sku": "UOsTMRnHs-Mn-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_l": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGf",
-    "product_sku": "UOsTMRnHs-Mn-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_xl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGY",
-    "product_sku": "UOsTMRnHs-Mn-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_xxl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGZ",
-    "product_sku": "UOsTMRnHs-Mn-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_maroon_3xl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGa",
-    "product_sku": "UOsTMRnHs-Mn-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_25.jpg"
-  },
-  "32637834_black_xs": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCf",
-    "product_sku": "UOsTMRnHs-Bk-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_black_s": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HOb",
-    "product_sku": "UOsTMRnHs-Bk-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_black_m": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HOU",
-    "product_sku": "UOsTMRnHs-Bk-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_black_l": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HOV",
-    "product_sku": "UOsTMRnHs-Bk-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_black_xl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCc",
-    "product_sku": "UOsTMRnHs-Bk-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_black_xxl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCd",
-    "product_sku": "UOsTMRnHs-Bk-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_black_3xl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCe",
-    "product_sku": "UOsTMRnHs-Bk-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_2.jpg"
-  },
-  "32637834_navy_blue_xs": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HGc",
-    "product_sku": "UOsTMRnHs-Nb-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637834_navy_blue_s": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCY",
-    "product_sku": "UOsTMRnHs-Nb-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637834_navy_blue_m": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCZ",
-    "product_sku": "UOsTMRnHs-Nb-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637834_navy_blue_l": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCa",
-    "product_sku": "UOsTMRnHs-Nb-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637834_navy_blue_xl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCb",
-    "product_sku": "UOsTMRnHs-Nb-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637834_navy_blue_xxl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCU",
-    "product_sku": "UOsTMRnHs-Nb-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637834_navy_blue_3xl": {
-    "product_id": "32637834",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPBQtubfUrQLZ8HCV",
-    "product_sku": "UOsTMRnHs-Nb-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Navy Blue",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637834/images/Front_1_c_3.jpg"
-  },
-  "32637895_black_xs": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKf",
-    "product_sku": "UOsTMRnHs-Bk-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_black_s": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ9nub",
-    "product_sku": "UOsTMRnHs-Bk-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_black_m": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ9nuU",
-    "product_sku": "UOsTMRnHs-Bk-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_black_l": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ9nuV",
-    "product_sku": "UOsTMRnHs-Bk-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_black_xl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKc",
-    "product_sku": "UOsTMRnHs-Bk-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_black_xxl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKd",
-    "product_sku": "UOsTMRnHs-Bk-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_black_3xl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKe",
-    "product_sku": "UOsTMRnHs-Bk-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Black",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_2.jpg"
-  },
-  "32637895_bottle_green_xs": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOc",
-    "product_sku": "UOsTMRnHs-Gn-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_bottle_green_s": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKY",
-    "product_sku": "UOsTMRnHs-Gn-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_bottle_green_m": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKZ",
-    "product_sku": "UOsTMRnHs-Gn-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_bottle_green_l": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKa",
-    "product_sku": "UOsTMRnHs-Gn-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_bottle_green_xl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKb",
-    "product_sku": "UOsTMRnHs-Gn-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_bottle_green_xxl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKU",
-    "product_sku": "UOsTMRnHs-Gn-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_bottle_green_3xl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XKV",
-    "product_sku": "UOsTMRnHs-Gn-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Bottle Green",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_8.jpg"
-  },
-  "32637895_maroon_xs": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOb",
-    "product_sku": "UOsTMRnHs-Mn-XS",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637895_maroon_s": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOd",
-    "product_sku": "UOsTMRnHs-Mn-S",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637895_maroon_m": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOe",
-    "product_sku": "UOsTMRnHs-Mn-M",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637895_maroon_l": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOf",
-    "product_sku": "UOsTMRnHs-Mn-L",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637895_maroon_xl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOY",
-    "product_sku": "UOsTMRnHs-Mn-XL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637895_maroon_xxl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOZ",
-    "product_sku": "UOsTMRnHs-Mn-XXL",
-    "cost_price": 486.84,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637895_maroon_3xl": {
-    "product_id": "32637895",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPB4subfUrQLZ-XOa",
-    "product_sku": "UOsTMRnHs-Mn-3XL",
-    "cost_price": 518.34,
-    "selling_price": 1149,
-    "color": "Maroon",
-    "size": "3XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637895/images/Front_1_c_25.jpg"
-  },
-  "32637919_navy_blue_xs": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKV",
-    "product_sku": "UOsMRnHs-Nb-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_3.jpg"
-  },
-  "32637919_navy_blue_s": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKY",
-    "product_sku": "UOsMRnHs-Nb-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_3.jpg"
-  },
-  "32637919_navy_blue_m": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKZ",
-    "product_sku": "UOsMRnHs-Nb-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_3.jpg"
-  },
-  "32637919_navy_blue_l": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKa",
-    "product_sku": "UOsMRnHs-Nb-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_3.jpg"
-  },
-  "32637919_navy_blue_xl": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKb",
-    "product_sku": "UOsMRnHs-Nb-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_3.jpg"
-  },
-  "32637919_navy_blue_xxl": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKU",
-    "product_sku": "UOsMRnHs-Nb-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Navy Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_3.jpg"
-  },
-  "32637919_black_xs": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKf",
-    "product_sku": "UOsMRnHs-Bk-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_2.jpg"
-  },
-  "32637919_black_s": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8XuU",
-    "product_sku": "UOsMRnHs-Bk-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_2.jpg"
-  },
-  "32637919_black_m": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8XuV",
-    "product_sku": "UOsMRnHs-Bk-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_2.jpg"
-  },
-  "32637919_black_l": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKc",
-    "product_sku": "UOsMRnHs-Bk-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_2.jpg"
-  },
-  "32637919_black_xl": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKd",
-    "product_sku": "UOsMRnHs-Bk-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_2.jpg"
-  },
-  "32637919_black_xxl": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HKe",
-    "product_sku": "UOsMRnHs-Bk-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Black",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_2.jpg"
-  },
-  "32637919_bottle_green_xs": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HOZ",
-    "product_sku": "UOsMRnHs-Gn-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_8.jpg"
-  },
-  "32637919_bottle_green_s": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HOc",
-    "product_sku": "UOsMRnHs-Gn-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_8.jpg"
-  },
-  "32637919_bottle_green_m": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HOd",
-    "product_sku": "UOsMRnHs-Gn-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_8.jpg"
-  },
-  "32637919_bottle_green_l": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HOe",
-    "product_sku": "UOsMRnHs-Gn-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_8.jpg"
-  },
-  "32637919_bottle_green_xl": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HOf",
-    "product_sku": "UOsMRnHs-Gn-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_8.jpg"
-  },
-  "32637919_bottle_green_xxl": {
-    "product_id": "32637919",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPRYgubfUrQLW8HOY",
-    "product_sku": "UOsMRnHs-Gn-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Bottle Green",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637919/images/Front_1_c_8.jpg"
-  },
-  "32637969_baby_blue_xs": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XqU",
-    "product_sku": "UOsMRnHs-BB-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_54.jpg"
-  },
-  "32637969_baby_blue_s": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xqf",
-    "product_sku": "UOsMRnHs-BB-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_54.jpg"
-  },
-  "32637969_baby_blue_m": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XqY",
-    "product_sku": "UOsMRnHs-BB-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_54.jpg"
-  },
-  "32637969_baby_blue_l": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XqZ",
-    "product_sku": "UOsMRnHs-BB-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_54.jpg"
-  },
-  "32637969_baby_blue_xl": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xqa",
-    "product_sku": "UOsMRnHs-BB-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_54.jpg"
-  },
-  "32637969_baby_blue_xxl": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xqb",
-    "product_sku": "UOsMRnHs-BB-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Baby Blue",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_54.jpg"
-  },
-  "32637969_off_white_xs": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XuY",
-    "product_sku": "UOsMRnHs-OFw-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_61.jpg"
-  },
-  "32637969_off_white_s": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XqV",
-    "product_sku": "UOsMRnHs-OFw-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_61.jpg"
-  },
-  "32637969_off_white_m": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xuc",
-    "product_sku": "UOsMRnHs-OFw-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_61.jpg"
-  },
-  "32637969_off_white_l": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xud",
-    "product_sku": "UOsMRnHs-OFw-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_61.jpg"
-  },
-  "32637969_off_white_xl": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xue",
-    "product_sku": "UOsMRnHs-OFw-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_61.jpg"
-  },
-  "32637969_off_white_xxl": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xuf",
-    "product_sku": "UOsMRnHs-OFw-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "Off White",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_61.jpg"
-  },
-  "32637969_white_xs": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xqe",
-    "product_sku": "UOsMRnHs-Wh-XS",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "XS",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_1.jpg"
-  },
-  "32637969_white_s": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XWb",
-    "product_sku": "UOsMRnHs-Wh-S",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "S",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_1.jpg"
-  },
-  "32637969_white_m": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XWU",
-    "product_sku": "UOsMRnHs-Wh-M",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "M",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_1.jpg"
-  },
-  "32637969_white_l": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-XWV",
-    "product_sku": "UOsMRnHs-Wh-L",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "L",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_1.jpg"
-  },
-  "32637969_white_xl": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xqc",
-    "product_sku": "UOsMRnHs-Wh-XL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "XL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_1.jpg"
-  },
-  "32637969_white_xxl": {
-    "product_id": "32637969",
-    "variant_sku": "v-9R2o0i6GaVZW1cQIPREgubfUrQLW-Xqd",
-    "product_sku": "UOsMRnHs-Wh-XXL",
-    "cost_price": 451.14,
-    "selling_price": 1099,
-    "color": "White",
-    "size": "XXL",
-    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32637969/images/Front_1_c_1.jpg"
-  },
   "32643014_baby_blue_xs": {
     "product_id": "32643014",
     "variant_sku": "v-9R2o0i6GaVZW1cMMNBYtubfUrA3d9Hec",
@@ -25958,5 +23678,365 @@
     "color": "Maroon",
     "size": "3XL",
     "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643072/images/Front_1_c_25.jpg"
+  },
+  "32643123_bottle_green_s": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOe",
+    "product_sku": "UOsHd-Gn-S",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Bottle Green",
+    "size": "S",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_8.jpg"
+  },
+  "32643123_bottle_green_m": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOf",
+    "product_sku": "UOsHd-Gn-M",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Bottle Green",
+    "size": "M",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_8.jpg"
+  },
+  "32643123_bottle_green_l": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOY",
+    "product_sku": "UOsHd-Gn-L",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Bottle Green",
+    "size": "L",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_8.jpg"
+  },
+  "32643123_bottle_green_xl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOZ",
+    "product_sku": "UOsHd-Gn-XL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Bottle Green",
+    "size": "XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_8.jpg"
+  },
+  "32643123_bottle_green_xxl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOa",
+    "product_sku": "UOsHd-Gn-XXL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Bottle Green",
+    "size": "XXL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_8.jpg"
+  },
+  "32643123_bottle_green_3xl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOb",
+    "product_sku": "UOsHd-Gn-3XL",
+    "cost_price": 987,
+    "selling_price": 1799,
+    "color": "Bottle Green",
+    "size": "3XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_8.jpg"
+  },
+  "32643123_black_s": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKc",
+    "product_sku": "UOsHd-Bk-S",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "S",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_2.jpg"
+  },
+  "32643123_black_m": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKd",
+    "product_sku": "UOsHd-Bk-M",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "M",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_2.jpg"
+  },
+  "32643123_black_l": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKe",
+    "product_sku": "UOsHd-Bk-L",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "L",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_2.jpg"
+  },
+  "32643123_black_xl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKf",
+    "product_sku": "UOsHd-Bk-XL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_2.jpg"
+  },
+  "32643123_black_xxl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKY",
+    "product_sku": "UOsHd-Bk-XXL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "XXL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_2.jpg"
+  },
+  "32643123_black_3xl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKZ",
+    "product_sku": "UOsHd-Bk-3XL",
+    "cost_price": 987,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "3XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_2.jpg"
+  },
+  "32643123_navy_blue_s": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKa",
+    "product_sku": "UOsHd-Nb-S",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "S",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_3.jpg"
+  },
+  "32643123_navy_blue_m": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKb",
+    "product_sku": "UOsHd-Nb-M",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "M",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_3.jpg"
+  },
+  "32643123_navy_blue_l": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKU",
+    "product_sku": "UOsHd-Nb-L",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "L",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_3.jpg"
+  },
+  "32643123_navy_blue_xl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XKV",
+    "product_sku": "UOsHd-Nb-XL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_3.jpg"
+  },
+  "32643123_navy_blue_xxl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOc",
+    "product_sku": "UOsHd-Nb-XXL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "XXL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_3.jpg"
+  },
+  "32643123_navy_blue_3xl": {
+    "product_id": "32643123",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRUqubfUrA3a-XOd",
+    "product_sku": "UOsHd-Nb-3XL",
+    "cost_price": 987,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "3XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643123/images/Front_1_c_3.jpg"
+  },
+  "32643147_black_s": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nKa",
+    "product_sku": "UOsHd-Bk-S",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "S",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_2.jpg"
+  },
+  "32643147_black_m": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nKU",
+    "product_sku": "UOsHd-Bk-M",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "M",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_2.jpg"
+  },
+  "32643147_black_l": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nOc",
+    "product_sku": "UOsHd-Bk-L",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "L",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_2.jpg"
+  },
+  "32643147_black_xl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nOe",
+    "product_sku": "UOsHd-Bk-XL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_2.jpg"
+  },
+  "32643147_black_xxl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nOY",
+    "product_sku": "UOsHd-Bk-XXL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "XXL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_2.jpg"
+  },
+  "32643147_black_3xl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nOa",
+    "product_sku": "UOsHd-Bk-3XL",
+    "cost_price": 987,
+    "selling_price": 1799,
+    "color": "Black",
+    "size": "3XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_2.jpg"
+  },
+  "32643147_navy_blue_s": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nOU",
+    "product_sku": "UOsHd-Nb-S",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "S",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_3.jpg"
+  },
+  "32643147_navy_blue_m": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nCc",
+    "product_sku": "UOsHd-Nb-M",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "M",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_3.jpg"
+  },
+  "32643147_navy_blue_l": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nCd",
+    "product_sku": "UOsHd-Nb-L",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "L",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_3.jpg"
+  },
+  "32643147_navy_blue_xl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nCf",
+    "product_sku": "UOsHd-Nb-XL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_3.jpg"
+  },
+  "32643147_navy_blue_xxl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nCZ",
+    "product_sku": "UOsHd-Nb-XXL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "XXL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_3.jpg"
+  },
+  "32643147_navy_blue_3xl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nCb",
+    "product_sku": "UOsHd-Nb-3XL",
+    "cost_price": 987,
+    "selling_price": 1799,
+    "color": "Navy Blue",
+    "size": "3XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_3.jpg"
+  },
+  "32643147_maroon_s": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nCV",
+    "product_sku": "UOsHd-Mn-S",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Maroon",
+    "size": "S",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_25.jpg"
+  },
+  "32643147_maroon_m": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nGe",
+    "product_sku": "UOsHd-Mn-M",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Maroon",
+    "size": "M",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_25.jpg"
+  },
+  "32643147_maroon_l": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nGZ",
+    "product_sku": "UOsHd-Mn-L",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Maroon",
+    "size": "L",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_25.jpg"
+  },
+  "32643147_maroon_xl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nGU",
+    "product_sku": "UOsHd-Mn-XL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Maroon",
+    "size": "XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_25.jpg"
+  },
+  "32643147_maroon_xxl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8nad",
+    "product_sku": "UOsHd-Mn-XXL",
+    "cost_price": 945,
+    "selling_price": 1799,
+    "color": "Maroon",
+    "size": "XXL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_25.jpg"
+  },
+  "32643147_maroon_3xl": {
+    "product_id": "32643147",
+    "variant_sku": "v-9R2o0i6GaVZW1cMMNRMuubfUrA3b8naY",
+    "product_sku": "UOsHd-Mn-3XL",
+    "cost_price": 987,
+    "selling_price": 1799,
+    "color": "Maroon",
+    "size": "3XL",
+    "variant_image": "https://qikink-assets.s3.ap-south-1.amazonaws.com/clients/658581/clientProducts/32643147/images/Front_1_c_25.jpg"
   }
 }
