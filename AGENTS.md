@@ -49,4 +49,20 @@ Only the following 8 products—created and verified with client artwork in Qiki
 - **Product Gate Rule:** In code, all catalog exports must enforce `.filter((p) => p.is_printed === true && Boolean(p.qikinkClientProductId))`.
 - **Database Status:** Supabase `public.products` must keep non-printed rows set to `active = false`.
 - **Qikink Addition & Sync Invariant:** When instructed to add products from Qikink, ALWAYS KEEP all live drops currently available on the website, and ONLY add newly created custom-printed drops with client artwork created in Qikink client account `658581`. NEVER re-add old, discarded blanks or thin 180 GSM items.
-- **Clean Luxury Pricing Policy:** Never show tacky gimmicks like "₹10 OFF on UPI", "₹20 OFF on UPI", or "+₹49 Courier COD Fee". Display clean, authoritative luxury prices (₹669, ₹699, ₹759, ₹799, ₹1,329, ₹1,349, ₹1,499) with ₹100 domestic shipping included and ₹0 COD handling fee.
+- **Clean Luxury Pricing Policy:** Never show tacky gimmicks like "₹10 OFF on UPI", "₹20 OFF on UPI", or "+₹49 Courier COD Fee". Display clean, authoritative luxury prices with ₹100 domestic shipping included and ₹0 COD handling fee.
+- **No Fake Reviews, Ratings, or Unverified Claims:** Never seed fake `rating`, `reviews`, `AggregateRating`, testimonials, scarcity timers, fake workshops, or "7-day size exchange" copy. Keep `rating: 0, reviews: 0` until real Supabase customer reviews exist.
+
+---
+
+### 🎨 APPROVED ART DIRECTION & QIKINK PRINT STANDARD (PERMANENT)
+Save and reuse this exact visual style for all future Rare Ember drops:
+1. **Visual Aesthetic (Approved in Batch 4 & Batch 5):**
+   - Frameless, museum-grade editorial front graphics — fine-line copperplate botanical etching (*Sacred Banyan*), 3D alabaster porcelain & kintsugi gold-veined sculpture (*Kintsugi Wings*), minimalist cobalt/indigo sumi-e ink-wash (*Himalayan Peaks*, *Still Water Twin Koi*), charcoal & 24k gold-leaf stipple (*Marwari Stallion*), ray-traced liquid chrome sculpture (*True North*, *Chrome Metamorphosis*), woodblock crane (*Above The Tide*), smoked-glass hourglass (*Borrowed Time*).
+   - Generate on **pure solid flat `#000000`** (for dark/jewel garments) or **`#FFFFFF`** (for pastel/light summer garments, un-premultiplied ink matting with zero milky halo).
+   - Always upload **transparent RGBA `.png` (`1800×2400`)** with crisp edge decontamination and generous clean margins.
+   - **FORBIDDEN:** Arched vintage Etsy badges, cheesy slogan posters, cars, Swiss/Bauhaus graphic posters, watermarks, mockups baked into artwork, or Gemini sparkle logos.
+2. **Qikink Production Spec:**
+   - **Front-only, ZERO Back print** (clean unprinted back).
+   - **Max printable Front scale:** `W - 15.00" | H - 20.00"` (120 DPI, centered, upright) on `UC22` (240 GSM) and `UT27` (260 GSM). Never press `Enter` inside Width/Height inputs (causes 404).
+   - **Color Selection:** Pick **all high-contrast shades** matching the ink palette (e.g., 9 dark/jewel shades on `UC22` for light/gold/chrome prints; 5 dark shades on `UT27`; 7 light/pastel summer shades on `UC22` for cobalt/indigo ink-wash art). Always probe S3 `Front_1_c_XX.jpg` + `Back_2` to catch white-body bugs or accidental back prints.
+   - **Strictly `≥ 240 GSM` solid non-acid-wash blanks** for new drops (`UC22`, `UT27`, `UH32`).

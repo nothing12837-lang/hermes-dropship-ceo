@@ -11,7 +11,7 @@ export const metadata = {
     absolute: 'Rare Ember — 240–260 GSM Structured Tees, 320–400 GSM Hoodies & The Rack',
   },
   description:
-    'Independent Indian streetwear studio. Explore our interactive hanging garment rack featuring 240–260 GSM structured cotton tees, 320 GSM acid wash hoodies, and 380–400 GSM heavyweight winter fleece hoodies with Pan-India air delivery included.',
+    'Bengaluru-based independent Indian streetwear label. Explore 35 custom-printed drops on our interactive garment rack — 240 GSM structured cotton tees (dark & summer pastel), 260 GSM French Terry, 300 GSM varsity & crewneck fleece, 320 GSM acid wash hoodies, and 380–400 GSM heavyweight brushed fleece hoodies with Pan-India air delivery included.',
   alternates: {
     canonical: 'https://www.rareember.shop',
   },
@@ -53,7 +53,7 @@ export default async function Home() {
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: activeDrops.length,
-      itemListElement: activeDrops.slice(0, 30).map((p, idx) => {
+      itemListElement: activeDrops.map((p, idx) => {
         const slug = (p.slug || p.id).replace(/^meesho-/, '');
         const spec = getGarmentFabricSpecs(p);
         return {

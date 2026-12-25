@@ -43,7 +43,7 @@ export default function AboutPage() {
               num: '03',
               tag: 'EXCLUSIVITY',
               title: 'Focused Small-Batch Drops',
-              desc: 'Every Rare Ember piece is custom-printed to order in Tirupur & Bengaluru in tight 2–3 business day studio runs—preventing deadstock landfill waste while keeping every drop selective.',
+              desc: 'Rare Ember is a Bengaluru-based label. Every piece is custom-printed to order through verified Indian fulfillment partners in tight 2–3 business day runs—avoiding deadstock waste while keeping every drop focused.',
             },
           ].map((c, idx) => (
             <ScrollReveal key={c.num} delay={idx * 80}>

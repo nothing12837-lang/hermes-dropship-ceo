@@ -53,7 +53,7 @@ export default function ShippingPage() {
             <ul className="list-disc pl-5 mt-2 space-y-1.5 text-xs text-neutral-600">
               <li><strong>Order Cut-Off Time:</strong> 5:00 PM IST (Monday through Saturday). Orders received after 5:00 PM are queued the following business day.</li>
               <li><strong>Made-to-Order Printing Window:</strong> 2 to 3 business days for custom DTF/sublimation printing and QC inspection.</li>
-              <li><strong>Production Hubs:</strong> Dispatched direct from verified domestic print ateliers (Tirupur &amp; Bengaluru, India).</li>
+              <li><strong>Production Hubs:</strong> Custom-printed to order and dispatched via verified Indian print-on-demand fulfillment partners.</li>
             </ul>
           </section>
 

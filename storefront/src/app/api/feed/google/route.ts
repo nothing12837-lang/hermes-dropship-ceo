@@ -83,8 +83,11 @@ function getMaterial(p: Product): string {
   if (title.includes('sweatshirt')) return '300 GSM French Terry Cotton Fleece';
   if (title.includes('cyber ronin')) return '90% Super-Combed Cotton / 10% Polyester TriLayer Fleece (400 GSM Heavyweight)';
   if (title.includes('chrome lotus')) return '100% Super-Combed Bio-Washed Brushed Cotton Fleece (380 GSM Heavyweight)';
-  if (title.includes('acid washed hoodie')) return '320 GSM Enzyme Acid-Washed Cotton Fleece';
-  if (title.includes('hoodie')) return '100% Super-Combed Bio-Washed Cotton French Terry (380 GSM)';
+  if (title.includes('acid wash')) return '320 GSM Enzyme Acid-Washed Cotton Fleece';
+  if (title.includes('hoodie') && /380|midnight tiger|quiet discipline|metamorphosis|unstoppable tiger|chrome lotus/i.test(`${title} ${p.badge || ''}`)) {
+    return '380 GSM Super-Combed Brushed Cotton Fleece';
+  }
+  if (title.includes('hoodie')) return '320–380 GSM Cotton Fleece';
   if (title.includes('tie-dye')) return '260 GSM Hand-Dyed French Terry Cotton';
   if (title.includes('terry')) return '260 GSM French Terry Cotton';
   if (title.includes('jersey')) return '240 GSM Breathable Aeroknit Mesh';
@@ -122,8 +125,10 @@ export async function GET() {
           ? `${rawTitle} — 300 GSM Contrast Varsity Fleece Jacket (Men & Women)`
           : titleLower.includes('sweatshirt')
           ? `${rawTitle} — 300 GSM French Terry Sweatshirt (Men & Women)`
+          : titleLower.includes('hoodie') && /380|midnight tiger|quiet discipline|metamorphosis/i.test(`${titleLower} ${(p.badge || '').toLowerCase()}`)
+          ? `${rawTitle} — 380 GSM Heavyweight Brushed Fleece Hoodie (Unisex)`
           : titleLower.includes('hoodie')
-          ? `${rawTitle} — 320 GSM Heavyweight Streetwear Hoodie (Men & Women)`
+          ? `${rawTitle} — 320 GSM Heavyweight Streetwear Hoodie (Unisex)`
           : titleLower.includes('tie-dye')
           ? `${rawTitle} — 260 GSM Artisan Tie-Dye Oversized T-Shirt`
           : titleLower.includes('terry')

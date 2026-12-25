@@ -261,7 +261,7 @@ function SuccessInner() {
           </div>
         )}
 
-        {/* MODULE 3.1: RareEmber Digital Archival Ownership Pass */}
+        {/* Order Summary & Receipt Reference Card */}
         <div className="mb-6 bg-zinc-950 text-white rounded-2xl p-6 sm:p-7 border border-amber-500/30 shadow-2xl relative overflow-hidden text-left">
           {/* Subtle animated metallic shimmer gradient across the card border */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400/[0.12] to-transparent pointer-events-none animate-shimmer-sweep" />
@@ -272,14 +272,14 @@ function SuccessInner() {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400 pulse-live-dot" />
                 <span className="text-[11px] font-mono tracking-widest uppercase text-amber-300 font-black">
-                  RARE EMBER • VERIFIED ARCHIVAL PASS
+                  RARE EMBER • ORDER CONFIRMATION
                 </span>
                 <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] font-bold">
                   ✓
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
-                EDITION PASS #RE-{passId}
+                ORDER REF #RE-{passId}
               </h3>
             </div>
             <div className="text-left sm:text-right">
@@ -291,10 +291,10 @@ function SuccessInner() {
           {/* Serial & Order ID Metadata */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs mb-4 relative z-10">
             <div className="bg-white/[0.04] p-2.5 rounded-xl border border-white/5">
-              <span className="text-[9px] uppercase font-mono text-neutral-400 block">Pass Status</span>
+              <span className="text-[9px] uppercase font-mono text-neutral-400 block">Status</span>
               <span className="font-bold text-emerald-400 flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Minted &amp; Verified
+                Order Confirmed
               </span>
             </div>
             <div className="bg-white/[0.04] p-2.5 rounded-xl border border-white/5">
@@ -308,8 +308,8 @@ function SuccessInner() {
               <span className="font-bold text-neutral-200 mt-0.5 block">Delhivery / Blue Dart Air</span>
             </div>
             <div className="bg-white/[0.04] p-2.5 rounded-xl border border-white/5">
-              <span className="text-[9px] uppercase font-mono text-neutral-400 block">Direct Origin</span>
-              <span className="font-bold text-neutral-200 mt-0.5 block">Verified Maker Network, India</span>
+              <span className="text-[9px] uppercase font-mono text-neutral-400 block">Fulfillment</span>
+              <span className="font-bold text-neutral-200 mt-0.5 block">Print Partners, India</span>
             </div>
           </div>
 

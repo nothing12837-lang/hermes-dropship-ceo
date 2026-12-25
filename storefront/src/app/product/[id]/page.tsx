@@ -111,13 +111,7 @@ export default async function ProductPage({ params }: Props) {
   const canonicalUrl = `${siteUrl}/product/${cleanSlug}`;
 
   const fabricSpec = getGarmentFabricSpecs(product);
-  const isDrinkware = product.title.toLowerCase().includes('mug') || product.title.toLowerCase().includes('sipper');
-  const isDeskGear = product.title.toLowerCase().includes('mat') || product.title.toLowerCase().includes('mousepad');
-  const resolvedMaterial = isDrinkware
-    ? 'High-Density Heat-Retaining Ceramic'
-    : isDeskGear
-    ? 'Waterproof Micro-Weave Cloth & Non-Slip Rubber Base'
-    : fabricSpec.composition;
+  const resolvedMaterial = fabricSpec.composition;
 
   // Real review data only.
   //
@@ -171,13 +165,13 @@ export default async function ProductPage({ params }: Props) {
     name: product.title,
     image: product.image_url ? [product.image_url, ...(product.images || []).filter((i) => i && i !== product.image_url).slice(0, 3)] : [`${siteUrl}/flame-icon.png`],
     description: product.short || product.title,
-    disambiguatingDescription: `Authentic Rare Ember drop. Crafted with ${resolvedMaterial}. Custom-printed to order in 2–3 business days with tracked Pan-India air delivery in 5–8 business days total via BlueDart & Delhivery, ₹0 shipping, ₹100 COD advance booking, and 7-day defect replacement shield.`,
+    disambiguatingDescription: `Rare Ember streetwear drop. Crafted with ${resolvedMaterial}. Custom-printed to order in 2–3 business days with tracked Pan-India air delivery in 5–8 business days total via BlueDart & Delhivery, ₹0 shipping, ₹100 COD advance booking, and 7-day free defect and misprint replacement.`,
     sku: cleanMpn,
     mpn: cleanMpn,
     color: primaryColor,
     size: availableSizes,
     pattern: product.is_printed ? 'Graphic Print' : 'Solid',
-    category: isDrinkware ? 'Artisan Drinkware' : isDeskGear ? 'Desk & Creator Gear' : 'Streetwear Apparel',
+    category: 'Streetwear Apparel',
     material: resolvedMaterial,
     additionalProperty: [
       {

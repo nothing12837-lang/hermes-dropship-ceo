@@ -75,7 +75,7 @@ export const COPY = {
       },
     ],
     bottom: '© 2026 Rare Ember. All rights reserved.',
-    signoff: 'Independent Indian Streetwear • Crafted to Order in Tirupur & Bengaluru.',
+    signoff: 'Independent Indian Streetwear • Bengaluru-Based • Custom-Printed to Order in India.',
   },
 
   quiz: {

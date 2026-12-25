@@ -47,7 +47,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-bold text-neutral-950 mb-2">4. Shipping &amp; Delivery Policy</h2>
             <p>
               • <b>Pan-India Delivery:</b> Est. 5–8 business days total via BlueDart Air and Delhivery Express (includes 2–3 business days small-batch studio printing + 3–5 business days air transit). Express domestic shipping is included in pricing.<br />
-              • <b>Custom Crafting &amp; Dispatch:</b> Every graphic piece is custom-printed to order at our domestic print hubs (Tirupur / Bengaluru) within 2–3 business days.<br />
+              • <b>Custom Crafting &amp; Dispatch:</b> Every graphic piece is custom-printed to order via verified Indian fulfillment partners within 2–3 business days.<br />
               • Real-time tracking links are dispatched via email immediately upon carrier AWB generation.<br />
               • Review our complete <Link href="/shipping" className="text-[#E04F33] font-bold underline">Official Shipping Policy</Link> for detailed transit matrices across India.
             </p>
