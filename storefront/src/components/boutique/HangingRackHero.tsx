@@ -105,6 +105,8 @@ const STUDIO_MOODS = [
 
 // Shuffled editorial rack order — alternates colorways & silhouettes (Hoodie / Tee / Sweatshirt / Varsity / Shirt)
 const HERO_LEAD_ORDER = [
+  '32646933', // Kintsugi Wings Edition (Maroon, 240 GSM Tee Max 15x20, 9 colors!)
+  '32646920', // Sacred Banyan Edition (Bottle Green, 260 GSM Terry Max 15x20, 5 colors!)
   '32646792', // Borrowed Time (Black, 260 GSM Terry Max 15x20, 5 colors!)
   '32643014', // Silence Sumi-e Edition (Baby Blue, 240 GSM Tee)
   '32646817', // Still Water Twin Koi (Navy Blue, 240 GSM Tee Max 15x20, 9 colors!)
@@ -140,6 +142,8 @@ const HERO_LEAD_ORDER = [
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32646933': 'Maroon',
+  '32646920': 'Bottle Green',
   '32646817': 'Navy Blue',
   '32646792': 'Black',
   '32646760': 'Black',

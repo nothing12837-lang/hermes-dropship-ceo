@@ -140,7 +140,7 @@ export function getDropThemes(p?: { id?: string; title?: string; qikinkClientPro
   if (/32585577|32608231|32608216|32585584|32585561|32635708|32637532|32637919|32637969|motorsport|throttle|rider|moto|kinetic|dagger|monolith|ronin|highway|ladakh|dirt|no destination|scooter/.test(s)) {
     themes.push('riders');
   }
-  if (/32585570|32608173|32611552|32608189|32608180|32635746|32637532|32637609|32637815|32637919|32637969|32643014|32643072|32646714|32646760|32646817|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix|woods|campfire|coastal|slow mornings|chasing sunlight|monsoon|flora|above the tide|true north|still water/.test(s)) {
+  if (/32585570|32608173|32611552|32608189|32608180|32635746|32637532|32637609|32637815|32637919|32637969|32643014|32643072|32646714|32646760|32646817|32646920|lotus|koi|colosseum|mountain|forest|nature|alpine|pine|wolf|phoenix|woods|campfire|coastal|slow mornings|chasing sunlight|monsoon|flora|above the tide|true north|still water|banyan/.test(s)) {
     themes.push('nature');
   }
   if (/32476620|32476629|32635746|32635761|32637344|32637781|32637834|not today|meme|chai|introvert|flame embroidered|overthinking|screaming|vibing|still becoming|social battery|sound over/.test(s)) {
@@ -191,7 +191,7 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
     return true;
   }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32643014|32643060|32643072|32643123|32643147|32646714|32646760|32646792|32646817/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32643014|32643060|32643072|32643123|32643147|32646714|32646760|32646792|32646817|32646920|32646933/.test(str)) {
       return true;
     }
   }
