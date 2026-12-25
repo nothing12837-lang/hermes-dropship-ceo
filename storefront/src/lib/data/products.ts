@@ -187,11 +187,11 @@ export function isDisallowed180GsmOrThin(p?: { id?: string; title?: string; slug
   if (/32477737|32476824|32476756|32476736|64953648/i.test(str)) return true;
 
   // 4. Raw Unprinted Factory Blanks, Retired Drops & Non-Printed Products (Must have verified custom printing)
-  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661|32476332|32476280|32476431|32608202|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834|32637895|32637919|32637969/i.test(str)) {
+  if (/32493953|32493470|32608129|32608402|32608409|32611584|32611621|32611661|32476332|32476280|32476431|32608202|32635708|32635746|32635761|32637344|32637532|32637609|32637781|32637815|32637834|32637895|32637919|32637969|32476620/i.test(str)) {
     return true;
   }
   if (p && ((p as any).is_printed === false || /blank|desk[-_ ]?mat|mouse[-_ ]?pad|uj29|us52|uj31|ua30|uh26|uh35|ut27|ut58|uc61/i.test(str))) {
-    if (!/32493938|32585561|32585570|32585577|32585584|32476620|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32643014|32643060|32643072|32643123|32643147|32646714|32646760|32646792|32646817|32646920|32646933|32646973|32646981/.test(str)) {
+    if (!/32493938|32585561|32585570|32585577|32585584|32476629|32607990|32608032|32608139|32608150|32608173|32608180|32608189|32608216|32608231|32611148|32611173|32611509|32611552|32611555|32611694|32643014|32643060|32643072|32643123|32643147|32646714|32646760|32646792|32646817|32646920|32646933|32646973|32646981/.test(str)) {
       return true;
     }
   }
@@ -241,76 +241,77 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1399) price = 1399;
     if (compare < 2499) compare = 2499;
   }
-  // 2. 300–350 GSM Multi-Print Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,849 (M.R.P. ₹2,999)
+  // 2. 300–350 GSM Varsity Jacket (Collab-ready floor): min ₹1,599 (M.R.P. ₹2,699)
   else if (
     pid.includes('varsity') || pid.includes('bomber') || pid.includes('uvj') ||
     title.includes('varsity') || title.includes('bomber')
   ) {
-    if (price < 1849) price = 1849;
-    if (compare < 2999) compare = 2999;
-  }
-  // 3. 320 GSM Acid Wash Fleece Hoodie (Skull & Dragon 32493953): min ₹1,699 (M.R.P. ₹2,699)
-  else if (pid.includes('32493953') || (pid.includes('hoodie') && (pid.includes('acid') || title.includes('acid')))) {
-    if (price === 1789 || price < 1699) price = 1699;
-    if (compare < 2699) compare = 2699;
-  }
-  // 4. Heavyweight Fleece Hoodies: 400 GSM Cyber Ronin (₹1,599) & 380 GSM Heavyweight Hoodies (₹1,499)
-  else if (pid.includes('32585561') || title.includes('cyber ronin')) {
     if (price < 1599) price = 1599;
     if (compare < 2699) compare = 2699;
   }
+  // 3. 320 GSM Acid Wash Fleece Hoodie: min ₹1,699 (M.R.P. ₹2,799)
+  else if (pid.includes('32493953') || (pid.includes('hoodie') && (pid.includes('acid') || title.includes('acid')))) {
+    if (price === 1789 || price < 1699) price = 1699;
+    if (compare < 2799) compare = 2799;
+  }
+  // 4. Heavyweight Fleece Hoodies: 400 GSM Cyber Ronin (₹1,649) & 380 GSM Hoodies (UHd ₹1,299 / UH32 ₹1,799)
+  else if (pid.includes('32585561') || title.includes('cyber ronin')) {
+    if (price < 1649) price = 1649;
+    if (compare < 2799) compare = 2799;
+  }
   else if (pid.includes('32493470') || title.includes('pullover')) {
-    if (price < 1329) price = 1329;
+    if (price < 1299) price = 1299;
     if (compare < 2199) compare = 2199;
   }
   else if (pid.includes('hoodie') || title.includes('hoodie') || pid.includes('uhd') || pid.includes('uzhd') || pid.includes('blank-hoodie')) {
-    if (price < 1499) price = 1499;
-    if (compare < 2499) compare = 2499;
+    if (price < 1299) price = 1299;
+    if (compare < 2199) compare = 2199;
   }
-  // 5. 320 GSM Crewneck Sweatshirts & 320 GSM Heavyweight Joggers: min ₹1,299 (M.R.P. ₹2,299)
+  // 5. 300 GSM Crewneck Sweatshirts & Joggers: min ₹1,099 (M.R.P. ₹1,899)
   else if (
     pid.includes('sweatshirt') || pid.includes('crewneck') || pid.includes('jogger') || pid.includes('sweatpant') ||
     title.includes('sweatshirt') || title.includes('crewneck') || title.includes('jogger') || title.includes('sweatpant') ||
     pid.includes('uss') || pid.includes('ujg') || pid.includes('blank-crewneck')
   ) {
-    if (price < 1299) price = 1299;
-    if (compare < 2299) compare = 2299;
+    if (price < 1099) price = 1099;
+    if (compare < 1899) compare = 1899;
   }
-  // 6a. High-print-cost 260 GSM French Terry Oversized Tee (Not Today 32476620): min ₹999 (M.R.P. ₹1,799)
+  // 6a. Removed missing Not Today SKU (32476620)
   else if (pid.includes('32476620') || title.includes('not today')) {
-    if (price < 999) price = 999;
-    if (compare < 1799) compare = 1799;
+    p.active = false;
+    if (price < 949) price = 949;
+    if (compare < 1599) compare = 1599;
   }
-  // 6b. 260 GSM French Terry Cotton Oversized Tee (Apex Motorsport & other terry): min ₹949 (M.R.P. ₹1,699)
+  // 6b. 260 GSM French Terry Cotton & 240 GSM Acid Wash Tees: min ₹949 (M.R.P. ₹1,599)
   else if (
     pid.includes('64953544') || title.includes('terry') || pid.includes('ut27') ||
     pid.includes('32476438') || pid.includes('blank-acid-tee') || title.includes('acid') ||
     pid.includes('32476436') || pid.includes('ut58') || title.includes('tie dye') || title.includes('tie-dye')
   ) {
     if (price < 949) price = 949;
-    if (compare < 1699) compare = 1699;
+    if (compare < 1599) compare = 1599;
   }
-  // 6c. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹999 (M.R.P. ₹1,799)
+  // 6c. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹949 (M.R.P. ₹1,599)
   else if (
     pid.includes('32476629') || title.includes('flame embroidered') || pid.includes('uc28')
   ) {
-    if (price < 999) price = 999;
-    if (compare < 1799) compare = 1799;
+    if (price < 949) price = 949;
+    if (compare < 1599) compare = 1599;
   }
-  // 7a. Heavy-print 240 GSM Oversized Tees (Chrome Bengaluru 32476431 & Tokyo Street 32476332): min ₹899 (M.R.P. ₹1,599)
+  // 7a. Heavy-print 240 GSM Oversized Tees: min ₹899 (M.R.P. ₹1,499)
   else if (
     pid.includes('32476431') || title.includes('chrome bengaluru') ||
     pid.includes('32476332') || title.includes('tokyo street')
   ) {
     if (price < 899) price = 899;
-    if (compare < 1599) compare = 1599;
-  }
-  // 7b. 240 GSM Structured Cotton Signature Drop (Monolith Wings 32585584): min ₹849 (M.R.P. ₹1,499)
-  else if (pid.includes('32585584') || title.includes('monolith wings')) {
-    if (price < 849) price = 849;
     if (compare < 1499) compare = 1499;
   }
-  // 7c. Remaining 240 GSM Structured Cotton Drop-Shoulder Tees & Performance Mesh Jersey: min ₹799 (M.R.P. ₹1,399)
+  // 7b. 240 GSM Structured Cotton Signature Drop (Monolith Wings 32585584): min ₹749 (M.R.P. ₹1,299)
+  else if (pid.includes('32585584') || title.includes('monolith wings')) {
+    if (price < 749) price = 749;
+    if (compare < 1299) compare = 1299;
+  }
+  // 7c. Remaining 240 GSM Oversized Tees & Performance Mesh Jersey: min ₹649 (M.R.P. ₹1,099)
   else if (
     pid.includes('64950694') || pid.includes('32476280') || pid.includes('uj35') ||
     title.includes('cyber sublimation') || title.includes('matrix') ||
@@ -318,8 +319,8 @@ export function enforcePriceFloor(p: Product): Product {
     pid.includes('blank-oversized-tee') ||
     pid.includes('us22') || pid.includes('ua22')
   ) {
-    if (price < 799) price = 799;
-    if (compare < 1399) compare = 1399;
+    if (price < 649) price = 649;
+    if (compare < 1099) compare = 1099;
   }
   // 8. Desk Mats & Mousepads are strictly inactive
   else if (

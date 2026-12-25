@@ -70,14 +70,14 @@ describe('Product Catalog Resolution (Zero 404 Glitches)', () => {
 
 describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
   it('enforces updated price floors for key drops and bundles', () => {
-    // Unisex Oversized Jersey (Both Sides): ₹799 (M.R.P. ₹1,399)
+    // Unisex Oversized Jersey: ₹649 (M.R.P. ₹1,099)
     const jersey = enforcePriceFloor({
       id: 'qikink-32476280-unisex-oversized-jersey',
       title: 'Unisex Oversized Jersey — Creator Edition',
       price: 489,
     } as any);
-    expect(jersey.price).toBe(799);
-    expect(jersey.compareAtPrice).toBe(1399);
+    expect(jersey.price).toBe(649);
+    expect(jersey.compareAtPrice).toBe(1099);
 
     // 240 GSM Unisex Oversized Standard T-Shirt (Chrome Bengaluru 32476431): ₹899 (M.R.P. ₹1,599)
     const tee = enforcePriceFloor({
@@ -86,7 +86,7 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
       price: 499,
     } as any);
     expect(tee.price).toBe(899);
-    expect(tee.compareAtPrice).toBe(1599);
+    expect(tee.compareAtPrice).toBe(1499);
 
     // Gaming Pad / Desk Mat: ₹699 (M.R.P. ₹1,299)
     const pad = enforcePriceFloor({
@@ -163,57 +163,57 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(fullSleeve.price).toBe(799);
     expect(fullSleeve.compareAtPrice).toBe(1499);
 
-    // 260 GSM Oversized Terry Tee (Not Today 32476620): min ₹999 (M.R.P. ₹1,799)
+    // 260 GSM Oversized Terry / Acid-Wash Tee (removed Not Today 32476620 stays inactive): min ₹949 (M.R.P. ₹1,599)
     const acidWash = enforcePriceFloor({
       id: 'qikink-32476620-acid-wash-tee',
       title: "Vintage Acid-Wash Oversized Heavyweight Tee",
       price: 699,
     } as any);
-    expect(acidWash.price).toBe(999);
-    expect(acidWash.compareAtPrice).toBe(1799);
+    expect(acidWash.price).toBe(949);
+    expect(acidWash.compareAtPrice).toBe(1599);
 
-    // 320 GSM Crewneck Sweatshirt & Heavyweight Joggers (Both Sides): min ₹1,299 (M.R.P. ₹2,299)
+    // 300–320 GSM Crewneck Sweatshirt & Joggers: min ₹1,099 (M.R.P. ₹1,899)
     const sweatshirt = enforcePriceFloor({
       id: 'qikink-320gsm-sweatshirt',
       title: "320 GSM French Terry Crewneck Sweatshirt",
       price: 799,
     } as any);
-    expect(sweatshirt.price).toBe(1299);
-    expect(sweatshirt.compareAtPrice).toBe(2299);
+    expect(sweatshirt.price).toBe(1099);
+    expect(sweatshirt.compareAtPrice).toBe(1899);
 
     const joggers = enforcePriceFloor({
       id: 'qikink-320gsm-joggers',
       title: "320 GSM Heavyweight Streetwear Joggers",
       price: 899,
     } as any);
-    expect(joggers.price).toBe(1299);
-    expect(joggers.compareAtPrice).toBe(2299);
+    expect(joggers.price).toBe(1099);
+    expect(joggers.compareAtPrice).toBe(1899);
 
-    // 380 GSM Heavyweight Winter Hoodie (Both Sides): min ₹1,499 (M.R.P. ₹2,499)
+    // 380 GSM Heavyweight Winter Hoodie: min ₹1,299 (M.R.P. ₹2,199)
     const hoodie = enforcePriceFloor({
       id: 'qikink-heavyweight-hoodie',
       title: "380 GSM Heavyweight Winter Hoodie",
       price: 999,
     } as any);
-    expect(hoodie.price).toBe(1499);
-    expect(hoodie.compareAtPrice).toBe(2499);
+    expect(hoodie.price).toBe(1299);
+    expect(hoodie.compareAtPrice).toBe(2199);
 
-    // 300–350 GSM Multi-Print Varsity Jacket & Bomber Jacket (Both Sides): min ₹1,849 (M.R.P. ₹2,999)
+    // 300–350 GSM Varsity Jacket & Bomber Jacket: min ₹1,599 (M.R.P. ₹2,699)
     const varsityJacket = enforcePriceFloor({
       id: 'qikink-varsity-jacket-01',
       title: "350 GSM Contrast-Sleeve Varsity Jacket",
       price: 1199,
     } as any);
-    expect(varsityJacket.price).toBe(1849);
-    expect(varsityJacket.compareAtPrice).toBe(2999);
+    expect(varsityJacket.price).toBe(1599);
+    expect(varsityJacket.compareAtPrice).toBe(2699);
 
     const bomberJacket = enforcePriceFloor({
       id: 'qikink-bomber-jacket-01',
       title: "Architectural Streetwear Bomber Jacket",
       price: 1199,
     } as any);
-    expect(bomberJacket.price).toBe(1849);
-    expect(bomberJacket.compareAtPrice).toBe(2999);
+    expect(bomberJacket.price).toBe(1599);
+    expect(bomberJacket.compareAtPrice).toBe(2699);
   });
 
   it('correctly maps getGarmentSpecBadge without shifting array indices', () => {
@@ -434,22 +434,22 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     const tigerHoodie = getProduct('32493938');
     expect(tigerHoodie).toBeDefined();
     expect(tigerHoodie?.title).toContain('Tiger');
-    expect(tigerHoodie?.price_inr).toBe(1499);
+    expect(tigerHoodie?.price_inr).toBe(1299);
 
     const roninHoodie = getProduct('32585561');
     expect(roninHoodie).toBeDefined();
-    expect(roninHoodie?.price_inr).toBe(1599);
+    expect(roninHoodie?.price_inr).toBe(1649);
 
     const varsityJacket = getProduct('32611694');
     expect(varsityJacket).toBeDefined();
     expect(varsityJacket?.title).toContain('Lion Heraldry');
-    expect(varsityJacket?.price_inr).toBe(1849);
+    expect(varsityJacket?.price_inr).toBe(1599);
 
     const sovereignVarsity = getProduct('32608032');
-    expect(sovereignVarsity?.price_inr).toBe(1849);
+    expect(sovereignVarsity?.price_inr).toBe(1599);
 
     const imperialVarsity = getProduct('32607990');
-    expect(imperialVarsity?.price_inr).toBe(1849);
+    expect(imperialVarsity?.price_inr).toBe(1599);
   });
 
   it('ensures product gallery color images map accurately without spurious color changes on alternate angles', () => {
@@ -468,9 +468,9 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(gallery.length).toBeGreaterThan(0);
   });
 
-  it('enforces all 35 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
-    expect(products.length).toBe(35);
-    expect(qp.length).toBe(35);
+  it('enforces all 34 custom-printed drops (>= 240 GSM, >= 20% net post-10% collab on worst-case Air COD, zero blanks or retired SKUs)', () => {
+    expect(products.length).toBe(34);
+    expect(qp.length).toBe(34);
 
     const retiredIds = [
       '32611621', '32608129', '32611661', '32608402',
@@ -480,6 +480,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
       '32637344', '32637532', '32637609',
       '32637781', '32637815', '32637834',
       '32637895', '32637919', '32637969',
+      '32476620',
     ];
     for (const rid of retiredIds) {
       expect(getProduct(rid)).toBeUndefined();
@@ -514,10 +515,18 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
 
       const rawEntry = (qp as any[]).find((x) => x.qikinkClientProductId === p.qikinkClientProductId);
       expect(rawEntry).toBeDefined();
-      const maxCost = Math.max(...(rawEntry.variants || []).map((v: any) => Number(v.cost_price)));
+      const skuPrefix = String(rawEntry.qikinkSkuPrefix || '');
+      const worstCaseTotal = Math.max(
+        ...(rawEntry.variants || []).map((v: any) => {
+          const is2Slab = ['USs', 'UHd', 'UAcHo', 'UOsHd', 'UVarJac'].includes(skuPrefix) || (['UOsTMRnHs', 'UT27'].includes(skuPrefix) && v.size === '3XL');
+          const shipCod = (is2Slab ? 127.44 : 63.72) + 40.12;
+          return Number(v.cost_price) + shipCod;
+        })
+      );
       const sell = Number(p.price_inr || p.price);
-      const netMargin = (sell - maxCost - 100 - sell * 0.024) / sell;
-      expect(netMargin, `${p.qikinkClientProductId} margin dropped below 34% (${(netMargin * 100).toFixed(1)}%)`).toBeGreaterThanOrEqual(0.34);
+      const collabRev = sell * 0.90;
+      const postCollabNet = (collabRev - worstCaseTotal - collabRev * 0.074) / collabRev;
+      expect(postCollabNet, `${p.qikinkClientProductId} post-10%-collab Air COD net margin dropped below 20% (${(postCollabNet * 100).toFixed(1)}%)`).toBeGreaterThanOrEqual(0.20);
     }
 
     const owl = getProduct('32608150');

@@ -139,7 +139,6 @@ const HERO_LEAD_ORDER = [
   '32608231', // Kinetic Vector (260 GSM Terry)
   '32608216', // Urban Dagger (260 GSM Terry)
   '32611555', // Four Horsemen (White, 240 GSM Jersey)
-  '32476620', // Not Today (260 GSM Terry)
 ];
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
