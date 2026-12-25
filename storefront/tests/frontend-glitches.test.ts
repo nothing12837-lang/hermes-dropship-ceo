@@ -468,9 +468,9 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(gallery.length).toBeGreaterThan(0);
   });
 
-  it('enforces all 27 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
-    expect(products.length).toBe(27);
-    expect(qp.length).toBe(27);
+  it('enforces all 29 custom-printed drops (>= 240 GSM, 30%+ margin on new drops, zero raw factory blanks or retired SKUs)', () => {
+    expect(products.length).toBe(29);
+    expect(qp.length).toBe(29);
 
     const retiredIds = [
       '32611621', '32608129', '32611661', '32608402',
@@ -496,6 +496,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
       '32637895', '32637919', '32637969',
       '32643014', '32643060', '32643072',
       '32643123', '32643147',
+      '32646714', '32646760',
     ]);
 
     for (const p of products) {
@@ -656,7 +657,7 @@ describe('Colorway Swatches, Contrast, Size Mapping & Variant Completeness', () 
     }>) {
       expect(Array.isArray(item.variants), `${item.id} variants must be an array`).toBe(true);
       expect((item.variants || []).length, `${item.id} has empty variants[]`).toBeGreaterThan(0);
-      expect((item.colors || []).length, `${item.id} exceeds curated 5-colorway luxury limit`).toBeLessThanOrEqual(5);
+      expect((item.colors || []).length, `${item.id} exceeds curated 10-colorway limit`).toBeLessThanOrEqual(10);
       for (const c of item.colors || []) {
         const mapped = resolveColorImage(item, c);
         expect(mapped, `${item.id} color ${c} missing colorImages mapping`).toBeTruthy();

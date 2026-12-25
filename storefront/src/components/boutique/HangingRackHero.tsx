@@ -105,6 +105,8 @@ const STUDIO_MOODS = [
 
 // Shuffled editorial rack order — alternates colorways & silhouettes (Hoodie / Tee / Sweatshirt / Varsity / Shirt)
 const HERO_LEAD_ORDER = [
+  '32646760', // True North Edition (Black, 240 GSM Max 15x20, 9 colors!)
+  '32646714', // Above The Tide (Navy Blue, 260 GSM Terry Max 15x20)
   '32643147', // Quiet Discipline (Black, 380 GSM Hoodie)
   '32643014', // Silence Sumi-e Edition (Baby Blue, 240 GSM Tee)
   '32643060', // Chrome Metamorphosis (Maroon, 380 GSM Hoodie)
@@ -136,6 +138,8 @@ const HERO_LEAD_ORDER = [
 
 // Color matching for pre-composited Qikink hanger cutouts so color swatch accuracy stays exact
 const HANGER_DEFAULT_COLOR: Record<string, string> = {
+  '32646760': 'Black',
+  '32646714': 'Navy Blue',
   '32643147': 'Black',
   '32643123': 'Bottle Green',
   '32643060': 'Maroon',
