@@ -4,37 +4,39 @@
 
 Every active drop uses verified fabric weights: 240 GSM super-combed structured cotton & Aeroknit Mesh, 260 GSM French Terry, 300 GSM varsity & crewneck fleece, 320 GSM acid-wash fleece, and 380–400 GSM heavyweight brushed winter fleece. All prices are all-inclusive with Pan-India tracked air delivery included (`₹0` shipping, `₹0` COD handling fee), custom-printed in `2–3` business days and delivered in `5–8` business days total.
 
-## Active Verified Catalog (29 Custom-Printed Drops)
+## Active Verified Catalog (31 Custom-Printed Drops)
 
-1. **Unisex Terry Oversized Tee — Above The Tide** (`32646714`) — 260 GSM FRENCH TERRY | ₹1,149 | `/product/unisex-terry-oversized-tee-above-the-tide-32646714`
-2. **Unisex Oversized Tee — True North Edition** (`32646760`) — 240 GSM STRUCTURED COTTON | ₹1,099 | `/product/unisex-oversized-tee-true-north-32646760`
-3. **Unisex Heavyweight Hoodie — Quiet Discipline** (`32643147`) — 380 GSM BRUSHED FLEECE | ₹1,799 | `/product/unisex-heavyweight-hoodie-quiet-discipline-32643147`
-4. **Unisex Oversized Tee — Silence Sumi-e Edition** (`32643014`) — 240 GSM STRUCTURED COTTON | ₹1,099 | `/product/unisex-oversized-tee-silence-sumie-32643014`
-5. **Unisex Heavyweight Hoodie — Chrome Metamorphosis** (`32643060`) — 380 GSM BRUSHED FLEECE | ₹1,799 | `/product/unisex-heavyweight-hoodie-chrome-metamorphosis-32643060`
-6. **Unisex French Terry Sweatshirt — Colosseum Rome Archive** (`32611552`) — 300 GSM FRENCH TERRY SWEATSHIRT | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552`
-7. **Unisex Terry Oversized Tee — Monsoon Flora Fig. 04** (`32643072`) — 260 GSM FRENCH TERRY | ₹1,149 | `/product/unisex-terry-oversized-tee-monsoon-flora-32643072`
-8. **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** (`32493938`) — 380 GSM BRUSHED FLEECE | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938`
-9. **Unisex Oversized Classic T-Shirt — Monolith Wings Edition** (`32585584`) — 240 GSM STRUCTURED COTTON | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584`
-10. **Unisex Heavyweight Hoodie — Midnight Tiger** (`32643123`) — 380 GSM BRUSHED FLEECE | ₹1,799 | `/product/unisex-heavyweight-hoodie-midnight-tiger-32643123`
-11. **Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry** (`32585577`) — 260 GSM FRENCH TERRY | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577`
-12. **Unisex Acid Washed Hoodie — Crimson Oni Demon Edition** (`32608139`) — 320 GSM ACID WASH FLEECE | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139`
-13. **Unisex Architectural Varsity Jacket — Lion Heraldry Edition** (`32611694`) — 300 GSM VARSITY FLEECE JACKET | ₹1,849 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694`
-14. **Unisex Oversized Shirt — Flame Embroidered Icon** (`32476629`) — 240 GSM STRUCTURED COTTON | ₹999 | `/product/unisex-oversized-shirt-32476629`
-15. **Unisex Acid Washed Hoodie — Midnight Koi Edition** (`32608173`) — 320 GSM ACID WASH FLEECE | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173`
-16. **Unisex Heavyweight Hoodie — Chrome Lotus Edition** (`32585570`) — 380 GSM BRUSHED FLEECE | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570`
-17. **Unisex Architectural Varsity Jacket — Imperial Crest Edition** (`32607990`) — 300 GSM VARSITY FLEECE JACKET | ₹1,849 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990`
-18. **Unisex Acid Washed Hoodie — Brutalist Owl Edition** (`32608150`) — 320 GSM ACID WASH FLEECE | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150`
-19. **Unisex Heavyweight Hoodie — Cyber Ronin Edition** (`32585561`) — 400 GSM HEAVYWEIGHT FLEECE | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561`
-20. **Unisex Streetwear Varsity Jacket — Sovereign Lion Shield** (`32608032`) — 300 GSM VARSITY FLEECE JACKET | ₹1,849 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032`
-21. **Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition** (`32608180`) — 240 GSM ACID WASH COTTON | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180`
-22. **Unisex Acid Wash Oversized Tee — Skull Heraldry Archive** (`32611509`) — 240 GSM ACID WASH COTTON | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509`
-23. **Unisex Acid Wash Oversized Tee — Shadow Wolf Edition** (`32608189`) — 240 GSM ACID WASH COTTON | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189`
-24. **Unisex Terry Oversized Tee — Dragon Slayer Archive** (`32611148`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148`
-25. **Unisex Terry Oversized Tee — Armored Rhino 1515** (`32611173`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173`
-26. **Unisex Terry Oversized Tee — Kinetic Vector Edition** (`32608231`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231`
-27. **Unisex Terry Oversized Tee — Urban Dagger Edition** (`32608216`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216`
-28. **Unisex Oversized Jersey — Four Horsemen Archive** (`32611555`) — 240 GSM AEROKNIT MESH | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555`
-29. **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** (`32476620`) — 260 GSM COTTON TERRY | ₹999 | `/product/unisex-terry-oversized-tee-32476620`
+1. **Unisex Terry Oversized Tee — Borrowed Time** (`32646792`) — 260 GSM FRENCH TERRY | ₹1,149 | `/product/unisex-terry-oversized-tee-borrowed-time-32646792`
+2. **Unisex Oversized Tee — Still Water Twin Koi** (`32646817`) — 240 GSM STRUCTURED COTTON | ₹1,099 | `/product/unisex-oversized-tee-still-water-twin-koi-32646817`
+3. **Unisex Terry Oversized Tee — Above The Tide** (`32646714`) — 260 GSM FRENCH TERRY | ₹1,149 | `/product/unisex-terry-oversized-tee-above-the-tide-32646714`
+4. **Unisex Oversized Tee — True North Edition** (`32646760`) — 240 GSM STRUCTURED COTTON | ₹1,099 | `/product/unisex-oversized-tee-true-north-32646760`
+5. **Unisex Heavyweight Hoodie — Quiet Discipline** (`32643147`) — 380 GSM BRUSHED FLEECE | ₹1,799 | `/product/unisex-heavyweight-hoodie-quiet-discipline-32643147`
+6. **Unisex Oversized Tee — Silence Sumi-e Edition** (`32643014`) — 240 GSM STRUCTURED COTTON | ₹1,099 | `/product/unisex-oversized-tee-silence-sumie-32643014`
+7. **Unisex Heavyweight Hoodie — Chrome Metamorphosis** (`32643060`) — 380 GSM BRUSHED FLEECE | ₹1,799 | `/product/unisex-heavyweight-hoodie-chrome-metamorphosis-32643060`
+8. **Unisex French Terry Sweatshirt — Colosseum Rome Archive** (`32611552`) — 300 GSM FRENCH TERRY SWEATSHIRT | ₹1,299 | `/product/unisex-french-terry-sweatshirt-colosseum-rome-32611552`
+9. **Unisex Terry Oversized Tee — Monsoon Flora Fig. 04** (`32643072`) — 260 GSM FRENCH TERRY | ₹1,149 | `/product/unisex-terry-oversized-tee-monsoon-flora-32643072`
+10. **Unisex Heavyweight Hoodie — Unstoppable Tiger Edition** (`32493938`) — 380 GSM BRUSHED FLEECE | ₹1,499 | `/product/unisex-heavyweight-hoodie-32493938`
+11. **Unisex Oversized Classic T-Shirt — Monolith Wings Edition** (`32585584`) — 240 GSM STRUCTURED COTTON | ₹849 | `/product/unisex-oversized-classic-t-shirt-monolith-wings-32585584`
+12. **Unisex Heavyweight Hoodie — Midnight Tiger** (`32643123`) — 380 GSM BRUSHED FLEECE | ₹1,799 | `/product/unisex-heavyweight-hoodie-midnight-tiger-32643123`
+13. **Unisex Terry Oversized Tee — Apex Motorsport 260 GSM Terry** (`32585577`) — 260 GSM FRENCH TERRY | ₹949 | `/product/unisex-terry-oversized-tee-apex-motorsport-32585577`
+14. **Unisex Acid Washed Hoodie — Crimson Oni Demon Edition** (`32608139`) — 320 GSM ACID WASH FLEECE | ₹1,699 | `/product/unisex-acid-wash-hoodie-crimson-oni-32608139`
+15. **Unisex Architectural Varsity Jacket — Lion Heraldry Edition** (`32611694`) — 300 GSM VARSITY FLEECE JACKET | ₹1,849 | `/product/unisex-architectural-varsity-jacket-lion-heraldry-32611694`
+16. **Unisex Oversized Shirt — Flame Embroidered Icon** (`32476629`) — 240 GSM STRUCTURED COTTON | ₹999 | `/product/unisex-oversized-shirt-32476629`
+17. **Unisex Acid Washed Hoodie — Midnight Koi Edition** (`32608173`) — 320 GSM ACID WASH FLEECE | ₹1,699 | `/product/unisex-acid-wash-hoodie-midnight-koi-32608173`
+18. **Unisex Heavyweight Hoodie — Chrome Lotus Edition** (`32585570`) — 380 GSM BRUSHED FLEECE | ₹1,499 | `/product/unisex-heavyweight-hoodie-chrome-lotus-32585570`
+19. **Unisex Architectural Varsity Jacket — Imperial Crest Edition** (`32607990`) — 300 GSM VARSITY FLEECE JACKET | ₹1,849 | `/product/unisex-architectural-varsity-jacket-imperial-crest-32607990`
+20. **Unisex Acid Washed Hoodie — Brutalist Owl Edition** (`32608150`) — 320 GSM ACID WASH FLEECE | ₹1,699 | `/product/unisex-acid-wash-hoodie-brutalist-owl-32608150`
+21. **Unisex Heavyweight Hoodie — Cyber Ronin Edition** (`32585561`) — 400 GSM HEAVYWEIGHT FLEECE | ₹1,599 | `/product/unisex-heavyweight-hoodie-cyber-ronin-32585561`
+22. **Unisex Streetwear Varsity Jacket — Sovereign Lion Shield** (`32608032`) — 300 GSM VARSITY FLEECE JACKET | ₹1,849 | `/product/unisex-streetwear-varsity-jacket-sovereign-lion-32608032`
+23. **Unisex Acid Wash Oversized Tee — Zenith Phoenix Edition** (`32608180`) — 240 GSM ACID WASH COTTON | ₹1,099 | `/product/unisex-acid-wash-tee-zenith-phoenix-32608180`
+24. **Unisex Acid Wash Oversized Tee — Skull Heraldry Archive** (`32611509`) — 240 GSM ACID WASH COTTON | ₹1,099 | `/product/unisex-acid-wash-tee-skull-heraldry-32611509`
+25. **Unisex Acid Wash Oversized Tee — Shadow Wolf Edition** (`32608189`) — 240 GSM ACID WASH COTTON | ₹1,099 | `/product/unisex-acid-wash-tee-shadow-wolf-32608189`
+26. **Unisex Terry Oversized Tee — Dragon Slayer Archive** (`32611148`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-dragon-slayer-archive-32611148`
+27. **Unisex Terry Oversized Tee — Armored Rhino 1515** (`32611173`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-armored-rhino-1515-32611173`
+28. **Unisex Terry Oversized Tee — Kinetic Vector Edition** (`32608231`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-kinetic-vector-32608231`
+29. **Unisex Terry Oversized Tee — Urban Dagger Edition** (`32608216`) — 260 GSM FRENCH TERRY | ₹999 | `/product/unisex-terry-oversized-tee-urban-dagger-32608216`
+30. **Unisex Oversized Jersey — Four Horsemen Archive** (`32611555`) — 240 GSM AEROKNIT MESH | ₹899 | `/product/unisex-oversized-jersey-four-horsemen-32611555`
+31. **Unisex Terry Oversized Tee — Not Today 260 GSM Terry** (`32476620`) — 260 GSM COTTON TERRY | ₹999 | `/product/unisex-terry-oversized-tee-32476620`
 
 ## Theme Collections
 - **Animals & Myth**: `/shop?cat=animals`
