@@ -17,8 +17,11 @@ export const DISALLOWED_BLOG_TERMS = [
   'smart-kitchen', 'save-2-hours', 'bedroom-desk', 'cozy-bedroom', 'transform-sleep', 'wabi-sabi',
   'wireless', 'tech-accessories', 'tech accessories', 'work-from-home', 'work from home', 'wfh',
   'gadget', 'gadgets', 'laptop', 'keyboard', 'productivity', 'charger', 'cable',
-  'mousepad', 'desk-mat', 'mug', 'drinkware',
+  'mousepad', 'desk-mat', 'mug', 'drinkware', 'budget-friendly', 'under-1000', 'under 1000',
+  '1000 rupees', '1000-rupees',
 ];
+
+const DISALLOWED_BLOG_CATEGORIES = new Set(['tech', 'home-living', 'decor', 'lifestyle', 'kitchen']);
 
 const DISALLOWED_BLOG_REGEX = new RegExp(
   `(?:^|[^a-z0-9])(?:${DISALLOWED_BLOG_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?:$|[^a-z0-9])`,
@@ -26,6 +29,8 @@ const DISALLOWED_BLOG_REGEX = new RegExp(
 );
 
 export function isAllowedBlog(p: { slug?: string; title?: string; category?: string; excerpt?: string }) {
+  const cat = (p.category || '').trim().toLowerCase();
+  if (cat && DISALLOWED_BLOG_CATEGORIES.has(cat)) return false;
   const combined = `${p.slug || ''} ${p.title || ''} ${p.category || ''} ${p.excerpt || ''}`;
   return !DISALLOWED_BLOG_REGEX.test(combined);
 }

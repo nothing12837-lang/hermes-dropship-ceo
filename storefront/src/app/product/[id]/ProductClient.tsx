@@ -2219,7 +2219,11 @@ export function ProductClient({ product }: Props) {
                     <span>Primary Color: <strong>{availableColors[0]}</strong></span>
                   </div>
                 )}
-                
+                {Array.isArray(product.details) && product.details.some((d) => /^note:/i.test(d.trim())) && (
+                  <p className="mt-2 text-[11px] leading-snug text-neutral-500">
+                    {product.details.find((d) => /^note:/i.test(d.trim()))}
+                  </p>
+                )}
               </div>
             )}
 
