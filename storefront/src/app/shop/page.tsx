@@ -377,16 +377,22 @@ function ShopInner() {
   );
 }
 
+const safeJsonLd = (obj: unknown) =>
+  JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+
 export default function ShopPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(shopCollectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(shopCollectionSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(shopFaqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(shopFaqSchema) }}
       />
       <Suspense fallback={<main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] pb-24 md:pb-20" />}>
         <ShopInner />

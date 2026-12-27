@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp } from '@/lib/security/validation';
+import { clientIp, sanitizeMessage } from '@/lib/security/validation';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
 import { notifyTelegramCallbackRequest } from '@/lib/notifications/telegram';
 
 export const runtime = 'nodejs';
@@ -14,11 +15,20 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = await req.json();
-    const name = String(body.name || '').trim();
-    const phone = String(body.phone || '').trim();
-    const slot = String(body.slot || 'Morning (10 AM - 1 PM)').trim();
-    const reason = String(body.reason || '').trim();
+    const rawBody = await readTextWithLimit(req, 8_192);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody.text) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+    }
+    const name = sanitizeMessage(body.name, 100) ?? '';
+    const phone = String(body.phone || '').trim().slice(0, 20);
+    const slot = sanitizeMessage(body.slot, 80) ?? 'Morning (10 AM - 1 PM)';
+    const reason = sanitizeMessage(body.reason, 300) ?? '';
 
     if (!name || name.length < 2) {
       return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });

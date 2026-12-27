@@ -15,6 +15,9 @@ export const DISALLOWED_BLOG_TERMS = [
   'kitchen', 'organizer', 'organizers', 'diffuser', 'diffusers', 'sleep-wellness', 'lighting',
   'dining-decor', 'under-500', '500-rupees', '500 rupees', 'ambient-living', 'home-lighting',
   'smart-kitchen', 'save-2-hours', 'bedroom-desk', 'cozy-bedroom', 'transform-sleep', 'wabi-sabi',
+  'wireless', 'tech-accessories', 'tech accessories', 'work-from-home', 'work from home', 'wfh',
+  'gadget', 'gadgets', 'laptop', 'keyboard', 'productivity', 'charger', 'cable',
+  'mousepad', 'desk-mat', 'mug', 'drinkware',
 ];
 
 const DISALLOWED_BLOG_REGEX = new RegExp(
@@ -87,23 +90,29 @@ export default async function BlogPage() {
   posts = deduplicatePosts(posts.filter(isAllowedBlog));
 
   return (
-    <main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] transition-colors duration-200">
-      <div style={{ maxWidth: '76rem', margin: '0 auto', padding: '2rem' }}>
-        <ChapterHeading index="⚡" label="RareEmber™ Editorial Archive" title="Modern Streetwear &" accent="Architectural Cuts." />
-        <p style={{ color: '#52453e', marginTop: '-1.5rem', marginBottom: '2.5rem', maxWidth: '640px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-          Editorial essays and styling lookbooks on 240 GSM combed cotton, 380 GSM fleece architecture, mineral acid washes, and digital ownership provenance.
+    <main className="page-top re-theme-page min-h-screen bg-[var(--re-bg)] text-[var(--re-text)] transition-colors duration-200 pb-20">
+      <div className="max-w-[76rem] mx-auto px-4 sm:px-8 py-8">
+        <ChapterHeading as="h1" index="⚡" label="RareEmber™ Editorial Archive" title="Modern Streetwear &" accent="Architectural Cuts." />
+        <p className="text-[var(--re-muted)] -mt-4 mb-10 max-w-2xl text-[0.95rem] leading-relaxed">
+          Editorial essays and styling lookbooks on 240 GSM structured cotton, 260 GSM French Terry, 320–400 GSM fleece architecture, enzyme acid washes, and garment care.
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '1.4rem' }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((b) => (
-            <Link key={b.slug} href={`/journal/${b.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <div style={{ background: b.wash, borderRadius: '1.6rem', padding: '2.2rem', minHeight: '300px', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ fontSize: '2.6rem' }}>{b.emoji}</div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', marginTop: '1.2rem', opacity: 0.6 }}>
+            <Link key={b.slug} href={`/journal/${b.slug}`} className="no-underline text-inherit group">
+              <div className="bg-white dark:bg-[#141416] border border-black/[0.08] dark:border-white/12 rounded-3xl p-7 min-h-[290px] flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <div className="text-4xl">{b.emoji}</div>
+                <div className="text-[11px] font-extrabold tracking-[0.14em] uppercase mt-5 text-[var(--re-muted)]">
                   {b.category} • {b.readTime}
                 </div>
-                <div style={{ fontWeight: 900, fontSize: '1.35rem', lineHeight: 1.3, marginTop: '0.6rem' }}>{b.title}</div>
-                <div style={{ color: '#52453e', marginTop: '0.8rem', lineHeight: 1.6 }}>{b.excerpt}</div>
-                <div style={{ marginTop: 'auto', paddingTop: '1.2rem', fontWeight: 800, color: '#ff4d24' }}>Read article →</div>
+                <h2 className="font-black text-xl leading-snug mt-2.5 text-[var(--re-text)] group-hover:text-[#FF4D24] transition-colors">
+                  {b.title}
+                </h2>
+                <p className="text-[var(--re-muted)] text-sm mt-3 leading-relaxed">
+                  {b.excerpt}
+                </p>
+                <div className="mt-auto pt-5 font-extrabold text-sm text-[#FF4D24]">
+                  Read article →
+                </div>
               </div>
             </Link>
           ))}

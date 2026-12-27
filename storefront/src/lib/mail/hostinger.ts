@@ -1,3 +1,5 @@
+import { normalizeEmail } from '@/lib/security/validation';
+
 const HOSTINGER_MAIL_BASE = 'https://api.mail.hostinger.com/api/v1';
 
 function getHostingerConfig(): { token: string; mailboxId: string | null } | null {
@@ -9,7 +11,15 @@ function getHostingerConfig(): { token: string; mailboxId: string | null } | nul
 
 function safeFolder(folder?: string): string {
   const f = (folder || 'INBOX').trim();
-  if (!/^[A-Za-z0-9._/-]{1,40}$/.test(f)) return 'INBOX';
+  if (
+    !/^[A-Za-z0-9._/-]{1,40}$/.test(f) ||
+    f.includes('..') ||
+    f.includes('//') ||
+    f.startsWith('/') ||
+    f.endsWith('/')
+  ) {
+    return 'INBOX';
+  }
   return f;
 }
 
@@ -153,8 +163,8 @@ export async function sendHostingerReply(params: {
   const mailboxId = await resolveMailboxId(cfg.token, cfg.mailboxId);
   if (!mailboxId) return { ok: false, error: 'Could not resolve Hostinger mailbox resource ID' };
 
-  const toEmail = String(params.toEmail || '').trim();
-  if (!toEmail || !toEmail.includes('@')) {
+  const toEmail = normalizeEmail(params.toEmail);
+  if (!toEmail) {
     return { ok: false, error: 'Valid recipient email is required' };
   }
 

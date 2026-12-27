@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp } from '@/lib/security/validation';
+import { clientIp, normalizeEmail } from '@/lib/security/validation';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
 
 export const runtime = 'nodejs';
 
@@ -14,10 +15,20 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = (await req.json()) as { product_id?: string; contact?: string };
-    const product_id = String(body.product_id || "").trim().slice(0, 80);
-    const contact = String(body.contact || "").trim().slice(0, 80);
-    if (!product_id || !contact) return NextResponse.json({ error: "product_id + contact required" }, { status: 400 });
+    const rawBody = await readTextWithLimit(req, 4_096);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    const body = JSON.parse(rawBody.text) as { product_id?: string; contact?: string };
+    const product_id = String(body.product_id || '').trim().slice(0, 80);
+    const rawContact = String(body.contact || '').trim().slice(0, 100);
+    const emailContact = normalizeEmail(rawContact);
+    const phoneDigits = rawContact.replace(/\D/g, '').slice(-10);
+    const isValidPhone = /^[6-9]\d{9}$/.test(phoneDigits);
+    if (!product_id || (!emailContact && !isValidPhone)) {
+      return NextResponse.json({ error: 'Valid product_id and email or 10-digit Indian phone required' }, { status: 400 });
+    }
+    const contact = emailContact || phoneDigits;
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (url && key) {

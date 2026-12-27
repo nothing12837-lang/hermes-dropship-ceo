@@ -694,7 +694,7 @@ export async function stageImportantAction(
     return { ok: false, error: previewErr || 'Invalid action payload' };
   }
 
-  const approvalId = `APR-${randomBytes(3).toString('hex').toUpperCase()}`;
+  const approvalId = `APR-${randomBytes(6).toString('hex').toUpperCase()}`;
   const createdAt = new Date().toISOString();
   const expiresAt = new Date(Date.now() + 30 * 60_000).toISOString();
 
@@ -716,7 +716,8 @@ export async function stageImportantAction(
   });
 
   if (error) {
-    return { ok: false, error: `Failed to stage approval request: ${error.message}` };
+    console.error('[ControlPlane] Failed to stage approval request:', error.message);
+    return { ok: false, error: 'Failed to stage approval request.' };
   }
 
   const draftLine =
@@ -772,7 +773,10 @@ export async function listPendingApprovals() {
     .order('ts', { ascending: false })
     .limit(25);
 
-  if (error) return { ok: false, error: error.message };
+  if (error) {
+    console.error('[ControlPlane] listPendingApprovals query error:', error.message);
+    return { ok: false, error: 'Failed to load approvals.' };
+  }
 
   const now = Date.now();
   const items = (data ?? []).map((row: any) => {
@@ -929,13 +933,21 @@ export async function executeApprovedAction(params: {
     return { ok: false, error: 'Explicit founderApproved: true confirmation is required before executing.' };
   }
 
-  // Optional out-of-band token gate for MCP calls when MCP_FOUNDER_APPROVAL_TOKEN is configured.
-  const requiredMcpToken = (process.env.MCP_FOUNDER_APPROVAL_TOKEN || '').trim();
-  if (params.actor === 'hermes-mcp' && requiredMcpToken) {
+  // Mandatory out-of-band token gate for ALL non-Telegram executions (fails closed if unset!).
+  const actor = String(params.actor || 'hermes-rest').trim();
+  const isTelegramOrigin = actor === 'telegram-tap' || actor === 'telegram-cmd';
+  if (!isTelegramOrigin) {
+    const requiredMcpToken = (process.env.MCP_FOUNDER_APPROVAL_TOKEN || '').trim();
+    if (!requiredMcpToken) {
+      return {
+        ok: false,
+        error: 'Out-of-band founder approval token (MCP_FOUNDER_APPROVAL_TOKEN) is required for non-Telegram execution.',
+      };
+    }
     const provided = Buffer.from(String(params.approvalToken || '').trim(), 'utf8');
     const expected = Buffer.from(requiredMcpToken, 'utf8');
     if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
-      return { ok: false, error: 'Out-of-band approvalToken required for MCP execution.' };
+      return { ok: false, error: 'Invalid or missing out-of-band approvalToken.' };
     }
   }
 
@@ -982,7 +994,6 @@ export async function executeApprovedAction(params: {
 
   const result = await dispatchApprovedAction(body.action, body.args || {});
   const executedAt = new Date().toISOString();
-  const actor = params.actor || 'hermes-phone';
   const finalOk = Boolean((result as any).ok);
 
   await supabase

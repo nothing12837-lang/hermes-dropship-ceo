@@ -30,11 +30,11 @@ export default function PrivacyPage() {
 
           <div className="space-y-8 text-sm leading-relaxed text-neutral-700">
             {/* Introduction */}
-            <section className="bg-amber-500/[0.06] border border-amber-500/20 rounded-2xl p-5">
-              <h2 className="text-base font-bold text-neutral-950 mb-2 flex items-center gap-2">
+            <section className="bg-amber-500/[0.06] dark:bg-amber-500/15 border border-amber-500/20 dark:border-amber-400/30 rounded-2xl p-5">
+              <h2 className="text-base font-bold text-neutral-950 dark:text-amber-100 mb-2 flex items-center gap-2">
                 <span>🛡️</span> Notice under DPDP Act, 2023
               </h2>
-              <p className="text-xs text-neutral-800 leading-relaxed">
+              <p className="text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed">
                 Rare Ember (&ldquo;We&rdquo;, &ldquo;Our&rdquo;, &ldquo;Store&rdquo;) acts as a <b>Data Fiduciary</b> under the Digital Personal Data Protection Act, 2023. When you visit our website (<b>https://www.rareember.shop</b>) or purchase from our streetwear & lifestyle collection, you are the <b>Data Principal</b>. This policy explains what personal data we collect, our lawful purpose for processing it, and how you can exercise your statutory rights.
               </p>
             </section>
@@ -81,9 +81,9 @@ export default function PrivacyPage() {
             </section>
 
             {/* 4. Data Principal Rights */}
-            <section className="bg-emerald-500/[0.05] border border-emerald-500/20 rounded-2xl p-5">
-              <h2 className="text-base font-bold text-neutral-950 mb-2">4. Your Statutory Rights Under the DPDP Act, 2023</h2>
-              <p className="text-xs text-neutral-700 mb-3">As a Data Principal, you have the following enforceable rights under Indian law:</p>
+            <section className="bg-emerald-500/[0.05] dark:bg-emerald-500/12 border border-emerald-500/20 dark:border-emerald-400/30 rounded-2xl p-5">
+              <h2 className="text-base font-bold text-neutral-950 dark:text-emerald-100 mb-2">4. Your Statutory Rights Under the DPDP Act, 2023</h2>
+              <p className="text-xs text-neutral-700 dark:text-neutral-200 mb-3">As a Data Principal, you have the following enforceable rights under Indian law:</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div className="bg-white p-3 rounded-xl border border-black/[0.05]">
                   <p className="font-bold text-neutral-900 mb-1">🔍 Right to Access Summary</p>

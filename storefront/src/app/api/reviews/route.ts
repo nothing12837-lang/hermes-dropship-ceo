@@ -1,7 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp } from '@/lib/security/validation';
+import { clientIp, sanitizeMessage } from '@/lib/security/validation';
+import { isSafeHttpsAssetUrl, readTextWithLimit } from '@/lib/security/pq-crypto';
+import { getProduct } from '@/lib/data/products';
+
+const ALLOWED_REVIEW_IMAGE_HOSTS = [
+  'qdkkxpfhwrwyoardlceo.supabase.co',
+  'www.rareember.shop',
+  'rareember.shop',
+] as const;
 
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -31,12 +39,18 @@ export async function GET(req: NextRequest) {
 
     const { data, error } = await sb
       .from('reviews')
-      .select('id,product_id,user_name,rating,comment,image_url,created_at,verified_buyer')
+      .select('id,product_id,user_name,rating,comment,image_url,created_at,verified_buyer,status')
       .eq('product_id', productId)
+      .eq('status', 'approved')
       .order('created_at', { ascending: false })
       .limit(100);
 
     if (error) {
+      // Until 20261226_pqc_security_and_hardening.sql adds `status`, fail safe with empty list
+      console.warn('[Reviews GET] Query warning (run 20261226 migration for moderation column):', error.message);
+      if (/status/i.test(error.message) || error.code === '42703') {
+        return NextResponse.json({ reviews: [] });
+      }
       return NextResponse.json({ error: 'Failed to fetch reviews' }, { status: 500 });
     }
 
@@ -54,7 +68,16 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = await req.json();
+    const rawBody = await readTextWithLimit(req, 16_384);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody.text) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
     const { product_id, user_name, rating, comment, image_url } = body;
 
     if (!product_id || !user_name || !rating || !comment) {
@@ -64,19 +87,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const cleanProductId = String(product_id).trim().slice(0, 128);
+    if (!getProduct(cleanProductId)) {
+      return NextResponse.json({ error: 'Unknown product_id' }, { status: 400 });
+    }
+
     const numRating = parseInt(String(rating), 10);
     if (isNaN(numRating) || numRating < 1 || numRating > 5) {
       return NextResponse.json({ error: 'Rating must be between 1 and 5' }, { status: 400 });
     }
 
-    const cleanUserName = String(user_name).trim().slice(0, 100);
-    const cleanComment = String(comment).trim().slice(0, 2000);
+    const cleanUserName = sanitizeMessage(user_name, 100);
+    const cleanComment = sanitizeMessage(comment, 2000);
+    if (!cleanUserName || !cleanComment) {
+      return NextResponse.json({ error: 'Valid name and review comment are required' }, { status: 400 });
+    }
     let cleanImageUrl: string | null = null;
-    if (typeof image_url === 'string') {
+    if (typeof image_url === 'string' && image_url.trim()) {
       const trimmed = image_url.trim();
-      if (trimmed.startsWith('https://') && trimmed.length <= 1000) {
-        cleanImageUrl = trimmed;
+      if (!isSafeHttpsAssetUrl(trimmed, ALLOWED_REVIEW_IMAGE_HOSTS, 1000)) {
+        return NextResponse.json({ error: 'Invalid review image URL host' }, { status: 400 });
       }
+      cleanImageUrl = trimmed;
     }
 
     const sb = getSupabase();
@@ -84,20 +116,23 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Database service unavailable' }, { status: 503 });
     }
 
+    const insertPayload = {
+      product_id: cleanProductId,
+      user_name: cleanUserName,
+      rating: numRating,
+      comment: cleanComment,
+      image_url: cleanImageUrl,
+      verified_buyer: false,
+      status: 'pending',
+    };
     const { data, error } = await sb
       .from('reviews')
-      .insert({
-        product_id: String(product_id).trim().slice(0, 128),
-        user_name: cleanUserName,
-        rating: numRating,
-        comment: cleanComment,
-        image_url: cleanImageUrl,
-        verified_buyer: false, // Default unverified for public submissions
-      })
-      .select()
+      .insert(insertPayload)
+      .select('id,product_id,user_name,rating,created_at,verified_buyer,status')
       .single();
 
     if (error) {
+      console.error('[Reviews POST] Insert error:', error.message);
       return NextResponse.json({ error: 'Failed to record review' }, { status: 500 });
     }
 

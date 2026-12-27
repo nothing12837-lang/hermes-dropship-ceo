@@ -52,10 +52,13 @@ export async function POST(req: NextRequest) {
 
   if (decision === 'approve') {
     const approvalId = String(body.approvalId || '').trim();
+    const approvalToken = typeof body.approvalToken === 'string' ? body.approvalToken.trim() : undefined;
+    // Never accept caller-supplied `actor` — prevents bypassing Telegram/out-of-band gate.
     const res = await executeApprovedAction({
       approvalId,
       founderApproved: body.founderApproved === true,
-      actor: String(body.actor || 'hermes-rest'),
+      actor: 'hermes-rest',
+      approvalToken,
     });
     return NextResponse.json(res, { status: res.ok ? 200 : 400 });
   }

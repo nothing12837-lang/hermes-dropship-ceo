@@ -73,28 +73,35 @@ export async function processCapturedRazorpayOrder(params: {
 
   if (justPaid) {
     const isPartialCod = order.payment_method === 'partial_cod';
-    if (paidAmountPaise != null && Number.isFinite(paidAmountPaise)) {
-      if (isPartialCod) {
-        if (paidAmountPaise !== 10000) {
-          return {
-            found: true,
-            alreadyProcessed: false,
-            justPaid: false,
-            fulfilled: { ok: false, reason: 'Invalid advance payment amount' },
-            error: { message: 'Invalid advance payment amount', status: 400 },
-          };
-        }
-      } else {
-        const expectedPaise = Math.round(Number(order.total_amount || 0) * 100);
-        if (!Number.isFinite(expectedPaise) || paidAmountPaise !== expectedPaise) {
-          return {
-            found: true,
-            alreadyProcessed: false,
-            justPaid: false,
-            fulfilled: { ok: false, reason: 'Payment amount mismatch' },
-            error: { message: 'Payment amount mismatch', status: 400 },
-          };
-        }
+    if (paidAmountPaise == null || !Number.isFinite(paidAmountPaise) || paidAmountPaise <= 0) {
+      return {
+        found: true,
+        alreadyProcessed: false,
+        justPaid: false,
+        fulfilled: { ok: false, reason: 'Verified payment amount required' },
+        error: { message: 'Verified payment amount required', status: 502 },
+      };
+    }
+    if (isPartialCod) {
+      if (paidAmountPaise !== 10000) {
+        return {
+          found: true,
+          alreadyProcessed: false,
+          justPaid: false,
+          fulfilled: { ok: false, reason: 'Invalid advance payment amount' },
+          error: { message: 'Invalid advance payment amount', status: 400 },
+        };
+      }
+    } else {
+      const expectedPaise = Math.round(Number(order.total_amount || 0) * 100);
+      if (!Number.isFinite(expectedPaise) || paidAmountPaise !== expectedPaise) {
+        return {
+          found: true,
+          alreadyProcessed: false,
+          justPaid: false,
+          fulfilled: { ok: false, reason: 'Payment amount mismatch' },
+          error: { message: 'Payment amount mismatch', status: 400 },
+        };
       }
     }
 

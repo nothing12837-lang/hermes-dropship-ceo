@@ -14,12 +14,12 @@ export default function AboutPage() {
             <span>01 — Independent Indian Streetwear</span>
           </div>
 
-          <h1 className="hero-rise hero-rise-2 text-4xl md:text-6xl font-black tracking-tight text-[#12100E] leading-[1.05]">
+          <h1 className="hero-rise hero-rise-2 text-4xl md:text-6xl font-black tracking-tight text-[#12100E] dark:text-white leading-[1.05]">
             NOT MADE <br />
             TO BLEND IN.
           </h1>
 
-          <p className="speakable-lead hero-rise hero-rise-3 text-neutral-700 text-base md:text-lg mt-6 leading-relaxed font-normal max-w-2xl">
+          <p className="speakable-lead hero-rise hero-rise-3 text-neutral-700 dark:text-neutral-300 text-base md:text-lg mt-6 leading-relaxed font-normal max-w-2xl">
             Rare Ember is an independent Indian streetwear label built for people tired of disposable thin tees and copy-paste mall prints. We pair heavyweight fabric engineering with original studio graphics, proportioned with true drop shoulders, structured boxy volume, and dense ribbed neckbands designed to keep their silhouette wash after wash.
           </p>
         </section>

@@ -147,14 +147,25 @@ export default function CheckoutPage() {
       return;
     }
 
+    // Check customer status only for an authenticated Supabase session (never probe anonymously).
     const timer = setTimeout(async () => {
-      setCheckingCustomerStatus(true);
       try {
+        const { data: sess } = await supabase.auth.getSession();
+        const accessToken = sess?.session?.access_token;
+        if (!accessToken) {
+          setIsFirstOrder(true);
+          return;
+        }
+        setCheckingCustomerStatus(true);
         const res = await fetch('/api/loyalty/customer-status', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${accessToken}`,
+          },
           body: JSON.stringify({ email: cleanEmail, phone: cleanPhone, userId }),
         });
+        if (!res.ok) return;
         const data = await res.json();
         if (typeof data.isFirstOrder === 'boolean') {
           setIsFirstOrder(data.isFirstOrder);
@@ -968,7 +979,7 @@ export default function CheckoutPage() {
               <div className="flex items-center gap-2">
                 <span className="text-base">🛍️</span>
                 <span className="text-xs font-bold">
-                  Order Summary ({detailed.length} {detailed.length === 1 ? 'item' : 'items'})
+                  Order Summary ({detailed.reduce((s, d) => s + d.qty, 0)} {detailed.reduce((s, d) => s + d.qty, 0) === 1 ? 'unit' : 'units'})
                 </span>
                 <span className="text-[10px] text-neutral-400 font-mono">
                   {showMobileSummary ? '▲ Hide' : '▼ View'}
@@ -1010,22 +1021,23 @@ export default function CheckoutPage() {
         )}
 
         {/* Top Header bar */}
-        <div className="flex items-center justify-between gap-3 mb-5">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-2 mb-5">
+          <div className="flex items-center gap-2 min-w-0">
             <Link
               href="/shop"
-              className="text-xs font-bold text-neutral-500 hover:text-black no-underline"
+              className="text-xs font-bold text-neutral-500 hover:text-black dark:hover:text-white no-underline whitespace-nowrap shrink-0"
             >
               ← Shop
             </Link>
-            <span className="text-neutral-300">•</span>
-            <h1 className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
+            <span className="text-neutral-300 shrink-0">•</span>
+            <h1 className="text-lg sm:text-2xl font-black text-neutral-900 dark:text-white tracking-tight whitespace-nowrap truncate">
               Express Checkout
             </h1>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-800 text-[11px] font-bold border border-emerald-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>100% Secure Checkout</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-[10px] sm:text-[11px] font-bold border border-emerald-500/20 whitespace-nowrap shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="sm:hidden">100% Secure</span>
+            <span className="hidden sm:inline">100% Secure Checkout</span>
           </div>
         </div>
 
@@ -1503,7 +1515,7 @@ export default function CheckoutPage() {
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                 <h3 className="font-bold text-base text-white">Your Order Summary</h3>
                 <span className="text-xs font-medium text-neutral-400">
-                  {detailed.length} item{detailed.length === 1 ? '' : 's'}
+                  {detailed.reduce((s, d) => s + d.qty, 0)} unit{detailed.reduce((s, d) => s + d.qty, 0) === 1 ? '' : 's'}
                 </span>
               </div>
 

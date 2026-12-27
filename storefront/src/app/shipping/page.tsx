@@ -65,7 +65,7 @@ export default function ShippingPage() {
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border border-black/[0.08] rounded-xl overflow-hidden">
-                <thead className="bg-neutral-100 text-neutral-900 font-bold uppercase tracking-wider">
+                <thead className="bg-neutral-100 dark:bg-[#1E1E22] text-neutral-900 dark:text-[#F5F5F5] font-bold uppercase tracking-wider">
                   <tr>
                     <th className="p-3">Destination Region</th>
                     <th className="p-3">Courier Service</th>
@@ -73,24 +73,24 @@ export default function ShippingPage() {
                     <th className="p-3">Checkout Shipping</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.06] text-neutral-700">
+                <tbody className="divide-y divide-black/[0.06] dark:divide-white/10 text-neutral-700 dark:text-neutral-300">
                   <tr>
                     <td className="p-3 font-semibold">Tier-1 Metros (Bangalore, Mumbai, Delhi-NCR, Hyderabad, Chennai, Kolkata)</td>
                     <td className="p-3">BlueDart Express Air / Delhivery Air</td>
                     <td className="p-3">5–6 Business Days</td>
-                    <td className="p-3 text-emerald-700 font-bold">Included (₹0 Extra)</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-400 font-bold">Included (₹0 Extra)</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold">Tier-2 &amp; Tier-3 Cities (State Capitals &amp; Major Towns)</td>
                     <td className="p-3">Delhivery Express / BlueDart Surface</td>
                     <td className="p-3">6–8 Business Days</td>
-                    <td className="p-3 text-emerald-700 font-bold">Included (₹0 Extra)</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-400 font-bold">Included (₹0 Extra)</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold">North-East, J&amp;K, Islands &amp; Remote PIN Codes</td>
                     <td className="p-3">Delhivery / India Post Speed Post</td>
                     <td className="p-3">7–10 Business Days</td>
-                    <td className="p-3 text-emerald-700 font-bold">Included (₹0 Extra)</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-400 font-bold">Included (₹0 Extra)</td>
                   </tr>
                 </tbody>
               </table>

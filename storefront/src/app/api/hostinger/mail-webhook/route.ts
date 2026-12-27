@@ -5,14 +5,12 @@ import { draftSupportReplyWithAI } from '@/lib/agent/auto-triage';
 import { stageImportantAction } from '@/lib/agent/control-plane';
 import { escapeHtml, sendFounderTelegramAlert } from '@/lib/notifications/telegram';
 import { getServiceSupabase } from '@/lib/supabase-server';
+import { fixedTimeEqual, readTextWithLimit } from '@/lib/security/pq-crypto';
 
 export const runtime = 'nodejs';
 
 function safeEqual(a: string, b: string): boolean {
-  const ab = Buffer.from(a);
-  const bb = Buffer.from(b);
-  if (ab.length !== bb.length) return false;
-  return crypto.timingSafeEqual(ab, bb);
+  return fixedTimeEqual(a, b);
 }
 
 function parseEmailIdentity(rawFrom: string, rawName = ''): { email: string; name: string } {
@@ -67,9 +65,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized webhook delivery' }, { status: 401 });
   }
 
+  const rawBody = await readTextWithLimit(req, 131_072);
+  if (!rawBody.ok) {
+    return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+  }
   let body: Record<string, any>;
   try {
-    body = (await req.json()) as Record<string, any>;
+    body = JSON.parse(rawBody.text) as Record<string, any>;
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
@@ -185,7 +187,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: true, deduplicated: true, uid: uid || null, fromAddress: fromEmail });
       }
     } catch {
-      // Never drop an inbound notification if dedupe query errors
+      console.warn('[Mail Webhook] Dedup lookup exception (failing closed)');
+      return NextResponse.json({ ok: false, error: 'Deduplication store unavailable' }, { status: 503 });
     }
   }
 

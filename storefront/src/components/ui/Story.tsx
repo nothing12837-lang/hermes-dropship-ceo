@@ -8,51 +8,32 @@ export function ChapterHeading({
   label,
   title,
   accent,
+  as = 'h2',
 }: {
   index: string;
   label: string;
   title: React.ReactNode;
   accent?: string;
+  as?: 'h1' | 'h2';
 }) {
+  const HeadingTag = as;
   return (
-    <div style={{ marginBottom: '3rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.2rem' }}>
-        <span
-          style={{
-            fontSize: '0.8rem',
-            fontWeight: 800,
-            background: '#2d2420',
-            color: 'white',
-            padding: '0.3rem 0.8rem',
-            borderRadius: '9999px',
-          }}
-        >
+    <div className="mb-10">
+      <div className="flex items-center gap-4 mb-5">
+        <span className="text-xs font-extrabold bg-[#2d2420] dark:bg-[#FACC15] text-white dark:text-[#0A0A0A] px-3 py-1 rounded-full">
           {index}
         </span>
-        <span
-          style={{
-            fontSize: '0.8rem',
-            fontWeight: 800,
-            letterSpacing: '0.25em',
-            textTransform: 'uppercase',
-            color: '#ff6b35',
-          }}
-        >
+        <span className="text-xs font-extrabold tracking-[0.22em] uppercase text-[#ff6b35]">
           {label}
         </span>
-        <div style={{ flex: 1, height: '1px', background: 'rgba(0,0,0,0.08)' }} />
+        <div className="flex-1 h-px bg-[var(--re-border)]" />
       </div>
-      <h2
-        style={{
-          fontSize: 'clamp(2.4rem,6vw,4.8rem)',
-          fontWeight: 900,
-          letterSpacing: '-0.04em',
-          lineHeight: 0.95,
-          color: '#2d2420',
-        }}
+      <HeadingTag
+        className="font-black tracking-[-0.04em] leading-[0.95] text-[var(--re-text)]"
+        style={{ fontSize: 'clamp(2.4rem,6vw,4.8rem)' }}
       >
-        {title} {accent && <span style={{ color: '#ff6b35' }}>{accent}</span>}
-      </h2>
+        {title} {accent && <span className="text-[#ff6b35]">{accent}</span>}
+      </HeadingTag>
     </div>
   );
 }

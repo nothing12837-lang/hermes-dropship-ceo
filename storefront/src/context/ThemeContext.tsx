@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState } from 'react';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -35,8 +35,10 @@ function applyThemeToDocument(mode: ThemeMode) {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>('light');
 
-  useEffect(() => {
-    let initial: ThemeMode = 'light';
+  const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+  useIsoLayoutEffect(() => {
+    let initial: ThemeMode = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     try {
       window.localStorage.removeItem('rareember-theme');
       const saved = window.localStorage.getItem(STORAGE_KEY);

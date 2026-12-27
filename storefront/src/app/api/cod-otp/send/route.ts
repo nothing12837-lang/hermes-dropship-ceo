@@ -2,13 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp, normalizeEmail } from '@/lib/security/validation';
+import { getCodOtpSigningKey } from '@/lib/security/cod-otp';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
 import { sendCodOtpEmail } from '@/lib/notifications/email';
 import { notifyTelegramOtp } from '@/lib/notifications/telegram';
 
 export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req.headers);
-    const body = await req.json();
+    const rawBody = await readTextWithLimit(req, 8_192);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody.text) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request payload.' }, { status: 400 });
+    }
 
     const rawEmail = body.email;
     const rawPhone = body.phone;
@@ -52,8 +63,8 @@ export async function POST(req: NextRequest) {
     const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes validity
     console.log('[COD OTP Send API] Issued verification challenge for email=%s, phone=***%s', email, cleanPhone.slice(-4));
 
-    const secret = process.env.COD_OTP_SECRET || process.env.ADMIN_SECRET;
-    if (!secret) {
+    const otpKey = getCodOtpSigningKey();
+    if (!otpKey) {
       console.error('[COD OTP Send API] Missing COD_OTP_SECRET in server environment');
       return NextResponse.json(
         { error: 'COD verification service temporarily unavailable.' },
@@ -62,7 +73,7 @@ export async function POST(req: NextRequest) {
     }
 
     const verificationHash = crypto
-      .createHmac('sha256', secret)
+      .createHmac('sha256', otpKey)
       .update(`${email}:${cleanPhone}:${otp}:${expiresAt}`)
       .digest('hex');
 
@@ -73,9 +84,8 @@ export async function POST(req: NextRequest) {
       name,
     });
 
-    // 2. Dispatch real-time Telegram backup alert
+    // 2. Send audit notice to Telegram WITHOUT plaintext OTP (never broadcast live auth codes to bots)
     const telegramResult = await notifyTelegramOtp({
-      otp,
       email,
       phone: cleanPhone,
       name,
@@ -108,7 +118,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('[COD OTP Send API] Error:', err);
     return NextResponse.json(
-      { error: err?.message || 'Failed to dispatch verification code.' },
+      { error: 'Failed to dispatch verification code.' },
       { status: 500 }
     );
   }

@@ -5,14 +5,16 @@ import Razorpay from 'razorpay';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
 import { processCapturedRazorpayOrder } from '@/lib/payments/process-captured-order';
+import { fixedTimeEqual, readTextWithLimit } from '@/lib/security/pq-crypto';
 
 export const runtime = 'nodejs';
 
 /**
  * POST /api/checkout/verify
  * Instant client-side Razorpay Checkout signature verification.
- * Runs immediately when Razorpay Checkout UI finishes so Telegram, confirmation email,
- * and Qikink dispatch do not have to wait for asynchronous webhook delivery.
+ * Strictly fails closed: verifies HMAC signature (constant-time SHA-512),
+ * fetches live Razorpay payment state, requires status === 'captured',
+ * matching order_id, currency === 'INR', and exact amount.
  */
 export async function POST(req: NextRequest) {
   const rl = checkRateLimit(`rzp_verify:${clientIp(req.headers)}`, 20, 60_000);
@@ -25,8 +27,13 @@ export async function POST(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!keySecret || !url || !serviceKey) {
+  if (!keySecret || !keyId || !url || !serviceKey) {
     return NextResponse.json({ error: 'Payment verification not configured' }, { status: 503 });
+  }
+
+  const bodyRes = await readTextWithLimit(req, 16_384);
+  if (!bodyRes.ok) {
+    return NextResponse.json({ error: bodyRes.error }, { status: bodyRes.status });
   }
 
   let body: {
@@ -35,7 +42,7 @@ export async function POST(req: NextRequest) {
     razorpay_signature?: string;
   };
   try {
-    body = await req.json();
+    body = JSON.parse(bodyRes.text);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
@@ -44,8 +51,12 @@ export async function POST(req: NextRequest) {
   const rzpPaymentId = String(body.razorpay_payment_id || '').trim();
   const rzpSignature = String(body.razorpay_signature || '').trim();
 
-  if (!rzpOrderId || !rzpPaymentId || !rzpSignature) {
-    return NextResponse.json({ error: 'Missing Razorpay payment signature fields' }, { status: 400 });
+  if (
+    !/^order_[A-Za-z0-9]{6,40}$/.test(rzpOrderId) ||
+    !/^pay_[A-Za-z0-9]{6,40}$/.test(rzpPaymentId) ||
+    !/^[a-f0-9]{64}$/i.test(rzpSignature)
+  ) {
+    return NextResponse.json({ error: 'Missing or invalid Razorpay payment fields' }, { status: 400 });
   }
 
   const expectedSig = crypto
@@ -53,23 +64,33 @@ export async function POST(req: NextRequest) {
     .update(`${rzpOrderId}|${rzpPaymentId}`)
     .digest('hex');
 
-  const sigBuf = Buffer.from(rzpSignature, 'utf8');
-  const expBuf = Buffer.from(expectedSig, 'utf8');
-  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+  if (!fixedTimeEqual(rzpSignature.toLowerCase(), expectedSig.toLowerCase())) {
     return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 });
   }
 
-  let paidAmountPaise: number | null = null;
-  if (keyId) {
-    try {
-      const rzp = new Razorpay({ key_id: keyId, key_secret: keySecret });
-      const payment = await rzp.payments.fetch(rzpPaymentId);
-      if (payment && (payment.status === 'captured' || payment.status === 'authorized')) {
-        paidAmountPaise = Number(payment.amount);
-      }
-    } catch (fetchErr) {
-      console.warn('[Checkout Verify] Razorpay payment fetch warning:', fetchErr);
+  let paidAmountPaise: number;
+  try {
+    const rzp = new Razorpay({ key_id: keyId, key_secret: keySecret });
+    const payment = await rzp.payments.fetch(rzpPaymentId);
+    if (!payment || payment.status !== 'captured') {
+      return NextResponse.json(
+        { error: 'Payment is not yet captured. Please wait a moment for automatic confirmation.' },
+        { status: 409 }
+      );
     }
+    if (String(payment.order_id || '') !== rzpOrderId) {
+      return NextResponse.json({ error: 'Payment does not match order.' }, { status: 400 });
+    }
+    if (String(payment.currency || '').toUpperCase() !== 'INR') {
+      return NextResponse.json({ error: 'Unsupported payment currency.' }, { status: 400 });
+    }
+    paidAmountPaise = Number(payment.amount);
+    if (!Number.isFinite(paidAmountPaise) || paidAmountPaise <= 0) {
+      return NextResponse.json({ error: 'Invalid captured payment amount.' }, { status: 400 });
+    }
+  } catch (fetchErr) {
+    console.error('[Checkout Verify] Razorpay payment fetch failed:', fetchErr);
+    return NextResponse.json({ error: 'Unable to verify payment status right now. Automatic webhook will reconcile.' }, { status: 502 });
   }
 
   const supabase = createClient(url, serviceKey);

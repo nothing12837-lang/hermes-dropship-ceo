@@ -20,23 +20,30 @@ export default function PincodeChecker() {
   const [result, setResult] = useState<PincodeResult | null>(null);
   const [error, setError] = useState('');
 
-  // Load saved postal code from previous session
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('rareember_pincode_data');
-      if (saved) {
-        setResult(JSON.parse(saved));
-        const rawCode = localStorage.getItem('rareember_pincode') || '';
-        if (rawCode) setCode(rawCode);
-      }
-    } catch {}
-  }, []);
-
   const calculateDeliveryDate = (days: number) => {
     const d = new Date();
     d.setDate(d.getDate() + days);
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   };
+
+  // Load saved postal code from previous session and always refresh delivery dates from today
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('rareember_pincode_data');
+      if (saved) {
+        const parsed = JSON.parse(saved) as PincodeResult;
+        setResult({
+          ...parsed,
+          deliveryDate:
+            market === 'IN'
+              ? `${calculateDeliveryDate(5)} – ${calculateDeliveryDate(8)}`
+              : calculateDeliveryDate(8),
+        });
+        const rawCode = localStorage.getItem('rareember_pincode') || '';
+        if (rawCode) setCode(rawCode);
+      }
+    } catch {}
+  }, [market]);
 
   const handleCheck = async () => {
     setError('');

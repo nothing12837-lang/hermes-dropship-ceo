@@ -7,6 +7,8 @@ import { notifyTelegramOrder } from '@/lib/notifications/telegram';
 import { sendOrderConfirmationEmail, sendOrderDeliveredInvoiceEmail } from '@/lib/notifications/email';
 import { issueOrderLoyaltyVoucher, verifyLoyaltyVoucher, redeemLoyaltyVoucher, calculateTierAutoDiscount, isPrepaidOnlyCoupon, applyMarginSafeDiscountCap } from '@/lib/loyalty';
 import { isAdmin } from '@/lib/security/auth';
+import { getCodOtpSigningKey } from '@/lib/security/cod-otp';
+import { fixedTimeEqual } from '@/lib/security/pq-crypto';
 import { validateCouponCode } from '@/lib/festivals';
 import { verifyStoreCreditCode, redeemStoreCredit } from '@/lib/store-credit';
 import { products as fallbackCatalog, getProduct, enforcePriceFloor } from '@/lib/data/products';
@@ -163,9 +165,14 @@ export async function GET(req: NextRequest) {
     }
 
     // Live Qikink AWB / status sync when a tracked active order has a numeric Qikink ID
+    // Rate-limited per order with a 5-minute cooldown to prevent upstream API amplification.
     if (Array.isArray(data) && data.length === 1 && !adminAuthorized) {
       const target = data[0] as Record<string, any>;
+      const lastSyncedRaw = target.shipping_address?.qikink_sync?.synced_at;
+      const lastSyncedMs = lastSyncedRaw ? Date.parse(String(lastSyncedRaw)) : NaN;
+      const syncCooldownActive = Number.isFinite(lastSyncedMs) && Date.now() - lastSyncedMs < 5 * 60_000;
       if (
+        !syncCooldownActive &&
         target.cj_order_id &&
         /^\d{5,20}$/.test(String(target.cj_order_id)) &&
         !['delivered', 'cancelled', 'refunded', 'returned'].includes(String(target.status || '').toLowerCase())
@@ -355,7 +362,8 @@ export async function POST(req: NextRequest) {
       });
 
       if (!sendRes.ok) {
-        return NextResponse.json({ ok: false, error: sendRes.error || 'Failed to dispatch order receipt email' }, { status: 502 });
+        console.error('[Orders API] Receipt email dispatch failed:', sendRes.error);
+        return NextResponse.json({ ok: false, error: 'Failed to dispatch order receipt email' }, { status: 502 });
       }
 
       return NextResponse.json({ ok: true, message: 'Order receipt dispatched successfully' });
@@ -375,12 +383,12 @@ export async function POST(req: NextRequest) {
     // Direct zero-advance COD orders must present a valid cryptographic 6-digit email OTP verification token
     // issued by /api/cod-otp/verify (unless invoked by authenticated founder admin).
     if (rawPaymentMethod === 'cod' && !isAdmin(req)) {
-      const otpSecret = process.env.COD_OTP_SECRET || process.env.ADMIN_SECRET;
+      const otpKey = getCodOtpSigningKey();
       const providedToken = typeof body.codVerifiedToken === 'string' ? body.codVerifiedToken.trim() : '';
       const orderEmail = normalizeEmail(body.email);
       const orderPhone = String(body.phone || body.address?.phone || '').replace(/\D/g, '').slice(-10);
 
-      if (!otpSecret) {
+      if (!otpKey) {
         return NextResponse.json(
           { error: 'Please complete Partial COD (₹100 Advance) or Online UPI checkout.' },
           { status: 400 }
@@ -401,7 +409,7 @@ export async function POST(req: NextRequest) {
       }
 
       const tokenTs = Number(tokenParts[3]);
-      if (!Number.isFinite(tokenTs) || Date.now() - tokenTs > 30 * 60 * 1000) {
+      if (!Number.isFinite(tokenTs) || tokenTs > Date.now() + 60_000 || Date.now() - tokenTs > 30 * 60 * 1000) {
         return NextResponse.json(
           { error: 'COD OTP verification expired. Please request a fresh verification code.' },
           { status: 400 }
@@ -409,12 +417,10 @@ export async function POST(req: NextRequest) {
       }
 
       const expectedSig = crypto
-        .createHmac('sha256', otpSecret)
+        .createHmac('sha256', otpKey)
         .update(`cod-verified:${tokenParts[1]}:${tokenParts[2]}:${tokenTs}`)
         .digest('hex');
-      const sigA = Buffer.from(expectedSig, 'utf8');
-      const sigB = Buffer.from(tokenParts[4], 'utf8');
-      if (sigA.length !== sigB.length || !crypto.timingSafeEqual(sigA, sigB)) {
+      if (!fixedTimeEqual(expectedSig, tokenParts[4])) {
         return NextResponse.json(
           { error: 'Invalid COD OTP verification signature.' },
           { status: 400 }
@@ -422,7 +428,7 @@ export async function POST(req: NextRequest) {
       }
     }
     const isCod = rawPaymentMethod === 'cod' || rawPaymentMethod === 'partial_cod';
-    const isPartialCod = rawPaymentMethod === 'partial_cod' || body.payment_type === 'partial_cod' || Number(body.advance_paid || 0) === 100;
+    const isPartialCod = rawPaymentMethod === 'partial_cod';
     const paymentMethod = isPartialCod ? 'partial_cod' : (isCod ? 'cod' : 'prepaid');
 
     const email = normalizeEmail(body.email);
@@ -430,17 +436,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
     }
 
-    // Enforce Partial COD & Razorpay payment verification: direct /api/orders POST cannot bypass
-    // Razorpay ₹100 advance capture unless invoked by authenticated founder admin.
-    if (isCod && !isAdmin(req)) {
-      if (!isPartialCod) {
+    // Direct POST /api/orders cannot bypass Razorpay payment capture or spoof confirmation emails/alerts.
+    if (!isAdmin(req)) {
+      if (isCod && !isPartialCod) {
         return NextResponse.json(
           { error: 'Zero-advance Cash on Delivery is discontinued. Please use ₹100 Advance Booking or Prepaid UPI at checkout.' },
           { status: 400 }
         );
       }
       return NextResponse.json(
-        { error: 'Partial COD orders must be completed through Razorpay checkout (/api/checkout).' },
+        { error: 'All customer orders must be completed through Razorpay checkout (/api/checkout).' },
         { status: 400 }
       );
     }
@@ -626,13 +631,15 @@ export async function POST(req: NextRequest) {
     const codFee = 0;
     const chargedTotal = finalTotal + codFee;
 
-    // Strict Idempotency Guard
-    const idempotencyKey = (req.headers.get('x-idempotency-key') || body.idempotency_key || '').trim();
+    // Strict Email-Scoped Idempotency Guard (never leaks other users' order IDs or collides with Razorpay order_ IDs)
+    const rawIdemp = String(req.headers.get('x-idempotency-key') || body.idempotency_key || '').trim();
+    const idempotencyKey = /^[a-zA-Z0-9_-]{12,64}$/.test(rawIdemp) && !/^order_/i.test(rawIdemp) ? rawIdemp : '';
     if (idempotencyKey) {
       const existing = await sb
         .from('orders')
         .select('id')
         .eq('stripe_session_id', idempotencyKey)
+        .eq('user_email', email)
         .maybeSingle();
       if (existing.data?.id) {
         return NextResponse.json({ ok: true, order_id: existing.data.id, idempotent: true });

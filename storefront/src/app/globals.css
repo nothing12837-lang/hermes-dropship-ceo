@@ -12,7 +12,7 @@
   --re-border: rgba(13, 13, 15, 0.10);
   --re-accent: #FACC15;
   --re-accent-ink: #0A0A0A;
-  --re-nav-bg: rgba(250, 248, 245, 0.94);
+  --re-nav-bg: rgba(250, 248, 245, 0.98);
   --re-nav-border: rgba(13, 13, 15, 0.08);
 }
 
@@ -27,7 +27,7 @@
   --re-border: rgba(255, 255, 255, 0.12);
   --re-accent: #FACC15;
   --re-accent-ink: #0A0A0A;
-  --re-nav-bg: rgba(10, 10, 10, 0.94);
+  --re-nav-bg: rgba(10, 10, 10, 0.98);
   --re-nav-border: rgba(255, 255, 255, 0.10);
 }
 
@@ -676,7 +676,7 @@
   color: var(--re-text) !important;
 }
 
-:root[data-theme="dark"] .re-theme-page :is(section, article, div, aside, form, header, table, footer, tr, li, span):is(
+:root[data-theme="dark"] .re-theme-page :is(section, article, div, aside, form, header, table, thead, tbody, th, footer, tr, li, span):is(
   .bg-white,
   [class*="bg-white/8"],
   [class*="bg-white/9"],
@@ -741,12 +741,12 @@
   .text-neutral-950,
   .text-neutral-900,
   .text-neutral-800
-):not(.re-preserve-light):not(.re-preserve-light *):not([class*="bg-[#FACC15]"]):not([class*="bg-[#FACC15]"] *):not([class*="bg-emerald-"] *):not([class*="bg-amber-"] *):not([class*="bg-rose-"] *) {
+):not(.re-preserve-light):not(.re-preserve-light *):not([class*="bg-[#FACC15]"]):not([class*="bg-[#FACC15]"] *):not(.bg-emerald-50):not(.bg-amber-50):not(.bg-rose-50) {
   color: #F5F5F5 !important;
 }
 
-:root[data-theme="dark"] .re-theme-page :is(.text-neutral-700, .text-neutral-600, .text-neutral-500, .text-zinc-600):not(.re-preserve-light):not(.re-preserve-light *):not([class*="bg-emerald-"] *):not([class*="bg-amber-"] *):not([class*="bg-rose-"] *) {
-  color: #A1A1AA !important;
+:root[data-theme="dark"] .re-theme-page :is(.text-neutral-700, .text-neutral-600, .text-neutral-500, .text-zinc-600):not(.re-preserve-light):not(.re-preserve-light *):not(.bg-emerald-50):not(.bg-amber-50):not(.bg-rose-50) {
+  color: #B4B4BC !important;
 }
 
 :root[data-theme="dark"] .re-theme-page [class*="border-black/"] {
@@ -899,7 +899,7 @@
 }
 
 .re-studio-dark .re-garment-cutout {
-  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.08)) drop-shadow(0 24px 34px rgba(0, 0, 0, 0.68));
 }
 
 .re-floor-shadow {

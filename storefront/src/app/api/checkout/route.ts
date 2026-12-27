@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import Razorpay from 'razorpay';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp, escapePostgrestLike, isUuid, normalizeEmail, sanitizeCheckoutItems, sanitizeMessage } from '@/lib/security/validation';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
 import { products as staticCatalog, getProduct, enforcePriceFloor } from '@/lib/data/products';
 import { validateCouponCode } from '@/lib/festivals';
 import { verifyStoreCreditCode, redeemStoreCredit } from '@/lib/store-credit';
@@ -86,7 +87,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Too many requests. Try again shortly.' }, { status: 429 });
     }
 
-    const body = (await req.json()) as CheckoutBody & { _hp_company?: string };
+    const rawBody = await readTextWithLimit(req, 65_536);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: CheckoutBody & { _hp_company?: string };
+    try {
+      body = JSON.parse(rawBody.text) as CheckoutBody & { _hp_company?: string };
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+    }
 
     // Anti-bot honeypot check
     if (body._hp_company) {
@@ -126,15 +136,26 @@ export async function POST(req: NextRequest) {
       (body as any)?.address?.zip || (body as any)?.address?.pincode || ''
     ).replace(/\D/g, '');
     const isIndia = /^[1-9][0-9]{5}$/.test(addrZip);
+    if (!isIndia) {
+      return NextResponse.json(
+        { error: 'Please enter a valid 6-digit Indian pincode.' },
+        { status: 400 }
+      );
+    }
     let subtotal = 0;
     let byId = new Map<string, DbProduct>();
 
     if (supabase) {
       const ids = [...new Set(items.map((i) => i.id.split('__')[0]))];
-      const { data: rows } = await supabase
+      const { data: rows, error: prodErr } = await supabase
         .from('products')
         .select('id, title, price, price_inr, image_url, active, stock')
         .in('id', ids);
+
+      if (prodErr) {
+        console.error('[Checkout API] Product catalog query failed:', prodErr.message);
+        return NextResponse.json({ error: 'Unable to verify catalog prices' }, { status: 500 });
+      }
 
       if (rows && rows.length > 0) {
         const outOfStock = rows.find((r: any) => r.active === false || (r.stock != null && Number(r.stock) <= 0));
@@ -408,10 +429,6 @@ export async function POST(req: NextRequest) {
     });
   } catch (err: any) {
     console.error('POST /api/checkout error:', err);
-    const message =
-      err?.message ||
-      err?.error?.description ||
-      (typeof err === 'string' ? err : 'Checkout failed');
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: 'Checkout failed. Please retry.' }, { status: 500 });
   }
 }

@@ -2,13 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp, normalizeEmail } from '@/lib/security/validation';
+import { getCodOtpSigningKey } from '@/lib/security/cod-otp';
+import { fixedTimeEqual, readTextWithLimit } from '@/lib/security/pq-crypto';
 
 export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req.headers);
+    const rawBody = await readTextWithLimit(req, 8_192);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
     let body: Record<string, unknown>;
     try {
-      body = (await req.json()) as Record<string, unknown>;
+      body = JSON.parse(rawBody.text) as Record<string, unknown>;
     } catch {
       return NextResponse.json({ error: 'Invalid JSON request payload.' }, { status: 400 });
     }
@@ -51,8 +57,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const secret = process.env.COD_OTP_SECRET || process.env.ADMIN_SECRET;
-    if (!secret) {
+    const otpKey = getCodOtpSigningKey();
+    if (!otpKey) {
       return NextResponse.json(
         { error: 'COD verification service temporarily unavailable.' },
         { status: 503 }
@@ -60,17 +66,11 @@ export async function POST(req: NextRequest) {
     }
 
     const expectedHash = crypto
-      .createHmac('sha256', secret)
+      .createHmac('sha256', otpKey)
       .update(`${email}:${cleanPhone}:${otp}:${expiresAt}`)
       .digest('hex');
 
-    const expectedBuffer = Buffer.from(expectedHash, 'utf8');
-    const providedBuffer = Buffer.from(verificationHash, 'utf8');
-
-    if (
-      expectedBuffer.length !== providedBuffer.length ||
-      !crypto.timingSafeEqual(expectedBuffer, providedBuffer)
-    ) {
+    if (!fixedTimeEqual(expectedHash, verificationHash)) {
       return NextResponse.json(
         { error: 'Invalid verification code. Please check your email and enter the exact 6-digit code.' },
         { status: 400 }
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     // Generate signed codVerifiedToken valid for placing COD order (30 min grace)
     const tokenTimestamp = Date.now();
     const tokenSig = crypto
-      .createHmac('sha256', secret)
+      .createHmac('sha256', otpKey)
       .update(`cod-verified:${email}:${cleanPhone}:${tokenTimestamp}`)
       .digest('hex');
 
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('[COD OTP Verify API] Error:', err);
     return NextResponse.json(
-      { error: err?.message || 'Verification process failed.' },
+      { error: 'Verification process failed.' },
       { status: 500 }
     );
   }

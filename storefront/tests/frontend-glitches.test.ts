@@ -172,22 +172,22 @@ describe('Glitches Fix 1: Pricing Floor & Dynamic Garment Badges', () => {
     expect(acidWash.price).toBe(949);
     expect(acidWash.compareAtPrice).toBe(1599);
 
-    // 300–320 GSM Crewneck Sweatshirt & Joggers: min ₹1,099 (M.R.P. ₹1,899)
+    // 300–320 GSM Crewneck Sweatshirt & Joggers: min ₹1,149 (M.R.P. ₹1,999 — 2-slab Air COD + 10% collab)
     const sweatshirt = enforcePriceFloor({
       id: 'qikink-320gsm-sweatshirt',
       title: "320 GSM French Terry Crewneck Sweatshirt",
       price: 799,
     } as any);
-    expect(sweatshirt.price).toBe(1099);
-    expect(sweatshirt.compareAtPrice).toBe(1899);
+    expect(sweatshirt.price).toBe(1149);
+    expect(sweatshirt.compareAtPrice).toBe(1999);
 
     const joggers = enforcePriceFloor({
       id: 'qikink-320gsm-joggers',
       title: "320 GSM Heavyweight Streetwear Joggers",
       price: 899,
     } as any);
-    expect(joggers.price).toBe(1099);
-    expect(joggers.compareAtPrice).toBe(1899);
+    expect(joggers.price).toBe(1149);
+    expect(joggers.compareAtPrice).toBe(1999);
 
     // 380 GSM Heavyweight Winter Hoodie: min ₹1,299 (M.R.P. ₹2,199)
     const hoodie = enforcePriceFloor({
@@ -429,16 +429,16 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     const acidHoodie = getProduct('32608150');
     expect(acidHoodie).toBeDefined();
     expect(acidHoodie?.title).toContain('Brutalist Owl');
-    expect(acidHoodie?.price_inr).toBe(1699);
+    expect(acidHoodie?.price_inr).toBe(1749);
 
     const tigerHoodie = getProduct('32493938');
     expect(tigerHoodie).toBeDefined();
     expect(tigerHoodie?.title).toContain('Tiger');
-    expect(tigerHoodie?.price_inr).toBe(1299);
+    expect(tigerHoodie?.price_inr).toBe(1349);
 
     const roninHoodie = getProduct('32585561');
     expect(roninHoodie).toBeDefined();
-    expect(roninHoodie?.price_inr).toBe(1649);
+    expect(roninHoodie?.price_inr).toBe(1749);
 
     const varsityJacket = getProduct('32611694');
     expect(varsityJacket).toBeDefined();
@@ -449,7 +449,7 @@ describe('Financial Margin Protection: Coupons, Neck Label & COD Handling Fee', 
     expect(sovereignVarsity?.price_inr).toBe(1599);
 
     const imperialVarsity = getProduct('32607990');
-    expect(imperialVarsity?.price_inr).toBe(1599);
+    expect(imperialVarsity?.price_inr).toBe(1649);
   });
 
   it('ensures product gallery color images map accurately without spurious color changes on alternate angles', () => {

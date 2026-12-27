@@ -222,14 +222,15 @@ export async function PATCH(req: NextRequest) {
           updates.tracking_url = rawUrl;
         }
       } else if (cleanTn) {
+        const encTn = encodeURIComponent(cleanTn);
         if (/^SF/i.test(cleanTn)) {
-          updates.tracking_url = `https://tracker.shadowfax.in/#/track/${cleanTn}`;
+          updates.tracking_url = `https://tracker.shadowfax.in/#/track/${encTn}`;
         } else if (/^1\d{10,13}$/.test(cleanTn) || /^\d{12,14}$/.test(cleanTn)) {
-          updates.tracking_url = `https://www.delhivery.com/track/package/${cleanTn}`;
+          updates.tracking_url = `https://www.delhivery.com/track/package/${encTn}`;
         } else if (/^XB/i.test(cleanTn)) {
-          updates.tracking_url = `https://www.xpressbees.com/shipment/tracking?awbNo=${cleanTn}`;
+          updates.tracking_url = `https://www.xpressbees.com/shipment/tracking?awbNo=${encTn}`;
         } else {
-          updates.tracking_url = `https://courierupdates.com/?awb=${cleanTn}`;
+          updates.tracking_url = `https://courierupdates.com/?awb=${encTn}`;
         }
       }
     }
@@ -474,7 +475,8 @@ export async function DELETE(req: NextRequest) {
 
   const { error } = await supabase.from('orders').delete().eq('id', orderId);
   if (error) {
-    return NextResponse.json({ error: `Delete failed: ${error.message}` }, { status: 500 });
+    console.error('[Admin Orders DELETE] Error:', error.message);
+    return NextResponse.json({ error: 'Delete failed' }, { status: 500 });
   }
   return NextResponse.json({ ok: true, deleted: orderId });
 }

@@ -1,5 +1,7 @@
+import crypto from 'crypto';
 import { SupabaseClient } from '@supabase/supabase-js';
 import qikinkVariantsMap from '@/lib/data/qikink-variants-map.json';
+import { isSafeHttpsAssetUrl } from '@/lib/security/pq-crypto';
 
 export const ENABLE_CUSTOM_NECK_LABEL = process.env.ENABLE_QIKINK_NECK_PRINT === 'true';
 export const RARE_EMBER_NECK_LABEL_URL = 'https://www.rareember.shop/branding/collar-label-300dpi.png';
@@ -62,7 +64,7 @@ function normalizeSafeTrackingUrl(raw?: string | null): string | null {
   if (!trimmed || trimmed.endsWith('?awb=') || trimmed.endsWith('awb=')) return null;
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    if (parsed.protocol !== 'https:') return null;
     return parsed.toString();
   } catch {
     return null;
@@ -111,17 +113,14 @@ export function estimateOrderFactoryCost(items: any[] | null | undefined, shippi
       const t = String(it?.title || it?.id || '').toLowerCase();
       if (t.includes('acid') || t.includes('skull') || t.includes('32493953')) variantCost = 1116.04;
       else if (t.includes('cyber ronin') || t.includes('32585561')) variantCost = 861;
-      else if (t.includes('tiger') || t.includes('32493938')) variantCost = 621.57;
+      else if (t.includes('tiger') || t.includes('32493938')) variantCost = 614.43;
       else if (t.includes('lotus') || t.includes('32585570')) variantCost = 598.5;
       else if (t.includes('hoodie')) variantCost = 638.23;
-      else if (t.includes('not today') || t.includes('32476620')) variantCost = 478.12;
       else if (t.includes('apex') || t.includes('32585577')) variantCost = 392.7;
       else if (t.includes('flame') || t.includes('32476629')) variantCost = 472.5;
-      else if (t.includes('tokyo') || t.includes('32476332')) variantCost = 426.23;
-      else if (t.includes('bengaluru') || t.includes('32476431')) variantCost = 411.68;
       else if (t.includes('monolith') || t.includes('32585584')) variantCost = 357;
-      else if (t.includes('jersey') || t.includes('32476280')) variantCost = 220.5;
-      else variantCost = 426;
+      else if (t.includes('jersey') || t.includes('32611555')) variantCost = 168;
+      else variantCost = 493.5;
     }
 
     baseCost += variantCost * qty;
@@ -649,22 +648,30 @@ export function expandBundleItems(items: any[]): any[] {
 
 async function ensurePublicDesignUrl(rawUrl: string, supabase: SupabaseClient): Promise<string> {
   if (!rawUrl) return 'https://www.rareember.shop/flame-icon.png';
-  if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) return rawUrl;
+  if (rawUrl.startsWith('https://')) {
+    return isSafeHttpsAssetUrl(rawUrl) ? rawUrl : 'https://www.rareember.shop/flame-icon.png';
+  }
+  if (rawUrl.startsWith('http://')) {
+    return 'https://www.rareember.shop/flame-icon.png';
+  }
   if (rawUrl.startsWith('/')) return `https://www.rareember.shop${rawUrl}`;
   if (rawUrl.startsWith('data:image/')) {
     try {
-      const match = rawUrl.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
+      const match = rawUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)$/);
       if (match) {
-        const ext = match[1] === 'svg+xml' ? 'svg' : match[1];
+        const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
         const buffer = Buffer.from(match[2], 'base64');
-        const fileName = `order-artworks/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        if (buffer.byteLength === 0 || buffer.byteLength > 5_000_000) {
+          return 'https://www.rareember.shop/flame-icon.png';
+        }
+        const fileName = `order-artworks/${Date.now()}-${crypto.randomUUID()}.${ext}`;
         const { error } = await supabase.storage.from('custom-artworks').upload(fileName, buffer, {
-          contentType: `image/${match[1]}`,
-          upsert: true,
+          contentType: `image/${match[1] === 'jpg' ? 'jpeg' : match[1]}`,
+          upsert: false,
         });
         if (!error) {
           const { data: { publicUrl } } = supabase.storage.from('custom-artworks').getPublicUrl(fileName);
-          if (publicUrl) return publicUrl;
+          if (publicUrl && isSafeHttpsAssetUrl(publicUrl)) return publicUrl;
         }
       }
     } catch (e) {
@@ -680,11 +687,10 @@ async function ensurePublicDesignUrl(rawUrl: string, supabase: SupabaseClient): 
  * 'pending'     -> prepaid order created, Razorpay has NOT confirmed payment.
  * 'pending_cod' -> COD order held for customer address confirmation.
  *
- * Set COD_CONFIRM_REQUIRED=true once a COD confirmation endpoint exists, to
- * hold COD parcels as well. Default false keeps COD fulfilment working.
+ * Fail-closed default: COD parcels are held unless COD_CONFIRM_REQUIRED=false.
  */
 const UNPAID_ORDER_STATUSES = new Set(['pending', 'created', 'cancelled', 'failed', 'refunded', 'returned']);
-const COD_CONFIRM_REQUIRED = process.env.COD_CONFIRM_REQUIRED === 'true';
+const COD_CONFIRM_REQUIRED = process.env.COD_CONFIRM_REQUIRED !== 'false';
 
 /**
  * Automates order transmission directly to Qikink Dropshipping & Fulfillment API.
@@ -991,7 +997,7 @@ export async function fulfillQikinkOrder(
     .maybeSingle();
   if (attemptErr) {
     console.error('[Qikink] Could not claim order %s before dispatch:', order.id, attemptErr.message);
-    return { ok: false, reason: 'Could not claim order for fulfilment: ' + attemptErr.message };
+    return { ok: false, reason: 'Could not claim order for fulfilment' };
   }
   if (!attemptRow) {
     console.warn('[Qikink] Order %s already claimed or dispatched by another worker.', order.id);

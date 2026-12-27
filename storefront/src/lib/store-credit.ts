@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { deriveDomainKey, fixedTimeEqual, hmacSha3_512 } from '@/lib/security/pq-crypto';
 
 /**
  * Store Credit Voucher Cryptographic Signature & Single-Use Security Engine.
@@ -32,7 +33,7 @@ function getSupabase(): SupabaseClient | null {
 }
 
 /**
- * Compute a 6-character uppercase HMAC-SHA256 signature binding orderId and creditAmount.
+ * Compute a legacy 6-character uppercase HMAC-SHA256 signature (compatibility for existing records).
  */
 export function computeStoreCreditHmac(orderId: string, creditAmount: number, customSecret?: string): string {
   const secret = customSecret || getSecret();
@@ -42,6 +43,24 @@ export function computeStoreCreditHmac(orderId: string, creditAmount: number, cu
     .digest('hex')
     .slice(0, 6)
     .toUpperCase();
+}
+
+/**
+ * Compute a post-quantum-hardened 32-hex (128-bit) HMAC-SHA3-512 signature using an
+ * HKDF-SHA384 domain-separated subkey (never shares raw key bytes with Razorpay/Supabase).
+ */
+export function computeStoreCreditHmacV2(orderId: string, creditAmount: number, customSecret?: string): string {
+  const derivedKey = deriveDomainKey(customSecret || getSecret(), 'rareember:store-credit:v2', 64);
+  return hmacSha3_512(derivedKey, `CREDIT-V2:${orderId}:${creditAmount}`).slice(0, 32).toUpperCase();
+}
+
+/** Issue a new v2 store-credit voucher code (128-bit HMAC-SHA3-512). */
+export function generateSignedStoreCreditV2(orderId: string, creditAmount: number, customSecret?: string): string {
+  const cleanOrderId = String(orderId || '').trim();
+  const amount = Math.max(1, Math.round(Number(creditAmount)));
+  const sig = computeStoreCreditHmacV2(cleanOrderId, amount, customSecret);
+  const suffix = cleanOrderId.slice(-4).toUpperCase();
+  return `CREDIT-${amount}-${suffix}-${sig}`;
 }
 
 /**
@@ -67,7 +86,7 @@ export interface ParsedStoreCredit {
  */
 export function parseStoreCreditCode(code: string): ParsedStoreCredit | null {
   if (!code || typeof code !== 'string') return null;
-  const match = code.trim().match(/^(?:RE-?)?CREDIT-(\d{2,6})-([A-Z0-9]{3,10})-([A-Z0-9]{6})$/i);
+  const match = code.trim().match(/^(?:RE-?)?CREDIT-(\d{2,6})-([A-Z0-9]{3,10})-([A-Z0-9]{6}|[A-Z0-9]{32})$/i);
   if (!match) return null;
   return {
     amount: parseInt(match[1], 10),
@@ -230,12 +249,12 @@ export async function verifyStoreCreditCode(
     };
   }
 
-  // Cryptographic HMAC signature verification
-  const expectedSig = computeStoreCreditHmac(record.order_id, parsed.amount);
-  const sigBuf = Buffer.from(parsed.sig, 'utf8');
-  const expBuf = Buffer.from(expectedSig, 'utf8');
-
-  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+  // Cryptographic signature verification (supports v2 128-bit HMAC-SHA3-512 & legacy 6-hex DB rows)
+  const expectedSig =
+    parsed.sig.length === 32
+      ? computeStoreCreditHmacV2(record.order_id, parsed.amount)
+      : computeStoreCreditHmac(record.order_id, parsed.amount);
+  if (!fixedTimeEqual(parsed.sig, expectedSig)) {
     return {
       valid: false,
       creditAmount: 0,
@@ -290,26 +309,38 @@ export async function redeemStoreCredit(
     } catch {}
   }
 
-  // 1. Primary: Atomic Database RPC (Zero race conditions under concurrent checkouts)
+  // 1. Primary: Atomic Database RPC (locks BOTH return_claims & returns via pg_advisory_xact_lock)
   try {
     if (typeof sb.rpc === 'function') {
       const { data: rpcSuccess, error: rpcError } = await sb.rpc('redeem_store_credit_atomic', {
-        p_voucher_code: normalizedCode,
+        p_code: normalizedCode,
         p_order_id: newOrderId,
       });
-      if (!rpcError && typeof rpcSuccess === 'boolean') {
-        if (rpcSuccess) {
-          return { success: true };
-        } else {
-          return { success: false, error: 'This store credit voucher has already been used.' };
+      if (rpcError) {
+        console.error('[StoreCredit] redeem_store_credit_atomic RPC failed:', rpcError.message);
+        if (process.env.NODE_ENV !== 'test') {
+          return { success: false, error: 'Store credit redemption service temporarily unavailable.' };
         }
+      } else if (typeof rpcSuccess === 'boolean') {
+        return rpcSuccess
+          ? { success: true }
+          : { success: false, error: 'This store credit voucher has already been used.' };
       }
     }
   } catch (rpcErr) {
-    // Fall back to direct atomic SQL update below if RPC is not available in mock/test environment
+    console.error('[StoreCredit] redeem_store_credit_atomic exception:', rpcErr);
+    if (process.env.NODE_ENV !== 'test') {
+      return { success: false, error: 'Store credit redemption service temporarily unavailable.' };
+    }
   }
 
-  // 2. Direct Atomic UPDATE guard on return_claims / returns
+  // In production, never fall through to a non-atomic dual-table update loop.
+  if (process.env.NODE_ENV === 'production') {
+    return { success: false, error: 'Atomic store credit lock unavailable.' };
+  }
+
+  // 2. Test/mock fallback UPDATE guard (updates ALL matching tables, requires credit_released)
+  let updatedAny = false;
   for (const table of ['return_claims', 'returns']) {
     try {
       const updateCall = sb.from(table).update({
@@ -321,19 +352,30 @@ export async function redeemStoreCredit(
       let res: any;
       if (eqVoucher && typeof eqVoucher.eq === 'function') {
         const eqRedeemed = eqVoucher.eq('is_redeemed', false);
-        if (eqRedeemed && typeof eqRedeemed.select === 'function') {
-          res = await eqRedeemed.select('id');
+        const eqStatus = eqRedeemed && typeof eqRedeemed.eq === 'function'
+          ? eqRedeemed.eq('status', 'credit_released')
+          : eqRedeemed;
+        if (eqStatus && typeof eqStatus.select === 'function') {
+          res = await eqStatus.select('id');
         } else {
-          res = await eqRedeemed;
+          res = await eqStatus;
         }
       } else {
         res = await eqVoucher;
       }
 
-      if (res && !res.error && (res.data ? res.data.length > 0 : true)) {
-        return { success: true };
+      if (res && !res.error) {
+        if (Array.isArray(res.data)) {
+          if (res.data.length > 0) updatedAny = true;
+        } else if (!('data' in res)) {
+          updatedAny = true;
+        }
       }
     } catch {}
+  }
+
+  if (updatedAny) {
+    return { success: true };
   }
 
   return {
@@ -343,11 +385,12 @@ export async function redeemStoreCredit(
 }
 
 /**
- * Release a previously locked store credit voucher if payment failed or was cancelled.
+ * Release a previously locked store credit voucher ONLY if still bound to `expectedOrderId`.
  */
 export async function releaseStoreCredit(
   code: string,
-  customSb?: SupabaseClient | any
+  customSb?: SupabaseClient | any,
+  expectedOrderId?: string
 ): Promise<{ success: boolean; error?: string }> {
   const normalizedCode = String(code || '').trim().toUpperCase();
   const sb = customSb !== undefined ? customSb : getSupabase();
@@ -355,20 +398,42 @@ export async function releaseStoreCredit(
     return { success: false, error: 'Database service client not configured.' };
   }
 
+  if (expectedOrderId && typeof sb.rpc === 'function') {
+    try {
+      const { data: released, error: rpcError } = await sb.rpc('release_store_credit_atomic', {
+        p_code: normalizedCode,
+        p_order_id: expectedOrderId,
+      });
+      if (!rpcError && typeof released === 'boolean') {
+        return released
+          ? { success: true }
+          : { success: false, error: 'Voucher lock does not belong to this order.' };
+      }
+    } catch {}
+  }
+
+  let releasedAny = false;
   for (const table of ['return_claims', 'returns']) {
     try {
-      const { error } = await sb
+      let query = sb
         .from(table)
         .update({
           is_redeemed: false,
           redeemed_order_id: null,
           updated_at: new Date().toISOString(),
         })
-        .eq('voucher_code', normalizedCode);
-
-      if (!error) return { success: true };
+        .eq('voucher_code', normalizedCode)
+        .eq('status', 'credit_released')
+        .eq('is_redeemed', true);
+      if (expectedOrderId) {
+        query = query.eq('redeemed_order_id', expectedOrderId);
+      }
+      const { error } = await query;
+      if (!error) releasedAny = true;
     } catch {}
   }
 
-  return { success: false, error: 'Failed to release store credit voucher.' };
+  return releasedAny
+    ? { success: true }
+    : { success: false, error: 'Failed to release store credit voucher.' };
 }

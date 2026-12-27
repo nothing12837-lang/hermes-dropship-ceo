@@ -3,7 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import { isAdmin } from '@/lib/security/auth';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
-import { generateSignedStoreCredit } from '@/lib/store-credit';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
+import { generateSignedStoreCreditV2 } from '@/lib/store-credit';
 import { sendStoreCreditActivatedEmail } from '@/lib/notifications/email';
 import { notifyTelegramStoreCreditReleased } from '@/lib/notifications/telegram';
 
@@ -84,7 +85,16 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = await req.json();
+    const rawBody = await readTextWithLimit(req, 8_192);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody.text) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
     const rawClaimId = String(body.claimId || '').trim();
     const rawOrderId = String(body.orderId || '').trim();
     const action = String(body.action || 'release_credit').trim().toLowerCase();
@@ -162,10 +172,16 @@ export async function POST(req: NextRequest) {
     // Handle Actions
     if (action === 'release_credit') {
       const ordStatus = String(orderRecord?.status || '').toLowerCase();
-      if (['pending', 'cancelled', 'failed', 'pending_cod'].includes(ordStatus)) {
+      if (['pending', 'cancelled', 'failed', 'pending_cod', 'refunded', 'returned'].includes(ordStatus)) {
         return NextResponse.json(
-          { error: 'Cannot release store credit for an unpaid or cancelled order.' },
+          { error: 'Cannot release store credit for an unpaid, cancelled, refunded, or returned order.' },
           { status: 400 }
+        );
+      }
+      if (returnRecord?.is_redeemed === true || returnRecord?.status === 'credit_released') {
+        return NextResponse.json(
+          { error: 'Store credit for this claim has already been released or redeemed.' },
+          { status: 409 }
         );
       }
       const orderTotal = Number(orderRecord?.total_amount || returnRecord?.order_total_inr || 0);
@@ -180,13 +196,13 @@ export async function POST(req: NextRequest) {
         : Math.max(1, Math.round(creditCap));
       const creditAmount = Math.max(1, Math.min(requestedCredit, Math.round(creditCap || requestedCredit)));
 
-      // Get or generate signed voucher code
+      // Get or generate v2 post-quantum-hardened signed voucher code (128-bit HMAC-SHA3-512)
       let voucherCode = returnRecord?.voucher_code;
       if (!voucherCode || !voucherCode.startsWith('CREDIT-')) {
-        voucherCode = generateSignedStoreCredit(effectiveOrderId, creditAmount);
+        voucherCode = generateSignedStoreCreditV2(effectiveOrderId, creditAmount);
       }
 
-      // Update returns table
+      // Conditionally transition claim ONLY from pending / pending_pickup so re-approval cannot reset is_redeemed
       try {
         await supabase
           .from('returns')
@@ -197,12 +213,13 @@ export async function POST(req: NextRequest) {
             credit_amount: creditAmount,
             updated_at: new Date().toISOString(),
           })
-          .eq(targetCol, targetVal);
+          .eq(targetCol, targetVal)
+          .in('status', ['pending', 'pending_pickup']);
       } catch {
         // table update fallback
       }
 
-      // Update return_claims table
+      // Update return_claims table conditionally
       try {
         await supabase
           .from('return_claims')
@@ -213,7 +230,8 @@ export async function POST(req: NextRequest) {
             notes: `[STORE_CREDIT_RELEASED: ${voucherCode} (₹${creditAmount})] ${returnRecord?.notes || ''}`.trim(),
             updated_at: new Date().toISOString(),
           })
-          .eq(targetCol, targetVal);
+          .eq(targetCol, targetVal)
+          .in('status', ['pending', 'pending_pickup']);
       } catch {
         // table update fallback
       }
@@ -232,13 +250,12 @@ export async function POST(req: NextRequest) {
         console.warn('[Admin Returns Approve] Order status update failed:', e);
       }
 
-      // Customer communication
-      const customerContact = returnRecord?.contact || '';
+      // Always send activated voucher to the verified order owner email first (never trust unverified contact override)
+      const customerContact = String(returnRecord?.contact || '').trim();
       const customerEmail =
-        (customerContact.includes('@') ? customerContact : null) ||
         orderRecord?.user_email ||
         orderRecord?.shipping_address?.email ||
-        null;
+        (customerContact.includes('@') ? customerContact : null);
       const customerName =
         orderRecord?.shipping_name ||
         orderRecord?.shipping_address?.name ||
@@ -313,6 +330,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: `Unknown action "${action}"` }, { status: 400 });
   } catch (err: any) {
     console.error('POST /api/admin/returns/approve error:', err);
-    return NextResponse.json({ error: err?.message || 'Server error approving claim' }, { status: 500 });
+    return NextResponse.json({ error: 'Server error approving claim' }, { status: 500 });
   }
 }

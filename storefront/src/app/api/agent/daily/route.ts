@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isCron, isAdmin } from '@/lib/security/auth';
+import { checkRateLimit } from '@/lib/security/rate-limit';
+import { clientIp } from '@/lib/security/validation';
 import { processVoucherReminders } from '@/lib/loyalty';
 
 export const runtime = 'nodejs';
@@ -13,6 +15,10 @@ export const runtime = 'nodejs';
  * 2. Authenticated via Authorization: Bearer <CRON_SECRET> or <ADMIN_SECRET>.
  */
 async function handleDailyCron(req: NextRequest) {
+  const rl = checkRateLimit(`agent:daily:${clientIp(req.headers)}`, 10, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
   if (!isCron(req) && !isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized cron dispatch' }, { status: 401 });
   }
@@ -28,7 +34,7 @@ async function handleDailyCron(req: NextRequest) {
   } catch (err: any) {
     console.error('[Daily Cron] Execution failed:', err);
     return NextResponse.json(
-      { ok: false, error: err?.message || 'Daily cron execution failed' },
+      { ok: false, error: 'Daily cron execution failed' },
       { status: 500 }
     );
   }

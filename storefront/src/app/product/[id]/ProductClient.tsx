@@ -565,6 +565,18 @@ export function ProductClient({ product }: Props) {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [showGsmGuide, setShowGsmGuide] = useState(false);
 
+  useEffect(() => {
+    if (!showSizeGuide && !showGsmGuide) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowSizeGuide(false);
+        setShowGsmGuide(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showSizeGuide, showGsmGuide]);
+
   const garmentFabricSpec = useMemo(() => getGarmentFabricSpecs(product), [product]);
   const currentGsmTierData = useMemo(() => {
     const g = garmentFabricSpec.gsm || 240;

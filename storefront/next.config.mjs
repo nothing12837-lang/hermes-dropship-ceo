@@ -2,6 +2,10 @@
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
+  { key: 'X-DNS-Prefetch-Control', value: 'off' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+  { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   {
     key: 'Permissions-Policy',
@@ -15,10 +19,10 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.razorpay.com https://checkout.razorpay.com https://www.googletagmanager.com https://connect.facebook.net https://www.google-analytics.com https://*.google-analytics.com https://apis.google.com https://www.gstatic.com",
+      "script-src 'self' 'unsafe-inline' https://cdn.razorpay.com https://checkout.razorpay.com https://www.googletagmanager.com https://connect.facebook.net https://www.google-analytics.com https://*.google-analytics.com https://apis.google.com https://www.gstatic.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https://qikink-stores.s3.ap-south-1.amazonaws.com https://*.amazonaws.com https://*.supabase.co https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com https://www.gstatic.com https://*.googleusercontent.com",
+      "img-src 'self' data: blob: https://qikink-stores.s3.ap-south-1.amazonaws.com https://qikink-assets.s3.ap-south-1.amazonaws.com https://*.supabase.co https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com https://www.gstatic.com https://*.googleusercontent.com",
       "connect-src 'self' https://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://api.postalpincode.in https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.google.com https://*.google.co.in https://connect.facebook.net https://graph.facebook.com https://www.facebook.com https://apis.google.com",
       "frame-src https://api.razorpay.com https://cdn.razorpay.com https://checkout.razorpay.com https://www.googletagmanager.com https://www.facebook.com https://apis.google.com https://www.google.com",
       "media-src 'self' https://videos.pexels.com",
@@ -38,7 +42,7 @@ const nextConfig = {
     unoptimized: true, // Prevents hitting Vercel 5,000 free-tier Image Transformation limits; loads directly from S3 & fast CDNs
     remotePatterns: [
       { protocol: 'https', hostname: 'qikink-stores.s3.ap-south-1.amazonaws.com' },
-      { protocol: 'https', hostname: '*.amazonaws.com' },
+      { protocol: 'https', hostname: 'qikink-assets.s3.ap-south-1.amazonaws.com' },
       { protocol: 'https', hostname: '*.supabase.co' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'videos.pexels.com' },

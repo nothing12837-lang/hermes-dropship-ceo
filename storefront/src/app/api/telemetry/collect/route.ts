@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { createHash } from 'crypto';
+import { randomBytes } from 'crypto';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
+import { deriveDomainKey, hmacSha3_512, readTextWithLimit } from '@/lib/security/pq-crypto';
 import { getServiceSupabase } from '@/lib/supabase-server';
 
 export const runtime = 'nodejs';
@@ -33,8 +34,17 @@ function safeDecodeHeader(value: string | null, maxLen = 64): string | null {
   }
 }
 
+const EPHEMERAL_TELEMETRY_SECRET = randomBytes(32);
+
 function ipHash(headers: Headers): string {
-  return createHash('sha256').update(clientIp(headers)).digest('hex').slice(0, 24);
+  const baseSecret =
+    process.env.ADMIN_SECRET?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    process.env.COD_OTP_SECRET?.trim() ||
+    EPHEMERAL_TELEMETRY_SECRET;
+  const day = new Date().toISOString().slice(0, 10);
+  const dailyKey = deriveDomainKey(baseSecret, `rareember:telemetry:${day}`, 32);
+  return hmacSha3_512(dailyKey, clientIp(headers)).slice(0, 24);
 }
 
 const BOT_USER_AGENT_RE =
@@ -62,10 +72,11 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const raw = await req.text();
-    if (!raw || raw.length > 1500) {
+    const rawBody = await readTextWithLimit(req, 1500);
+    if (!rawBody.ok || !rawBody.text) {
       return new NextResponse(null, { status: 204 });
     }
+    const raw = rawBody.text;
 
     let body: Record<string, unknown> | null = null;
     try {
@@ -81,9 +92,10 @@ export async function POST(req: NextRequest) {
 
     const device = /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'desktop';
     const rawMeta = body.meta && typeof body.meta === 'object' ? (body.meta as Record<string, unknown>) : {};
-    const numValue = typeof rawMeta.value === 'number' && Number.isFinite(rawMeta.value) && rawMeta.value >= 0
-      ? Math.round(rawMeta.value)
-      : undefined;
+    const numValue =
+      typeof rawMeta.value === 'number' && Number.isFinite(rawMeta.value) && rawMeta.value >= 0
+        ? Math.min(Math.round(rawMeta.value), 10_000_000)
+        : undefined;
 
     const row = {
       type,

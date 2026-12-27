@@ -36,7 +36,7 @@ async function runBatch() {
     return NextResponse.json({ error: 'Supabase not configured' }, { status: 503 });
   }
 
-  const requireCodConfirmation = process.env.COD_CONFIRM_REQUIRED === 'true';
+  const requireCodConfirmation = process.env.COD_CONFIRM_REQUIRED !== 'false';
 
   let query = supabase
     .from('orders')
@@ -82,9 +82,10 @@ async function runBatch() {
       if (result.ok) fulfilled.push(id);
       else failed.push({ orderId: id, reason: result.reason || 'Failed' });
     } catch (err) {
+      console.error(`[FulfillmentRetry] Order ${id} failed:`, err);
       failed.push({
         orderId: id,
-        reason: err instanceof Error ? err.message : String(err),
+        reason: 'Fulfillment attempt failed',
       });
     }
   }

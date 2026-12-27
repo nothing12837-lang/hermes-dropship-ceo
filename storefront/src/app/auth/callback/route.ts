@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase-client';
+import { createClient } from '@supabase/supabase-js';
 import { getCanonicalSiteUrl, safeRedirectPath } from '@/lib/canonical';
 
 /**
  * Supabase Auth Callback Route.
- * Exchanges the auth code for a session and redirects to canonical domain URL.
+ * Exchanges the auth code using a per-request stateless client (never shares a
+ * module-level singleton across concurrent requests) and redirects safely.
  */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -13,15 +14,20 @@ export async function GET(req: NextRequest) {
   const siteUrl = getCanonicalSiteUrl();
 
   if (code) {
-    try {
-      if (typeof supabase.auth.exchangeCodeForSession === 'function') {
-        const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (supabaseUrl && supabaseAnon) {
+      try {
+        const reqClient = createClient(supabaseUrl, supabaseAnon, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        });
+        const { error } = await reqClient.auth.exchangeCodeForSession(code);
         if (error) {
           console.error('[Auth Callback] Code exchange error:', error.message);
         }
+      } catch (e: any) {
+        console.error('[Auth Callback] Exception during code exchange:', e?.message || e);
       }
-    } catch (e: any) {
-      console.error('[Auth Callback] Exception during code exchange:', e?.message || e);
     }
   }
 

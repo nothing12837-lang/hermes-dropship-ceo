@@ -12,7 +12,7 @@ export async function GET(
   }
   const { pin } = await params;
   const clean = (pin || '').replace(/\D/g, '').slice(0, 6);
-  if (clean.length !== 6 || !/^\d{6}$/.test(clean)) {
+  if (clean.length !== 6 || !/^[1-9][0-9]{5}$/.test(clean)) {
     return NextResponse.json({ error: 'Invalid 6-digit Indian PIN code' }, { status: 400 });
   }
 

@@ -67,3 +67,35 @@ export function checkRateLimit(
 export function clearRateLimits(): void {
   buckets.clear();
 }
+
+/**
+ * Distributed atomic rate limiter backed by Postgres `check_rate_limit_atomic` RPC
+ * (migration 20261226_pqc_security_and_hardening.sql). Falls back cleanly to the
+ * in-memory sliding window if Supabase or the RPC is unavailable.
+ */
+export async function checkRateLimitPersistent(
+  supabase: { rpc?: (fn: string, params: Record<string, unknown>) => Promise<{ data?: unknown; error?: unknown }> } | null,
+  key: string,
+  limit = 30,
+  windowMs = 60_000
+): Promise<RateLimit> {
+  if (supabase && typeof supabase.rpc === 'function') {
+    try {
+      const { data, error } = await supabase.rpc('check_rate_limit_atomic', {
+        p_key: key.slice(0, 200),
+        p_limit: limit,
+        p_window_seconds: Math.max(1, Math.ceil(windowMs / 1000)),
+      });
+      if (!error && typeof data === 'boolean') {
+        return {
+          allowed: data,
+          remaining: data ? Math.max(0, limit - 1) : 0,
+          resetAfterMs: windowMs,
+        };
+      }
+    } catch {
+      // Fallback to in-memory limiter until SQL migration is applied
+    }
+  }
+  return checkRateLimit(key, limit, windowMs);
+}

@@ -105,7 +105,7 @@ export default async function GsmPage() {
     JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 
   return (
-    <main id="main-content" className="page-top re-theme-page min-h-screen bg-[#FAF8F5] text-[#0D0D0F] pb-20 transition-colors duration-200">
+    <main id="main-content" className="page-top re-theme-page min-h-screen bg-[#FAF8F5] dark:bg-[#0A0A0A] text-[#0D0D0F] dark:text-[#F5F5F5] pb-20 transition-colors duration-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(GSM_ARTICLE_SCHEMA) }}
@@ -119,10 +119,10 @@ export default async function GsmPage() {
           <div className="text-[11px] font-black uppercase tracking-widest text-[#FF4D24]">
             Textile Architecture • 240–400 GSM
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950 dark:text-white">
             Every Gram Engineered for Structure.
           </h1>
-          <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
             Rare Ember builds exclusively on substantial knit weights—never flimsy everyday jersey. Compare our 240 GSM Structured Cotton, 260 GSM French Terry, and 320–400 GSM Heavyweight Fleece tiers below and shop directly by weight.
           </p>
         </div>

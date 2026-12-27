@@ -368,6 +368,10 @@ export async function OPTIONS() {
 }
 
 export async function GET(req: NextRequest) {
+  const rl = checkRateLimit(`mcp:get:${clientIp(req.headers)}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ ok: false, error: 'Rate limit exceeded' }, { status: 429 });
+  }
   if (!isAdmin(req)) {
     return NextResponse.json(
       { ok: false, error: 'Unauthorized. Provide Authorization: Bearer <ADMIN_SECRET>.' },
@@ -471,11 +475,12 @@ export async function POST(req: NextRequest) {
         },
       });
     } catch (err: any) {
+      console.error('[MCP] Tool execution error:', toolName, err);
       return NextResponse.json({
         jsonrpc: '2.0',
         id,
         result: {
-          content: [{ type: 'text', text: JSON.stringify({ ok: false, error: err?.message || 'Tool execution error' }) }],
+          content: [{ type: 'text', text: JSON.stringify({ ok: false, error: 'Tool execution failed' }) }],
           isError: true,
         },
       });

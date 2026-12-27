@@ -6,6 +6,7 @@ import path from 'path';
 import { isAdmin } from '@/lib/security/auth';
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { clientIp } from '@/lib/security/validation';
+import { isSafeHttpsAssetUrl } from '@/lib/security/pq-crypto';
 import { isDisallowed180GsmOrThin, isKidsProduct } from '@/lib/data/products';
 import localCatalog from '@/lib/data/qikink-products.json';
 import rawCatalog from '@/lib/data/qikink-raw-catalog.json';
@@ -275,7 +276,12 @@ export async function PATCH(req: NextRequest) {
     );
   }
 
-  const body = await req.json();
+  let body: Record<string, any>;
+  try {
+    body = (await req.json()) as Record<string, any>;
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+  }
   const { action, productId } = body;
 
   if (!productId) {
@@ -579,7 +585,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const body = await req.json();
+  let body: Record<string, any>;
+  try {
+    body = (await req.json()) as Record<string, any>;
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+  }
   const { action } = body;
 
   if (action !== 'import_qikink') {
@@ -638,15 +649,20 @@ export async function POST(req: NextRequest) {
   }
 
   if (body.colorImages && typeof body.colorImages === 'object') {
-    Object.assign(colorImages, body.colorImages);
+    for (const [c, rawU] of Object.entries(body.colorImages)) {
+      if (typeof rawU === 'string' && isSafeHttpsAssetUrl(rawU)) {
+        colorImages[c] = rawU;
+      }
+    }
   }
 
+  const safeBodyImageUrl = typeof body.image_url === 'string' && isSafeHttpsAssetUrl(body.image_url) ? body.image_url : null;
   const primaryImage =
     colorImages['White'] ||
     colorImages['Black'] ||
     Object.values(colorImages)[0] ||
     rawMatch?.default_mockup_image ||
-    body.image_url ||
+    safeBodyImageUrl ||
     'https://www.rareember.shop/flame-icon.png';
 
   const galleryImages = Object.values(colorImages).filter((img, i, arr) => arr.indexOf(img) === i);
@@ -658,12 +674,12 @@ export async function POST(req: NextRequest) {
     id,
     slug,
     title: cleanTitle,
-    short: `Premium ${cleanTitle} crafted in Tirupur from high-grade bio-washed fabric. Features precision fade-proof graphics, tailored modern streetwear fit, and Pan-India express delivery.`,
-    story: `Designed for everyday comfort and durability, the ${cleanTitle} brings authentic domestic textile craftsmanship from our Tirupur workshop directly to your wardrobe. Built with pre-shrunk combed yarns and high-definition print detailing.`,
+    short: `Architectural ${cleanTitle} custom-printed to order on verified combed bio-washed fabric with Pan-India tracked air delivery included.`,
+    story: `Custom-printed to order for Rare Ember. Built with pre-shrunk combed yarns, high-density DTF studio artwork, and an intentional drop-shoulder silhouette.`,
     details: [
-      `Fabric: ${rawMatch?.blank_sku ? '240 GSM 100% Combed Bio-Washed Cotton' : 'Premium Bio-Washed Heavyweight Cotton'}`,
+      `Fabric: ${rawMatch?.blank_sku ? '240 GSM 100% Combed Bio-Washed Structured Cotton' : 'Verified Combed Bio-Washed Cotton'}`,
       'Fit: Modern Streetwear Boxy Drape',
-      'Print: High-Definition OEKO-TEX® Certified Fade-Proof Print',
+      'Print: High-Definition Studio DTF Print',
       'Dispatch: Custom-printed & dispatched in 2–3 business days (5–8 business days Pan-India delivery)',
       '7-Day Defect & Misprint Replacement Protection',
       'Cash on Delivery & Instant Pan-India UPI Available',
@@ -673,8 +689,8 @@ export async function POST(req: NextRequest) {
     compareAtPrice,
     compare_at_price: compareAtPrice,
     old_price: compareAtPrice,
-    rating: 4.8,
-    reviews: 78,
+    rating: 0,
+    reviews: 0,
     image_url: primaryImage,
     images: galleryImages,
     category: body.category || (cleanTitle.toLowerCase().includes('crop') ? 'womens' : 'mens'),

@@ -170,14 +170,14 @@ export default function SupportClient() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center justify-center p-1 rounded-xl bg-white border border-black/[0.08] shadow-xs max-w-lg mx-auto">
+      <div className="flex items-center justify-center p-1 rounded-xl bg-white dark:bg-[#141416] border border-black/[0.08] dark:border-white/12 shadow-xs max-w-lg mx-auto">
         <button
           type="button"
           onClick={() => setActiveTab('ticket')}
           className={`flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'ticket'
-              ? 'bg-[#12100E] text-white shadow-sm'
-              : 'text-neutral-600 hover:text-neutral-950'
+              ? 'bg-[#12100E] text-white dark:bg-[#FACC15] dark:text-[#0A0A0A] shadow-sm'
+              : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white'
           }`}
         >
           Raise Ticket
@@ -187,8 +187,8 @@ export default function SupportClient() {
           onClick={() => setActiveTab('callback')}
           className={`flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'callback'
-              ? 'bg-[#12100E] text-white shadow-sm'
-              : 'text-neutral-600 hover:text-neutral-950'
+              ? 'bg-[#12100E] text-white dark:bg-[#FACC15] dark:text-[#0A0A0A] shadow-sm'
+              : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white'
           }`}
         >
           Request Callback
@@ -198,8 +198,8 @@ export default function SupportClient() {
           onClick={() => setActiveTab('direct')}
           className={`flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'direct'
-              ? 'bg-[#12100E] text-white shadow-sm'
-              : 'text-neutral-600 hover:text-neutral-950'
+              ? 'bg-[#12100E] text-white dark:bg-[#FACC15] dark:text-[#0A0A0A] shadow-sm'
+              : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white'
           }`}
         >
           Direct Channels

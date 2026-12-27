@@ -172,13 +172,13 @@ export default function GsmCategorizerSection({ products }: Props) {
               onClick={() => setActiveTierId(tier.id)}
               className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-all shrink-0 flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-zinc-950 text-white shadow-md ring-2 ring-[#E04F33]/40'
-                  : 'bg-white text-neutral-700 border border-black/10 hover:border-black/30 hover:bg-neutral-50'
+                  ? 'bg-zinc-950 text-white dark:bg-[#FACC15] dark:text-[#0A0A0A] shadow-md ring-2 ring-[#E04F33]/40'
+                  : 'bg-white dark:bg-[#1C1C20] text-neutral-700 dark:text-neutral-200 border border-black/10 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30'
               }`}
             >
               <span>{tier.label}</span>
               {tier.id !== 'all' && (
-                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-600'}`}>
+                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#0A0A0A]' : 'bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300'}`}>
                   {tier.gsmDisplay}
                 </span>
               )}

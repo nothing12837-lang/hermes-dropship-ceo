@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp, normalizeEmail } from '@/lib/security/validation';
+import { clientIp, normalizeEmail, sanitizeMessage } from '@/lib/security/validation';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
 import { notifyTelegramSupportTicket } from '@/lib/notifications/telegram';
 import { sendSupportTicketConfirmationEmail } from '@/lib/notifications/email';
 import { autoStageSupportTicketReply } from '@/lib/agent/auto-triage';
@@ -22,15 +24,26 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = await req.json();
-    const name = String(body.name || '').trim();
-    const phone = String(body.phone || '').trim();
+    const rawBody = await readTextWithLimit(req, 16_384);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody.text) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+    }
+    const ALLOWED_PRIORITIES = new Set(['Normal', 'High', 'Urgent']);
+    const name = sanitizeMessage(body.name, 100) ?? '';
+    const phone = String(body.phone || '').trim().slice(0, 20);
     const email = normalizeEmail(body.email);
-    const orderId = String(body.orderId || '').trim();
-    const category = String(body.category || 'General Assistance').trim();
-    const subject = String(body.subject || '').trim();
-    const message = String(body.message || '').trim();
-    const priority = String(body.priority || 'Normal').trim();
+    const orderId = sanitizeMessage(body.orderId, 80) ?? '';
+    const category = sanitizeMessage(body.category, 60) ?? 'General Assistance';
+    const subject = sanitizeMessage(body.subject, 150) ?? '';
+    const message = sanitizeMessage(body.message, 2000) ?? '';
+    const rawPriority = sanitizeMessage(body.priority, 20) ?? '';
+    const priority = ALLOWED_PRIORITIES.has(rawPriority) ? rawPriority : 'Normal';
 
     if (!name || name.length < 2) {
       return NextResponse.json({ error: 'Please enter your full name.' }, { status: 400 });
@@ -49,7 +62,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Please describe your query or issue.' }, { status: 400 });
     }
 
-    const ticketId = `RE-TKT-${Math.floor(100000 + Math.random() * 900000)}`;
+    const ticketId = `RE-TKT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 
     // 1. Persist to database via service-role
     let dbSaved = false;
@@ -106,7 +119,7 @@ export async function POST(req: NextRequest) {
         phone: cleanPhone.slice(-10),
         subject,
         category,
-        message,
+        message: 'Your message has been securely logged with our Rare Ember Care Desk.',
         orderId: orderId || undefined,
       });
     } catch (emailErr) {

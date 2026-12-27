@@ -1,3 +1,4 @@
+import { randomInt } from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { sendVoucherReminderEmail } from '@/lib/notifications/email';
 
@@ -34,7 +35,7 @@ export function generateVoucherCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let rand = '';
   for (let i = 0; i < 6; i++) {
-    rand += chars.charAt(Math.floor(Math.random() * chars.length));
+    rand += chars.charAt(randomInt(0, chars.length));
   }
   return `RE-GIFT-${rand}`;
 }

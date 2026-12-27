@@ -32,18 +32,29 @@ export function resolveSafeGaMeasurementId(raw?: string | null): string | null {
 
 let fallbackMemorySessionId: string | null = null;
 
+function randomToken(bytes = 6): string {
+  try {
+    if (typeof globalThis.crypto?.getRandomValues === 'function') {
+      const buf = new Uint8Array(bytes);
+      globalThis.crypto.getRandomValues(buf);
+      return Array.from(buf, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch {}
+  return Date.now().toString(36);
+}
+
 function getAnonymousSessionId(): string | null {
   if (typeof window === 'undefined') return null;
   try {
     const key = 're_sid';
     const existing = window.sessionStorage?.getItem(key);
     if (existing) return existing.slice(0, 64);
-    const created = `re_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    const created = `re_${Date.now().toString(36)}_${randomToken(6)}`;
     window.sessionStorage?.setItem(key, created);
     return created;
   } catch {
     if (!fallbackMemorySessionId) {
-      fallbackMemorySessionId = `re_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      fallbackMemorySessionId = `re_${Date.now().toString(36)}_${randomToken(6)}`;
     }
     return fallbackMemorySessionId;
   }
@@ -198,8 +209,7 @@ function getSafeDataLayer(): Record<string, unknown>[] {
 
 export function generateEventId(prefix = 'evt'): string {
   const ts = Date.now();
-  const rand = Math.random().toString(36).substring(2, 9);
-  return `${prefix}_${ts}_${rand}`;
+  return `${prefix}_${ts}_${randomToken(4)}`;
 }
 
 function logTelemetry(eventName: string, eventId: string, payload: unknown) {
@@ -225,6 +235,9 @@ export function trackPageView(pathname: string, title?: string) {
     try {
       const u = new URL(window.location.href);
       u.searchParams.delete('key');
+      u.searchParams.delete('email');
+      u.searchParams.delete('orderId');
+      u.searchParams.delete('token');
       return u.toString();
     } catch {
       return window.location.origin + window.location.pathname;

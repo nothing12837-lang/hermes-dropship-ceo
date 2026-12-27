@@ -49,6 +49,10 @@ export async function GET(req: NextRequest) {
  * Update ticket or lead status (e.g. resolve, in_progress, contacted).
  */
 export async function PATCH(req: NextRequest) {
+  const rl = checkRateLimit(`admin:support:patch:${clientIp(req.headers)}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -62,18 +66,20 @@ export async function PATCH(req: NextRequest) {
     const body = await req.json();
     const { type, id, status, notes } = body;
 
-    if (!id || !status) {
-      return NextResponse.json({ error: 'id and status required' }, { status: 400 });
+    const ALLOWED_STATUSES = new Set(['open', 'in_progress', 'contacted', 'resolved', 'closed']);
+    const cleanStatus = String(status || '').trim().toLowerCase();
+    if (!id || !ALLOWED_STATUSES.has(cleanStatus)) {
+      return NextResponse.json({ error: 'Valid id and status required' }, { status: 400 });
     }
 
     const table = type === 'lead' ? 'custom_leads' : 'support_tickets';
     const idColumn = type === 'lead' ? 'lead_id' : 'id';
 
     const updates: Record<string, any> = {
-      status,
+      status: cleanStatus,
       updated_at: new Date().toISOString(),
     };
-    if (notes) updates.notes = notes;
+    if (notes) updates.notes = String(notes).slice(0, 2000);
 
     const { error } = await supabase.from(table).update(updates).eq(idColumn, id);
     if (error) {
@@ -81,14 +87,16 @@ export async function PATCH(req: NextRequest) {
       if (notes && /notes/i.test(error.message)) {
         delete updates.notes;
         const retry = await supabase.from(table).update(updates).eq(idColumn, id);
-        if (!retry.error) return NextResponse.json({ ok: true, id, status });
+        if (!retry.error) return NextResponse.json({ ok: true, id, status: cleanStatus });
       }
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error('[Admin Support PATCH] DB error:', error.message);
+      return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true, id, status });
+    return NextResponse.json({ ok: true, id, status: cleanStatus });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'Update failed' }, { status: 500 });
+    console.error('[Admin Support PATCH] Error:', err);
+    return NextResponse.json({ error: 'Update failed' }, { status: 500 });
   }
 }
 
@@ -173,6 +181,10 @@ export async function POST(req: NextRequest) {
  * Delete ticket or lead (admin only).
  */
 export async function DELETE(req: NextRequest) {
+  const rl = checkRateLimit(`admin:support:delete:${clientIp(req.headers)}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -196,11 +208,13 @@ export async function DELETE(req: NextRequest) {
 
     const { error } = await supabase.from(table).delete().eq(idColumn, id);
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error('[Admin Support DELETE] DB error:', error.message);
+      return NextResponse.json({ error: 'Delete failed' }, { status: 500 });
     }
 
     return NextResponse.json({ ok: true, id, deleted: true });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'Delete failed' }, { status: 500 });
+    console.error('[Admin Support DELETE] Error:', err);
+    return NextResponse.json({ error: 'Delete failed' }, { status: 500 });
   }
 }

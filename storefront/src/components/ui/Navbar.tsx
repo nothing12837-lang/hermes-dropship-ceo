@@ -109,11 +109,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className={`lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
-                  isDark
-                    ? 'border-white/15 bg-white/5 text-[#F5F5F5] hover:bg-white/10'
-                    : 'border-black/15 bg-black/[0.04] text-[#0A0A0A] hover:bg-black/10'
-                }`}
+                className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-black/15 bg-black/[0.04] text-[#0A0A0A] hover:bg-black/10 dark:border-white/25 dark:bg-white/10 dark:text-[#F5F5F5] dark:hover:bg-white/20 flex items-center justify-center cursor-pointer transition-colors"
                 aria-label="Open navigation menu"
               >
                 <Menu className="w-5 h-5" aria-hidden="true" />
@@ -131,11 +127,7 @@ export default function Navbar() {
                   className="w-6 h-6 sm:w-[26px] sm:h-[26px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
-                <span
-                  className={`font-black text-[13px] sm:text-xl tracking-[0.09em] sm:tracking-[0.2em] uppercase transition-colors ${
-                    isDark ? 'text-[#F5F5F5]' : 'text-[#0A0A0A]'
-                  }`}
-                >
+                <span className="font-black text-[13px] sm:text-xl tracking-[0.09em] sm:tracking-[0.2em] uppercase transition-colors text-[var(--re-text)]">
                   RARE EMBER
                 </span>
               </Link>
@@ -152,12 +144,8 @@ export default function Navbar() {
                     aria-current={isActive ? 'page' : undefined}
                     className={`no-underline whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
                       isActive
-                        ? isDark
-                          ? 'text-[#FACC15] border-[#FACC15]'
-                          : 'text-[#0D0D0F] border-[#0D0D0F]'
-                        : isDark
-                          ? 'text-[#F5F5F5]/80 border-transparent hover:text-[#FACC15]'
-                          : 'text-[#0D0D0F]/70 border-transparent hover:text-[#0D0D0F]'
+                        ? 'text-[#0D0D0F] border-[#0D0D0F] dark:text-[#FACC15] dark:border-[#FACC15]'
+                        : 'text-[#0D0D0F]/75 border-transparent hover:text-[#0D0D0F] dark:text-[#F5F5F5]/85 dark:hover:text-[#FACC15]'
                     }`}
                   >
                     {l.label}
@@ -174,11 +162,7 @@ export default function Navbar() {
                 aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 aria-pressed={isDark}
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
-                  isDark
-                    ? 'border-white/15 bg-white/5 text-[#FACC15] hover:bg-white/10'
-                    : 'border-black/15 bg-white text-[#0A0A0A] hover:border-black/40'
-                }`}
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-black/15 bg-white text-[#0A0A0A] hover:border-black/40 dark:border-white/25 dark:bg-white/10 dark:text-[#FACC15] dark:hover:bg-white/20 flex items-center justify-center cursor-pointer transition-colors"
               >
                 {isDark ? (
                   <Sun className="w-4 h-4" aria-hidden="true" />
@@ -195,9 +179,7 @@ export default function Navbar() {
                 className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center cursor-pointer transition-colors ${
                   searchOpen
                     ? 'border-[#FACC15] bg-[#FACC15] text-[#0A0A0A]'
-                    : isDark
-                      ? 'border-white/15 bg-white/5 text-[#F5F5F5] hover:bg-white/10'
-                      : 'border-black/15 bg-white text-[#0A0A0A] hover:border-black/40'
+                    : 'border-black/15 bg-white text-[#0A0A0A] hover:border-black/40 dark:border-white/25 dark:bg-white/10 dark:text-[#F5F5F5] dark:hover:bg-white/20'
                 }`}
               >
                 {searchOpen ? (
@@ -210,11 +192,7 @@ export default function Navbar() {
               <Link
                 href={accountLink}
                 aria-label={session ? 'Account' : 'Sign In'}
-                className={`hidden sm:inline-flex min-h-[44px] items-center px-3 rounded-xl border text-xs font-bold no-underline transition-colors whitespace-nowrap ${
-                  isDark
-                    ? 'border-white/15 bg-white/5 text-[#F5F5F5] hover:border-white/35'
-                    : 'border-black/15 bg-white text-[#0A0A0A] hover:border-black/35'
-                }`}
+                className="hidden sm:inline-flex min-h-[44px] items-center px-3 rounded-xl border border-black/15 bg-white text-[#0A0A0A] hover:border-black/35 dark:border-white/20 dark:bg-white/10 dark:text-[#F5F5F5] dark:hover:border-white/40 text-xs font-bold no-underline transition-colors whitespace-nowrap"
               >
                 {session ? 'Account' : 'Sign In'}
               </Link>

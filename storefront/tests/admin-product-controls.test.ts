@@ -77,7 +77,7 @@ describe('Admin Product Controls & Qikink Verification API', () => {
         expect(owl.landedCost).toBeGreaterThanOrEqual(980);
         expect(owl.netProfitPreGst).toBeGreaterThanOrEqual(500);
       }
-      if (tiger) expect(tiger.baseCost).toBeGreaterThanOrEqual(620);
+      if (tiger) expect(tiger.baseCost).toBeGreaterThanOrEqual(610);
       if (heraldry) expect(heraldry.baseCost).toBeGreaterThanOrEqual(760);
     });
   });

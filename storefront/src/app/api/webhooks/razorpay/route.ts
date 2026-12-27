@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import { releaseStoreCredit } from '@/lib/store-credit';
 import { processCapturedRazorpayOrder } from '@/lib/payments/process-captured-order';
+import { fixedTimeEqual, readTextWithLimit } from '@/lib/security/pq-crypto';
 
 export const runtime = 'nodejs';
 
@@ -51,11 +52,13 @@ export async function POST(req: NextRequest) {
   const signature = req.headers.get('x-razorpay-signature');
   if (!signature) return NextResponse.json({ error: 'Missing signature' }, { status: 400 });
 
-  const rawBody = await req.text();
+  const bodyRes = await readTextWithLimit(req, 262_144);
+  if (!bodyRes.ok) {
+    return NextResponse.json({ error: bodyRes.error }, { status: bodyRes.status });
+  }
+  const rawBody = bodyRes.text;
   const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
-  const sigBuf = Buffer.from(signature);
-  const expBuf = Buffer.from(expected);
-  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+  if (!fixedTimeEqual(signature.toLowerCase(), expected.toLowerCase())) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
   }
 
@@ -96,44 +99,33 @@ export async function POST(req: NextRequest) {
     }
 
     if (event.event === 'payment.failed') {
-      // Release any locked store credit voucher back to the customer
-      try {
-        const orderLookup = await supabase
-          .from('orders')
-          .select('id, fulfillment_error')
-          .eq('stripe_session_id', orderId)
-          .eq('status', 'pending')
-          .maybeSingle();
-
-        if (orderLookup.data) {
-          const errText = orderLookup.data.fulfillment_error || '';
-          const match = errText.match(/STORE_CREDIT_APPLIED:\s*\[([^\]]+)\]/);
-          if (match && match[1]) {
-            await releaseStoreCredit(match[1], supabase);
-            console.log(`[Razorpay Webhook] Auto-released store credit ${match[1]} for failed order ${orderLookup.data.id}`);
-          }
-        }
-      } catch (releaseErr) {
-        console.error('[Razorpay Webhook] Error releasing store credit:', releaseErr);
-      }
-
-      // Only cancel still-pending orders — never clobber an order that has
-      // since been paid/fulfilled (late failure callbacks happen).
+      // Atomically transition pending -> cancelled FIRST to eliminate TOCTOU race with payment.captured.
       const cancelled = await supabase
         .from('orders')
         .update({ status: 'cancelled' })
         .eq('stripe_session_id', orderId)
-        .eq('status', 'pending');
+        .eq('status', 'pending')
+        .select('id, fulfillment_error')
+        .maybeSingle();
+
       if (cancelled.error) {
         console.error('Razorpay webhook (failed) DB error:', cancelled.error.message);
+      } else if (cancelled.data?.id) {
+        const errText = cancelled.data.fulfillment_error || '';
+        const match = errText.match(/STORE_CREDIT_APPLIED:\s*\[([^\]]+)\]/);
+        if (match && match[1]) {
+          await releaseStoreCredit(match[1], supabase, cancelled.data.id).catch((releaseErr) =>
+            console.error('[Razorpay Webhook] Error releasing store credit:', releaseErr)
+          );
+          console.log(`[Razorpay Webhook] Auto-released store credit ${match[1]} for cancelled order ${cancelled.data.id}`);
+        }
       }
       return NextResponse.json({ received: true });
     }
 
     return NextResponse.json({ received: true, ignored: event.event ?? 'unknown' });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Webhook handler failed';
-    console.error('Razorpay webhook error:', message);
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error('Razorpay webhook error:', err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

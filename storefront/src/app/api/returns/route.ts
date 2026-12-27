@@ -4,8 +4,9 @@ import crypto from 'crypto';
 import { notifyTelegramReturnClaim } from '@/lib/notifications/telegram';
 import { sendReturnClaimConfirmationEmail } from '@/lib/notifications/email';
 import { checkRateLimit } from '@/lib/security/rate-limit';
-import { clientIp } from '@/lib/security/validation';
-import { generateSignedStoreCredit } from '@/lib/store-credit';
+import { clientIp, sanitizeMessage } from '@/lib/security/validation';
+import { readTextWithLimit } from '@/lib/security/pq-crypto';
+import { generateSignedStoreCreditV2 } from '@/lib/store-credit';
 import { autoStageReturnClaimAction } from '@/lib/agent/auto-triage';
 
 export const runtime = 'nodejs';
@@ -38,19 +39,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = (await req.json()) as {
+    const rawBody = await readTextWithLimit(req, 16_384);
+    if (!rawBody.ok) {
+      return NextResponse.json({ error: rawBody.error }, { status: rawBody.status });
+    }
+    let body: {
       orderId?: string;
       contact?: string;
       reason?: string;
       preference?: string;
       notes?: string;
     };
+    try {
+      body = JSON.parse(rawBody.text);
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+    }
 
-    const rawOrderId = String(body.orderId || '').trim().slice(0, 80);
-    const contact = String(body.contact || '').trim().slice(0, 100);
-    const reason = String(body.reason || 'General issue / size mismatch').trim().slice(0, 150);
-    const preference = String(body.preference || 'Free Replacement / Reprint').trim().slice(0, 100);
-    const notes = String(body.notes || '').trim().slice(0, 500);
+    const rawOrderId = sanitizeMessage(body.orderId, 80) ?? '';
+    const contact = sanitizeMessage(body.contact, 100) ?? '';
+    const reason = sanitizeMessage(body.reason, 150) ?? 'General issue / size mismatch';
+    const preference = sanitizeMessage(body.preference, 100) ?? 'Free Replacement / Reprint';
+    const notes = sanitizeMessage(body.notes, 500) ?? '';
 
     if (!rawOrderId || !contact) {
       return NextResponse.json(
@@ -233,7 +243,7 @@ export async function POST(req: NextRequest) {
     const isStoreCredit = preference.toLowerCase().includes('credit');
     const storeCreditAmount = isStoreCredit ? Math.max(1, Math.round(eligibleCreditCap)) : null;
     const storeCreditCode = isStoreCredit
-      ? generateSignedStoreCredit(order.id, storeCreditAmount!)
+      ? generateSignedStoreCreditV2(order.id, storeCreditAmount!)
       : null;
     const claimStatus = isStoreCredit ? 'pending_pickup' : 'pending';
 

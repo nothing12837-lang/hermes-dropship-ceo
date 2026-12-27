@@ -241,7 +241,11 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1399) price = 1399;
     if (compare < 2499) compare = 2499;
   }
-  // 2. 300–350 GSM Varsity Jacket (Collab-ready floor): min ₹1,599 (M.R.P. ₹2,699)
+  // 2. 300–350 GSM Varsity Jacket (1-print ₹1,599 / 2-print Imperial Crest 32607990 ₹1,649)
+  else if (pid.includes('32607990') || title.includes('imperial crest')) {
+    if (price < 1649) price = 1649;
+    if (compare < 2799) compare = 2799;
+  }
   else if (
     pid.includes('varsity') || pid.includes('bomber') || pid.includes('uvj') ||
     title.includes('varsity') || title.includes('bomber')
@@ -249,15 +253,25 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1599) price = 1599;
     if (compare < 2699) compare = 2699;
   }
-  // 3. 320 GSM Acid Wash Fleece Hoodie: min ₹1,699 (M.R.P. ₹2,799)
+  // 3. 320 GSM Acid Wash Fleece Hoodie: min ₹1,749 (M.R.P. ₹2,999 — 2-slab Air COD + 10% collab >= 20%)
   else if (pid.includes('32493953') || (pid.includes('hoodie') && (pid.includes('acid') || title.includes('acid')))) {
-    if (price === 1789 || price < 1699) price = 1699;
-    if (compare < 2799) compare = 2799;
+    if (price < 1749) price = 1749;
+    if (compare < 2999) compare = 2999;
   }
-  // 4. Heavyweight Fleece Hoodies: 400 GSM Cyber Ronin (₹1,649) & 380 GSM Hoodies (UHd ₹1,299 / UH32 ₹1,799)
+  // 4a. 380 GSM UH32 Dual-Print Heavyweight Hoodies (900g, 2-slab Air COD): min ₹1,849 (M.R.P. ₹3,199)
+  else if (pid.includes('32643147') || pid.includes('32643060') || pid.includes('32643123')) {
+    if (price < 1849) price = 1849;
+    if (compare < 3199) compare = 3199;
+  }
+  // 4b. 400 GSM Cyber Ronin (900g, 2-slab Air COD): min ₹1,749 (M.R.P. ₹2,999)
   else if (pid.includes('32585561') || title.includes('cyber ronin')) {
-    if (price < 1649) price = 1649;
-    if (compare < 2799) compare = 2799;
+    if (price < 1749) price = 1749;
+    if (compare < 2999) compare = 2999;
+  }
+  // 4c. 380 GSM Unstoppable Tiger (740g, larger print): min ₹1,349 (M.R.P. ₹2,299)
+  else if (pid.includes('32493938') || title.includes('unstoppable tiger')) {
+    if (price < 1349) price = 1349;
+    if (compare < 2299) compare = 2299;
   }
   else if (pid.includes('32493470') || title.includes('pullover')) {
     if (price < 1299) price = 1299;
@@ -267,14 +281,14 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 1299) price = 1299;
     if (compare < 2199) compare = 2199;
   }
-  // 5. 300 GSM Crewneck Sweatshirts & Joggers: min ₹1,099 (M.R.P. ₹1,899)
+  // 5. 300 GSM Crewneck Sweatshirts & Joggers (620g, 2-slab Air COD): min ₹1,149 (M.R.P. ₹1,999)
   else if (
     pid.includes('sweatshirt') || pid.includes('crewneck') || pid.includes('jogger') || pid.includes('sweatpant') ||
     title.includes('sweatshirt') || title.includes('crewneck') || title.includes('jogger') || title.includes('sweatpant') ||
     pid.includes('uss') || pid.includes('ujg') || pid.includes('blank-crewneck')
   ) {
-    if (price < 1099) price = 1099;
-    if (compare < 1899) compare = 1899;
+    if (price < 1149) price = 1149;
+    if (compare < 1999) compare = 1999;
   }
   // 6a. Removed missing Not Today SKU (32476620)
   else if (pid.includes('32476620') || title.includes('not today')) {
@@ -282,21 +296,44 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 949) price = 949;
     if (compare < 1599) compare = 1599;
   }
-  // 6b. 260 GSM French Terry Cotton & 240 GSM Acid Wash Tees: min ₹949 (M.R.P. ₹1,599)
+  // 6b. 260 GSM French Terry Max 15x20 Museum Prints (UT27, strict 3XL 2-slab): min ₹1,149 (M.R.P. ₹1,899)
+  else if (pid.includes('32646981') || pid.includes('32646920') || pid.includes('32646792') || pid.includes('32646714')) {
+    if (price < 1149) price = 1149;
+    if (compare < 1899) compare = 1899;
+  }
+  // 6c. 240 GSM Acid Wash Tees (UAcT): min ₹1,049 (M.R.P. ₹1,799)
+  else if (
+    pid.includes('32608180') || pid.includes('32611509') || pid.includes('32608189') ||
+    pid.includes('32476438') || pid.includes('blank-acid-tee') || title.includes('acid')
+  ) {
+    if (price < 1049) price = 1049;
+    if (compare < 1799) compare = 1799;
+  }
+  // 6d. 260 GSM Dual-Print Terry (Monsoon Flora 32643072, strict 3XL 2-slab): min ₹1,099 (M.R.P. ₹1,899)
+  else if (pid.includes('32643072')) {
+    if (price < 1099) price = 1099;
+    if (compare < 1899) compare = 1899;
+  }
+  // 6e. 240 GSM Embroidered Shirt (32476629) & 240 GSM UC22 Max 15x20 Museum Prints: min ₹999 (M.R.P. ₹1,699)
+  else if (
+    pid.includes('32476629') || title.includes('flame embroidered') || pid.includes('uc28') ||
+    pid.includes('32646973') || pid.includes('32646933') || pid.includes('32646817') || pid.includes('32646760')
+  ) {
+    if (price < 999) price = 999;
+    if (compare < 1699) compare = 1699;
+  }
+  // 6f. 260 GSM French Terry Standard Print (UT27, strict 3XL 2-slab): min ₹949 (M.R.P. ₹1,599)
   else if (
     pid.includes('64953544') || title.includes('terry') || pid.includes('ut27') ||
-    pid.includes('32476438') || pid.includes('blank-acid-tee') || title.includes('acid') ||
     pid.includes('32476436') || pid.includes('ut58') || title.includes('tie dye') || title.includes('tie-dye')
   ) {
     if (price < 949) price = 949;
     if (compare < 1599) compare = 1599;
   }
-  // 6c. Embroidered Oversized Button-Down Shirt (Flame Embroidered Icon 32476629): min ₹949 (M.R.P. ₹1,599)
-  else if (
-    pid.includes('32476629') || title.includes('flame embroidered') || pid.includes('uc28')
-  ) {
-    if (price < 949) price = 949;
-    if (compare < 1599) compare = 1599;
+  // 6g. 240 GSM Dual-Print UC22 (Silence Sumi-e 32643014): min ₹899 (M.R.P. ₹1,499)
+  else if (pid.includes('32643014')) {
+    if (price < 899) price = 899;
+    if (compare < 1499) compare = 1499;
   }
   // 7a. Heavy-print 240 GSM Oversized Tees: min ₹899 (M.R.P. ₹1,499)
   else if (
@@ -311,11 +348,16 @@ export function enforcePriceFloor(p: Product): Product {
     if (price < 749) price = 749;
     if (compare < 1299) compare = 1299;
   }
-  // 7c. Remaining 240 GSM Oversized Tees & Performance Mesh Jersey: min ₹649 (M.R.P. ₹1,099)
+  // 7c. 240 GSM Sublimation Mesh Jersey (UJ35, 32611555): verified cost ₹168 -> min ₹449 (selling ₹549)
+  else if (pid.includes('32611555') || pid.includes('uj35') || title.includes('mesh jersey') || title.includes('four horsemen')) {
+    if (price < 449) price = 449;
+    if (compare < 899) compare = 899;
+  }
+  // 7d. Remaining 240 GSM Oversized Tees: min ₹649 (M.R.P. ₹1,099)
   else if (
-    pid.includes('64950694') || pid.includes('32476280') || pid.includes('uj35') ||
+    pid.includes('64950694') || pid.includes('32476280') ||
     title.includes('cyber sublimation') || title.includes('matrix') ||
-    title.includes('oversized') || title.includes('mesh jersey') ||
+    title.includes('oversized') ||
     pid.includes('blank-oversized-tee') ||
     pid.includes('us22') || pid.includes('ua22')
   ) {

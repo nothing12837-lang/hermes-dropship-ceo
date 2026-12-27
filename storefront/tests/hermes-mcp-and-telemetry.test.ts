@@ -341,7 +341,7 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     const stagePayload = JSON.parse((await replyRes.json()).result.content[0].text);
     expect(stagePayload.ok).toBe(true);
     expect(stagePayload.status).toBe('APPROVAL_REQUIRED');
-    expect(stagePayload.approvalId).toMatch(/^APR-[A-Z0-9]{6}$/);
+    expect(stagePayload.approvalId).toMatch(/^APR-[A-Z0-9]{12}$/);
     expect(insertedReports).toHaveLength(1);
 
     // Must refuse execution if founderApproved !== true
@@ -377,6 +377,7 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
   });
 
   it('executes staged action once when founderApproved=true and blocks replay', async () => {
+    vi.stubEnv('MCP_FOUNDER_APPROVAL_TOKEN', 'founder_oob_test_token_987654');
     const stageRes = await mcpPost(
       new NextRequest('https://www.rareember.shop/api/mcp', {
         method: 'POST',
@@ -408,7 +409,11 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
           method: 'tools/call',
           params: {
             name: 'approve_and_execute',
-            arguments: { approvalId: staged.approvalId, founderApproved: true },
+            arguments: {
+              approvalId: staged.approvalId,
+              founderApproved: true,
+              approvalToken: 'founder_oob_test_token_987654',
+            },
           },
         }),
       })
@@ -422,6 +427,7 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     const replay = await executeApprovedAction({
       approvalId: staged.approvalId,
       founderApproved: true,
+      approvalToken: 'founder_oob_test_token_987654',
     });
     expect(replay.ok).toBe(false);
   });
@@ -542,7 +548,7 @@ describe('Hermes MCP Server, Visitor Telemetry & Approval Gate', () => {
     expect(json.ok).toBe(true);
     expect(json.uid).toBe(77);
     expect(json.fromAddress).toBe('aarav@example.com');
-    expect(json.approvalId).toMatch(/^APR-[A-Z0-9]{6}$/);
+    expect(json.approvalId).toMatch(/^APR-[A-Z0-9]{12}$/);
 
     // Expect BOTH direct mail alert (with resolved body excerpt) AND APR draft alert
     const telegramMock = vi.mocked(sendFounderTelegramAlert);

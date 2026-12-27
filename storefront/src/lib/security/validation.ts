@@ -3,7 +3,17 @@
  * Keep limits tight: these run before any DB or upstream call.
  */
 
+import { isSafeHttpsAssetUrl } from './pq-crypto';
+
 const EMAIL_RE = /^[^\s@,()*%;"'<>\\]+@[^\s@,()*%;"'<>\\]+\.[^\s@,()*%;"'<>\\]{2,}$/;
+
+const ALLOWED_IMAGE_HOSTS = [
+  'qikink-stores.s3.ap-south-1.amazonaws.com',
+  'qikink-assets.s3.ap-south-1.amazonaws.com',
+  '*.supabase.co',
+  '*.rareember.shop',
+  'rareember.shop',
+] as const;
 
 export function escapePostgrestLike(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
@@ -13,10 +23,10 @@ function isSafeImageRef(value: unknown, allowDataImage = false): value is string
   if (typeof value !== 'string') return false;
   const trimmed = value.trim();
   if (!trimmed) return false;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed.length <= 2000;
-  if (/^\/(?!\/)/.test(trimmed)) return trimmed.length <= 1000;
+  if (/^https:\/\//i.test(trimmed)) return isSafeHttpsAssetUrl(trimmed, ALLOWED_IMAGE_HOSTS, 2000);
+  if (/^\/(?!\/)/.test(trimmed)) return trimmed.length <= 1000 && !trimmed.includes('..');
   if (allowDataImage && /^data:image\/(?:png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
-    return trimmed.length <= 2_000_000;
+    return trimmed.length <= 1_000_000;
   }
   return false;
 }
@@ -99,7 +109,7 @@ export interface CheckoutItemInput {
 }
 
 export function sanitizeCheckoutItems(v: unknown): CheckoutItemInput[] | null {
-  if (!Array.isArray(v) || v.length === 0 || v.length > 50) return null;
+  if (!Array.isArray(v) || v.length === 0 || v.length > 25) return null;
   const out: CheckoutItemInput[] = [];
   for (const raw of v) {
     if (!raw || typeof raw !== 'object') return null;

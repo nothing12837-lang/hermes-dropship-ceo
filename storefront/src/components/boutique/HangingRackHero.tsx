@@ -643,7 +643,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
             id="rack-jump-mobile"
             value={safeIdx}
             onChange={(e) => goTo(Number(e.target.value))}
-            className={`lg:hidden h-8 pl-2.5 pr-6 rounded-full font-mono text-[10px] font-bold outline-none cursor-pointer max-w-[180px] min-w-0 truncate border ${
+            className={`lg:hidden h-9 py-0 leading-9 pl-3 pr-7 rounded-full font-mono text-[10px] font-bold outline-none cursor-pointer max-w-[190px] min-w-0 truncate border ${
               isDark
                 ? 'bg-[#18181B] border-white/20 text-[#F5F5F5]'
                 : 'bg-white/80 border-black/15 text-[#141414]'
@@ -1584,7 +1584,7 @@ export default function HangingRackHero({ products }: HangingRackHeroProps) {
                   <Link
                     href={toProductHref(quickViewProduct)}
                     onClick={() => setQuickViewProduct(null)}
-                    className={`w-full sm:w-auto sm:flex-1 min-h-[44px] h-11 shrink-0 px-4 rounded-full text-xs font-black uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1.5 no-underline border transition-colors ${
+                    className={`w-full sm:w-auto sm:flex-1 min-h-[44px] h-11 shrink-0 px-4 rounded-full text-xs font-black uppercase tracking-[0.09em] whitespace-nowrap inline-flex items-center justify-center gap-1.5 no-underline border transition-colors ${
                       isDark
                         ? 'bg-transparent text-[#FACC15] border-[#FACC15]/55 hover:bg-[#FACC15]/12'
                         : 'bg-white text-[#141414] border-black/25 hover:border-[#141414] hover:bg-black/[0.04]'
